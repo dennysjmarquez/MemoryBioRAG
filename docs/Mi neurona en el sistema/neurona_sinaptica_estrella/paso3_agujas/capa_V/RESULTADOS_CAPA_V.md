@@ -115,3 +115,48 @@ AUC sobre **pares al azar** de Validación (todos los positivos y el mismo núme
   quedó en un commit local y se subió en el siguiente push. Los demás idiomas subieron solos.
 - La «lista ampliada» se añadió durante la corrida. Solo cambia el análisis, que se recalculó desde las mediciones
   guardadas (`laboratorio_capa_V.py analizar mecanico`). Las bases no se reconstruyeron.
+
+
+## 7. Escritor ciego en español (27-11) [V]
+
+**Qué se midió.** `ciego_es.jsonl` de `956cc9b`: 1690 declaraciones escritas en una sesión aislada que solo vio
+`paquete_ciego/` (id + contenido, en orden barajado). Pasa `validar`, incluido el control contra plantillas de §11.2
+del protocolo. Motor real, reloj simulado también en SQLite, **Guardia fuera de la base** (verificado en la tabla: 1401
+filas = E ∪ V exacto, cero de G). Resultado: `resultados/v_ciego_es.json` (commit automático `6ecaf23`); tablas:
+`resultados/tablas_ciego.md`. Tiempo: 1 h 56 min (construcción ~26 min, medición ~90 min).
+
+**Antes de mirar los números se comprobó que no hay fuga por orden:** en el paquete y en el archivo ciego los recuerdos
+del mismo documento quedan contiguos 3 veces (azar 4,8 ± 2,2) y a 253 posiciones de media. El escritor solo pudo
+relacionarlos por el contenido.
+
+| | mecánico (`b416888`, con Guardia en la base) | **ciego** |
+|---|---|---|
+| pares V · positivos V | 1101 · 28 | **766 · 80** |
+| nodos evaluables (cruzado E+V) · documentos | 22 en V (10 doc.), solo E→V | **252 · 95** (potencia ✓, mínimo 30 · 10) |
+| MRR del piso | 0,623 | **0,821** |
+| bridges rechazados | 247 | **0** |
+
+**C3.5 primario (ajuste cruzado E↔V, IC95 por documento, 2000 réplicas):**
+
+| aguja | Δ MRR [IC95] | | aguja | Δ MRR [IC95] |
+|---|---|---|---|---|
+| S_tem | +0,070 [0,035; 0,107] ✓ | | X_contenido | +0,243 [0,194; 0,293] ✓ |
+| S_tono | −0,002 [−0,019; 0,018] ✗ | | B_flag | +0,097 [0,060; 0,134] ✓ |
+| S_sk | +0,164 [0,121; 0,209] ✓ | | B_weight | +0,097 [0,060; 0,134] ✓ |
+| X_min | +0,210 [0,165; 0,254] ✓ | | B_angulos | +0,177 [0,131; 0,226] ✓ |
+| X_max | **+0,247 [0,198; 0,296] ✓** | | Cat | −0,003 [−0,020; 0,014] ✗ |
+| X_concepto | +0,206 [0,157; 0,254] ✓ | | *S+X* | +0,219 [0,166; 0,274] ✓ |
+| X_sk | +0,220 [0,172; 0,268] ✓ | | *12 limpias* | +0,217 [0,162; 0,272] ✓ |
+| R (referencia) | +0,105 [0,066; 0,146] ✓ | | *12 + R* | +0,231 [0,178; 0,283] ✓ |
+
+- **10 de las 12 limpias cumplen en es**; no cumplen S_tono ni Cat. Cat casi no varía: una categoría cubre el 95,4 %.
+- La lista ampliada y la verdad con puente dan lo mismo, con algo más de margen (secundarias, no admiten).
+- C3.3: AUC de X_max 0,903 y X_contenido 0,902; los negativos duros apenas lo bajan (0,838–0,836). ρ con el grado
+  entre −0,24 y −0,01 (C3.7 ✓). R: AUC 0,613, la más baja de las que cumplen.
+
+**Qué significa y qué no.**
+- [V] Con un escritor que lee de verdad, las agujas S, X y B ordenan el canal 2 mejor que el piso, en español, con
+  margen y con potencia. Con el mecánico no se podía saber: no había nodos.
+- [D] La mejora es grande (+0,25 de MRR sobre un piso de 0,82), pero es un solo idioma. **La regla de parada y la
+  admisión se deciden por idioma**: falta zh. Su archivo ciego actual es una plantilla y no pasa `validar`.
+- No se admite ninguna aguja todavía (C3.5 debe cumplirse en cada idioma; además C3.1, C3.2, C3.7 y C3.8).
