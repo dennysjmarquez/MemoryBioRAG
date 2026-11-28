@@ -131,7 +131,7 @@ relacionarlos por el contenido.
 
 | | mecánico (`b416888`, con Guardia en la base) | **ciego** |
 |---|---|---|
-| pares V · positivos V | 1101 · 28 | **766 · 80** |
+| pares V · positivos V | 626 · 28 | **766 · 80** |
 | nodos evaluables (cruzado E+V) · documentos | 22 en V (10 doc.), solo E→V | **252 · 95** (potencia ✓, mínimo 30 · 10) |
 | MRR del piso | 0,623 | **0,821** |
 | bridges rechazados | 247 | **0** |
