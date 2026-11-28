@@ -353,3 +353,16 @@ escritor mecánico**: sus tablas (`capa_V/resultados/tablas_mecanico.md`) quedan
    - el padre calcula las huellas y se las pasa al hijo que construye; `.info.json` y el resultado las guardan;
    - si cualquier huella difiere, o falta en el escritor ciego, se borran la base y el resultado y se reconstruye;
    - los resultados del mecánico, que no tienen huella, no se invalidan de forma retroactiva.
+
+### 11.2 Control contra plantillas en `validar` (27-11)
+
+- **Por qué:** los primeros archivos ciegos pasaron `validar` (que solo revisaba formato y contrato) pero no eran
+  lecturas: `ciego_zh.jsonl` (`99add41`) tenía el mismo juego de 5 bridges y el mismo syn en los 1690 recuerdos y
+  `ciego_es.jsonl` (`99add41`) tenía 1287 recuerdos de plantilla desde la línea 401. No se midieron.
+- **Regla obligatoria** (umbrales fijados antes de ver los archivos regenerados): falla si un texto de bridge aparece en
+  más del 2 % de los recuerdos, si un juego de 5 bridges se repite, si un mismo syn aparece en más del 10 % o si el
+  concepto es el comienzo literal del texto en más del 10 %. Solo mira declaraciones y texto, nunca la verdad.
+- **Resultado:** `ciego_es.jsonl` de `956cc9b` pasa (máximos 1, 1, 1 y 11 de 1690); `ciego_zh.jsonl` falla en los 4
+  criterios; el `ciego_es.jsonl` de `99add41` también habría fallado en los 4.
+- **Informativo:** en el es de `956cc9b` una sola categoría cubre el 95,4 % de los recuerdos (la aguja Cat casi no
+  varía en es).

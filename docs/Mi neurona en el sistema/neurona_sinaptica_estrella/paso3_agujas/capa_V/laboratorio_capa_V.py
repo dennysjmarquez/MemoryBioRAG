@@ -54,6 +54,7 @@ import json
 import math
 import os
 import random
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -253,11 +254,51 @@ def exportar():
     print("paquete en", d)
 
 
+# Control contra plantillas (decisión 27-11, umbrales fijados ANTES de ver los archivos regenerados): el primer
+# ciego_zh.jsonl tenía el mismo juego de 5 bridges en los 1690 recuerdos y el primer ciego_es.jsonl, 1287 de plantilla.
+PLANTILLA_MAX_BRIDGE = 0.02    # un mismo texto de bridge en más del 2 % de los recuerdos → falla
+PLANTILLA_MAX_SET5 = 1         # un mismo juego de 5 bridges en más de 1 recuerdo → falla
+PLANTILLA_MAX_SYN = 0.10       # un mismo syn (lista completa) en más del 10 % → falla
+PLANTILLA_MAX_INICIO = 0.10    # concepto = comienzo literal del texto en más del 10 % → falla
+
+
+def _norm_plantilla(t):
+    return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", str(t))).lower()
+
+
+def control_plantilla(idioma, dec):
+    """Devuelve (fallos, métricas). Solo mira las declaraciones y el texto del recuerdo, nunca la verdad."""
+    texto = {r["rid"]: r["contenido"] for r in json.load(open(os.path.join(TMP, "corpus_%s.json" % idioma)))}
+    n = len(dec) or 1
+    br = Counter(_norm_plantilla(b.get("text", "")) for d in dec.values() for b in d["bridges"])
+    s5 = Counter(tuple(sorted(_norm_plantilla(b.get("text", "")) for b in d["bridges"])) for d in dec.values())
+    syn = Counter(_norm_plantilla(d["syn"]) for d in dec.values())
+    inicio = 0
+    for rid, d in dec.items():
+        c = _norm_plantilla(d["concepto"][: -(len(rid) + 1)])     # sin el sufijo _<rid> que añade leer_ciego
+        inicio += len(c) >= 6 and _norm_plantilla(texto[rid]).startswith(c[:12])
+    m = {"bridge_max": br.most_common(1)[0][1], "set5_max": s5.most_common(1)[0][1],
+         "syn_max": syn.most_common(1)[0][1], "concepto_inicio_literal": inicio,
+         "categoria_max_pct": round(100 * Counter(d["cat"] for d in dec.values()).most_common(1)[0][1] / n, 1)}
+    f = {}
+    if m["bridge_max"] > PLANTILLA_MAX_BRIDGE * n:
+        f["plantilla_bridge"] = "un texto de bridge en %d recuerdos (máx %d)" % (m["bridge_max"],
+                                                                                 int(PLANTILLA_MAX_BRIDGE * n))
+    if m["set5_max"] > PLANTILLA_MAX_SET5:
+        f["plantilla_set5"] = "un juego de 5 bridges en %d recuerdos" % m["set5_max"]
+    if m["syn_max"] > PLANTILLA_MAX_SYN * n:
+        f["plantilla_syn"] = "un mismo syn en %d recuerdos (máx %d)" % (m["syn_max"], int(PLANTILLA_MAX_SYN * n))
+    if inicio > PLANTILLA_MAX_INICIO * n:
+        f["plantilla_inicio"] = "concepto = comienzo del texto en %d (máx %d)" % (inicio, int(PLANTILLA_MAX_INICIO * n))
+    return f, m
+
+
 def validar(idioma):
     """Revisa ciego_{idioma}.jsonl ANTES de medir (no construye nada; no mira la verdad).
     Obligatorio (si falla, error): ids completos, únicos y del corpus; JSON y campos válidos; en CADA recuerdo, 5
     bridges aceptados por el motor con CERO rechazados (`validar_bridges`); ejes de dimensiones conocidos (los ejes son
     cerrados en el contrato); 2–10 sustantivos clave.
+    Obligatorio también: control contra plantillas (`control_plantilla`, umbrales PLANTILLA_*).
     Informativo (el contrato lo permite o solo avisa): valores fuera del catálogo (se auto-crean), recuerdos sin
     dimensiones, syn con menos de 8 entradas. Devuelve (ok, informe)."""
     sys.path.insert(0, L.RAIZ)
@@ -288,7 +329,10 @@ def validar(idioma):
         if not 2 <= len(sk) <= 10:
             fallos.setdefault("sustantivos_clave", []).append("%s: %d" % (rid, len(sk)))
     inf["recuerdos"] = len(dec)
-    informe = {"informativo": dict(inf), "fallos": {k: {"n": len(v), "ejemplos": v[:5]} for k, v in fallos.items()}}
+    fp, mp = control_plantilla(idioma, dec)
+    for k, v in fp.items():
+        fallos.setdefault(k, []).append(v)
+    informe = {"plantilla": mp, "informativo": dict(inf), "fallos": {k: {"n": len(v), "ejemplos": v[:5]} for k, v in fallos.items()}}
     ok = not fallos
     print(idioma, "VÁLIDO" if ok else "NO VÁLIDO", json.dumps(informe, ensure_ascii=False), flush=True)
     return ok, informe
