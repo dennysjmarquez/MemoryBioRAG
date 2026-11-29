@@ -20,6 +20,7 @@
    "fuente": "https://github.com/UniversalDependencies/UD_Spanish-AnCora.git",
    "commit": "3ea1f747220979d91787a6d04b85734a42bf22a4",
    "subconjunto": null,
+   "huella_fuente": "bebced6fb630867bc856286d3fd82e79a7ef8a56992885ce2ec1a4c9e3c0afcf",
    "licencia": "CC BY 4.0",
    "documentos_disponibles": 1635,
    "documentos_usados": 374,
@@ -37,6 +38,7 @@
    "fuente": "https://github.com/UniversalDependencies/UD_English-EWT.git",
    "commit": "491be069d36e378f67c29f183699eea88308ea42",
    "subconjunto": null,
+   "huella_fuente": "c7516327882ecdcd571779a796cc18307ebcdb0ed08667b9ae856c788fc85376",
    "licencia": "CC BY-SA 4.0",
    "documentos_disponibles": 1174,
    "documentos_usados": 768,
@@ -54,6 +56,7 @@
    "fuente": "https://github.com/Ac-heron/luxun.git",
    "commit": "b859e5043211b9ead7417ba3f5776e81eaf9213c",
    "subconjunto": null,
+   "huella_fuente": "01c688ea951f5899357c8df41cc897d7b2b47c64658cb6d2ef948a1684f6014e",
    "licencia": "dominio público (Lu Xun, †1936); el repositorio no declara licencia",
    "documentos_disponibles": 308,
    "documentos_usados": 266,
@@ -75,18 +78,19 @@
     "cards/000081",
     "cards/000042"
    ],
+   "huella_fuente": "c02c214358854a1597468307d4bd55e41f3eef6012d0ce7f214eb47f5d37079d",
    "licencia": "dominio público (Aozora Bunko: obras con derechos vencidos); el espejo no declara licencia",
-   "documentos_disponibles": 981,
-   "documentos_usados": 232,
+   "documentos_disponibles": 870,
+   "documentos_usados": 239,
    "recuerdos": 1690,
-   "docs_con_2_o_mas": 228,
+   "docs_con_2_o_mas": 235,
    "por_particion": {
-    "E": 1006,
-    "V": 356,
-    "G": 328
+    "E": 1106,
+    "V": 288,
+    "G": 296
    },
-   "largo_mediana": 192,
-   "huella": "a76cd54e23b51f6d73b3a2754928754ac070fd3dc25485066e6b7b5c921bb505"
+   "largo_mediana": 179,
+   "huella": "a9783ac2d63388e2f460f8ff04c85805fcdcc0742ea627cd017e38fba068b41d"
   }
  }
 }

@@ -213,3 +213,21 @@ combinación S+X con margen: IC inferior 0,166 y 0,229).
 - [D] Ninguna aguja queda admitida todavía. Faltan: decidir si en y ja entran antes de admitir (C3.5 dice «en cada
   idioma»; el plan de §11 fijó es + zh primero), C3.8 y la prueba sellada sobre la Guardia, que solo se abre con
   autorización.
+
+
+## 9. Ticket de reproducibilidad de ja (27-11) [V]
+
+- **Síntoma:** al regenerar el corpus, ja daba 870 documentos disponibles en vez de los 981 del manifiesto de
+  `3389ab8`, con otra partición; es, en y zh salían idénticos.
+- **Causa en el código [V]:** `traer()` solo fijaba el subconjunto de carpetas (`sparse-checkout`) al clonar. Un clon
+  previo en `/tmp` con otras carpetas se reutilizaba sin aviso. Las tres carpetas fijadas tienen 968 archivos en el
+  commit registrado, así que 981 documentos no salen de ellas. Reproducido: con una carpeta de más el código antiguo
+  da 876 documentos. Qué carpetas tenía el clon de `3389ab8` no se puede saber [D]: aquella copia ya no existe.
+- **Corrección:** `traer()` fija el subconjunto siempre y `verificar_fuente()` exige HEAD = commit registrado, sin
+  cambios ni archivos ajenos, ninguna carpeta fuera del subconjunto y los archivos en disco = los de git. El manifiesto
+  guarda `huella_fuente` (árboles git de las rutas leídas).
+- **Pruebas:** clon actual, clon viciado con una carpeta extra (se corrige solo) y clon desde cero dan el mismo
+  manifiesto; un archivo ajeno detiene la generación. es, en y zh conservan sus huellas.
+- **Consecuencia:** la referencia de ja pasa a ser la nueva (870 documentos, huella `a9783ac2…`).
+  `resultados/v_mecanico_ja.json` se midió con el corpus antiguo: queda como se midió, **no reproducible**, y no se
+  usa para nada del escritor ciego.

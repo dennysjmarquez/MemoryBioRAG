@@ -20,6 +20,8 @@ domine. Documentos barajados con semilla fija; se toman N = 1690 recuerdos por i
 Partición por documento (sha256 del id de documento): 20 % Guardia sellada, 20 % Validación, 60 % Estudio.
 El Paso 3 no toca la Guardia: sus recuerdos se ingieren (como en el uso real) pero no entran en ningún análisis.
 
+Reproducibilidad (27-11): el subconjunto se fija siempre y la fuente se verifica contra git antes de leerla
+(`verificar_fuente`); el manifiesto guarda `huella_fuente`.
 Uso:  python corpus_v.py   → /tmp/capa_V/corpus_{es,en,zh,ja}.json + resultados/manifiesto_corpus.json
 """
 import glob
@@ -64,13 +66,48 @@ def traer(idioma):
         if sparse:
             args += ["--filter=blob:none", "--sparse"]
         subprocess.run(args + [url, d], check=True)
-        if sparse:
-            subprocess.run(["git", "-C", d, "sparse-checkout", "set"] + sparse, check=True)
+    # Ticket de reproducibilidad de ja (27-11): antes el subconjunto solo se fijaba al clonar; un clon previo con otras
+    # carpetas se reutilizaba en silencio (981 documentos con 968 archivos posibles). Ahora se fija SIEMPRE y se verifica.
+    if sparse:
+        subprocess.run(["git", "-C", d, "sparse-checkout", "set"] + sparse, check=True)
     real = subprocess.run(["git", "-C", d, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     if real != commit:   # la rama avanzó: se intenta fijar el commit registrado
         subprocess.run(["git", "-C", d, "fetch", "-q", "--depth", "1", "origin", commit], check=True)
         subprocess.run(["git", "-C", d, "checkout", "-q", commit], check=True)
+    verificar_fuente(idioma, d)
     return d
+
+
+def _git(d, *a):
+    return subprocess.run(["git", "-C", d] + list(a), capture_output=True, text=True, check=True).stdout
+
+
+def verificar_fuente(idioma, d):
+    """El disco debe ser exactamente el commit registrado (y, si hay subconjunto, solo esas carpetas): HEAD = commit,
+    sin cambios ni archivos ajenos, y la lista de archivos en disco = la lista de git para esas rutas."""
+    _url, commit, sparse, _lic = REPOS[idioma]
+    assert _git(d, "rev-parse", "HEAD").strip() == commit, "fuente %s: HEAD distinto del commit registrado" % idioma
+    assert not _git(d, "status", "--porcelain", "-z", "--untracked-files=all").strip("\0"), \
+        "fuente %s: cambios locales o archivos ajenos" % idioma
+    rutas = sparse or ["."]
+    en_git = set(x for x in _git(d, "ls-files", "-z", "--", *rutas).split("\0") if x)   # -z: rutas sin escapar
+    en_disco = set()
+    for r in rutas:
+        for raiz, dirs, archivos in os.walk(os.path.join(d, r)):
+            dirs[:] = [x for x in dirs if x != ".git"]
+            en_disco |= {os.path.relpath(os.path.join(raiz, f), d) for f in archivos}
+    if sparse:   # además, ninguna carpeta fuera del subconjunto dentro de su directorio padre
+        for padre in {os.path.dirname(r) for r in sparse}:
+            extra = set(os.listdir(os.path.join(d, padre))) - {os.path.basename(r) for r in sparse}
+            assert not extra, "fuente %s: carpetas fuera del subconjunto en %s: %s" % (idioma, padre, sorted(extra)[:5])
+    assert en_git == en_disco, "fuente %s: archivos en disco ≠ git (%d vs %d)" % (idioma, len(en_disco), len(en_git))
+
+
+def huella_fuente(idioma, d):
+    """Huella de lo que se lee: los árboles git del commit para las rutas usadas (independiente del disco)."""
+    _url, _commit, sparse, _lic = REPOS[idioma]
+    arboles = [_git(d, "rev-parse", "HEAD:" + r if r != "." else "HEAD^{tree}").strip() for r in (sparse or ["."])]
+    return hashlib.sha256("\n".join(arboles).encode()).hexdigest()
 
 
 # ------------------------------------------------------------------ lectura por fuente → [(doc_id, [párrafos])]
@@ -222,6 +259,7 @@ def preparar(idioma):
         por_doc.setdefault(r["doc"], []).append(r)
     largos = sorted(len(r["contenido"]) for r in out)
     return {"fuente": REPOS[idioma][0], "commit": REPOS[idioma][1], "subconjunto": REPOS[idioma][2],
+            "huella_fuente": huella_fuente(idioma, d),
             "licencia": REPOS[idioma][3], "documentos_disponibles": len(docs), "documentos_usados": len(por_doc),
             "recuerdos": len(out), "docs_con_2_o_mas": sum(1 for v in por_doc.values() if len(v) >= 2),
             "por_particion": {p: sum(1 for r in out if r["part"] == p) for p in "EVG"},
