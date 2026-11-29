@@ -231,3 +231,53 @@ combinación S+X con margen: IC inferior 0,166 y 0,229).
 - **Consecuencia:** la referencia de ja pasa a ser la nueva (870 documentos, huella `a9783ac2…`).
   `resultados/v_mecanico_ja.json` se midió con el corpus antiguo: queda como se midió, **no reproducible**, y no se
   usa para nada del escritor ciego.
+
+
+## 10. Escritor ciego en inglés y estado con es + zh + en (27-11) [V]
+
+**Qué se midió.** `ciego_en.jsonl` de `1618c40` (1690, 17 lotes; pasa `validar` y el control contra plantillas;
+categorías General 88 %, Lesson 11 %, Principle 1 %). Revisión a mano: declaraciones propias de cada texto, 11 532 syn
+distintos, 32 de 8450 bridges literales; 435 bridges del ángulo «ingenuo» empiezan por «can a…» (estilo, con texto
+distinto); el último lote tiene bridges más cortos (5,7 palabras frente a 7,6). Orden sin fuga: contiguos del mismo
+documento 4 (azar 3,4 ± 1,8). Motor real, Guardia fuera de la base (1311 filas = E ∪ V exacto, cero de G), 0 bridges
+rechazados. Resultado: `resultados/v_ciego_en.json` (commit automático `eb15c87`), 1 h 38 min.
+
+| | es | en | zh |
+|---|---|---|---|
+| pares V · positivos V | 766 · 80 | 2186 · 102 | 1032 · 80 |
+| nodos del cruzado · documentos | 252 · 95 | 179 · 68 | 227 · 81 |
+| MRR del piso | 0,821 | 0,722 | 0,673 |
+
+**C3.5 cruzado (Δ MRR [IC95]) y C3.3 (AUC):**
+
+| aguja | es | en | zh | ¿cumple C3.5 en los tres? |
+|---|---|---|---|---|
+| S_tem | +0,070 ✓ | +0,075 [0,020; 0,133] ✓ | +0,065 ✓ | **sí** |
+| S_tono | ✗ | −0,006 ✗ | +0,047 ✓ | no |
+| S_sk | +0,164 ✓ | +0,053 [−0,004; 0,111] ✗ | +0,176 ✓ | no (en, por poco) |
+| X_min | +0,210 ✓ | +0,075 [0,011; 0,143] ✓ | +0,182 ✓ | **sí** |
+| X_max | +0,247 ✓ | +0,079 [0,014; 0,146] ✓ | +0,260 ✓ | **sí** |
+| X_concepto | +0,206 ✓ | +0,003 [−0,043; 0,053] ✗ | +0,150 ✓ | no |
+| X_sk | +0,220 ✓ | +0,048 [−0,010; 0,106] ✗ | +0,195 ✓ | no (en, por poco) |
+| X_contenido | +0,243 ✓ | +0,082 [0,019; 0,150] ✓ | +0,253 ✓ | **sí** |
+| B_flag / B_weight | +0,097 ✓ | −0,004 [−0,051; 0,039] ✗ (AUC 0,797) | +0,098 ✓ (criterio CJK) | no |
+| B_angulos | +0,177 ✓ | +0,017 [−0,047; 0,080] ✗ (AUC 0,835) | +0,101 ✓ (criterio CJK) | no |
+| Cat | ✗ | +0,002 ✗ | no medible | no |
+| R (referencia) | +0,105 ✓ | +0,059 ✓ | +0,124 ✓ | referencia |
+| *S+X* | +0,219 ✓ | **+0,125 [0,064; 0,190] ✓** | +0,281 ✓ | sí |
+| *12 limpias* | +0,217 ✓ | +0,135 [0,071; 0,202] ✓ | +0,285 ✓ | sí |
+
+(zh de B con el criterio CJK del ciclo `ciclo_B_cjk/`; el resto, de `resultados/tablas_ciego.md`. ρ con el grado en en
+entre −0,06 y 0,00: C3.7 ✓.)
+
+**Regla de parada: NO se activa en en** (S+X cumple con IC inferior 0,064).
+
+**Lectura.**
+- [V] **Cuatro agujas cumplen C3.5 y C3.3 en es, en y zh:** S_tem, X_min, X_max y X_contenido. S_sk y X_sk fallan en
+  en por poco (IC inferior −0,004 y −0,010); X_concepto no aporta en en.
+- [V] En en las mejoras son más pequeñas (S+X +0,125 frente a +0,219 y +0,281).
+- [V] Las B en en distinguen bien «mismo documento» (AUC 0,80–0,84) pero no mejoran el orden del canal 2 sobre el piso:
+  la señal que llevan ya la recoge el piso en en (allí nacen muchas `co_ocurrencia` y `pmi_hebbiano` en V).
+- [D] Una explicación posible de la diferencia de en: EWT mezcla correos, reseñas y foros, con documentos cortos y
+  heterogéneos; no se ha comprobado.
+- Ninguna aguja queda admitida: falta ja (con el criterio B para CJK) y después la prueba sellada.
