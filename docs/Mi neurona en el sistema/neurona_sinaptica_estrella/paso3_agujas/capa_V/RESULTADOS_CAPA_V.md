@@ -160,3 +160,56 @@ relacionarlos por el contenido.
 - [D] La mejora es grande (+0,25 de MRR sobre un piso de 0,82), pero es un solo idioma. **La regla de parada y la
   admisión se deciden por idioma**: falta zh. Su archivo ciego actual es una plantilla y no pasa `validar`.
 - No se admite ninguna aguja todavía (C3.5 debe cumplirse en cada idioma; además C3.1, C3.2, C3.7 y C3.8).
+
+
+## 8. Escritor ciego en chino y regla de parada en es + zh (27-11) [V]
+
+**Qué se midió.** `ciego_zh.jsonl` de `f88363b` (1690, pasa `validar` y el control contra plantillas; una sola
+categoría, «General», en el 100 %). Antes de medir se revisó a mano: conceptos, sustantivos clave y bridges propios de
+cada texto, 8751 syn distintos, 63 de 8450 bridges literales. Orden sin fuga: recuerdos del mismo documento contiguos 9
+veces (azar 6,3 ± 2,5). Motor real, Guardia fuera de la base (1344 filas = E ∪ V exacto, cero de G), 0 bridges
+rechazados. Resultado: `resultados/v_ciego_zh.json` (commit automático `4f242fa`), 868 s.
+
+| | es | zh |
+|---|---|---|
+| pares V · positivos V | 766 · 80 | 1032 · 80 |
+| nodos del cruzado · documentos | 252 · 95 | 227 · 81 |
+| MRR del piso | 0,821 | 0,673 |
+| tipos de arista en V | sobre todo `pmi_hebbiano` | solo `co_ocurrencia` y `sinonimo_explicito` |
+
+**C3.5 primario (cruzado E↔V) y C3.3 (AUC con arista, mínimo 0,60):**
+
+| aguja | es Δ MRR | zh Δ MRR | AUC es · zh | lectura |
+|---|---|---|---|---|
+| S_tem | +0,070 ✓ | +0,065 ✓ | 0,851 · 0,703 | cumple en los dos |
+| S_tono | −0,002 ✗ | +0,047 ✓ | 0,559 · 0,623 | solo zh |
+| S_sk | +0,164 ✓ | +0,176 ✓ | 0,774 · 0,771 | cumple en los dos |
+| X_min | +0,210 ✓ | +0,182 ✓ | 0,769 · 0,785 | cumple en los dos |
+| X_max | +0,247 ✓ | +0,260 ✓ | 0,903 · 0,839 | cumple en los dos |
+| X_concepto | +0,206 ✓ | +0,150 ✓ | 0,838 · 0,697 | cumple en los dos |
+| X_sk | +0,220 ✓ | +0,195 ✓ | 0,812 · 0,792 | cumple en los dos |
+| X_contenido | +0,243 ✓ | +0,253 ✓ | 0,902 · 0,839 | cumple en los dos |
+| B_flag / B_weight | +0,097 ✓ | +0,025 ✓ (IC inf. 0,006) | 0,731 · **0,525** | C3.5 en los dos, pero falla C3.3 en zh |
+| B_angulos | +0,177 ✓ | +0,025 ✓ (IC inf. 0,006) | 0,813 · **0,525** | igual |
+| Cat | −0,003 ✗ | no medible (constante) | 0,531 · — | no |
+| R (referencia) | +0,105 ✓ | +0,124 ✓ | 0,613 · 0,646 | referencia, no se admite por esta vía |
+| *S+X* | +0,219 ✓ | +0,281 ✓ | | |
+| *12 limpias* | +0,217 ✓ | +0,285 ✓ | | |
+
+(IC95 completos en `resultados/tablas_ciego.md`; ρ con el grado entre −0,24 y +0,07 en todas: C3.7 ✓.)
+
+**Regla de parada (§10): NO se activa.** Con el escritor ciego, en es y en zh, cumplen C3.5 las S y X (y la
+combinación S+X con margen: IC inferior 0,166 y 0,229).
+
+**Lectura.**
+- [V] **Siete agujas cumplen C3.5 y C3.3 en los dos idiomas:** S_tem, S_sk y las 5 X. Las B cumplen C3.5 en los dos,
+  pero en zh casi no tienen señal (AUC 0,525).
+- [V] En zh las tres B dan valores idénticos porque casi siempre valen 0. Causa verificada en el código: en CJK la
+  unidad de un bridge es el bigrama de caracteres y la aguja exige que al menos la mitad de los bigramas del bridge
+  esté en el otro recuerdo; con bridges parafraseados de 12–15 caracteres casi nunca ocurre. Es una propiedad del
+  medidor, no del escritor. **No se cambia a posteriori** (sería ajustar tras ver resultados); queda como ticket para
+  un ciclo nuevo con umbral fijado antes.
+- [V] X_max y X_contenido coinciden en zh (el máximo siempre viene del contenido).
+- [D] Ninguna aguja queda admitida todavía. Faltan: decidir si en y ja entran antes de admitir (C3.5 dice «en cada
+  idioma»; el plan de §11 fijó es + zh primero), C3.8 y la prueba sellada sobre la Guardia, que solo se abre con
+  autorización.
