@@ -50,6 +50,11 @@ Sigue el contrato de `aprender` tal como lo describe la herramienta:
 - **Idioma:** escribe las declaraciones en el idioma del recuerdo (es, en, zh o ja). Los valores de las dimensiones
   son los del catálogo, tal cual.
 
+- **Cada recuerdo se lee y se declara por separado.** Nada de plantillas ni de rellenar con frases genéricas: el
+  validador rechaza el archivo si un mismo texto de bridge aparece en más del 2 % de los recuerdos, si se repite un
+  juego de 5 bridges, si un mismo `syn` aparece en más del 10 % o si el concepto copia el comienzo del texto en más
+  del 10 %.
+
 ## Entrega
 
 Un archivo por idioma, `ciego_{idioma}.jsonl`, con una línea por recuerdo y todos los `id` del archivo de entrada.
@@ -64,9 +69,10 @@ python corpus_v.py                    # descarga los corpus públicos fijados po
 python laboratorio_capa_V.py exportar # → /tmp/capa_V/paquete_ciego/recuerdos_{es,en,zh,ja}.jsonl + estas instrucciones
 ```
 
-El paquete de **es** y **zh** (los dos primeros idiomas, decisión del 27-11) ya está en el repositorio, en
-`paso3_agujas/capa_V/paquete_ciego/`. A la sesión aislada se le entrega **solo esa carpeta**.
+El paquete de **es**, **zh** y **en** ya está en el repositorio, en `paso3_agujas/capa_V/paquete_ciego/` (es y zh
+primero, decisión del 27-11; en añadido el 27-11 tras medir es y zh; ja, después del ticket de reproducibilidad).
+A la sesión aislada se le entrega **solo esa carpeta** (o solo el archivo del idioma que toque y estas instrucciones).
 
-Volumen: 1690 recuerdos por idioma (3380 entre es y zh). El análisis de cada idioma necesita **todas** sus
-declaraciones, porque el mundo se construye con todos los recuerdos. Antes de medir, el auditor revisa los archivos
-con `python laboratorio_capa_V.py validar es zh`.
+Volumen: 1690 recuerdos por idioma. El análisis de cada idioma necesita **todas** sus declaraciones, porque el mundo
+se construye con todos los recuerdos. Antes de entregar, se comprueba con `python laboratorio_capa_V.py validar
+{idioma}` (sale con código 1 si algo falla, incluido el control contra plantillas).
