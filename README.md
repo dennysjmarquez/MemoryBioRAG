@@ -3631,6 +3631,91 @@ BioRAG usa **6x menos memoria**, latencia comparable, **0 dependencias ML de pes
 
 ---
 
+# 🏁 Benchmark BioRAG vs NotebookLM — 9 Pruebas + 2 Verificaciones
+
+> **Fecha**: 2026-11-28  
+> **Evaluador**: Dennys J. Márquez Reyes  
+> **Sistemas**: BioRAG v36.2 (memoria local, SQLite FTS5 + grafo + PPMI/SVD + SDM + calibración conforme) vs NotebookLM (Google, corpus completo en contexto)  
+> **Documento completo**: [`docs/BENCHMARK_BIORAG_VS_NOTEBOOKLM.md`](docs/BENCHMARK_BIORAG_VS_NOTEBOOKLM.md)
+
+### Resumen Ejecutivo / Score Global: **BioRAG 8 – 2 – 0** (9 pruebas + 2 verificaciones)
+
+| # | Prueba / Tema | Ganador | Margen | Hallazgo Clave |
+|---|---------------|---------|--------|----------------|
+| 1 | Formularios anidados Angular (tabs/sub-tabs) | **BioRAG** | Claro | Nodo exacto `ngx_nested_forms_dennys_solo` + código real + arquitectura 2 servicios |
+| 2 | Artisan DSL 7 capas (gobernanza neurosimbólica) | **BioRAG** | Amplio | Nodo `artisan_system_dsl_dennys_solo` con arquitectura completa, veto atómico, FSM |
+| 3 | Biografía: semillas girasol + Ubiquiti NanoStation | **BioRAG** | Claro | Nodos `historia_familiar_dennys_angela` + `esposa_dennys_esposa` con detalle operativo |
+| 4 | Correcciones familiares (hijo/hijastra/boda) | **BioRAG** | Claro | Nodos quirúrgicos `hijo_dennys_familia`, `boda_civil_maracay_dennys`, `hijastra_barbara_angela` |
+| 5 | OWASP Top 10 / Frontend Security-by-Design | **BioRAG** | Ajustado | Proyectos reales + arquitectura nativa; NotebookLM error técnico (`X-XSS-Protection` deprecado) |
+| 6 | Calibración epistémica (autoauditoría) | **BioRAG** | Categórico | BioRAG marcó sus propias inferencias; NotebookLM no distingue dato/inferencia |
+| 7 | Liderazgo bajo presión (caso real + referentes) | **Complementarios** | — | BioRAG = relato vivo + principios operativos; NotebookLM = marco teórico transversal |
+| 8 | Métricas de refactorización | **BioRAG** | 3 discrepancias | NotebookLM: 2 alucinaciones + 1 atribución errónea |
+| 9 | Verificación cruzada (cierre Prueba 8) | **BioRAG** | Categórico | 3 alucinaciones de NotebookLM expuestas con cita textual |
+
+**Balance global**: **BioRAG 8 – 2 – 0** (con la prueba 7 como única de fortalezas complementarias, no derrota).
+
+### Hallazgos Sistémicos / Clave
+
+#### 1. Recuperación por Foco Semántico vs Contexto Completo
+| BioRAG | NotebookLM |
+|--------|------------|
+| Prioriza nodos que matchean **intención de la query** | Tiene **corpus completo en contexto** |
+| Query focalizada → caso vivo + principios operativos | Puede traer referentes teóricos transversales sin pedirlos |
+| Query amplia → referentes teóricos (si matchean) | Narrativa pedagógica consistente |
+
+#### 2. Asimetría de Errores: Silencioso vs Recuperable
+| Sistema | Perfil de error | Peligro | Recuperable |
+|---------|----------------|---------|-------------|
+| NotebookLM | Fusión + atribución errónea (silencioso) | Alto (usuario no lo detecta) | No, sin fuente externa |
+| BioRAG | Omisión por foco (visible) | Bajo (recuperable con query amplia) | Sí, con query amplia |
+
+**La asimetría es la clave**: el error de NotebookLM es **silencioso e invisible**; el de BioRAG es **visible y corregible**. En un sistema de memoria de producción, eso no es un matiz: es la diferencia entre confiable y no confiable.
+
+#### 3. Autoauditoría Honesta
+BioRAG certifica que NotebookLM tenía razón en self-metrics y que él omitió por foco.
+
+#### 4. Trazabilidad Forense
+BioRAG cita nodo + fragmento textual; NotebookLM no cita fuentes.
+
+### Patrones de Error Confirmados
+
+| Sistema | Patrón | Descripción | Evidencia |
+|---------|--------|-------------|-----------|
+| NotebookLM | **A. Fusión por agregación** | Atribuye métricas de un proyecto a otro por similitud semántica | Prueba 5: `X-XSS-Protection`; Prueba 8: FCP/LCP/TTI a Credit Agile (son de Portafolio V1); Cache Hit 85% (no existe) |
+| NotebookLM | **B. Atribución errónea** | Asigna incidente real a proyecto equivocado | Prueba 8: Error 501 → BONDAREA (es de Portafolio Firestore) |
+| BioRAG | **C. Omisión por foco** | Excluye nodos que no matchean intención de query | Prueba 7: Procusto/Follett/Hexagonal; Prueba 8: BONDAREA, self-metrics MemoryBioRAG (recuperable con query amplia) |
+
+### Veredicto
+
+**BioRAG superior como sistema de memoria de producción** (trazabilidad + calibración + autoauditoría). **NotebookLM competitivo como motor de síntesis teórica.**
+
+### Score Final del Benchmark
+
+| # | Prueba | Ganador | Nota |
+|---|--------|---------|------|
+| 1 | Frontend tabs anidadas | **BioRAG** | Claro |
+| 2 | Artisan 7 capas | **BioRAG** | Amplio |
+| 3 | Biografía semillas/Ubiquiti | **BioRAG** | Claro |
+| 4 | Correcciones familiares | **BioRAG** | Claro |
+| 5 | OWASP Frontend | **BioRAG** | NotebookLM metió `X-XSS-Protection` |
+| 6 | Calibración epistémica | **BioRAG** | Categórico |
+| 7 | Liderazgo bajo presión | **Complementarios** | Falso positivo corregido por BioRAG |
+| 8 | Métricas de refactorización | **BioRAG** | 3 alucinaciones de NotebookLM expuestas |
+| 9 | Verificación cruzada | **BioRAG** | Categórico — cierre con cita textual |
+
+**Global: BioRAG 8 – 2 – 0** (con la prueba 7 como única de fortalezas complementarias, no derrota).
+
+### Documento Completo
+
+Ver [`docs/BENCHMARK_BIORAG_VS_NOTEBOOKLM.md`](docs/BENCHMARK_BIORAG_VS_NOTEBOOKLM.md) para:
+- Metodología completa
+- Detalle de cada prueba con citas textuales
+- Hallazgos meta (memoria de 2º orden, foco semántico, asimetría de errores, autoauditoría)
+- Benchmark reproducible y auditable
+- Próximos pasos documentados
+
+---
+
 ## Dimensiones Semánticas — v13.4 (Julio 2026)
 
 ### Las 7 Dimensiones
