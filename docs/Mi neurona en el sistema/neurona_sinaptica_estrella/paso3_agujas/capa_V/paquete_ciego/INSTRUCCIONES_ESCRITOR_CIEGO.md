@@ -69,8 +69,8 @@ python corpus_v.py                    # descarga los corpus públicos fijados po
 python laboratorio_capa_V.py exportar # → /tmp/capa_V/paquete_ciego/recuerdos_{es,en,zh,ja}.jsonl + estas instrucciones
 ```
 
-El paquete de **es**, **zh** y **en** ya está en el repositorio, en `paso3_agujas/capa_V/paquete_ciego/` (es y zh
-primero, decisión del 27-11; en añadido el 27-11 tras medir es y zh; ja, después del ticket de reproducibilidad).
+El paquete de **es**, **zh**, **en** y **ja** ya está en el repositorio, en `paso3_agujas/capa_V/paquete_ciego/` (es y zh
+primero, decisión del 27-11; en y ja añadidos el 27-11 tras medir es y zh; ja, después de cerrar su ticket de reproducibilidad).
 A la sesión aislada se le entrega **solo esa carpeta** (o solo el archivo del idioma que toque y estas instrucciones).
 
 Volumen: 1690 recuerdos por idioma. El análisis de cada idioma necesita **todas** sus declaraciones, porque el mundo

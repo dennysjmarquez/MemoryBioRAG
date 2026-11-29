@@ -1,6 +1,6 @@
 # Licencias y atribución del paquete del escritor ciego
 
-Los archivos `recuerdos_es.jsonl`, `recuerdos_zh.jsonl` y `recuerdos_en.jsonl` son **fragmentos de textos públicos**, preparados para la
+Los archivos `recuerdos_es.jsonl`, `recuerdos_zh.jsonl`, `recuerdos_en.jsonl` y `recuerdos_ja.jsonl` son **fragmentos de textos públicos**, preparados para la
 capa V del Paso 3 de BioRAG (`../corpus_v.py`, `../laboratorio_capa_V.py exportar`).
 
 - **Cambios hechos a los originales:**
@@ -8,6 +8,7 @@ capa V del Paso 3 de BioRAG (`../corpus_v.py`, `../laboratorio_capa_V.py exporta
   - se barajó el orden;
   - se sustituyeron los identificadores por hashes opacos;
   - en zh se quitaron las llamadas a notas editoriales 〔n〕 y las notas.
+  - en ja se quitaron las lecturas ruby 《》, los marcadores ｜ y ［＃…］, la cabecera y el pie (底本).
 - La huella de cada corpus está en `../resultados/manifiesto_corpus.json`.
 
 ## recuerdos_es.jsonl — UD Spanish AnCora
@@ -38,3 +39,11 @@ capa V del Paso 3 de BioRAG (`../corpus_v.py`, `../laboratorio_capa_V.py exporta
   para el LDC English Web Treebank; algunas partes son de dominio público y otras pueden ser © 2012 Google Inc.,
   © 2011 Yahoo! Inc., © 2012 Trustees of the University of Pennsylvania u otros autores. Se usan aquí como en la
   distribución pública de UD: fragmentos para investigación, con atribución.
+
+## recuerdos_ja.jsonl — Aozora Bunko
+
+- Fuente: https://github.com/aozorahack/aozorabunko_text (commit `0984f7dc18a2270bdfd2ff99bf14fd1b3ebb4f65`),
+  carpetas `cards/000879` (Akutagawa Ryūnosuke, †1927), `cards/000081` (Miyazawa Kenji, †1933) y `cards/000042`
+  (Terada Torahiko, †1935). Subconjunto verificado contra git (`corpus_v.py`, `verificar_fuente`).
+- **Dominio público:** Aozora Bunko publica obras con los derechos vencidos; el espejo no declara licencia propia. Se
+  usa solo el texto de los autores, sin los datos de edición del pie (底本).
