@@ -11,7 +11,7 @@ Notación: [V] verificado con código o datos del repositorio; [D] deducido o pr
 ## 0. Ajustes de la aprobación (1-12)
 
 1. **K_c = 100** en vez de 32 (§6). En la DB viva la mediana de vecinos es 35 y el p90 es 97 (Exp. 14). Con 32, en
-   los nodos densos de en las `pmi_hebbiano` (prioridad 9) quedarían fuera antes de que la neurona las vea.
+   los nodos densos las `pmi_hebbiano` (prioridad 9) quedarían fuera antes de que la neurona las vea.
 2. **r0 continua para unidades nuevas y simetría en V → E** (§4). La fórmula pasa a log(N/máx(1, df)) / log N, al
    cuadrado, para que df = 1 y una unidad fuera de tabla valgan las dos 1,00. En V → E se usa una tabla calculada solo
    con V.
