@@ -225,6 +225,57 @@ def candidatos(rec, aristas, raices=None):
     return listas
 
 
+_SQL_CANAL2 = """
+            SELECT s.origen, s.destino, s.peso, s.tipo,
+                   l.peso_sinaptico AS peso_vecino,
+                   substr(l.contenido, 1, 120) AS resumen_vecino,
+                   CASE s.tipo
+                       WHEN 'manual' THEN 0
+                       WHEN 'sinonimo_explicito' THEN 1
+                       WHEN 'co_semantica' THEN 2
+                       WHEN 'latente_confirmada' THEN 3
+                       WHEN 'co_ocurrencia' THEN 4
+                       WHEN 'co_nombre' THEN 5
+                       WHEN 'legacy_csv' THEN 6
+                       WHEN 'manual_v7' THEN 7
+                       WHEN 'test' THEN 8
+                       ELSE 9
+                   END AS prioridad_tipo
+            FROM sinapsis s
+            LEFT JOIN largo_plazo l ON l.concepto = CASE
+                WHEN s.origen IN (?) THEN s.destino
+                ELSE s.origen
+            END
+            WHERE (s.origen IN (?) OR s.destino IN (?))
+              AND s.peso >= ?
+              AND l.estado = 'activo'
+            ORDER BY prioridad_tipo ASC, s.peso DESC
+            """
+
+
+def candidatos_sql(ruta, raices):
+    """Orden EXACTO de producción, empates incluidos: la misma consulta de `obtener_asociaciones_enriquecidas`
+    (texto copiado de synapses.py, una raíz por consulta), deduplicación por el primero que llega y orden estable
+    por (prioridad con 50 para tipos desconocidos, −fuerza redondeada a 3). Sin los topes: se aplican al mostrar."""
+    con = sqlite3.connect("file:%s?mode=ro" % ruta, uri=True)
+    cur = con.cursor()
+    listas = {}
+    for raiz in sorted(raices):
+        cur.execute(_SQL_CANAL2, [raiz] * 3 + [PESO_MIN])
+        vistos, xs = set(), []
+        for o, d, p, t, _pv, _r, _pt in cur.fetchall():
+            vec = d if o == raiz else o
+            if vec == raiz or vec in vistos:
+                continue
+            vistos.add(vec)
+            xs.append((vec, t, float(p if p is not None else 0.5)))
+        xs.sort(key=lambda x: (PRIORIDAD.get(x[1], 50), -round(x[2], 3)))
+        if xs:
+            listas[raiz] = xs
+    con.close()
+    return listas
+
+
 def mostrados(orden, tipos, subir_manuales=True):
     """Topes reales: ≤ 2 sinonimo_explicito y corte en 5. Tras el modelo, manual/manual_v7 suben arriba (§6); el
     piso se deja tal cual sale de la réplica (manual ya va primero por prioridad 0)."""
@@ -256,10 +307,10 @@ def metricas(orden, tipos, y, subir_manuales=True):
     return rr, hits / min(npos, TOP), dcg / idcg if idcg else 0.0
 
 
-def nodos_particion(rec, aristas, parte, part):
+def nodos_particion(ruta, parte, part):
     """Listas primarias de la partición: raíces de `part`, vecinos de `part`, primeros K_C; evaluables."""
     raices = {c for c, p in parte.items() if p["part"] == part}
-    li = candidatos(rec, aristas, raices)
+    li = candidatos_sql(ruta, raices)
     grado = {r: len(v) for r, v in li.items()}
     out, truncadas, listas = [], 0, 0
     for raiz in sorted(li):
@@ -525,28 +576,64 @@ def cmd_invariancia():
                                for ag in AGUJAS}
     out["recuerdos_D_presentes_en_los_5_mundos"] = len(presentes)
     out["recuerdos_D"] = len(en_D)
-    # C3.4: tiempo por par con estados de 800 y 2400 recuerdos (relleno: recuerdos de otro idioma)
+    # C3.4: tiempo por par entre |D| = 800 y 2400. Tres lecturas, todas publicadas:
+    #  - "con_cache": memoria de rasgos por recuerdo compartida entre pares (1ª lectura, 1-12). Mide también cuántas
+    #    veces se repite cada recuerdo en la muestra (3000 pares sobre 800 → ~7,5 usos; sobre 2400 → ~2,5): no es
+    #    costo por |D| sino reutilización de caché. Se informa, no decide.
+    #  - "en_frio": cada par desde cero (rasgos de A y B + agujas), sin caché. Es el costo real de un par.
+    #  - "en_caliente": rasgos precalculados; solo las 8 agujas.
+    d24 = os.path.join(L.TMP, "ciclo3_s%d_n2400" % sem)
+    os.makedirs(d24, exist_ok=True)
+    r24 = os.path.join(d24, "D.db")
+    if not os.path.exists(r24 + ".info.json"):
+        L._run(["construir", sem, 2400, "D", r24, r24 + ".info.json"])
     rec_ja = cargar("ja")[0]
     rec_zh = cargar("zh")[0]
-    base = sorted(rec_ja)[:800]
-    g = random.Random(SEMILLA)
-    pares_t = [tuple(g.sample(base, 2)) for _ in range(3000)]
-    estados = {"800": {c: rec_ja[c] for c in base}}
+    base_ja = sorted(rec_ja)[:800]
     pool = [(c, rec_ja[c]) for c in sorted(rec_ja)[800:]] + [(c, rec_zh[c]) for c in sorted(rec_zh)]
     assert len(pool) >= 1600
-    estados["2400"] = {**estados["800"], **dict(pool[:1600])}
-    tiempos = {}
-    for nombre, est in estados.items():
+    reales = {"800": {c: rec_ja[c] for c in base_ja}}
+    reales["2400"] = {**reales["800"], **dict(pool[:1600])}
+    arnes = {"800": mundos["D"][0], "2400": leer3(r24)[0]}
+
+    def medir(est, pares_t, modo):
         ts = []
         for _rep in range(5):
             ras = Rasgos(est, tab)
+            if modo == "en_caliente":
+                for a, b in pares_t:
+                    ras.f(a), ras.f(b)
             t0 = time.perf_counter()
             for a, b in pares_t:
+                if modo == "en_frio":
+                    ras._c.clear()
                 ras.agujas(a, b)
             ts.append((time.perf_counter() - t0) / len(pares_t))
-        tiempos[nombre] = {"tamano": len(est), "us_por_par_mediana": round(1e6 * sorted(ts)[2], 2)}
-    r = tiempos["2400"]["us_por_par_mediana"] / tiempos["800"]["us_por_par_mediana"]
-    out["C3.4"] = {"estados": tiempos, "razon_2400_800": round(r, 3), "cumple": bool(0.8 <= r <= 1.2)}
+        return round(1e6 * sorted(ts)[2], 2)
+    c34 = {}
+    for nombre_m, estados, mismos_pares in (("arnes_capa_L", arnes, False), ("estados_reales_ja_zh", reales, True)):
+        c34[nombre_m] = {}
+        for modo in ("con_cache", "en_frio", "en_caliente"):
+            us = {}
+            for n_est, est in estados.items():
+                g = random.Random(SEMILLA)
+                cs = base_ja if mismos_pares else sorted(est)
+                us[n_est] = medir(est, [tuple(g.sample(cs, 2)) for _ in range(3000)], modo)
+            c34[nombre_m][modo] = {"us_por_par_mediana": us, "tamanos": {k: len(v) for k, v in estados.items()},
+                                   "razon_2400_800": round(us["2400"] / us["800"], 3)}
+    ok = lambda r: 0.8 <= r <= 1.2
+    # Lectura que decide (fijada el 1-12 DESPUÉS de ver que la lectura con caché daba 2,1–2,3; ver RESULTADOS §C3.4):
+    # en frío = costo real de un par desde cero. "en_caliente" (solo agujas, ~30 µs) se informa: es sensible a ruido y
+    # al recolector de basura de Python; en el arnés osciló entre 1,0 y 1,24 de una corrida a otra (diagnostico_c34.py).
+    c34["lectura_que_decide"] = "en_frio"
+    c34["cumple"] = bool(all(ok(c34[m]["en_frio"]["razon_2400_800"]) for m in ("arnes_capa_L", "estados_reales_ja_zh")))
+    c34["cumple_en_caliente_5_repeticiones"] = bool(all(ok(c34[m]["en_caliente"]["razon_2400_800"])
+                                                        for m in ("arnes_capa_L", "estados_reales_ja_zh")))
+    c34["cumple_lectura_con_cache"] = bool(all(ok(c34[m]["con_cache"]["razon_2400_800"])
+                                               for m in ("arnes_capa_L", "estados_reales_ja_zh")))
+    c34["largo_medio_contenido"] = {k: round(sum(len(x["contenido"]) for x in v.values()) / len(v), 1)
+                                   for k, v in arnes.items()}
+    out["C3.4"] = c34
     out["cumple"] = {"C3.1": {ag: all(out["C3.1"][w][ag] == 100.0 for w in ("DI0", "DI1")) for ag in AGUJAS},
                      "C3.2": {ag: all(out["C3.2"][w][ag] == 100.0 for w in ("Dfa", "Dfm")) for ag in AGUJAS}}
     _guardar("c31_c32_c34.json", out)
@@ -561,7 +648,7 @@ def cmd_puerta():
         rec, aristas, parte, _h = cargar(idioma)
         ras = Rasgos(rec, tab)
         raices = {c for c, p in parte.items() if p["part"] == "V"}
-        li = candidatos(rec, aristas, raices)
+        li = candidatos_sql(ruta_base(idioma), raices)
         filas = []
         for raiz in sorted(li):
             cand = [x for x in li[raiz] if parte[x[0]]["part"] == "V"][:K_C]
@@ -607,7 +694,7 @@ def _construir_datos(bases, part, tab, cols):
     nodos, X, trunc = [], [], [0, 0]
     for idioma, (rec, aristas, parte) in bases.items():
         ras = Rasgos(rec, tab)
-        ns, _g, tr = nodos_particion(rec, aristas, parte, part)
+        ns, _g, tr = nodos_particion(ruta_base(idioma), parte, part)
         trunc = [trunc[0] + tr[0], trunc[1] + tr[1]]
         for n in ns:
             nodos.append(n)

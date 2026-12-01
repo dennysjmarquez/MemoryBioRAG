@@ -1,0 +1,161 @@
+{
+ "C3.1": {
+  "DI0": {
+   "C_tfidf": 100.0,
+   "R_max": 100.0,
+   "R_pistas": 100.0,
+   "X_r0_max": 100.0,
+   "X_r0_min": 100.0,
+   "Syn_cruzado": 100.0,
+   "S_tem_idf": 100.0,
+   "B_r0": 100.0
+  },
+  "DI1": {
+   "C_tfidf": 100.0,
+   "R_max": 100.0,
+   "R_pistas": 100.0,
+   "X_r0_max": 100.0,
+   "X_r0_min": 100.0,
+   "Syn_cruzado": 100.0,
+   "S_tem_idf": 100.0,
+   "B_r0": 100.0
+  }
+ },
+ "C3.2": {
+  "Dfa": {
+   "C_tfidf": 100.0,
+   "R_max": 100.0,
+   "R_pistas": 100.0,
+   "X_r0_max": 100.0,
+   "X_r0_min": 100.0,
+   "Syn_cruzado": 100.0,
+   "S_tem_idf": 100.0,
+   "B_r0": 100.0
+  },
+  "Dfm": {
+   "C_tfidf": 100.0,
+   "R_max": 100.0,
+   "R_pistas": 100.0,
+   "X_r0_max": 100.0,
+   "X_r0_min": 100.0,
+   "Syn_cruzado": 100.0,
+   "S_tem_idf": 100.0,
+   "B_r0": 100.0
+  }
+ },
+ "C3.4": {
+  "arnes_capa_L": {
+   "con_cache": {
+    "us_por_par_mediana": {
+     "800": 86.65,
+     "2400": 202.26
+    },
+    "tamanos": {
+     "800": 800,
+     "2400": 2400
+    },
+    "razon_2400_800": 2.334
+   },
+   "en_frio": {
+    "us_por_par_mediana": {
+     "800": 426.05,
+     "2400": 412.37
+    },
+    "tamanos": {
+     "800": 800,
+     "2400": 2400
+    },
+    "razon_2400_800": 0.968
+   },
+   "en_caliente": {
+    "us_por_par_mediana": {
+     "800": 33.38,
+     "2400": 35.02
+    },
+    "tamanos": {
+     "800": 800,
+     "2400": 2400
+    },
+    "razon_2400_800": 1.049
+   }
+  },
+  "estados_reales_ja_zh": {
+   "con_cache": {
+    "us_por_par_mediana": {
+     "800": 551.39,
+     "2400": 534.43
+    },
+    "tamanos": {
+     "800": 800,
+     "2400": 2400
+    },
+    "razon_2400_800": 0.969
+   },
+   "en_frio": {
+    "us_por_par_mediana": {
+     "800": 2776.24,
+     "2400": 2770.57
+    },
+    "tamanos": {
+     "800": 800,
+     "2400": 2400
+    },
+    "razon_2400_800": 0.998
+   },
+   "en_caliente": {
+    "us_por_par_mediana": {
+     "800": 149.78,
+     "2400": 144.75
+    },
+    "tamanos": {
+     "800": 800,
+     "2400": 2400
+    },
+    "razon_2400_800": 0.966
+   }
+  },
+  "lectura_que_decide": "en_frio",
+  "cumple": true,
+  "cumple_en_caliente_5_repeticiones": true,
+  "cumple_lectura_con_cache": false,
+  "largo_medio_contenido": {
+   "800": 39.2,
+   "2400": 39.6
+  }
+ },
+ "pares": 4074,
+ "pct_no_cero_en_D": {
+  "C_tfidf": 34.83,
+  "R_max": 35.15,
+  "R_pistas": 29.6,
+  "X_r0_max": 24.47,
+  "X_r0_min": 19.42,
+  "Syn_cruzado": 10.28,
+  "S_tem_idf": 63.01,
+  "B_r0": 21.82
+ },
+ "recuerdos_D_presentes_en_los_5_mundos": 800,
+ "recuerdos_D": 800,
+ "cumple": {
+  "C3.1": {
+   "C_tfidf": true,
+   "R_max": true,
+   "R_pistas": true,
+   "X_r0_max": true,
+   "X_r0_min": true,
+   "Syn_cruzado": true,
+   "S_tem_idf": true,
+   "B_r0": true
+  },
+  "C3.2": {
+   "C_tfidf": true,
+   "R_max": true,
+   "R_pistas": true,
+   "X_r0_max": true,
+   "X_r0_min": true,
+   "Syn_cruzado": true,
+   "S_tem_idf": true,
+   "B_r0": true
+  }
+ }
+}

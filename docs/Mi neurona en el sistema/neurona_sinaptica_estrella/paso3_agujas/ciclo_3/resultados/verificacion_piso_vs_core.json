@@ -1,0 +1,22 @@
+{
+ "es": {
+  "raices": 1401,
+  "identicas_a_core": 1401,
+  "distintas": 0
+ },
+ "en": {
+  "raices": 1311,
+  "identicas_a_core": 1311,
+  "distintas": 0
+ },
+ "zh": {
+  "raices": 1344,
+  "identicas_a_core": 1344,
+  "distintas": 0
+ },
+ "ja": {
+  "raices": 1394,
+  "identicas_a_core": 1394,
+  "distintas": 0
+ }
+}

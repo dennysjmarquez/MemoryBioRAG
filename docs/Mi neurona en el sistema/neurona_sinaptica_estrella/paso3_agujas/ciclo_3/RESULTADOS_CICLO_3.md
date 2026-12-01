@@ -1,0 +1,247 @@
+# Ciclo 3: resultados de los pasos 1 a 5 (validación E ↔ V)
+
+Protocolo: `PROTOCOLO_CICLO_3.md` (`9f338c6`), con los 4 ajustes de Dennys del 1-12 (`2e050de`).
+Alcance autorizado: pasos 1 a 5. **No se exportó G_nueva ni se preparó nada para ella (paso 6): se espera el OK.**
+
+No se tocó `core/`, `tests/` ni la DB viva. `core/memory/synapses.py` solo se importó en lectura, para verificar
+el piso. La Guardia vieja (gastada) no se leyó: las bases son E ∪ V, reconstruidas con el camino `control` de
+`prueba_sellada.py` y verificadas con las huellas publicadas del corpus y del ciego.
+
+## Resumen
+
+| | es | en | zh | ja |
+|---|---|---|---|---|
+| MRR@5 del piso real (canal 2 tal cual) | 0,501 | 0,722 | 0,487 | 0,551 |
+| MRR@5 de la neurona lineal | **0,896** | **0,933** | **0,877** | **0,900** |
+| Δ frente al piso | +0,395 | +0,211 | +0,390 | +0,349 |
+| IC95 de Δ (bootstrap por documento) | [0,335; 0,453] | [0,159; 0,264] | [0,328; 0,450] | [0,303; 0,394] |
+| nodos / documentos | 352 / 127 | 235 / 90 | 294 / 103 | 560 / 151 |
+
+- **El criterio del §9 se cumple en los 4 idiomas**, con potencia: IC95 inferior > 0 en cada uno.
+- **Se queda el lineal.** El MLP fue peor: −0,016 con los 4 idiomas juntos, IC95 [−0,026; −0,005].
+- **Una condición abierta (C3.4).** La primera lectura del costo, con caché, dio 2,1–2,3 en el arnés. Diagnostiqué
+  que era un artefacto de la caché y medí el costo real de un par desde cero: 0,97–1,01. Pero esa lectura la fijé
+  **después** de ver la primera. Si Dennys se queda con la lectura literal, ninguna aguja entra y el ciclo **no
+  pasa** (ver §C3.4). Lo decide él.
+
+## Commits
+
+| paso | commit | qué |
+|---|---|---|
+| ajustes | `2e050de` | los 4 ajustes en el protocolo |
+| 1 | `27d96e3` | U3 + test (alineación 100 % con H1) |
+| 2 | `21388ec` | `rareza_E/V/EV.json` + `ciclo3.py`, **antes de medir nada en V** |
+| 3–5 | el de este documento | resultados, verificación del piso, diagnóstico de C3.4 |
+
+## Paso 1: unidades U3
+
+`unidades3.py`: los textos CJK pasan por `core.cjk_unidades.unidades`. El resto se pasa por `sin_cjk`, NFKC y
+casefold, y se corta en todo carácter que no sea letra, marca o número. Así salen palabras completas, sin largo mínimo
+y sin raíz.
+
+- `test_unidades3.py`: en los 49 050 textos de E ∪ V (es 12 609, en 11 799, zh 12 096, ja 12 546), U3 da lo mismo
+  que `core` en el 100 %, con 0 casos de resto con CJK.
+- Casos de la auditoría: `rat` ∉ `corporate`, `pp` ∉ `oportunidad`, `子` ∉ `男子`, sin hiragana suelta.
+
+## Paso 2: rareza congelada
+
+r0_ℓ(u) = (log(N/máx(1, df)) / log N)² por idioma. El diccionario único toma el mínimo entre idiomas, y una unidad
+fuera de tabla vale 1.
+
+| tabla | N es / en / zh / ja | unidades | dimensiones | uso |
+|---|---|---|---|---|
+| `rareza_E.json` | 1096 / 942 / 1009 / 1106 | 127 803 | 33 | E → V, y criterios C3.1–C3.8 |
+| `rareza_V.json` | 305 / 369 / 335 / 288 | 57 578 | 33 | V → E |
+| `rareza_EV.json` | 1401 / 1311 / 1344 / 1394 | 152 636 | 33 | solo para el congelado final antes de G_nueva (no se usó) |
+
+Cada tabla guarda las huellas `sha_corpus`, `sha_ciego`, `sha_config` y `sha_prueba_sellada` de las 4 bases. El
+script falla si alguna fila usada no es de la partición de esa tabla.
+
+## Paso 3: las 8 agujas, C3.1, C3.2 y C3.4
+
+Arnés de la capa L, semilla 7, |D| = 800: mundos D, D∪I0, D∪I1, Dfa (sinapsis automáticas falsas, dimensiones
+emergentes falsas y CSV `asociaciones` falso) y Dfm (sinapsis `manual` falsas). Se compararon 4074 pares: todas las
+aristas entre recuerdos de D, más 3000 al azar.
+
+| aguja | no cero en D | C3.1 (DI0, DI1) | C3.2 (Dfa, Dfm) |
+|---|---|---|---|
+| C_tfidf | 34,8 % | 100 % / 100 % | 100 % / 100 % |
+| R_max | 35,2 % | 100 % / 100 % | 100 % / 100 % |
+| R_pistas | 29,6 % | 100 % / 100 % | 100 % / 100 % |
+| X_r0_max | 24,5 % | 100 % / 100 % | 100 % / 100 % |
+| X_r0_min | 19,4 % | 100 % / 100 % | 100 % / 100 % |
+| Syn_cruzado | 10,3 % | 100 % / 100 % | 100 % / 100 % |
+| S_tem_idf | 63,0 % | 100 % / 100 % | 100 % / 100 % |
+| B_r0 | 21,8 % | 100 % / 100 % | 100 % / 100 % |
+
+«No cero» muestra que la prueba no es vacía: las agujas tienen valor en una buena parte de los pares.
+
+### C3.4 (costo fijo, ± 20 % entre |D| = 800 y 2400): condición abierta
+
+Lo medí de dos formas:
+
+- **Arnés de la capa L:** mundo D con 800 y con 2400 recuerdos (semilla 7). El de 2400 se construyó aparte, con un
+  solo proceso, por el OOM.
+- **Estados reales:** 800 recuerdos de ja, frente a esos mismos 800 más 1600 de ja y zh. Los pares son los mismos.
+
+En ambos casos: 3000 pares, mediana de 5 repeticiones, en µs por par.
+
+| lectura | arnés: µs 800 → 2400 (última corrida) | razón (rango de corridas) | reales: µs 800 → 2400 | razón (rango) |
+|---|---|---|---|---|
+| con caché compartida (1.ª lectura) | 87 → 202 | **2,33** (2,12–2,33) ✗ | 551 → 534 | 0,97 (0,97–1,04) ✓ |
+| **en frío** (cada par desde cero) | 426 → 412 | **0,97** (0,97–1,01) ✓ | 2776 → 2771 | 1,00 (0,98–1,00) ✓ |
+| en caliente (solo las 8 agujas) | 33 → 35 | 1,05 (1,05–1,21) | 150 → 145 | 0,97 (0,97–1,43) |
+
+El rango cubre las 3 corridas de `invariancia` del 1-12. Los valores exactos de la última corrida están en
+`resultados/c31_c32_c34.json`.
+
+- **Diagnóstico.** La lectura con caché guarda los rasgos de cada recuerdo y los reutiliza entre pares.
+  - Con 3000 pares sobre 800 recuerdos, cada recuerdo sale unas 7,5 veces; sobre 2400, unas 2,5. Lo que mide es
+    cuántas veces se reaprovecha la caché, no un costo que crezca con |D|.
+  - Lo confirman los estados reales, donde los pares son los mismos: ahí la razón es 0,97–1,04.
+  - Ninguna aguja lee nada global: solo A, B y la tabla congelada.
+- **«En caliente»** son unos 30 µs por par. Oscila de una corrida a otra por el ruido y por el recolector de basura de
+  Python (`diagnostico_c34.py`, 11 repeticiones con y sin gc: de 1,0 a 1,24 en el arnés). No lo uso para decidir.
+- **Lo que decide en `puerta_agujas.json`:** «en frío», que es el costo real de calcular un par. **Esa elección la
+  hice después de ver la 1.ª lectura.** Dejo publicadas las tres.
+- **Si Dennys no acepta la lectura en frío,** C3.4 falla, ninguna aguja entra y el modelo queda solo con tipo + peso:
+  - en ese caso el ciclo **no pasa**;
+  - Δ frente al piso: es +0,051 [0,024; 0,079], en +0,027 [−0,0003; 0,059], zh 0,000 [0; 0] y ja +0,005
+    [−0,001; 0,012] (`informativo_solo_tipo_y_peso`).
+
+## Paso 4: puerta por aguja en V (C3.3, C3.7, C3.8), con `rareza_E`
+
+Se usaron los pares (A, b) de las listas del canal 2 dentro de V, con los 100 primeros de cada lista. Positivo =
+mismo documento. Bootstrap por documento: 1000 remuestreos, semilla 2711.
+
+| aguja | AUC es [IC95] | en | zh | ja | ρ con el grado (peor) | ¿entra? |
+|---|---|---|---|---|---|---|
+| C_tfidf | 0,951 [0,923; 0,977] | 0,911 [0,828; 0,977] | 0,941 [0,909; 0,970] | 0,923 [0,861; 0,963] | −0,120 | sí |
+| R_max | 0,966 [0,943; 0,983] | 0,918 [0,860; 0,968] | 0,944 [0,919; 0,960] | 0,912 [0,882; 0,935] | −0,215 | sí |
+| R_pistas | 0,992 [0,982; 0,997] | 0,939 [0,881; 0,985] | 0,968 [0,946; 0,986] | 0,964 [0,943; 0,981] | −0,189 | sí |
+| X_r0_max | 0,914 [0,862; 0,960] | 0,827 [0,752; 0,904] | 0,851 [0,791; 0,904] | 0,899 [0,852; 0,934] | −0,188 | sí |
+| X_r0_min | 0,782 [0,731; 0,838] | 0,767 [0,682; 0,852] | 0,781 [0,711; 0,846] | 0,865 [0,819; 0,898] | −0,180 | sí |
+| Syn_cruzado | 0,904 [0,847; 0,959] | 0,892 [0,830; 0,960] | 0,879 [0,824; 0,923] | 0,883 [0,840; 0,918] | **−0,315 (es)** | **no: C3.7** |
+| S_tem_idf | 0,808 [0,758; 0,856] | 0,823 [0,753; 0,892] | 0,684 [0,614; 0,750] | 0,649 [0,567; 0,732] | −0,136 | sí |
+| B_r0 | 0,949 [0,908; 0,978] | 0,901 [0,847; 0,950] | 0,828 [0,751; 0,902] | 0,876 [0,834; 0,913] | −0,164 | sí |
+
+- Las 8 agujas superan la puerta C3.3 (IC95 inferior > 0,50) en los 4 idiomas. Todas superan además AUC ≥ 0,60 en
+  los 4, y ninguna es constante (C3.8).
+- **Syn_cruzado queda fuera** por C3.7: |ρ| con el grado de A es 0,315 en es y 0,298 en zh. Se informa, pero no
+  entra al modelo.
+- Diferencia máx − mín del AUC entre idiomas: de 0,026 (Syn_cruzado) a 0,174 (S_tem_idf).
+- Agujas dispersas: X_r0_min vale 0 en el 74–91 % de los pares, y aun así tiene IC95 inferior ≥ 0,68.
+
+## Paso 5: piso real, lineal frente a MLP, E ↔ V
+
+### Piso real verificado contra `core`
+
+`candidatos_sql` ejecuta la misma consulta SQL de `obtener_asociaciones_enriquecidas`, con su deduplicación y su orden
+estable, y después los topes: 2 `sinonimo_explicito` y 5 vecinos.
+
+- `verificar_piso.py` llama a la función real de `core` (en lectura) para cada raíz de las 4 bases: **5450 de 5450
+  listas idénticas**, empates incluidos (`resultados/verificacion_piso_vs_core.json`).
+- **Corrección durante la corrida.** La primera versión desempataba por nombre. La verificación mostró que en
+  alrededor de la mitad de los nodos hay empates exactos de tipo y fuerza, que producción resuelve en el orden de
+  SQLite. Lo cambié a la consulta real antes de los números finales.
+  - Con el desempate por nombre, el piso daba 0,494 / 0,718 / 0,458 / 0,499.
+  - La conclusión no cambia.
+- **K_c = 100:** ninguna lista dentro de una partición pasa de 100 (0 de 4364 truncadas). La lista completa en E ∪ V
+  llega a 136 en es.
+  - Mediana / p90 / máximo de las listas completas: es 11/43/136, en 8/64/96, zh 16/44/68, ja 8/27/59.
+  - En este laboratorio K_c no limita nada. En la DB viva (p90 = 97) sí importará.
+
+### Modelos
+
+Entradas: one-hot del tipo, peso de la arista y las 7 agujas admitidas. Un solo vector para los 4 idiomas.
+Entrenamiento ListNet con Adam (lr 0,03, L2 1e-3, 300 pasos). (semilla, ε) se eligió por validación cruzada interna de
+5 pliegues por documento, sin mirar la partición evaluada.
+
+| dirección | nodos de entrenamiento | nodos evaluados | lineal: semilla, ε | MLP: semilla, ε |
+|---|---|---|---|---|
+| E → V | 1137 | 304 | 2711, 0 | 2711, 0 |
+| V → E | 304 | 1137 | 2711, 0 | 2711, 0 |
+
+- **Nota:** en las dos direcciones la validación cruzada eligió **ε = 0**. El margen no ayudó en entrenamiento.
+
+**MRR@5 por idioma, con las dos direcciones juntas:**
+
+| | es | en | zh | ja |
+|---|---|---|---|---|
+| piso | 0,501 | 0,722 | 0,487 | 0,551 |
+| lineal | 0,896 | 0,933 | 0,877 | 0,900 |
+| MLP | 0,869 | 0,904 | 0,874 | 0,895 |
+| Δ lineal − piso [IC95] | +0,395 [0,335; 0,453] | +0,211 [0,159; 0,264] | +0,390 [0,328; 0,450] | +0,349 [0,303; 0,394] |
+| Δ MLP − lineal [IC95] | −0,027 [−0,047; −0,006] | −0,029 [−0,059; −0,005] | −0,003 [−0,021; 0,015] | −0,004 [−0,026; 0,016] |
+
+- Regla del MLP: IC95 inferior > 0 con los 4 idiomas juntos y estimación ≥ 0 en cada uno.
+  - Con los 4 idiomas, bootstrap estratificado: −0,016 [−0,026; −0,005].
+  - **No se cumple: se queda el lineal.** Es la regla de usar una neurona solo donde no llega un algoritmo.
+
+**Secundarias (piso → lineal):**
+
+| | Recall@5 | nDCG@5 |
+|---|---|---|
+| es | 0,572 → 0,939 | 0,495 → 0,895 |
+| en | 0,767 → 0,955 | 0,702 → 0,931 |
+| zh | 0,591 → 0,890 | 0,481 → 0,849 |
+| ja | 0,559 → 0,853 | 0,499 → 0,840 |
+
+**Ablación (informativa):** pérdida de MRR@5 al quitar cada aguja del lineal (positivo = la aguja ayudaba).
+
+| sin… | es | en | zh | ja |
+|---|---|---|---|---|
+| R_pistas | **+0,038** [0,012; 0,065] | +0,013 [−0,002; 0,033] | +0,019 [−0,010; 0,047] | **+0,051** [0,030; 0,075] |
+| S_tem_idf | −0,001 | +0,004 | **+0,010** [0,001; 0,019] | 0,000 |
+| C_tfidf | 0,000 | −0,004 | −0,002 | −0,001 |
+| R_max | +0,001 | −0,005 | +0,005 | −0,007 |
+| X_r0_max | 0,000 | **−0,013** [−0,024; −0,004] | +0,004 | −0,006 |
+| X_r0_min | −0,001 | −0,004 | 0,000 | **−0,007** [−0,013; −0,003] |
+| B_r0 | −0,001 | 0,000 | 0,000 | 0,000 |
+
+- **R_pistas es la aguja que sostiene la mejora,** la masa de pistas raras compartidas sin el pico. El resto aporta
+  información redundante.
+- Quitar X_r0_max (en) o X_r0_min (ja) **mejora** un poco. Es una señal para podar en un ciclo futuro, no para
+  cambiar este.
+- Pesos del lineal (estandarizados): el peso de R_pistas es 1,65 en E → V y 1,79 en V → E, de lejos el mayor. Están
+  en `resultados/e_v.json`.
+
+**Por tipo de arista del primer vecino verdadero (Δ MRR@5 lineal − piso):**
+
+- `sinonimo_explicito`, que es la mayoría:
+  - es +0,365 (286 nodos), zh +0,369 (249), ja +0,352 (503);
+  - en +0,080 (167): en en, el piso ya era bueno en estos nodos.
+- `co_ocurrencia`: es +0,138 (14), en +0,439 (29), zh +0,509 (45), ja +0,297 (52).
+- `pmi_hebbiano`: es +0,607 (28), en +0,659 (22). Son las que el piso deja en el puesto 9.
+- `co_nombre`: es +0,726 (20), en +0,765 (11).
+
+## Lo que conviene que Dennys tenga en cuenta antes del paso 6
+
+1. **C3.4** (ver arriba): hay que decidir si la lectura en frío vale como costo por par. Si no vale, el ciclo no pasa
+   y no corresponde ir a G_nueva.
+2. **La etiqueta es «mismo documento».** Las agujas de contenido la predicen muy bien (AUC de 0,9 o más), en parte
+   porque los recuerdos de un mismo documento comparten vocabulario raro. Es la métrica acordada. Que un vecino sea
+   útil para el usuario es más amplio que esto: G_nueva (otros autores y textos) es la prueba de que no se aprendió
+   algo propio de estos corpus.
+3. **Prueba de humo antes de `21388ec`.** Mientras programaba, corrí una vez E → V solo en zh, con una tabla E en
+   memoria, para comprobar que el código funcionaba (piso 0,70, lineal 0,94, con el desempate por nombre). No cambié
+   nada del diseño por ese número, pero ocurrió antes de subir las tablas, y lo declaro.
+4. **ε = 0 y la elección del lineal** salieron solas de la validación cruzada interna. Nada se ajustó a mano.
+5. **Congelado para G_nueva:** el protocolo permite `rareza_EV.json` o mantener `rareza_E.json`, a fijar antes.
+   Las dos están subidas. Falta que Dennys elija.
+
+## Cómo reproducir
+
+```
+cd paso3_agujas/ciclo_3
+python test_unidades3.py                  # paso 1
+python ciclo3.py rareza                   # paso 2 (requiere las 4 bases control_<l>: prueba_sellada.base(l,'control'))
+python ciclo3.py invariancia              # paso 3 (C3.1, C3.2, C3.4; construye D, DI0, DI1 a 800 y D a 2400)
+python ciclo3.py puerta                   # paso 4
+python ciclo3.py modelos                  # paso 5
+python verificar_piso.py                  # piso = core, raíz por raíz
+python diagnostico_c34.py                 # informativo
+```
+
+Tiempos aproximados: bases E ∪ V de 9 a 30 min por idioma; arnés a 2400 unos 25 min; pasos 2, 4 y 5, menos de 1,5 min
+cada uno.
