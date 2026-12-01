@@ -287,6 +287,17 @@ posible. Límites que no se mueven: CPU local, `numpy` puro, sin APIs externas n
      `auto_vincular` sin IDF une por palabras frecuentes (sobre todo en CJK, donde casi todo es `co_ocurrencia`).
      Una vez que esta neurona ordene bien lo que entra al Canal 2, el siguiente punto de mayor impacto (a evaluar
      en ciclo propio con autorización) es mejorar el nacimiento/propuesta de candidatos sinápticos.
+  7. **Co-ocurrencia de sesión sin stopwords ni rareza (anotado 1-12, sin ciclo; no se toca `core/`):**
+     `core/memory/consolidation.py` L96 y L155 tokenizan con `re.findall(r'\w{4,}', …)` y no restan `STOPWORDS`.
+     `auto_vincular` (`core/sinapsis.py`) sí las resta. Dos recuerdos de la misma tanda que comparten dos palabras
+     funcionales de 4 o más letras («that», «with»; también «para», «como» en español) pueden nacer como
+     `co_ocurrencia`.
+     - [V] En la capa V, el 98,8 % de las `co_ocurrencia` de en en V son falsas (1146 aristas); en la Guardia, 948 de
+       1700 aristas de en son `co_ocurrencia`.
+     - [D] Que la causa sean las palabras funcionales está **sin medir**. Va con el ticket 6 (nacimiento de
+       candidatos), con su propio ciclo y autorización.
+     - Mientras tanto, la neurona del Ciclo 3 (`paso3_agujas/ciclo_3/PROTOCOLO_CICLO_3.md`) debe poder bajarlas en el
+       canal 2 sin tocar el motor.
 - **Capa L hecha (27-11):** 13 agujas limpias, más T2 pendiente.
   - Hallazgo: en el laboratorio, las aristas caducan por el tiempo (decaimiento del sueño contra el `now` real de
     SQLite) y no por los documentos. Control de reloj: Dt = D∪I en 21 de 21 celdas.
