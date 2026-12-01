@@ -328,3 +328,39 @@ Motor real, Guardia fuera de la base (1394 filas = E ∪ V exacto, cero de G), 0
   cuatro idiomas (AUC 0,903/0,902, 0,819/0,820, 0,839/0,839, 0,930/0,930): probablemente admitir las dos sea
   redundante (no se ha medido su correlación por par). Falta lo que el protocolo exige además (C3.8, C3.6 si pasa
   por el buscador) y la prueba sellada sobre la Guardia, que solo se abre con autorización.
+
+
+## 12. Observación aparte: el inglés es más débil (30-11, sin ciclo)
+
+Decisión de Dennys (30-11): **no se abre ciclo** para investigarlo ahora; la prioridad es cerrar el Paso 3. Queda
+anotado para después.
+
+- [V] En en las mejoras sobre el piso son menores que en los otros tres idiomas (S+X +0,125 frente a +0,219, +0,281 y
+  +0,333), y es el único idioma donde fallan S_sk, X_sk, X_concepto y las B. En en el piso ya tiene muchas aristas
+  `co_ocurrencia` y `pmi_hebbiano` en V (1146 y 934 de 2186), y las B distinguen «mismo documento» (AUC 0,80–0,84)
+  sin mejorar el orden.
+- [D] Hipótesis sin comprobar: UD English-EWT mezcla correos, reseñas, foros y blogs con documentos cortos y
+  heterogéneos; la señal de documento la recoge antes el piso.
+- Si se retoma: comparar por género de EWT (el id de documento lo indica) y por longitud de documento, con el protocolo
+  fijado antes de mirar.
+
+
+## 13. ¿X_max y X_contenido son redundantes? Medido par a par (30-11)
+
+Script `admision/correlacion_X.py` → `admision/resultados/correlacion_X.json`. Bases reconstruidas de cero (es, en, zh)
+o reutilizadas tras comprobar las huellas (ja). **Control:** en los cuatro idiomas reproduce exactamente n_pares,
+positivos y el Δ cruzado con IC95 publicados de ambas agujas.
+
+| | es | en | zh | ja |
+|---|---|---|---|---|
+| Pearson / Spearman (pares E∪V) | 0,988 / 0,983 | 0,988 / 0,982 | 0,998 / 0,997 | 0,994 / 0,993 |
+| valor idéntico (E∪V · V) | 99,4 % · 99,5 % | 98,4 % · 99,0 % | 99,8 % · 100 % | 99,0 % · 99,0 % |
+| listas con el mismo orden · τ medio | 87,7 % · 0,988 | 75,4 % · 0,982 | 94,7 % · 0,995 | 89,0 % · 0,989 |
+| X_contenido sobre [piso, X_max] | −0,001 [−0,005; 0,001] | +0,003 [0,000; 0,006] | −0,000 [−0,004; 0,004] | +0,002 [−0,000; 0,006] |
+| X_max sobre [piso, X_contenido] | +0,003 [0,000; 0,007] | −0,001 [−0,003; 0,001] | +0,007 [−0,001; 0,019] | +0,003 [0,000; 0,008] |
+
+- [V] Son la misma señal: ≥ 98 % de valores idénticos y ninguna aporta sobre la otra en ningún idioma (IC inferior
+  ≤ 0; donde vale 0,000 es porque el bootstrap no movió nada, no un aporte).
+- **Decisión:** al protocolo de la prueba sellada va **una sola**. Recomendación: **X_contenido**, con un criterio
+  fijado antes de abrir G: el mejor IC inferior en el idioma más débil (en: 0,019 frente a 0,014). La diferencia es
+  mínima y queda a decisión de Dennys.
