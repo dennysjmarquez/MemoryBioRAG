@@ -31,7 +31,7 @@ el piso. La Guardia vieja (gastada) no se leyó: las bases son E ∪ V, reconstr
 | ajustes | `2e050de` | los 4 ajustes en el protocolo |
 | 1 | `27d96e3` | U3 + test (alineación 100 % con H1) |
 | 2 | `21388ec` | `rareza_E/V/EV.json` + `ciclo3.py`, **antes de medir nada en V** |
-| 3–5 | el de este documento | resultados, verificación del piso, diagnóstico de C3.4 |
+| 3–5 | `5b2daa4` | resultados, verificación del piso, diagnóstico de C3.4 |
 
 ## Paso 1: unidades U3
 
