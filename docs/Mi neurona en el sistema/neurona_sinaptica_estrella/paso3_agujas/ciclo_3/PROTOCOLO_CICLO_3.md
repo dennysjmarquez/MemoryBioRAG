@@ -1,11 +1,27 @@
 # Ciclo 3 de la neurona sináptica: protocolo (solo documento, para revisión, 1-12)
 
-**Estado:** propuesta. Todavía no se ha medido nada ni se ha exportado ningún paquete para el escritor ciego.
+**Estado:** **aprobado por Dennys (1-12) con 4 ajustes obligatorios, ya incorporados** (§0). Luz verde para los
+pasos 1–5 (hasta el reporte de E ↔ V). Antes de exportar G_nueva hay que parar y presentar los resultados.
 Dennys aprobó (1-12) abrir el Ciclo 3 y reabrir la rareza congelada: misma idea de referencia fija que
 `db/hebbian_clusters.json`, calculada **solo sobre E**, sin leer nunca V, G ni la base viva, con C3.1 = 100 %.
 Este documento incorpora sus correcciones de auditoría.
 
 Notación: [V] verificado con código o datos del repositorio; [D] deducido o propuesto.
+
+## 0. Ajustes de la aprobación (1-12)
+
+1. **K_c = 100** en vez de 32 (§6). En la DB viva la mediana de vecinos es 35 y el p90 es 97 (Exp. 14). Con 32, en
+   los nodos densos de en las `pmi_hebbiano` (prioridad 9) quedarían fuera antes de que la neurona las vea.
+2. **r0 continua para unidades nuevas y simetría en V → E** (§4). La fórmula pasa a log(N/máx(1, df)) / log N, al
+   cuadrado, para que df = 1 y una unidad fuera de tabla valgan las dos 1,00. En V → E se usa una tabla calculada solo
+   con V.
+3. **C3.3 como puerta para agujas dispersas** (§7). Se exige IC95 inferior del AUC > 0,50 en los 4 idiomas, y se
+   informa aparte cuáles superan 0,60. Una aguja que vale 0 en más del 80 % de los pares tiene techo de AUC < 0,60
+   aunque acierte siempre que se activa.
+4. **Adam y bono posicional** (§8):
+   - Adam con lr = 0,03 y L2 = 10⁻³, como `neurona.py`; 3 semillas fijas, elegidas solo dentro de entrenamiento.
+   - Margen ε ∈ {0; 0,05; 0,1; 0,2; 0,5; 1,0} × σ, aplicado como bono posicional transitivo sobre el puesto del piso.
+   - La regla MLP frente a lineal queda tal cual.
 
 ## 1. Por qué hay un Ciclo 3
 
@@ -56,23 +72,30 @@ Notación: [V] verificado con código o datos del repositorio; [D] deducido o pr
 **Fórmula** (continua, sin cortes a mano). Por idioma ℓ, con N_E,ℓ = número de recuerdos de E de ese idioma y
 df_E,ℓ(u) = número de recuerdos de E que contienen la unidad u:
 
-  r0_ℓ(u) = ( log((N_E,ℓ + 1) / (df_E,ℓ(u) + 1)) / log(N_E,ℓ + 1) )²     ∈ [0, 1]
+  r0_ℓ(u) = ( log(N_E,ℓ / máx(1, df_E,ℓ(u))) / log N_E,ℓ )²     ∈ [0, 1]      (ajuste 2)
+
+  Una unidad única en E (df = 1) y una fuera de tabla (df = 0) valen exactamente 1,00: no cambia la escala entre
+  entrenamiento y evaluación.
 
 - **Diccionario único:** r0(u) = mín sobre los idiomas en cuya tabla aparece u. En producción la neurona no necesita
   saber el idioma de cada recuerdo.
-- **Unidad que no está en la tabla:** r0 = 1,0. Es el caso de un nombre propio, código o jerga del usuario.
+- **Unidad que no está en la tabla:** r0 = 1,0, igual que df = 1. Es el caso de un nombre propio, código o jerga
+  del usuario.
+- **Tres tablas, fijadas ahora (ajuste 2):**
+  - `rareza_E.json`, solo con E: se usa en E → V, tanto para las agujas de entrenamiento como para las de evaluación;
+  - `rareza_V.json`, solo con V: se usa en V → E, así que E queda 100 % sin ver también para la rareza;
+  - `rareza_EV.json`, con E ∪ V: solo para el congelado final antes de G_nueva (§10.2), que nunca la ve.
+  - Las tres se suben juntas en un commit anterior a medir nada.
 - **De dónde salen las unidades de cada recuerdo de E:** concepto (sin el sufijo `_<rid>`, que solo existe en el
   laboratorio), contenido, `syn` y `sustantivos_clave`, tal como quedan en la base E∪V publicada.
   Se cuenta presencia, no frecuencia.
 - **Dimensiones**, para S_tem_idf: misma fórmula sobre los **nombres** de las dimensiones temáticas de los recuerdos
   de E (sin `auto_generada = 1`).
-- **Congelado:**
-  - `ciclo_3/rareza_E.json` (unidades y dimensiones, con N y huellas del corpus y del ciego) se sube en un commit
-    **antes** de medir nada en V;
-  - el script falla si alguna fila usada para calcularla no es de E.
+- **Congelado:** cada tabla guarda unidades, dimensiones, N y las huellas del corpus y del ciego. El script falla si
+  alguna fila usada para calcular una tabla no es de su partición.
 - **Invariancia [D]:** r0 no lee la base viva, así que C3.1 es 100 % por construcción. Se comprueba igual (§7).
-- **Fuga mínima [D]:** E aporta a la vez la tabla y los pares de entrenamiento E→V. Por eso las decisiones se toman
-  con el cruzado y la confirmación final es en G_nueva, que la tabla nunca ve.
+- **Fuga [D]:** en cada dirección, la tabla sale de la misma partición que entrena, nunca de la que se evalúa. La
+  confirmación final es en G_nueva, que ninguna tabla ve.
 
 ## 5. Batería de agujas
 
@@ -103,8 +126,9 @@ unidades están en el U3 de ese texto: palabra completa, nunca subcadena.
   - Orden: prioridad de tipo ascendente, luego peso descendente.
   - `manual`/`manual_v7` siempre arriba, fuera del modelo; en el laboratorio no hay, pero la regla se implementa.
   - **Tope de 2 `sinonimo_explicito` y corte en 5 vecinos.**
-- **Candidatos que puede reordenar la neurona:** los primeros **K_c = 32** de la lista del piso de A, un tope fijo
-  para que el costo sea constante (C3.4). Se informa qué fracción de las listas lo supera.
+- **Candidatos que puede reordenar la neurona:** los primeros **K_c = 100** de la lista del piso de A (ajuste 1).
+  Es un tope fijo, así que el costo sigue siendo constante (C3.4), y cubre más que el p90 de la DB viva.
+  Se informa qué fracción de las listas lo supera.
   Después de reordenar se aplican los mismos topes: 2 `sinonimo_explicito` y 5 vecinos.
 - **Métrica primaria:** MRR@5 por nodo A. Es 1/posición del primer vecino del mismo documento en los 5 mostrados, o 0
   si no aparece ninguno. Los empates se resuelven por el orden del piso (determinista, como en producción).
@@ -118,7 +142,7 @@ unidades están en el U3 de ese texto: palabra completa, nunca subcadena.
 |---|---|---|
 | C3.1 | invariancia | 100 %, con el arnés de la capa L (D, D∪I0, D∪I1) |
 | C3.2 | bucle | 100 %: valores idénticos con sinapsis falsas, dimensiones emergentes falsas y CSV `asociaciones` falso |
-| C3.3 | sin idioma | en cada idioma, AUC ≥ 0,60 con IC95 inferior > 0,50 (bootstrap por documento) en los pares de V. La diferencia máx − mín se informa, como en la capa V |
+| C3.3 | sin idioma | **puerta de entrada (ajuste 3):** IC95 inferior del AUC > 0,50 en los 4 idiomas (bootstrap por documento, 1000 remuestreos, semilla 2711), en los pares de V con `rareza_E`. Se informa aparte cuáles superan AUC ≥ 0,60, y la diferencia máx − mín |
 | C3.4 | costo fijo | tiempo por par constante entre \|D\| = 800 y 2400 (± 20 %) |
 | C3.7 | hubs | \|ρ(aguja, grado de A)\| ≤ 0,30 en cada idioma |
 | C3.8 | vacua | constante en un idioma → «no medible» |
@@ -136,17 +160,23 @@ unidades están en el U3 de ese texto: palabra completa, nunca subcadena.
   - Estandarización con medias y desviaciones de la partición de entrenamiento, que quedan congeladas con los pesos.
 - **Un único vector de pesos universal** para los 4 idiomas: `core/` no tiene columna de idioma.
   - Cada idioma pesa lo mismo en el entrenamiento: cada nodo pesa 1/(nodos de su idioma).
-- **Modelos (numpy, semilla 2711), ambos listwise por nodo:** softmax sobre los candidatos de A, con objetivo uniforme
-  sobre los positivos (ListNet).
-  - **Lineal:** puntaje = w·φ; L2 = 10⁻³; 500 iteraciones de gradiente completo con paso fijo.
-  - **MLP:** 1 capa oculta de **6** tanh, salida lineal. Pesos de entrada pequeños (semilla) y **salida v = 0 al
-    nacer**: todos los puntajes valen 0 y el orden es el del piso. Mismo L2 e iteraciones.
-- **Margen ε (primero no dañar):**
-  - se parte del orden del piso, y un candidato solo sube por encima de otro si su puntaje lo supera en más de ε;
-  - inserción determinista.
-  - ε ∈ {0; 0,05; 0,1; 0,2; 0,5} × desviación típica del puntaje, elegido por validación cruzada interna de 5
-    pliegues por documento **dentro** de la partición de entrenamiento. Nunca se elige mirando la partición de
-    evaluación.
+- **Modelos (numpy), ambos listwise por nodo:** softmax sobre los candidatos de A, con objetivo uniforme sobre los
+  positivos (ListNet).
+  - **Optimizador (ajuste 4):** Adam (β = 0,9/0,999), lr = 0,03 y L2 = 10⁻³, como `neurona.py`. 300 pasos de
+    gradiente completo.
+  - **Lineal:** puntaje = w·φ, con w = 0 al nacer.
+  - **MLP:** 1 capa oculta de **6** tanh, salida lineal. Al nacer, W ~ N(0; 0,1), b = 0 y **v = 0**, como `_nuevo`
+    de `neurona.py`: todos los puntajes valen 0 y el orden es el del piso.
+  - **Semillas:** {2711, 2712, 2713}, elegidas solo dentro de entrenamiento (siguiente punto).
+- **Margen ε (primero no dañar; ajuste 4):** bono posicional transitivo, como `_prior` de `neurona.py`.
+  - Puntaje final del candidato en el puesto i del piso (0 = primero, k candidatos): s_i + ε·σ·(k − i).
+  - Orden estable, con el piso como desempate. Para subir un puesto hay que ganar por ε·σ; el orden es total y
+    transitivo.
+  - σ = desviación típica de los puntajes del modelo en los candidatos de entrenamiento.
+  - ε ∈ {0; 0,05; 0,1; 0,2; 0,5; 1,0}.
+  - (semilla, ε) se elige por validación cruzada interna de 5 pliegues por documento **dentro** de la partición de
+    entrenamiento, maximizando MRR@5. Después se reentrena con toda la partición y esa semilla. Nunca se mira la
+    partición de evaluación.
 - **Evaluación cara a cara, E ↔ V:** ajuste en E y evaluación en V, y al revés. Se juntan los nodos de las dos
   direcciones, con IC95 por bootstrap de documentos, en cada idioma.
 - **Regla «neurona solo donde no llegue un algoritmo»:** el MLP solo se adopta si Δ MRR@5 (MLP − lineal) tiene IC95
@@ -219,7 +249,7 @@ género del mismo idioma», no un error de código. zh, es y ja siguen en la mis
 - **Prueba final:**
   - base por idioma con E ∪ V ∪ G_nueva (motor real, mismo reloj y sueños);
   - modelo, ε y estandarización ajustados con E ∪ V, congelados en un commit anterior a construir la base;
-  - `rareza_E.json` sin cambios;
+  - rareza: `rareza_EV.json` (fijado ahora, ajuste 2);
   - controles en seco como en la prueba sellada del Paso 3 (V como Guardia reproduce E→V).
 - **Criterio:** Δ MRR@5 (modelo − piso real) con IC95 inferior > 0 en cada idioma y potencia. **Un solo intento.**
   Se publica todo, pase o no.
@@ -237,10 +267,9 @@ género del mismo idioma», no un error de código. zh, es y ja siguen en la mis
 
 ## 12. Lo que pide decisión de Dennys antes de empezar
 
-1. Aprobar este protocolo tal cual o con cambios. En particular:
-   - K_c = 32;
-   - la rejilla de ε;
-   - C3.3 como filtro de entrada al modelo;
-   - que el MLP solo se adopte con mejora medible sobre el lineal.
-2. Fuentes de G_nueva: Chesterton para en, y Ac-heron + LuXunWorks para zh. Y el tamaño de 350 por idioma.
-3. Ticket #7 del motor (`consolidation.py` L96/L155) anotado en el PLAN, sin ciclo.
+**Resuelto el 1-12:**
+- protocolo aprobado con los ajustes del §0;
+- fuentes de G_nueva y tamaño de 350 aprobados;
+- ticket #7 aprobado.
+
+**Pendiente:** presentar el reporte de E ↔ V (paso 6) antes de exportar G_nueva.
