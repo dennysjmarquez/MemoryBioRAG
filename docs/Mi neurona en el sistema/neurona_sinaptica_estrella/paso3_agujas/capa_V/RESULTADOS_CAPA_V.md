@@ -324,6 +324,7 @@ Motor real, Guardia fuera de la base (1394 filas = E ∪ V exacto, cero de G), 0
 - [V] ja da las mejoras más grandes (S+X +0,333) y la mayor potencia (391 nodos, 122 documentos).
 - [V] El único idioma que tumba a S_sk, X_sk, X_concepto y las B es en.
 - [V] Cat no aporta en ningún idioma, ni siquiera en ja, donde ya varía (10 % fuera de «General»).
-- [D] Candidatas a admisión: S_tem, X_min, X_max y X_contenido. X_max y X_contenido coinciden casi siempre (el máximo
-  viene del contenido): admitir las dos sería redundante. Falta lo que el protocolo exige además (C3.8, C3.6 si pasa
+- [D] Candidatas a admisión: S_tem, X_min, X_max y X_contenido. X_max y X_contenido dan números casi idénticos en los
+  cuatro idiomas (AUC 0,903/0,902, 0,819/0,820, 0,839/0,839, 0,930/0,930): probablemente admitir las dos sea
+  redundante (no se ha medido su correlación por par). Falta lo que el protocolo exige además (C3.8, C3.6 si pasa
   por el buscador) y la prueba sellada sobre la Guardia, que solo se abre con autorización.
