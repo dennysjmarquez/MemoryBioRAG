@@ -282,6 +282,11 @@ posible. Límites que no se mueven: CPU local, `numpy` puro, sin APIs externas n
   4. Inmunidad por prioridad 0/1: H2 y LTD la respetan, 4b no, y ningún camino del motor la fija. Decidir si existe.
   5. `dmn_synthesized` se crea al **abrir** la base (`memory_store.py` L172–178) y no es invariante ante sumar
      documentos (semillas del top-40 global). No sirve como aguja, y su efecto en el canal 2 no se ha medido.
+  6. **Calidad de nacimiento/propuesta de candidatos sinápticos (Canal 2):** hallazgo medido en Capa V
+     (`paso3_agujas/capa_V/RESULTADOS_CAPA_V.md` §3 y §5.4). `pmi_hebbiano` une al ritmo del azar en texto real y
+     `auto_vincular` sin IDF une por palabras frecuentes (sobre todo en CJK, donde casi todo es `co_ocurrencia`).
+     Una vez que esta neurona ordene bien lo que entra al Canal 2, el siguiente punto de mayor impacto (a evaluar
+     en ciclo propio con autorización) es mejorar el nacimiento/propuesta de candidatos sinápticos.
 - **Capa L hecha (27-11):** 13 agujas limpias, más T2 pendiente.
   - Hallazgo: en el laboratorio, las aristas caducan por el tiempo (decaimiento del sueño contra el `now` real de
     SQLite) y no por los documentos. Control de reloj: Dt = D∪I en 21 de 21 celdas.
