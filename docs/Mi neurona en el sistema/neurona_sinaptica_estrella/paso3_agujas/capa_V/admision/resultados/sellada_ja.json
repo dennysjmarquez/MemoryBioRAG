@@ -1,0 +1,266 @@
+{
+ "idioma": "ja",
+ "pesos": {
+  "archivo": "docs/Mi neurona en el sistema/neurona_sinaptica_estrella/paso3_agujas/capa_V/admision/pesos_congelados.json",
+  "commit": "8ba7fef938a7a4eb9772096b29cf827fef6695d5",
+  "sha256": "f50aa57e044f55a5627d7c490c46dc635cc12b19757b7ccb24025f181d7cd175"
+ },
+ "huellas": {
+  "sha_corpus": "32231c5ea8fbcb6f03f14e0c5a0713590e91ade6a4295cb099678e1b98f4a5f3",
+  "sha_ciego": "0dff109eb24fafefe637d51a7966b461b2ea5164a9ca6e1311a6a62d673e59de",
+  "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+  "sha_prueba_sellada": "4ba1f91d436a15ad62b982491d7a398f3942ef4614d61341eeeec9bafbad914b",
+  "modo": "sellada"
+ },
+ "verificacion_base": {
+  "modo": "sellada",
+  "esperados": 1690,
+  "largo_plazo": 1690,
+  "distintas": 1690,
+  "conjunto_exacto": true,
+  "corto_plazo_ajenas": 0,
+  "guardia_real_en_base": 296,
+  "claves_info_coinciden": true,
+  "ok": true
+ },
+ "n_recuerdos_base": 1690,
+ "n_aristas_canal2": 19724,
+ "n_pares_E": 3872,
+ "n_pares_V": 470,
+ "evaluacion_G": {
+  "n_pares_S": 372,
+  "positivos_S": 82,
+  "n_pares_S_ampliada": 1684,
+  "tipos_S": {
+   "sinonimo_explicito": 240,
+   "co_ocurrencia": 128,
+   "co_semantica": 4
+  },
+  "potencia": {
+   "primaria": {
+    "nodos": 53,
+    "documentos": 22
+   },
+   "ampliada": {
+    "nodos": 57,
+    "documentos": 22
+   }
+  },
+  "MRR_piso": 0.65953,
+  "negativos_duros": 32,
+  "modelos": {
+   "S_tem": {
+    "C3.5": {
+     "medible": true,
+     "nodos": 53,
+     "documentos": 22,
+     "MRR": 0.700008,
+     "MRR_piso": 0.65953,
+     "dif": 0.040478,
+     "IC95": [
+      -0.021377,
+      0.113225
+     ],
+     "cumple": false
+    },
+    "C3.5_ampliada": {
+     "medible": true,
+     "nodos": 57,
+     "documentos": 22,
+     "MRR": 0.393842,
+     "MRR_piso": 0.359006,
+     "dif": 0.034836,
+     "IC95": [
+      -0.051786,
+      0.124674
+     ],
+     "cumple": false
+    },
+    "C3.3": {
+     "medible": true,
+     "AUC": 0.641,
+     "IC95": [
+      0.5195,
+      0.751
+     ]
+    },
+    "C3.3_duros": {
+     "medible": true,
+     "AUC": 0.6829,
+     "IC95": [
+      0.5667,
+      0.7946
+     ]
+    },
+    "C3.7_rho": -0.2001
+   },
+   "X_min": {
+    "C3.5": {
+     "medible": true,
+     "nodos": 53,
+     "documentos": 22,
+     "MRR": 0.901924,
+     "MRR_piso": 0.65953,
+     "dif": 0.242395,
+     "IC95": [
+      0.156562,
+      0.334416
+     ],
+     "cumple": true
+    },
+    "C3.5_ampliada": {
+     "medible": true,
+     "nodos": 57,
+     "documentos": 22,
+     "MRR": 0.80799,
+     "MRR_piso": 0.359006,
+     "dif": 0.448983,
+     "IC95": [
+      0.334397,
+      0.568287
+     ],
+     "cumple": true
+    },
+    "C3.3": {
+     "medible": true,
+     "AUC": 0.8103,
+     "IC95": [
+      0.7269,
+      0.9086
+     ]
+    },
+    "C3.3_duros": {
+     "medible": true,
+     "AUC": 0.8026,
+     "IC95": [
+      0.7042,
+      0.9107
+     ]
+    },
+    "C3.7_rho": -0.0338
+   },
+   "X_contenido": {
+    "C3.5": {
+     "medible": true,
+     "nodos": 53,
+     "documentos": 22,
+     "MRR": 0.913782,
+     "MRR_piso": 0.65953,
+     "dif": 0.254253,
+     "IC95": [
+      0.169816,
+      0.343438
+     ],
+     "cumple": true
+    },
+    "C3.5_ampliada": {
+     "medible": true,
+     "nodos": 57,
+     "documentos": 22,
+     "MRR": 0.827835,
+     "MRR_piso": 0.359006,
+     "dif": 0.468829,
+     "IC95": [
+      0.367254,
+      0.568477
+     ],
+     "cumple": true
+    },
+    "C3.3": {
+     "medible": true,
+     "AUC": 0.8659,
+     "IC95": [
+      0.7976,
+      0.9349
+     ]
+    },
+    "C3.3_duros": {
+     "medible": true,
+     "AUC": 0.795,
+     "IC95": [
+      0.6846,
+      0.8977
+     ]
+    },
+    "C3.7_rho": -0.0487
+   },
+   "combinacion": {
+    "C3.5": {
+     "medible": true,
+     "nodos": 53,
+     "documentos": 22,
+     "MRR": 0.90629,
+     "MRR_piso": 0.65953,
+     "dif": 0.24676,
+     "IC95": [
+      0.161368,
+      0.342743
+     ],
+     "cumple": true
+    },
+    "C3.5_ampliada": {
+     "medible": true,
+     "nodos": 57,
+     "documentos": 22,
+     "MRR": 0.839334,
+     "MRR_piso": 0.359006,
+     "dif": 0.480328,
+     "IC95": [
+      0.366027,
+      0.594574
+     ],
+     "cumple": true
+    }
+   }
+  }
+ },
+ "decision": {
+  "S_tem": {
+   "C3.5_IC_inf>0": false,
+   "C3.3_AUC>=0.60": true,
+   "pasa": false
+  },
+  "X_min": {
+   "C3.5_IC_inf>0": true,
+   "C3.3_AUC>=0.60": true,
+   "pasa": true
+  },
+  "X_contenido": {
+   "C3.5_IC_inf>0": true,
+   "C3.3_AUC>=0.60": true,
+   "pasa": true
+  },
+  "combinacion": {
+   "C3.5_IC_inf>0": true,
+   "pasa": true
+  }
+ },
+ "info_construccion": {
+  "guardia_en_base": false,
+  "sha_corpus": "32231c5ea8fbcb6f03f14e0c5a0713590e91ade6a4295cb099678e1b98f4a5f3",
+  "sha_ciego": "0dff109eb24fafefe637d51a7966b461b2ea5164a9ca6e1311a6a62d673e59de",
+  "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+  "sha_prueba_sellada": "4ba1f91d436a15ad62b982491d7a398f3942ef4614d61341eeeec9bafbad914b",
+  "modo": "sellada",
+  "bridges_rechazados": 0,
+  "dims_inventadas": 0,
+  "dims_error": 0,
+  "t_sueno": 597.866920282,
+  "n_suenos": 34,
+  "sqlite_now": 1602939290.0,
+  "reloj_final": 1602939290.0,
+  "verificacion_base": {
+   "modo": "sellada",
+   "esperados": 1690,
+   "largo_plazo": 1690,
+   "distintas": 1690,
+   "conjunto_exacto": true,
+   "corto_plazo_ajenas": 0,
+   "guardia_real_en_base": 296,
+   "claves_info_coinciden": true,
+   "ok": true
+  }
+ },
+ "t_construir_s": 635.8,
+ "t_total_s": 642.0
+}

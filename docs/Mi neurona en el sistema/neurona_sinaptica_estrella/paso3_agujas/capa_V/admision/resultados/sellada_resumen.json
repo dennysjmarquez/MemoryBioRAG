@@ -1,0 +1,90 @@
+{
+ "por_idioma": {
+  "es": {
+   "S_tem": {
+    "C3.5_IC_inf>0": false,
+    "C3.3_AUC>=0.60": true,
+    "pasa": false
+   },
+   "X_min": {
+    "C3.5_IC_inf>0": false,
+    "C3.3_AUC>=0.60": true,
+    "pasa": false
+   },
+   "X_contenido": {
+    "C3.5_IC_inf>0": true,
+    "C3.3_AUC>=0.60": true,
+    "pasa": true
+   },
+   "combinacion": {
+    "C3.5_IC_inf>0": true,
+    "pasa": true
+   }
+  },
+  "en": {
+   "S_tem": {
+    "C3.5_IC_inf>0": false,
+    "C3.3_AUC>=0.60": true,
+    "pasa": false
+   },
+   "X_min": {
+    "C3.5_IC_inf>0": false,
+    "C3.3_AUC>=0.60": true,
+    "pasa": false
+   },
+   "X_contenido": {
+    "C3.5_IC_inf>0": false,
+    "C3.3_AUC>=0.60": true,
+    "pasa": false
+   },
+   "combinacion": {
+    "C3.5_IC_inf>0": false,
+    "pasa": false
+   }
+  },
+  "zh": {
+   "S_tem": {
+    "C3.5_IC_inf>0": true,
+    "C3.3_AUC>=0.60": true,
+    "pasa": true
+   },
+   "X_min": {
+    "C3.5_IC_inf>0": true,
+    "C3.3_AUC>=0.60": true,
+    "pasa": true
+   },
+   "X_contenido": {
+    "C3.5_IC_inf>0": true,
+    "C3.3_AUC>=0.60": true,
+    "pasa": true
+   },
+   "combinacion": {
+    "C3.5_IC_inf>0": true,
+    "pasa": true
+   }
+  },
+  "ja": {
+   "S_tem": {
+    "C3.5_IC_inf>0": false,
+    "C3.3_AUC>=0.60": true,
+    "pasa": false
+   },
+   "X_min": {
+    "C3.5_IC_inf>0": true,
+    "C3.3_AUC>=0.60": true,
+    "pasa": true
+   },
+   "X_contenido": {
+    "C3.5_IC_inf>0": true,
+    "C3.3_AUC>=0.60": true,
+    "pasa": true
+   },
+   "combinacion": {
+    "C3.5_IC_inf>0": true,
+    "pasa": true
+   }
+  }
+ },
+ "admitidas": [],
+ "combinacion_pasa_en_los_4": false
+}
