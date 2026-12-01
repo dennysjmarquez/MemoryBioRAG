@@ -1,0 +1,38 @@
+{
+ "ok": true,
+ "casos": {
+  "rat_no_en_corporate": true,
+  "rat_si_en_rat": true,
+  "pp_no_en_oportunidad": true,
+  "zi_no_en_nanzi": true,
+  "zi_suelto_si": true,
+  "sin_bigrama_hh": true,
+  "sin_hiragana_suelta": true,
+  "katakana_suelto_si": true,
+  "coreano_palabras": true,
+  "frase_multipalabra": true,
+  "sin_largo_minimo": true
+ },
+ "alineacion_H1": {
+  "es": {
+   "textos": 12609,
+   "distintos_de_core": 0,
+   "resto_con_cjk": 0
+  },
+  "en": {
+   "textos": 11799,
+   "distintos_de_core": 0,
+   "resto_con_cjk": 0
+  },
+  "zh": {
+   "textos": 12096,
+   "distintos_de_core": 0,
+   "resto_con_cjk": 0
+  },
+  "ja": {
+   "textos": 12546,
+   "distintos_de_core": 0,
+   "resto_con_cjk": 0
+  }
+ }
+}
