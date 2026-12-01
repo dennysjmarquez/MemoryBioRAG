@@ -38,3 +38,33 @@ Criterio nuevo (único intento): un bridge CJK toca si comparte ≥ 3 bigramas y
   ciego. No se ha cambiado `laboratorio_capa_L.py`; si se admite B, el cambio se hará allí con su propio commit y
   volverá a medirse zh con el laboratorio, que debe dar estos mismos números.
 - Ninguna aguja queda admitida: faltan en y ja y la prueba sellada.
+
+
+## Resultado en ja (30-11) [V]
+
+Mismo script y mismo criterio (sin cambios desde `e341830`), con `ciego_ja.jsonl` de `cf7c70e`. Base reconstruida
+aparte con las huellas de `v_ciego_ja.json`, verificada en la tabla. 535 s.
+
+| control | resultado |
+|---|---|
+| 1. Reproducción de `v_ciego_ja.json` con el criterio original | ✓ idénticos |
+| 2. Aislamiento (agujas que no son B y S+X) | ✓ idénticas |
+| 3. Bridges CJK en `ciego_es.jsonl` | 0 |
+
+| aguja (ja) | original: Δ MRR [IC95] · AUC | **nuevo: Δ MRR [IC95] · AUC** | AUC duros (nuevo) | ρ grado | éxito (§6) |
+|---|---|---|---|---|---|
+| B_flag | +0,046 [0,023; 0,069] · 0,561 | **+0,085 [0,063; 0,106] · 0,631** | 0,552 | 0,10 | ✓ |
+| B_weight | igual que B_flag | **igual que B_flag** | 0,552 | 0,10 | ✓ |
+| B_angulos | +0,046 [0,023; 0,069] · 0,561 | **+0,155 [0,124; 0,184] · 0,710** | 0,717 | 0,08 | ✓ |
+
+- Pares V con B_flag = 1: **4,2 % → 53,3 %.**
+- Combinaciones: S+X no cambia (+0,333); 12 limpias +0,322 → +0,335.
+
+**Lectura.**
+- [V] Las tres B cumplen el criterio de éxito en ja.
+- [V] **Salvedad:** en ja el criterio nuevo es mucho más permisivo que en zh (53 % de pares tocados frente a 7 %). El
+  24 % de los bigramas de los bridges japoneses son solo hiragana: terminaciones gramaticales (ない, する, して, から…)
+  que cualquier texto comparte. Por eso B_flag apenas distingue con negativos duros (AUC 0,552) y B_angulos, que exige
+  varios ángulos, aguanta mejor (0,717).
+- [D] Las B no cumplen en en, así que no son candidatas a admisión en este Paso 3. Si se retoman, el siguiente ciclo
+  debería descontar los bigramas solo de kana. No se prueba ahora: el protocolo fijó un solo intento.

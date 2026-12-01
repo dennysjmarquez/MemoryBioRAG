@@ -281,3 +281,49 @@ entre −0,06 y 0,00: C3.7 ✓.)
 - [D] Una explicación posible de la diferencia de en: EWT mezcla correos, reseñas y foros, con documentos cortos y
   heterogéneos; no se ha comprobado.
 - Ninguna aguja queda admitida: falta ja (con el criterio B para CJK) y después la prueba sellada.
+
+
+## 11. Escritor ciego en japonés y estado con los 4 idiomas (30-11) [V]
+
+**Qué se midió.** `ciego_ja.jsonl` de `cf7c70e` (1690, 17 lotes; pasa `validar` y el control contra plantillas;
+categorías General 90 %, Principle 8 %, Lesson 2 %). Revisión a mano: declaraciones propias de cada texto, 0 bridges
+literales, 8597 syn distintos; los bridges del último lote son más largos (31,6 caracteres frente a 20–22) y algunos
+`sinonimo` resumen el texto entero. Orden: el archivo sigue exactamente el orden del paquete (barajado con semilla
+fija); contiguos del mismo documento 12 (azar 6,8 ± 2,9, algo alto pero fijado por el paquete, no por el escritor).
+Motor real, Guardia fuera de la base (1394 filas = E ∪ V exacto, cero de G), 0 bridges rechazados. Resultado:
+`resultados/v_ciego_ja.json` (commit automático `b8307c4`), 524 s; ciclo B: `ciclo_B_cjk/resultados/b_cjk_ja.json`.
+
+| | es | en | zh | ja |
+|---|---|---|---|---|
+| nodos del cruzado · documentos | 252 · 95 | 179 · 68 | 227 · 81 | 391 · 122 |
+| MRR del piso | 0,821 | 0,722 | 0,673 | 0,747 |
+
+**C3.5 cruzado (Δ MRR) en los 4 idiomas** (B de zh y ja con el criterio CJK del ciclo B):
+
+| aguja | es | en | zh | ja | C3.5 en los 4 | C3.3 (AUC ≥ 0,60) en los 4 |
+|---|---|---|---|---|---|---|
+| S_tem | +0,070 | +0,075 | +0,065 | +0,064 | **✓** | ✓ (mín. 0,689 en ja) |
+| X_min | +0,210 | +0,075 | +0,182 | +0,298 | **✓** | ✓ |
+| X_max | +0,247 | +0,079 | +0,260 | +0,290 | **✓** | ✓ |
+| X_contenido | +0,243 | +0,082 | +0,253 | +0,289 | **✓** | ✓ |
+| S_sk | +0,164 | +0,053 ✗ | +0,176 | +0,285 | no (en, IC inf. −0,004) | ✓ |
+| X_sk | +0,220 | +0,048 ✗ | +0,195 | +0,271 | no (en, IC inf. −0,010) | ✓ |
+| X_concepto | +0,206 | +0,003 ✗ | +0,150 | +0,233 | no | ✓ |
+| B_flag / B_weight | +0,097 | −0,004 ✗ | +0,098 | +0,085 | no (en) | — |
+| B_angulos | +0,177 | +0,017 ✗ | +0,101 | +0,155 | no (en) | — |
+| S_tono | ✗ | ✗ | +0,047 | +0,017 ✗ | no | no |
+| Cat | ✗ | ✗ | no medible | +0,003 ✗ | no | no |
+| R (referencia) | +0,105 | +0,059 | +0,124 | +0,129 | ✓ | ✓ (no se admite por esta vía) |
+| *S+X* | +0,219 | +0,125 | +0,281 | **+0,333** | ✓ | |
+
+**Regla de parada: no se activa en ningún idioma.**
+
+**Lectura.**
+- [V] **Cuatro agujas cumplen C3.5 y C3.3 en los cuatro idiomas con el escritor ciego:** S_tem, X_min, X_max y
+  X_contenido. ρ con el grado ≤ 0,11 en valor absoluto en todos los idiomas (C3.7 ✓).
+- [V] ja da las mejoras más grandes (S+X +0,333) y la mayor potencia (391 nodos, 122 documentos).
+- [V] El único idioma que tumba a S_sk, X_sk, X_concepto y las B es en.
+- [V] Cat no aporta en ningún idioma, ni siquiera en ja, donde ya varía (10 % fuera de «General»).
+- [D] Candidatas a admisión: S_tem, X_min, X_max y X_contenido. X_max y X_contenido coinciden casi siempre (el máximo
+  viene del contenido): admitir las dos sería redundante. Falta lo que el protocolo exige además (C3.8, C3.6 si pasa
+  por el buscador) y la prueba sellada sobre la Guardia, que solo se abre con autorización.
