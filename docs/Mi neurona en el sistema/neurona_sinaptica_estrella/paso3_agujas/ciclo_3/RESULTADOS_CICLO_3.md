@@ -3,6 +3,9 @@
 Protocolo: `PROTOCOLO_CICLO_3.md` (`9f338c6`), con los 4 ajustes de Dennys del 1-12 (`2e050de`).
 Alcance autorizado: pasos 1 a 5. **No se exportó G_nueva ni se preparó nada para ella (paso 6): se espera el OK.**
 
+> **1-12, paso 6 (con luz verde de Dennys):** ver la sección «Paso 6» al final. Modelo congelado en `0356cb4`;
+> G_nueva y su paquete ciego, en el commit siguiente. **La prueba final todavía no se corrió.**
+
 No se tocó `core/`, `tests/` ni la DB viva. `core/memory/synapses.py` solo se importó en lectura, para verificar
 el piso. La Guardia vieja (gastada) no se leyó: las bases son E ∪ V, reconstruidas con el camino `control` de
 `prueba_sellada.py` y verificadas con las huellas publicadas del corpus y del ciego.
@@ -245,3 +248,98 @@ python diagnostico_c34.py                 # informativo
 
 Tiempos aproximados: bases E ∪ V de 9 a 30 min por idioma; arnés a 2400 unos 25 min; pasos 2, 4 y 5, menos de 1,5 min
 cada uno.
+
+## Paso 6 (1-12): modelo congelado, G_nueva y paquete ciego
+
+Decisiones de Dennys (1-12):
+- vale la lectura en frío de C3.4;
+- entran las 7 agujas, sin poda: C_tfidf, R_max, R_pistas, X_r0_max, X_r0_min, S_tem_idf y B_r0;
+- modelo lineal y `rareza_EV.json` congelada.
+
+### Modelo congelado y control en seco (`0356cb4`, subido **antes** de construir cualquier base con G_nueva)
+
+`prueba_final.py congelar` sobre las bases E ∪ V de control, reconstruidas y verificadas por huellas:
+
+| control | qué comprueba | resultado |
+|---|---|---|
+| 1 | el camino publicado (`ciclo3._una_direccion`) reproduce `e_v.json` | MRR@5, piso y `dif_vs_piso` completos **idénticos**; nodos 1137/304; σ y ε iguales |
+| 2 | el camino sellado (ajuste con E, ida y vuelta por JSON, V etiquetada «S») coincide con la referencia | w, σ y ε idénticos; **304 nodos iguales, uno por uno** |
+| 3 | el corpus y las declaraciones de la base final, en modo control, coinciden con las de `prueba_sellada` | iguales en los 4 idiomas |
+
+- **Control 1, una aclaración que declaro:** `w` no coincide bit a bit con el publicado. La diferencia máxima es
+  5,6e-17 en E→V y 1,4e-16 en V→E, y viene del redondeo de BLAS/CPU de cada máquina: dentro de este sandbox, dos
+  corridas dan el mismo `w` bit a bit. El primer `congelar` falló justo por exigir igualdad bit a bit. Desde
+  entonces el control exige **exactas** las métricas medidas (en las dos direcciones) y `w` con una tolerancia de
+  1e-12. Ninguna métrica cambió. La prueba final no reentrena: usa `w` tal como quedó en el JSON.
+- **Control 2 con V como «S»** (es el criterio de la prueba final aplicado a V con el modelo de E):
+
+  | idioma | Δ MRR@5 | IC95 |
+  |---|---|---|
+  | es | +0,224 | [0,137; 0,317] |
+  | en | +0,174 | [0,103; 0,249] |
+  | zh | +0,271 | [0,177; 0,370] |
+  | ja | +0,259 | [0,190; 0,332] |
+
+  Estas cifras son menores que las de la tabla del Resumen porque solo cuentan la lista primaria de V (vecinos de
+  V) y una sola dirección.
+- **Modelo final:** lineal, ajustado sobre E ∪ V como una sola partición, con `rareza_EV`, 1507 nodos (es 375, en
+  240, zh 307, ja 585) y ε = 0 por validación cruzada de 5 pliegues por `idioma|doc`, con semilla 2711. Al unir E y
+  V, 5 de 4364 listas superan K_c = 100 y se cortan, igual que en producción. Archivo:
+  `pesos_congelados_ciclo3.json`.
+
+### G_nueva (`g_nueva/corpus_g_nueva.py`)
+
+350 recuerdos por idioma, con documentos que **no** aparecen en el corpus del Paso 3 (E ∪ V ∪ G vieja). Todo queda
+en `g_nueva/manifiesto_g_nueva.json`: fuentes con su commit, SHA-256 y documentos excluidos.
+
+| | es | en | zh | ja |
+|---|---|---|---|---|
+| fuente | UD AnCora (CC BY 4.0) | Chesterton, 5 colecciones de GITenberg (dominio público) | Lu Xun: LuXunWorks (MIT) + Ac-heron | Aozora (dominio público) |
+| documentos usados | 82 | 44 ensayos | 57 | 47 |
+| docs excluidos por compartir un fragmento con el Paso 3 | 20 | 7 | 0 | 2 |
+| docs excluidos por compartir un fragmento dentro de G_nueva | 2 | 14 | 0 | 1 |
+| largo mediano (caracteres) | 331 | 764 | 123 | 203 |
+
+- **Asserts al construir:**
+  - doc_id disjunto del Paso 3;
+  - **0 fragmentos compartidos**, tanto con el Paso 3 como dentro de G_nueva. Un fragmento es un tramo NFKC +
+    casefold, cortado por puntuación o salto de línea y con ≥ 12 letras o dígitos. La regla es dura: excluye el
+    documento entero aunque lo compartido sea «nevertheless» o «por otra parte»;
+  - como mucho 8 recuerdos por documento y largo entre MIN y MAX;
+  - en en, un documento por ensayo.
+  La corrida es reproducible: dos ejecuciones dan los mismos SHA-256.
+- **en, Chesterton:**
+  - se quitaron la cabecera y el pie de Project Gutenberg (y las notas del transcriptor), el índice, las notas al
+    pie y las cursivas;
+  - los ensayos se ubican siguiendo el índice, en orden, y es un assert si falta alguno. Hay 186 ensayos en total y
+    cada colección tiene tantos como su índice.
+  Dos casos de las fuentes que el assert detectó y quedaron resueltos sin forzar nada:
+  1. el índice de *Tremendous Trifles* dice «XXI The Great Man» y el cuerpo «XXI. A Great Man». Se acepta el mismo
+     numeral romano, y la diferencia queda anotada en el manifiesto;
+  2. en *All Things Considered*, la última entrada del índice es el título del libro (la portadilla), no un ensayo.
+- **zh:** los 7 libros de LuXunWorks son tardíos (伪自由书 … 且介亭杂文末编) y ninguno está en Ac-heron. Se cortan
+  las notas editoriales (注释, 〔n〕). En ja, los corchetes 〔…〕 son del propio texto de los autores y se dejan; el
+  corpus del Paso 3 también los tiene.
+- **Nodos evaluables que se esperan en G_nueva:** unos 40–70 por idioma. Es una estimación; el número real sale de
+  la base.
+
+### Paquete ciego y lo que falta
+
+- `g_nueva/paquete_ciego/`:
+  - `recuerdos_gn_<l>.jsonl`, barajados, con id opaco y contenido, sin documento ni metadatos;
+  - `LICENCIAS.md`;
+  - `INSTRUCCIONES_ESCRITOR_CIEGO_G_NUEVA.md`, con el mismo contrato que el Paso 3.
+- Las declaraciones van en `g_nueva/declaraciones_ciegas/ciego_gn_<l>.jsonl`, escritas por **una sesión aislada**.
+- **Prueba en seco del camino `final`:** se hizo con `CICLO3_SECO=1`, en zh, usando V como falsa G_nueva y con todo
+  en `/tmp`. La base E ∪ V_seco quedó con 1344 conceptos, exactamente los esperados, y la verificación dio OK con
+  70 nodos medidos. El número no significa nada, porque el modelo se entrenó con V. También funcionan los dos
+  candados: un segundo intento se rechaza, y el `final` real no arranca sin el manifiesto subido.
+- **Antes de la prueba final:**
+  1. recibir las 4 declaraciones;
+  2. que `prueba_final.py validar_gn es en zh ja` salga con código 0 (incluye el control contra plantillas);
+  3. commit y push de las declaraciones;
+  4. correr `prueba_final.py final <l>`, **un solo intento**, que informa la lista primaria `{S}/{S}` y la ampliada
+     `{S}/{S, E∪V}`, y después `resumen`.
+
+  El criterio (§10.2) pide, en cada idioma, IC95 inferior de Δ MRR@5 > 0, con potencia (≥ 30 nodos y ≥ 10
+  documentos).
