@@ -1,0 +1,449 @@
+{
+ "idioma": "es",
+ "examen": "examen/examen_j1_es.json.gz",
+ "sha_examen": "02bb9569cb78aa1918c6dbeba061a4fa0b0c4d2e5bafdf6718f56b1f5b26841a",
+ "sha_base_W": "1a081949528655fc7914fe0c459ee6f07e4bbb1f490acfe4f0ba0430efff4bea",
+ "huellas_codigo": {
+  "examen_j1.py": "b4d44d2f70588ad435e9e27ab53f8d2bf557a3c19aa6ff8059090d54687a5d44",
+  "mundos.py": "4889e5c8d174b3e01fc7281724b88a30ceedc4eb94393173a68898a30fc4289f",
+  "examen_rescate_pud.py": "d0153fc36c5bb65e526bbff641941ac826bae900df9e8e7e8e1ee43c1734f7d5",
+  "pesos_congelados_ciclo3.json": "92a5caf9b4f35bd27dfa888f04c9661f7a743533d827176f6ee5a12a61dcaf3a"
+ },
+ "recuerdos_W": 1751,
+ "pistas_antes_del_filtro": 15638,
+ "pistas": 3157,
+ "B_con_pistas": 1525,
+ "conteos_preguntas": {
+  "generadas": 152,
+  "estudio_descartadas_A_fuera": 20,
+  "estudio_descartadas_LAE_menor_2": 2
+ },
+ "E1": {
+  "volumen": {
+   "estudio": {
+    "preguntas": 70,
+    "B": 58,
+    "A": 65,
+    "documentos": 47,
+    "rescate": 11,
+    "d": {
+     "1": 4,
+     "2": 55,
+     "3": 11
+    }
+   },
+   "validacion": {
+    "preguntas": 29,
+    "B": 27,
+    "A": 29,
+    "documentos": 19,
+    "rescate": 7,
+    "d": {
+     "2": 22,
+     "3": 7
+    }
+   },
+   "guardia": {
+    "preguntas": 31,
+    "B": 23,
+    "A": 28,
+    "documentos": 17,
+    "rescate": 5,
+    "d": {
+     "1": 2,
+     "2": 24,
+     "3": 5
+    }
+   }
+  },
+  "umbrales": {
+   "estudio": {
+    "preguntas": 150,
+    "B": 60,
+    "A": 40,
+    "documentos": 20
+   },
+   "validacion": {
+    "preguntas": 50,
+    "documentos": 10
+   },
+   "guardia": {
+    "preguntas": 50,
+    "documentos": 10
+   }
+  },
+  "cumple": false
+ },
+ "E2": {
+  "share_A_max": 0.0286,
+  "share_top3_A": 0.0857,
+  "umbrales": {
+   "A_max": 0.1,
+   "top3": 0.25
+  },
+  "cumple": true
+ },
+ "E3": {
+  "ancla_B_primero": 0.4714,
+  "umbral": 0.8,
+  "cumple": true
+ },
+ "E4": {
+  "preguntas": 99,
+  "A": 94,
+  "diferencia_media": 0.4036,
+  "IC95": [
+   0.3229,
+   0.488
+  ],
+  "frac_B_mismo_doc": 0.5152,
+  "cumple": true
+ },
+ "E5": {
+  "copia_ciega_fin": [
+   {
+    "sinapsis": 0,
+    "asociaciones": 0,
+    "emergentes": 0
+   },
+   {
+    "sinapsis": 0,
+    "asociaciones": 0,
+    "emergentes": 0
+   },
+   {
+    "sinapsis": 0,
+    "asociaciones": 0,
+    "emergentes": 0
+   }
+  ],
+  "sha_W_sin_cambio": true,
+  "sha_W_final": true,
+  "repaso2_iguales": "287/287",
+  "cumple": true
+ },
+ "E6": {
+  "documentos_en_dos_particiones": 0,
+  "estudio_A_fuera": 0,
+  "estudio_candidatos_fuera": 0,
+  "validacion_A_de_otra_particion": 17,
+  "guardia_A_de_otra_particion": 9,
+  "cumple": true
+ },
+ "puertas_cumplen": {
+  "E1": false,
+  "E2": true,
+  "E3": true,
+  "E4": true,
+  "E5": true,
+  "E6": true
+ },
+ "diagnosticos": {
+  "estudio_y_validacion": {
+   "total": {
+    "piso": {
+     "preguntas": 99,
+     "R@1": 0.2323,
+     "MRR@5": 0.3781,
+     "R@5": 0.596,
+     "sumas_R1_RR5_R5": [
+      23.0,
+      37.4333,
+      59.0
+     ]
+    },
+    "ancla_con_mascara": {
+     "preguntas": 99,
+     "R@1": 0.4545,
+     "MRR@5": 0.5433,
+     "R@5": 0.6667,
+     "sumas_R1_RR5_R5": [
+      45.0,
+      53.7833,
+      66.0
+     ]
+    },
+    "ancla_sin_mascara": {
+     "preguntas": 99,
+     "R@1": 0.5152,
+     "MRR@5": 0.6288,
+     "R@5": 0.8081,
+     "sumas_R1_RR5_R5": [
+      51.0,
+      62.25,
+      80.0
+     ]
+    }
+   },
+   "por_categoria": {
+    "co_ocurrencia|orden": {
+     "piso": {
+      "preguntas": 19,
+      "R@1": 0.1053,
+      "MRR@5": 0.2798,
+      "R@5": 0.6842,
+      "sumas_R1_RR5_R5": [
+       2.0,
+       5.3167,
+       13.0
+      ]
+     },
+     "ancla": {
+      "preguntas": 19,
+      "R@1": 0.2105,
+      "MRR@5": 0.2675,
+      "R@5": 0.3684,
+      "sumas_R1_RR5_R5": [
+       4.0,
+       5.0833,
+       7.0
+      ]
+     },
+     "ancla_bajo_el_piso_en": [
+      "MRR@5",
+      "R@5"
+     ]
+    },
+    "co_ocurrencia|rescate": {
+     "piso": {
+      "preguntas": 4,
+      "R@1": 0.0,
+      "MRR@5": 0.3542,
+      "R@5": 1.0,
+      "sumas_R1_RR5_R5": [
+       0.0,
+       1.4167,
+       4.0
+      ]
+     },
+     "ancla": {
+      "preguntas": 4,
+      "R@1": 0.0,
+      "MRR@5": 0.0833,
+      "R@5": 0.25,
+      "sumas_R1_RR5_R5": [
+       0.0,
+       0.3333,
+       1.0
+      ]
+     },
+     "ancla_bajo_el_piso_en": [
+      "MRR@5",
+      "R@5"
+     ]
+    },
+    "pmi_hebbiano|orden": {
+     "piso": {
+      "preguntas": 11,
+      "R@1": 0.0,
+      "MRR@5": 0.0758,
+      "R@5": 0.1818,
+      "sumas_R1_RR5_R5": [
+       0.0,
+       0.8333,
+       2.0
+      ]
+     },
+     "ancla": {
+      "preguntas": 11,
+      "R@1": 0.0909,
+      "MRR@5": 0.1621,
+      "R@5": 0.3636,
+      "sumas_R1_RR5_R5": [
+       1.0,
+       1.7833,
+       4.0
+      ]
+     },
+     "ancla_bajo_el_piso_en": []
+    },
+    "pmi_hebbiano|rescate": {
+     "piso": {
+      "preguntas": 5,
+      "R@1": 0.0,
+      "MRR@5": 0.0667,
+      "R@5": 0.2,
+      "sumas_R1_RR5_R5": [
+       0.0,
+       0.3333,
+       1.0
+      ]
+     },
+     "ancla": {
+      "preguntas": 5,
+      "R@1": 0.0,
+      "MRR@5": 0.15,
+      "R@5": 0.4,
+      "sumas_R1_RR5_R5": [
+       0.0,
+       0.75,
+       2.0
+      ]
+     },
+     "ancla_bajo_el_piso_en": []
+    },
+    "resto|orden": {
+     "piso": {
+      "preguntas": 2,
+      "R@1": 0.0,
+      "MRR@5": 0.2667,
+      "R@5": 1.0,
+      "sumas_R1_RR5_R5": [
+       0.0,
+       0.5333,
+       2.0
+      ]
+     },
+     "ancla": {
+      "preguntas": 2,
+      "R@1": 0.5,
+      "MRR@5": 0.6667,
+      "R@5": 1.0,
+      "sumas_R1_RR5_R5": [
+       1.0,
+       1.3333,
+       2.0
+      ]
+     },
+     "ancla_bajo_el_piso_en": []
+    },
+    "sinonimo_explicito|orden": {
+     "piso": {
+      "preguntas": 49,
+      "R@1": 0.3469,
+      "MRR@5": 0.4898,
+      "R@5": 0.6327,
+      "sumas_R1_RR5_R5": [
+       17.0,
+       24.0,
+       31.0
+      ]
+     },
+     "ancla": {
+      "preguntas": 49,
+      "R@1": 0.6939,
+      "MRR@5": 0.7755,
+      "R@5": 0.8571,
+      "sumas_R1_RR5_R5": [
+       34.0,
+       38.0,
+       42.0
+      ]
+     },
+     "ancla_bajo_el_piso_en": []
+    },
+    "sinonimo_explicito|rescate": {
+     "piso": {
+      "preguntas": 9,
+      "R@1": 0.4444,
+      "MRR@5": 0.5556,
+      "R@5": 0.6667,
+      "sumas_R1_RR5_R5": [
+       4.0,
+       5.0,
+       6.0
+      ]
+     },
+     "ancla": {
+      "preguntas": 9,
+      "R@1": 0.5556,
+      "MRR@5": 0.7222,
+      "R@5": 0.8889,
+      "sumas_R1_RR5_R5": [
+       5.0,
+       6.5,
+       8.0
+      ]
+     },
+     "ancla_bajo_el_piso_en": []
+    }
+   }
+  },
+  "estudio": {
+   "ancla_con_mascara": {
+    "preguntas": 70,
+    "R@1": 0.4714,
+    "MRR@5": 0.5762,
+    "R@5": 0.7143,
+    "sumas_R1_RR5_R5": [
+     33.0,
+     40.3333,
+     50.0
+    ]
+   },
+   "ancla_sin_mascara": {
+    "preguntas": 70,
+    "R@1": 0.5429,
+    "MRR@5": 0.6562,
+    "R@5": 0.8286,
+    "sumas_R1_RR5_R5": [
+     38.0,
+     45.9333,
+     58.0
+    ]
+   },
+   "piso": {
+    "preguntas": 70,
+    "R@1": 0.2571,
+    "MRR@5": 0.4105,
+    "R@5": 0.6286,
+    "sumas_R1_RR5_R5": [
+     18.0,
+     28.7333,
+     44.0
+    ]
+   }
+  },
+  "validacion": {
+   "piso": {
+    "preguntas": 29,
+    "R@1": 0.1724,
+    "MRR@5": 0.3,
+    "R@5": 0.5172,
+    "sumas_R1_RR5_R5": [
+     5.0,
+     8.7,
+     15.0
+    ]
+   },
+   "ancla_con_mascara": {
+    "preguntas": 29,
+    "R@1": 0.4138,
+    "MRR@5": 0.4638,
+    "R@5": 0.5517,
+    "sumas_R1_RR5_R5": [
+     12.0,
+     13.45,
+     16.0
+    ]
+   }
+  },
+  "mascara_columnas_cambiadas_media": 3.798,
+  "indicadores": {
+   "A_sin_[dims,sk,bridges,syn]": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "v_sin_[dims,sk,bridges,syn]": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "sensibilidad_regla_motor_preguntas": {
+   "resto": 104,
+   "guardia": 26
+  }
+ },
+ "tiempos_s": {
+  "pistas": 0.7,
+  "busqueda": 587.8,
+  "preguntas": 0.2,
+  "rasgos": 0.6,
+  "total": 589.7
+ },
+ "todas_las_puertas": false
+}

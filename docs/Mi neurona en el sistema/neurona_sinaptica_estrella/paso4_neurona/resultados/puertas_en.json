@@ -1,0 +1,442 @@
+{
+ "idioma": "en",
+ "examen": "examen/examen_j1_en.json.gz",
+ "sha_examen": "966091c4cb99e93efb84a1d6cf69827dcc75cf0bc5bf4df8c128793a7f636911",
+ "sha_base_W": "88fe92249b811d9b04b22927e12760ad3d201ad5fe97c2217e18305d8c8b703e",
+ "huellas_codigo": {
+  "examen_j1.py": "b4d44d2f70588ad435e9e27ab53f8d2bf557a3c19aa6ff8059090d54687a5d44",
+  "mundos.py": "4889e5c8d174b3e01fc7281724b88a30ceedc4eb94393173a68898a30fc4289f",
+  "examen_rescate_pud.py": "d0153fc36c5bb65e526bbff641941ac826bae900df9e8e7e8e1ee43c1734f7d5",
+  "pesos_congelados_ciclo3.json": "92a5caf9b4f35bd27dfa888f04c9661f7a743533d827176f6ee5a12a61dcaf3a"
+ },
+ "recuerdos_W": 1661,
+ "pistas_antes_del_filtro": 14876,
+ "pistas": 1792,
+ "B_con_pistas": 1073,
+ "conteos_preguntas": {
+  "generadas": 146,
+  "estudio_descartadas_A_fuera": 27,
+  "estudio_descartadas_LAE_menor_2": 1
+ },
+ "E1": {
+  "volumen": {
+   "estudio": {
+    "preguntas": 50,
+    "B": 44,
+    "A": 47,
+    "documentos": 36,
+    "rescate": 15,
+    "d": {
+     "1": 1,
+     "2": 34,
+     "3": 15
+    }
+   },
+   "validacion": {
+    "preguntas": 33,
+    "B": 21,
+    "A": 31,
+    "documentos": 18,
+    "rescate": 9,
+    "d": {
+     "2": 24,
+     "3": 9
+    }
+   },
+   "guardia": {
+    "preguntas": 35,
+    "B": 27,
+    "A": 35,
+    "documentos": 20,
+    "rescate": 9,
+    "d": {
+     "2": 26,
+     "3": 9
+    }
+   }
+  },
+  "umbrales": {
+   "estudio": {
+    "preguntas": 150,
+    "B": 60,
+    "A": 40,
+    "documentos": 20
+   },
+   "validacion": {
+    "preguntas": 50,
+    "documentos": 10
+   },
+   "guardia": {
+    "preguntas": 50,
+    "documentos": 10
+   }
+  },
+  "cumple": false
+ },
+ "E2": {
+  "share_A_max": 0.06,
+  "share_top3_A": 0.12,
+  "umbrales": {
+   "A_max": 0.1,
+   "top3": 0.25
+  },
+  "cumple": true
+ },
+ "E3": {
+  "ancla_B_primero": 0.32,
+  "umbral": 0.8,
+  "cumple": true
+ },
+ "E4": {
+  "preguntas": 83,
+  "A": 77,
+  "diferencia_media": 0.2952,
+  "IC95": [
+   0.2003,
+   0.3967
+  ],
+  "frac_B_mismo_doc": 0.3494,
+  "cumple": true
+ },
+ "E5": {
+  "copia_ciega_fin": [
+   {
+    "sinapsis": 0,
+    "asociaciones": 0,
+    "emergentes": 0
+   },
+   {
+    "sinapsis": 0,
+    "asociaciones": 0,
+    "emergentes": 0
+   },
+   {
+    "sinapsis": 0,
+    "asociaciones": 0,
+    "emergentes": 0
+   }
+  ],
+  "sha_W_sin_cambio": true,
+  "sha_W_final": true,
+  "repaso2_iguales": "169/169",
+  "cumple": true
+ },
+ "E6": {
+  "documentos_en_dos_particiones": 0,
+  "estudio_A_fuera": 0,
+  "estudio_candidatos_fuera": 0,
+  "validacion_A_de_otra_particion": 18,
+  "guardia_A_de_otra_particion": 13,
+  "cumple": true
+ },
+ "puertas_cumplen": {
+  "E1": false,
+  "E2": true,
+  "E3": true,
+  "E4": true,
+  "E5": true,
+  "E6": true
+ },
+ "diagnosticos": {
+  "estudio_y_validacion": {
+   "total": {
+    "piso": {
+     "preguntas": 83,
+     "R@1": 0.1928,
+     "MRR@5": 0.3062,
+     "R@5": 0.494,
+     "sumas_R1_RR5_R5": [
+      16.0,
+      25.4167,
+      41.0
+     ]
+    },
+    "ancla_con_mascara": {
+     "preguntas": 83,
+     "R@1": 0.3494,
+     "MRR@5": 0.4468,
+     "R@5": 0.6145,
+     "sumas_R1_RR5_R5": [
+      29.0,
+      37.0833,
+      51.0
+     ]
+    },
+    "ancla_sin_mascara": {
+     "preguntas": 83,
+     "R@1": 0.4217,
+     "MRR@5": 0.5295,
+     "R@5": 0.6988,
+     "sumas_R1_RR5_R5": [
+      35.0,
+      43.95,
+      58.0
+     ]
+    }
+   },
+   "por_categoria": {
+    "co_ocurrencia|orden": {
+     "piso": {
+      "preguntas": 24,
+      "R@1": 0.0417,
+      "MRR@5": 0.1743,
+      "R@5": 0.5,
+      "sumas_R1_RR5_R5": [
+       1.0,
+       4.1833,
+       12.0
+      ]
+     },
+     "ancla": {
+      "preguntas": 24,
+      "R@1": 0.125,
+      "MRR@5": 0.2674,
+      "R@5": 0.5833,
+      "sumas_R1_RR5_R5": [
+       3.0,
+       6.4167,
+       14.0
+      ]
+     },
+     "ancla_bajo_el_piso_en": []
+    },
+    "co_ocurrencia|rescate": {
+     "piso": {
+      "preguntas": 10,
+      "R@1": 0.1,
+      "MRR@5": 0.14,
+      "R@5": 0.3,
+      "sumas_R1_RR5_R5": [
+       1.0,
+       1.4,
+       3.0
+      ]
+     },
+     "ancla": {
+      "preguntas": 10,
+      "R@1": 0.2,
+      "MRR@5": 0.2333,
+      "R@5": 0.3,
+      "sumas_R1_RR5_R5": [
+       2.0,
+       2.3333,
+       3.0
+      ]
+     },
+     "ancla_bajo_el_piso_en": []
+    },
+    "pmi_hebbiano|orden": {
+     "piso": {
+      "preguntas": 6,
+      "R@1": 0.0,
+      "MRR@5": 0.0,
+      "R@5": 0.0,
+      "sumas_R1_RR5_R5": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "ancla": {
+      "preguntas": 6,
+      "R@1": 0.1667,
+      "MRR@5": 0.2639,
+      "R@5": 0.5,
+      "sumas_R1_RR5_R5": [
+       1.0,
+       1.5833,
+       3.0
+      ]
+     },
+     "ancla_bajo_el_piso_en": []
+    },
+    "pmi_hebbiano|rescate": {
+     "piso": {
+      "preguntas": 7,
+      "R@1": 0.0,
+      "MRR@5": 0.0,
+      "R@5": 0.0,
+      "sumas_R1_RR5_R5": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "ancla": {
+      "preguntas": 7,
+      "R@1": 0.0,
+      "MRR@5": 0.0,
+      "R@5": 0.0,
+      "sumas_R1_RR5_R5": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "ancla_bajo_el_piso_en": []
+    },
+    "resto|orden": {
+     "piso": {
+      "preguntas": 2,
+      "R@1": 0.0,
+      "MRR@5": 0.1667,
+      "R@5": 0.5,
+      "sumas_R1_RR5_R5": [
+       0.0,
+       0.3333,
+       1.0
+      ]
+     },
+     "ancla": {
+      "preguntas": 2,
+      "R@1": 0.5,
+      "MRR@5": 0.75,
+      "R@5": 1.0,
+      "sumas_R1_RR5_R5": [
+       1.0,
+       1.5,
+       2.0
+      ]
+     },
+     "ancla_bajo_el_piso_en": []
+    },
+    "sinonimo_explicito|orden": {
+     "piso": {
+      "preguntas": 27,
+      "R@1": 0.3704,
+      "MRR@5": 0.5556,
+      "R@5": 0.7407,
+      "sumas_R1_RR5_R5": [
+       10.0,
+       15.0,
+       20.0
+      ]
+     },
+     "ancla": {
+      "preguntas": 27,
+      "R@1": 0.5926,
+      "MRR@5": 0.6944,
+      "R@5": 0.8148,
+      "sumas_R1_RR5_R5": [
+       16.0,
+       18.75,
+       22.0
+      ]
+     },
+     "ancla_bajo_el_piso_en": []
+    },
+    "sinonimo_explicito|rescate": {
+     "piso": {
+      "preguntas": 7,
+      "R@1": 0.5714,
+      "MRR@5": 0.6429,
+      "R@5": 0.7143,
+      "sumas_R1_RR5_R5": [
+       4.0,
+       4.5,
+       5.0
+      ]
+     },
+     "ancla": {
+      "preguntas": 7,
+      "R@1": 0.8571,
+      "MRR@5": 0.9286,
+      "R@5": 1.0,
+      "sumas_R1_RR5_R5": [
+       6.0,
+       6.5,
+       7.0
+      ]
+     },
+     "ancla_bajo_el_piso_en": []
+    }
+   }
+  },
+  "estudio": {
+   "ancla_con_mascara": {
+    "preguntas": 50,
+    "R@1": 0.32,
+    "MRR@5": 0.455,
+    "R@5": 0.68,
+    "sumas_R1_RR5_R5": [
+     16.0,
+     22.75,
+     34.0
+    ]
+   },
+   "ancla_sin_mascara": {
+    "preguntas": 50,
+    "R@1": 0.42,
+    "MRR@5": 0.5573,
+    "R@5": 0.78,
+    "sumas_R1_RR5_R5": [
+     21.0,
+     27.8667,
+     39.0
+    ]
+   },
+   "piso": {
+    "preguntas": 50,
+    "R@1": 0.18,
+    "MRR@5": 0.3387,
+    "R@5": 0.58,
+    "sumas_R1_RR5_R5": [
+     9.0,
+     16.9333,
+     29.0
+    ]
+   }
+  },
+  "validacion": {
+   "piso": {
+    "preguntas": 33,
+    "R@1": 0.2121,
+    "MRR@5": 0.2571,
+    "R@5": 0.3636,
+    "sumas_R1_RR5_R5": [
+     7.0,
+     8.4833,
+     12.0
+    ]
+   },
+   "ancla_con_mascara": {
+    "preguntas": 33,
+    "R@1": 0.3939,
+    "MRR@5": 0.4343,
+    "R@5": 0.5152,
+    "sumas_R1_RR5_R5": [
+     13.0,
+     14.3333,
+     17.0
+    ]
+   }
+  },
+  "mascara_columnas_cambiadas_media": 3.241,
+  "indicadores": {
+   "A_sin_[dims,sk,bridges,syn]": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "v_sin_[dims,sk,bridges,syn]": [
+    0.0019,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "sensibilidad_regla_motor_preguntas": {
+   "guardia": 20,
+   "resto": 98
+  }
+ },
+ "tiempos_s": {
+  "pistas": 0.8,
+  "busqueda": 311.3,
+  "preguntas": 0.3,
+  "rasgos": 0.8,
+  "total": 313.4
+ },
+ "todas_las_puertas": false
+}

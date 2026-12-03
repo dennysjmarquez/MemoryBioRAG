@@ -1,0 +1,44 @@
+{
+ "mundo": "W",
+ "idioma": "en",
+ "ruta": "/tmp/paso4/W/en/V.db",
+ "huellas": {
+  "sha_corpus": "64a96287b1934c2354e280c380725907a71bdaae1879bc552b9d36f87c5446a0",
+  "sha_ciego": "28de3ec2bf239dddb18709bec055c4b9c9e08d3c0764ce20949c4d4bae5f697d",
+  "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+  "sha_corpus_gn": "1b814841b08526682c2b6dd3bc9b6548b203a106206b350da2308a3fed0c6000",
+  "sha_ciego_gn": "4d23059442f2c185570588f772e68e2bd89e14f512d943f41844349a40722350",
+  "sha_prueba_final": "20250011cbd83be92ba9d4f0a2a547cc29977e4aeae35a93788faec85ea6cc56",
+  "modo": "final"
+ },
+ "huellas_iguales_al_guardado": true,
+ "verificacion_base": {
+  "esperados": 1661,
+  "largo_plazo": 1661,
+  "distintas": 1661,
+  "conjunto_exacto": true,
+  "corto_plazo_ajenas": 0,
+  "guardia_vieja_en_base": 0,
+  "g_nueva_en_base": 350,
+  "claves_info_coinciden": true,
+  "ok": true
+ },
+ "reproduce_resultado_guardado": {
+  "criterio_primaria_igual": true,
+  "criterio_ampliada_igual": true,
+  "nodos_primaria_iguales": true,
+  "max_dif_nodos_primaria": 0.0,
+  "nodos_primaria": 180
+ },
+ "sha_base": "88fe92249b811d9b04b22927e12760ad3d201ad5fe97c2217e18305d8c8b703e",
+ "recuerdos": 1661,
+ "recuerdos_por_origen": {
+  "E": 942,
+  "GN": 350,
+  "V": 369
+ },
+ "documentos_nuevos": 44,
+ "aristas_leidas": 53821,
+ "t_construccion_s": 2014.3,
+ "t_total_s": 2016.1
+}

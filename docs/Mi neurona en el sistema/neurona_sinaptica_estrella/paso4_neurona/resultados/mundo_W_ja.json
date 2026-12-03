@@ -1,0 +1,44 @@
+{
+ "mundo": "W",
+ "idioma": "ja",
+ "ruta": "/tmp/paso4/W/ja/V.db",
+ "huellas": {
+  "sha_corpus": "32231c5ea8fbcb6f03f14e0c5a0713590e91ade6a4295cb099678e1b98f4a5f3",
+  "sha_ciego": "0dff109eb24fafefe637d51a7966b461b2ea5164a9ca6e1311a6a62d673e59de",
+  "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+  "sha_corpus_gn": "0572395593d14182ae1051ab50ccc7233f23ab6497a661769a50e6e2ad626007",
+  "sha_ciego_gn": "4435732e461a612cfb681535afc5f70e86a3e1a2527e01197322533b579e52c8",
+  "sha_prueba_final": "20250011cbd83be92ba9d4f0a2a547cc29977e4aeae35a93788faec85ea6cc56",
+  "modo": "final"
+ },
+ "huellas_iguales_al_guardado": true,
+ "verificacion_base": {
+  "esperados": 1744,
+  "largo_plazo": 1744,
+  "distintas": 1744,
+  "conjunto_exacto": true,
+  "corto_plazo_ajenas": 0,
+  "guardia_vieja_en_base": 0,
+  "g_nueva_en_base": 350,
+  "claves_info_coinciden": true,
+  "ok": true
+ },
+ "reproduce_resultado_guardado": {
+  "criterio_primaria_igual": true,
+  "criterio_ampliada_igual": true,
+  "nodos_primaria_iguales": true,
+  "max_dif_nodos_primaria": 0.0,
+  "nodos_primaria": 168
+ },
+ "sha_base": "4cd5c4a5b834b72263a590859d54acc3d5fc09b4e28510e5b8137e9560f7b15d",
+ "recuerdos": 1744,
+ "recuerdos_por_origen": {
+  "E": 1106,
+  "GN": 350,
+  "V": 288
+ },
+ "documentos_nuevos": 47,
+ "aristas_leidas": 21145,
+ "t_construccion_s": 533.1,
+ "t_total_s": 534.5
+}

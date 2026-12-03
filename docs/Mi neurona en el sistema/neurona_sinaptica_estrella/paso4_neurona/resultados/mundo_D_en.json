@@ -1,0 +1,40 @@
+{
+ "mundo": "D",
+ "idioma": "en",
+ "ruta": "/tmp/paso4/D/control_en/V.db",
+ "huellas": {
+  "sha_corpus": "64a96287b1934c2354e280c380725907a71bdaae1879bc552b9d36f87c5446a0",
+  "sha_ciego": "28de3ec2bf239dddb18709bec055c4b9c9e08d3c0764ce20949c4d4bae5f697d",
+  "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+  "sha_prueba_sellada": "4ba1f91d436a15ad62b982491d7a398f3942ef4614d61341eeeec9bafbad914b",
+  "modo": "control"
+ },
+ "huellas_iguales_a_bases_control": true,
+ "verificacion_base": {
+  "modo": "control",
+  "esperados": 1311,
+  "largo_plazo": 1311,
+  "distintas": 1311,
+  "conjunto_exacto": true,
+  "corto_plazo_ajenas": 0,
+  "guardia_real_en_base": 0,
+  "claves_info_coinciden": true,
+  "ok": true
+ },
+ "reproduce_publicado": {
+  "nodos_EV": 240,
+  "nodos_EV_congelado": 240,
+  "MRR5_piso": 0.722411,
+  "MRR5_piso_publicado": 0.722411,
+  "nodos_piso": 235
+ },
+ "sha_base": "752b7262f58dad0bf0775963e77f0192504d0b19ec5cc7a60fff13c1e49c1c3c",
+ "recuerdos": 1311,
+ "recuerdos_por_origen": {
+  "E": 942,
+  "V": 369
+ },
+ "aristas_leidas": 42724,
+ "t_construccion_s": 1270.0,
+ "t_total_s": 1277.4
+}
