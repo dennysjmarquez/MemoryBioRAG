@@ -1,7 +1,30 @@
 # Paso 4, Fase 4A: protocolo de la neurona sináptica con el molde completo
 
-**Fecha:** tras el cierre auditado del Ciclo 3/3b (`65c649e`). **Versión: v1.1** (enmiendas del auditor sobre `40d6551`,
-aplicadas antes de tocar ningún dato). **Estado:** aprobado con enmiendas; luz verde **solo para la Fase 4A.1**.
+**Fecha:** tras el cierre auditado del Ciclo 3/3b (`65c649e`). **Versión: v1.2** (v1.1 = enmiendas del auditor sobre
+`40d6551`, aplicadas antes de tocar ningún dato; v1.2 = corrección del generador de pistas tras la Fase 4A.1 de
+`e603923`, aplicada antes de repetir el examen). **Estado:** aprobado; luz verde **solo para repetir el examen J1 de la
+Fase 4A.1** bajo v1.2.
+
+> **Cambios v1.2 (auditor, tras `e603923` y antes de repetir el examen J1).** Solo cambia el generador de pistas
+> (§3.1, §3.2 y E5 del §11). **No cambia** ningún umbral de E1–E6, ni `DF_MAX = 10`, ni U3, ni la búsqueda ciega, ni
+> la máscara, ni las particiones, ni los mundos `W`/`D`, ni la Guardia (que sigue sin abrirse: solo conteos de E1).
+> 1. **§3.1, filtrar antes de muestrear.** En v1.1 se muestreaba `nivel ∈ {3, 2, 1}` sobre todas las unidades U3 de B
+>    y después se exigía `df ≤ 10` a cada una. Con una fracción `p` de unidades específicas, una pista de nivel 3
+>    sobrevive con probabilidad ≈ `p³`: el filtro lineal se volvía cúbico. Como U3 no usa listas de palabras, en los
+>    idiomas alfabéticos `p` es baja y el nivel 3 casi desaparecía. [V, recontado sobre `W` sin búsqueda ni verdad]:
+>    pistas de nivel 3 en v1.1, es 324 y en 126, frente a zh 1105 y ja 1046. En v1.2 se forma primero la lista de
+>    unidades específicas (`df ≤ 10`) y se muestrea sobre ella: misma exigencia por unidad, sin la penalización cúbica.
+>    Recuento [V] con S = 3 y todos los B: es 15 385, en 14 447, zh 15 619 y ja 15 533 pistas; 100 % de los recuerdos
+>    con pistas (el auditor estimó ~15 200–16 100; en queda algo por debajo de ese rango).
+> 2. **§3.1, seis noches:** `s ∈ {1, …, 6}` (6 de las 36 noches que ya consolidó `W`), para absorber la varianza de
+>    la partición por documento (`% 5`) en Validación y Guardia.
+> 3. **§3.1 y §3.2, solo B activos (equivalencia exacta):** `_SQL_CANAL2` exige `l.estado = 'activo'` a todo vecino
+>    v ∈ L_A, así que un B no activo no puede estar en ninguna L_A y genera exactamente 0 preguntas `q = (A, B)`. Se
+>    generan y buscan pistas solo para los B activos. El examen resultante es idéntico al de generar para todos y
+>    descartar después; solo ahorra búsquedas. El df se sigue contando sobre todo `W` (activos y dormidos).
+> 4. **§11 E5:** el segundo repaso usa los 150 primeros B **activos** en orden de concepto.
+>
+> Los resultados de v1.1 (`e603923`) quedan en la historia de git y en `RESULTADOS_FASE_4A1.md` §7.
 
 > **Enmiendas v1.1 (auditor, antes de medir).** Todas se aplicaron en el texto, en su sección:
 > 1. **§5, sesgo de cruce:** las preguntas con h(A) ≠ h(B) solo se descartan en Estudio. Validación y Guardia
@@ -108,14 +131,20 @@ documento de origen ni ninguna verdad del corpus.
 
 ### 3.1 Pistas de B
 
-Para cada recuerdo B de `W` se usan las pistas del Paso 2b/2c, sin cambios:
-- las unidades **U3** del contenido de B (`unidades3.unidades_lista`, el mismo tokenizador de las agujas y de la
-  máscara; **enmienda 4**), sin repetir y en orden de aparición;
-- sueños `s ∈ {1, 2, 3}` y niveles `n ∈ {3, 2, 1}` (número de unidades de la pista);
-- muestra determinista con `sha256("B|s|n")`;
-- filtro sin listas de palabras: cada unidad aparece como mucho en `DF_MAX = 10` recuerdos de `W`. El df se
-  cuenta con `U3.unidades(concepto + contenido)` de cada recuerdo;
+Para cada recuerdo B **activo** de `W` (cambio 3 de v1.2; ver §3.2) se generan las pistas así (v1.2, cambios 1 y 2):
+- `df(u)` = número de recuerdos de **todo** `W` (activos y dormidos) cuyas `U3.unidades(concepto + contenido)`
+  contienen u;
+- `especificas(B)` = las unidades **U3** del contenido de B (`unidades3.unidades_lista`, el mismo tokenizador de las
+  agujas y de la máscara; **enmienda 4**), sin repetir y en orden de aparición, **quedándose solo con las que cumplen
+  `df(u) ≤ DF_MAX = 10`** (filtro sin listas de palabras, sin cambios en el umbral);
+- sueños `s ∈ {1, 2, 3, 4, 5, 6}` y niveles `n ∈ {3, 2, 1}` (número de unidades de la pista), cuando
+  `|especificas(B)| ≥ n`;
+- muestra determinista sobre `especificas(B)` con `random.Random(sha256("B|s|n"))`, índices ordenados, unidades
+  unidas por un espacio; una pista repetida de B se cuenta una vez (como en el Paso 2b);
 - nunca el nombre de B.
+
+Así, cada unidad de cada pista cumple exactamente la misma exigencia `df ≤ 10` que en v1.1, pero el nivel 3 ya no
+sobrevive con probabilidad ≈ p³ (cambio 1).
 
 El df del filtro se calcula sobre el texto de todo `W`, como lo haría el motor sobre su propia base. Solo decide
 qué pistas se conservan y no transporta ninguna etiqueta.
@@ -128,6 +157,12 @@ Se busca en la **copia limpia A4**: sin `sinapsis`, sin `sinapsis_latentes`, con
 `buscar_por_frase(pista, limite=6, profundidad="profundo", usar_inferencia=False, context_window=0,
 ignore_peso_sinaptico=True)`, con `ENTORNO_LIMPIO` (exp. 18). La base original se abre en solo lectura y su SHA-256
 tiene que ser el mismo antes y después.
+
+**Solo B activos (v1.2, cambio 3), equivalencia exacta:** la consulta del canal 2 (`_SQL_CANAL2`, réplica de
+`obtener_asociaciones_enriquecidas`) exige `l.estado = 'activo'` al vecino. Por tanto, si `estado(B) ≠ 'activo'`,
+B ∉ L_A para todo A, y sus pistas generan exactamente 0 preguntas. Buscar solo las pistas de los B activos da el
+mismo conjunto de preguntas que buscarlas todas. El estado se lee de `W` (campo del motor, no es una verdad del
+corpus).
 
 ### 3.3 Preguntas (examen de orden + subconjunto de rescate)
 
@@ -508,7 +543,7 @@ Se miden en la Fase 4A.1, **solo sobre Estudio y Validación**. La Guardia solo 
 | E2 | hubs (Estudio) | ningún A con más del 10 % de las preguntas; los 3 A más frecuentes, ≤ 25 % |
 | E3 | margen para aprender (Estudio, con máscara) | el ancla pone a B primero en ≤ 80 % de las preguntas |
 | E4 | validez del examen (Estudio ∪ Validación; O5 del Paso 2c) | B es del mismo documento que A más a menudo que un vecino cualquiera de L_A: diferencia media con IC95 inferior > 0 (bootstrap por A, 2000 remuestreos, semilla 2026) |
-| E5 | limpieza | copia ciega vacía (0 sinapsis, 0 asociaciones, 0 emergentes); SHA-256 de las bases sin cambio; segundo repaso de los 150 primeros B idéntico |
+| E5 | limpieza | copia ciega vacía (0 sinapsis, 0 asociaciones, 0 emergentes); SHA-256 de las bases sin cambio; segundo repaso de los 150 primeros B **activos** (orden de concepto) idéntico |
 | E6 | particiones | 0 documentos en dos particiones; en **Estudio**: 0 preguntas con A fuera de Estudio y 0 candidatos de `L_A^E` fuera de Estudio. En Validación y Guardia **no** se descarta nada (enmienda 1); se cuenta cuántas preguntas tienen A de otra partición |
 
 **Diagnóstico informativo (sin puerta), Estudio ∪ Validación:** el ancla frente al piso a mano en J1, por categoría.
@@ -550,7 +585,7 @@ en disco o en la historia de git.
 | fase | qué | commit / candado | tiempo [D] |
 |---|---|---|---|
 | 4A.0 | **este protocolo** | revisión del auditor | — |
-| 4A.1 | mundos `W` y `D` (huellas = las publicadas); pistas, búsqueda ciega y preguntas; rasgos con y sin máscara; puertas E1–E6; C3.1/C3.2 (§10.1–10.2) | commit con el examen congelado (preguntas e ids, sin verdad), los SHA-256 y el informe de puertas | bases: es ~30, en ~30, zh ~10, ja ~10 min (en serie, por la RAM); examen: por medir (~15 000 búsquedas por idioma) |
+| 4A.1 | mundos `W` y `D` (huellas = las publicadas); pistas, búsqueda ciega y preguntas; rasgos con y sin máscara; puertas E1–E6; C3.1/C3.2 (§10.1–10.2) | commit con el examen congelado (preguntas e ids, sin verdad), los SHA-256 y el informe de puertas | bases: es ~30, en ~30, zh ~10, ja ~10 min (en serie, por la RAM); examen v1.1 medido: 5–10 min por idioma; v1.2: ~8 000–12 000 búsquedas por idioma (~0,2 s cada una) |
 | 4A.1b | prueba en seco del ciclo completo con 1 idioma recortado: solo comprueba que corre, sin mirar cifras | — | < 30 min |
 | 4A.2 | **congelado:** código de la simulación, de los entrenadores y del veredicto, con sus SHA-256, **antes** de correr ningún brazo | commit «congelado Paso 4» | — |
 | 4A.3 | 8 brazos × 3 semillas × 4 idiomas; selección en Validación (§9) | commit de Validación antes de leer J2 | ~1–3 h [D] |
@@ -597,6 +632,7 @@ Mientras no haya luz verde no se ejecuta nada. Esta fase solo añade este archiv
 | constante | valor | origen |
 |---|---|---|
 | K_c | 100 | Ciclo 3 |
+| pistas: DF_MAX / sueños / niveles | 10 (filtro antes de muestrear) / 1–6 / 3, 2, 1; solo B activos | Paso 2b; v1.2 |
 | top / tope de `sinonimo_explicito` | 5 / 2 | réplica del canal 2 |
 | σ del ancla | 2,173117120220151 | `0356cb4` |
 | ℰ | {0; 0,05; 0,1; 0,2; 0,5; 1,0; 2,0} | Ciclo 3 (+ 2,0) |

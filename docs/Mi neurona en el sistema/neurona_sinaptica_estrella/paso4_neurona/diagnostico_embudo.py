@@ -31,7 +31,8 @@ def embudo(idioma):
     return {
         "recuerdos_W": len(rec), "activos": len(activos),
         "B_con_pistas": len({g["x"] for g in regs}), "B_activos_con_pistas": len({g["x"] for g in regs} & activos),
-        "pistas": len(regs), "pistas_B_en_top5": sum(g["x"] in g["top"][:5] for g in regs),
+        "pistas": len(regs), "pistas_por_nivel": dict(sorted(Counter(g["nivel"] for g in regs).items())),
+        "pistas_B_en_top5": sum(g["x"] in g["top"][:5] for g in regs), "protocolo": ex["protocolo"],
         "largo_top": dict(sorted(Counter(len(g["top"]) for g in regs).items())),
         "pares_A_B_unicos": len(pares), "pares_con_B_activo": sum(b in activos for _a, b in pares),
         "pares_con_B_en_L_A": len(en_lista), "preguntas_congeladas": len(ex["preguntas"]),

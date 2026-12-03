@@ -1,11 +1,14 @@
-"""Paso 4, Fase 4A.1: examen propio J1 congelado y puertas E1–E6 (PROTOCOLO_PASO4.md v1.1, §3, §5, §11).
+"""Paso 4, Fase 4A.1: examen propio J1 congelado y puertas E1–E6 (PROTOCOLO_PASO4.md v1.2, §3, §5, §11).
 
 Uso:  python examen_j1.py examen <idioma>      (requiere el mundo W verificado: mundos.py W <idioma>)
 
 Qué hace, en orden, sin entrenar nada:
-  1. Pistas de cada recuerdo B de W (§3.1, enmienda 4): unidades U3 del contenido de B (sin repetir, en orden), sueños
-     s ∈ {1,2,3} × niveles n ∈ {3,2,1}, muestra sha256("B|s|n"), filtro DF_MAX = 10 con df contado como
-     U3.unidades(concepto + contenido) sobre todo W. Nunca el nombre de B.
+  1. Pistas de cada recuerdo B ACTIVO de W (§3.1 v1.2, enmienda 4): df contado como U3.unidades(concepto + contenido)
+     sobre TODO W (activos y dormidos); especificas(B) = unidades U3 del contenido de B (sin repetir, en orden) con
+     df ≤ DF_MAX = 10, FILTRADAS ANTES de muestrear; sueños s ∈ {1..6} × niveles n ∈ {3,2,1} cuando
+     |especificas| ≥ n, muestra sha256("B|s|n") sobre especificas. Nunca el nombre de B. Solo B activos: un B no
+     activo no puede estar en ninguna L_A (`_SQL_CANAL2` exige l.estado = 'activo'), así que genera 0 preguntas
+     (equivalencia exacta, §3.2).
   2. Búsqueda ciega (§3.2): el hijo `repaso` del Paso 2b TAL CUAL (copia limpia A4 sin sinapsis, sin latentes, sin
      asociaciones, sin emergentes; ENV_LIMPIO; buscar_por_frase(limite=6, profundo, sin inferencia,
      ignore_peso_sinaptico)), con la base W en solo lectura y su SHA-256 igual antes y después.
@@ -51,8 +54,9 @@ import examen_rescate_pud as b  # noqa: E402  (hijo `repaso` y ENV_LIMPIO del Pa
 TMP = os.path.join(M.TMP4, "examen")
 EXAMEN = os.path.join(AQUI, "examen")
 RES = M.RES
-SUENOS, NIVELES, DF_MAX = (1, 2, 3), (3, 2, 1), 10
-assert (SUENOS, NIVELES, DF_MAX) == (b.SUENOS, b.NIVELES, b.DF_MAX)
+VERSION = "v1.2"
+SUENOS, NIVELES, DF_MAX = (1, 2, 3, 4, 5, 6), (3, 2, 1), 10      # v1.2: 6 noches (antes 1–3, como el Paso 2b)
+assert (NIVELES, DF_MAX) == (b.NIVELES, b.DF_MAX)
 TOP_CIEGO = 5
 K_C = C.K_C
 N_REPRO = 150
@@ -88,26 +92,28 @@ def df_W(rec):
 
 
 def pistas_de(B, contenido, df):
+    """v1.2 (§3.1): primero las unidades específicas (df ≤ DF_MAX), después la muestra de tamaño nivel sobre ellas.
+    Devuelve (pistas, número de unidades específicas)."""
     textos = []
     for u in U3.unidades_lista(contenido):
         if u not in textos:
             textos.append(u)
-    out, vistas, brutas = [], set(), 0
+    especificas = [u for u in textos if df.get(u, 0) <= DF_MAX]
+    out, vistas = [], set()
     for s in SUENOS:
         for nivel in NIVELES:
-            if len(textos) < nivel:
+            if len(especificas) < nivel:
                 continue
             semilla = int(hashlib.sha256(("%s|%d|%d" % (B, s, nivel)).encode()).hexdigest(), 16)
-            idx = sorted(random.Random(semilla).sample(range(len(textos)), nivel))
-            unid = [textos[i] for i in idx]
+            idx = sorted(random.Random(semilla).sample(range(len(especificas)), nivel))
+            unid = [especificas[i] for i in idx]
             p = " ".join(unid)
             if p in vistas:
                 continue
             vistas.add(p)
-            brutas += 1
-            if all(df.get(u, 0) <= DF_MAX for u in unid):
-                out.append({"x": B, "s": s, "nivel": nivel, "pista": p, "unidades": unid})
-    return out, brutas
+            assert all(df.get(u, 0) <= DF_MAX for u in unid)
+            out.append({"x": B, "s": s, "nivel": nivel, "pista": p, "unidades": unid})
+    return out, len(especificas)
 
 
 # ================================================================== 2. búsqueda ciega (hijo del Paso 2b)
@@ -263,20 +269,21 @@ def cmd_examen(idioma):
     d = os.path.join(TMP, idioma)
     os.makedirs(d, exist_ok=True)
 
-    # 1. pistas
+    # 1. pistas (df sobre todo W; pistas solo de B activos: §3.1–3.2 v1.2)
     df = df_W(rec)
-    todas, brutas = [], 0
-    for B in sorted(rec):
-        ps, bb = pistas_de(B, rec[B]["contenido"], df)
+    activos = sorted(c for c, x in rec.items() if x["estado"] == "activo")
+    todas, n_esp = [], []
+    for B in activos:
+        ps, ne = pistas_de(B, rec[B]["contenido"], df)
         todas += ps
-        brutas += bb
+        n_esp.append(ne)
     for p in todas:   # U3(pista) = unidades de la pista (la máscara usa U3(p))
         assert U3.unidades(p["pista"]) == set(p["unidades"]), p
     t_p = time.time()
 
     # 2. búsqueda ciega + segundo repaso de los 150 primeros B (E5)
     regs, limp = buscar(ruta, todas, d, "pistas", TRABAJOS)
-    primeros = set(sorted(rec)[:N_REPRO])
+    primeros = set(activos[:N_REPRO])                                   # E5 v1.2: 150 primeros B activos
     sub = [p for p in todas if p["x"] in primeros]
     regs2, limp2 = buscar(ruta, sub, d, "repro", 1)
     por = {(g["x"], g["pista"]): g["top"] for g in regs}
@@ -408,8 +415,9 @@ def cmd_examen(idioma):
 
     # examen congelado (sin verdad)
     os.makedirs(EXAMEN, exist_ok=True)
-    ex = {"idioma": idioma, "protocolo": "PROTOCOLO_PASO4.md v1.1", "sha_base_W": rep_W["sha_base"],
+    ex = {"idioma": idioma, "protocolo": "PROTOCOLO_PASO4.md " + VERSION, "sha_base_W": rep_W["sha_base"],
           "constantes": {"DF_MAX": DF_MAX, "SUENOS": SUENOS, "NIVELES": NIVELES, "TOP_CIEGO": TOP_CIEGO, "K_C": K_C,
+                         "filtro_df": "antes de muestrear", "B": "solo activos",
                          "particion": "sha256('p4|idioma|doc(B)') % 5: 0 guardia, 1 validacion, 2-4 estudio"},
           "pistas": [{k: g[k] for k in ("x", "s", "nivel", "pista", "unidades", "top")} for g in regs],
           "preguntas": [{k: q[k] for k in ("A", "B", "parte", "pistas", "d", "rescate", "tipo_AB", "categoria",
@@ -423,8 +431,11 @@ def cmd_examen(idioma):
                               "mundos.py": P.sha(os.path.join(AQUI, "mundos.py")),
                               "examen_rescate_pud.py": P.sha(os.path.join(P2B, "examen_rescate_pud.py")),
                               "pesos_congelados_ciclo3.json": P.sha(P.PESOS)},
-          "recuerdos_W": len(rec), "pistas_antes_del_filtro": brutas, "pistas": len(todas),
-          "B_con_pistas": len({p["x"] for p in todas}), "conteos_preguntas": cuenta,
+          "protocolo": VERSION, "recuerdos_W": len(rec), "B_activos": len(activos), "pistas": len(todas),
+          "pistas_por_nivel": dict(sorted(Counter(p["nivel"] for p in todas).items())),
+          "unidades_especificas_por_B": {"media": round(sum(n_esp) / len(n_esp), 2), "cero": n_esp.count(0),
+                                         "menos_de_3": sum(n < 3 for n in n_esp)},
+          "B_con_pistas": len({p["x"] for p in todas}), "repaso2_B": len(primeros), "conteos_preguntas": cuenta,
           "E1": e1, "E2": e2, "E3": e3, "E4": e4, "E5": e5, "E6": e6,
           "puertas_cumplen": {k: v["cumple"] for k, v in (("E1", e1), ("E2", e2), ("E3", e3), ("E4", e4), ("E5", e5),
                                                            ("E6", e6))},
