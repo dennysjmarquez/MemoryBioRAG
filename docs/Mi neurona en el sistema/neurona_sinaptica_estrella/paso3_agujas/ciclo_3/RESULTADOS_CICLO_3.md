@@ -564,3 +564,143 @@ duplicarlos.
 Para reproducir el corpus:
 `python ../capa_V/corpus_v.py && python g_nueva/corpus_g_nueva.py && python g_zh2/corpus_g_zh2.py`. Los SHA-256
 deben coincidir con `g_zh2/manifiesto_g_zh2.json`.
+
+## Ciclo 3b: `final_zh2` (intento único) y resultado final del Ciclo 3 en los 4 idiomas
+
+### Orden ejecutado (§13.6)
+
+1. **Auditoría en verde** del commit `89f1b3d`, que contiene el protocolo, el corpus, el paquete y los candados.
+2. **Declaraciones ciegas** de una sesión aislada nueva:
+   - rama `arena/6671c562-memorybiorag`, commit `e107bc3`, que solo añade `ciego_gn_zh2.jsonl`;
+   - se trajo únicamente ese archivo, con SHA-256 `b9bcdc60bf66111e026e8b4288f89ddbd61245dfef45d79a899eea719a9d35aa`
+     (coincide).
+3. **Regeneración de los corpus.** El sandbox se había reiniciado, así que se regeneraron en `/tmp` el corpus del
+   Paso 3, G_nueva y G_zh2. Todos los SHA-256 coinciden con `manifiesto_g_nueva.json` (4 idiomas) y con
+   `manifiesto_g_zh2.json`. El paquete y los manifiestos regenerados quedaron idénticos a los subidos.
+4. **`validar_gn_zh2`: EXIT 0.** Plantillas sin fallos (bridge, juego de 5 y `syn`, como mucho 1 vez cada uno) y
+   candados de `syn` en verde:
+
+   | candado | resultado | umbral |
+   |---|---|---|
+   | (a) términos de 2–3 caracteres | **100 %** (3474 de 2 y 126 de 3) | ≥ 50 % |
+   | (b) pares compartidos | **3761** (636 términos compartidos) | ≥ 250 |
+   | (c) término más frecuente | **4,75 %** (讽刺, en 19 recuerdos) | ≤ 8 % |
+
+5. **Commit y push solo de las declaraciones** (`fa310d5`), **antes** de medir.
+6. **`final_zh2`: EXIT 0**, corrido solo, en 560 s.
+   - Comprobaciones previas: los commits de pesos `0356cb4`, manifiesto `89f1b3d`, ciego `fa310d5` y script
+     `89f1b3d` están subidos, y las huellas SHA-256 de los 6 sellados y de las bases de control de zh coinciden.
+   - Verificación de la base E ∪ V ∪ G_zh2: el conjunto es exacto, con 1744 conceptos, de ellos 400 de G_zh2, 0 de
+     la Guardia vieja y 0 de G_nueva.
+7. **Desglose informativo** (`g_zh2/desglose_zh2.py`): antes de desglosar reproduce exactamente el intento guardado
+   (nodos, criterio y listas).
+
+### Control estructural ciego (antes de leer la verdad o los pesos)
+
+| | G_zh2 | G_nueva zh (Ciclo 3) | umbral |
+|---|---|---|---|
+| listas del canal 2 (sobre 400 raíces) | 374 | — | — |
+| candidatos `sinonimo_explicito` | **2682** | 2 | ≥ 100 |
+| candidatos totales | **3779** | — | ≥ 250 |
+| truncadas por K_c = 100 | 0 | 0 | — |
+
+**Cumple**, así que se midió.
+
+### Lista primaria G_zh2 → G_zh2
+
+| | valor |
+|---|---|
+| nodos / documentos | **218 / 65** |
+| MRR@5 piso → modelo | 0,332 → 0,853 |
+| **Δ MRR@5 [IC95]** | **+0,521 [0,446; 0,596]**: medible y cumple |
+| Recall@5 | 0,355 → 0,825 |
+| nDCG@5 | 0,308 → 0,811 |
+
+**Lista ampliada** G_zh2 → E ∪ V ∪ G_zh2: 219 nodos / 65 documentos, Δ MRR@5 **+0,532 [0,453; 0,609]**
+(0,306 → 0,838).
+
+### Resultado final del Ciclo 3: los 4 idiomas, todos con los mismos pesos congelados (`0356cb4`)
+
+Criterio del §10.2, en la lista primaria: IC95 inferior de Δ MRR@5 > 0, con ≥ 30 nodos y ≥ 10 documentos.
+
+| idioma | conjunto evaluado | nodos/docs | MRR@5 piso → modelo | Δ MRR@5 [IC95] | Recall@5 | nDCG@5 | veredicto |
+|---|---|---|---|---|---|---|---|
+| es | G_nueva (`c0536f2`) | 98/37 | 0,736 → 0,954 | +0,218 [0,147; 0,289] | 0,719 → 0,896 | 0,661 → 0,895 | pasa |
+| en | G_nueva (`c0536f2`) | 180/39 | 0,437 → 0,772 | +0,335 [0,272; 0,401] | 0,465 → 0,787 | 0,394 → 0,721 | pasa |
+| ja | G_nueva (`c0536f2`) | 168/40 | 0,772 → 0,973 | +0,201 [0,143; 0,264] | 0,685 → 0,822 | 0,647 → 0,849 | pasa |
+| **zh** | **G_zh2 (Ciclo 3b)** | **218/65** | 0,332 → 0,853 | **+0,521 [0,446; 0,596]** | 0,355 → 0,825 | 0,308 → 0,811 | **pasa** |
+
+En la lista ampliada, Δ MRR@5 es: es +0,444 [0,356; 0,539], en +0,338 [0,275; 0,406], ja +0,325 [0,258; 0,396] y
+zh +0,532 [0,453; 0,609].
+
+Para trazabilidad, el intento zh sobre G_nueva queda tal cual: 24/13, no medible (`final_g_nueva_zh.json`). No se
+borra ni se repite.
+
+**Veredicto, con el §13:** el Ciclo 3 **pasa en los 4 idiomas**:
+- es, en y ja en G_nueva;
+- zh en el suplemento G_zh2, con los mismos pesos, la misma `rareza_EV`, el mismo criterio y un intento único.
+
+Esto no lleva nada al motor: la exportación sigue pendiente del OK de Dennys.
+
+### Desglose por tipo de arista, zh2 (informativo; `resultados/desglose_final_g_zh2.json`)
+
+**Listas primarias.** De 400 raíces:
+- 26 no tienen lista;
+- 155 solo tienen negativos (ningún vecino del mismo documento);
+- 1 solo tiene positivos;
+- **218 son evaluables**.
+
+En G_nueva zh eran 76 sin lista, 238 solo con negativos y 24 evaluables.
+
+**Por tipo del primer vecino verdadero**, lista primaria:
+
+| tipo | nodos | MRR@5 piso → modelo | Δ | Recall@5 | nDCG@5 |
+|---|---|---|---|---|---|
+| `sinonimo_explicito` | 210 | 0,332 → 0,860 | +0,528 | 0,335 → 0,819 | 0,302 → 0,813 |
+| `co_ocurrencia` | 8 | 0,331 → 0,677 | +0,346 | 0,875 → 1,000 | 0,463 → 0,758 |
+
+**Candidatos y top-5** de los nodos evaluables, lista primaria:
+
+| tipo | candidatos (positivos, precisión) | top-5 piso (precisión) | top-5 modelo (precisión) |
+|---|---|---|---|
+| `sinonimo_explicito` | 1818 (310, 0,171) | 428 (95, **0,222**) | 428 (241, **0,563**) |
+| `co_ocurrencia` | 741 (18, 0,024) | 380 (14, 0,037) | 380 (18, 0,047) |
+
+En la lista ampliada, la precisión del top-5 en `sinonimo_explicito` pasa de 0,210 a 0,543, y en `co_ocurrencia` de
+0,025 a 0,045. Como comparación, la precisión del top-5 en `sinonimo_explicito` en G_nueva fue: es 0,60 → 0,74,
+en 0,31 → 0,51 y ja 0,63 → 0,79.
+
+El control estructural contó 2682 candidatos `sinonimo_explicito` en las 374 listas. El desglose cuenta 1818
+porque solo incluye los 218 nodos evaluables.
+
+### Lectura (separando lo verificado [V] de lo deducido [D])
+
+- **[V]** La causa que señaló el auditor era correcta. Con `syn` léxicos de 2–3 caracteres y fragmentos de
+  ~186 hanzi, el canal 2 en zh pasó de 2 a 2682 candidatos `sinonimo_explicito` y de 24 a 218 nodos evaluables,
+  sin tocar el motor ni los pesos.
+- **[V]** El piso de zh2 es el más bajo de los 4 idiomas (MRR@5 0,332). Por eso el Δ es el mayor, aunque el MRR@5
+  del modelo (0,853) queda dentro del rango de los otros (0,772–0,973).
+- **[D]** Hay muchos `syn` temáticos compartidos entre documentos distintos (讽刺, 报纸, 审查…: precisión de los
+  candidatos de 0,171). El orden del canal 2 los mezcla, y las agujas congeladas los separan: la precisión del top-5
+  sube de 0,222 a 0,563.
+- **Diferencias con las declaraciones de E ∪ V, para que se tengan en cuenta:**
+  - **[V]** 282 de los 400 recuerdos de G_zh2 no tienen `dimensiones`. `validar` lo reporta solo como informativo
+    y no es un candado; en V zh eran 0. El escritor siguió el contrato en lo exigido, pero no rellenó ese campo
+    opcional.
+  - **[V]** Las instrucciones de `syn` de G_zh2 son más estrictas que las que produjeron E ∪ V en zh: un 100 % de
+    términos de 2–3 caracteres, frente al 64 % de V zh. El modelo se congeló sobre E ∪ V. Que pase con
+    declaraciones algo distintas a las de entrenamiento indica [D] que las agujas no dependen de un estilo concreto
+    de `syn`.
+- **[V]** Ningún archivo sellado cambió, y `core/` y `tests/` están igual que en `0356cb4`.
+
+### Cómo reproducir
+
+```
+cd paso3_agujas
+python capa_V/corpus_v.py && python ciclo_3/g_nueva/corpus_g_nueva.py && python ciclo_3/g_zh2/corpus_g_zh2.py
+python ciclo_3/g_zh2/prueba_zh2.py validar_gn_zh2   # EXIT 0
+python ciclo_3/g_zh2/prueba_zh2.py final_zh2        # ya gastado: se niega porque el resultado existe en git
+python ciclo_3/g_zh2/desglose_zh2.py                # informativo; exige reproducir exactamente lo guardado
+```
+
+Los SHA-256 tienen que coincidir con los manifiestos.

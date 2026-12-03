@@ -1,0 +1,7706 @@
+{
+ "ciclo": "3b",
+ "idioma": "zh",
+ "commits": {
+  "pesos": "0356cb441c42d5b99a9de779fcd302c781b1a74a",
+  "manifiesto": "89f1b3d293b640328a07b52ade1b0c8f41ed3962",
+  "ciego": "fa310d58b5446c7e710975b89222b8631b979259",
+  "script": "89f1b3d293b640328a07b52ade1b0c8f41ed3962"
+ },
+ "pesos_sha256": "92a5caf9b4f35bd27dfa888f04c9661f7a743533d827176f6ee5a12a61dcaf3a",
+ "huellas": {
+  "sha_corpus": "2170aabaabdc42d549c91be5590e59a037f1d0261b269888d7fd9d74490d6e57",
+  "sha_ciego": "93d885d940d1413c2f48b16678902417b0479241f1f05cf4f013b17352020d4f",
+  "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+  "sha_paquete_zh2": "324d33d80a0982254effbf3549395966dbac70a515756e0804f3421c42baca12",
+  "sha_ciego_zh2": "b9bcdc60bf66111e026e8b4288f89ddbd61245dfef45d79a899eea719a9d35aa",
+  "sha_prueba_zh2": "cdaafbee552b4cf032dfc0899bdde70ead3883afb6e0aecfbe42f0c60c57e987",
+  "modo": "final_zh2",
+  "seco": false
+ },
+ "verificacion_base": {
+  "esperados": 1744,
+  "largo_plazo": 1744,
+  "distintas": 1744,
+  "conjunto_exacto": true,
+  "corto_plazo_ajenas": 0,
+  "guardia_vieja_en_base": 0,
+  "g_nueva_en_base": 0,
+  "g_zh2_en_base": 400,
+  "claves_info_coinciden": true,
+  "ok": true
+ },
+ "validar_gn_zh2": {
+  "validar": {
+   "plantilla": {
+    "bridge_max": 1,
+    "set5_max": 1,
+    "syn_max": 1,
+    "concepto_inicio_literal": 0,
+    "categoria_max_pct": 35.5
+   },
+   "informativo": {
+    "sin_dimensiones": 282,
+    "syn_menos_de_8": 0,
+    "valores": 120,
+    "valores_fuera_de_catalogo": 0,
+    "recuerdos": 400
+   },
+   "fallos": {}
+  },
+  "syn": {
+   "recuerdos": 400,
+   "terminos": 3600,
+   "pct_2_3": 100.0,
+   "por_largo": {
+    "2": 3474,
+    "3": 126
+   },
+   "terminos_compartidos": 636,
+   "pares_compartidos": 3761,
+   "max_pct_recuerdos": 4.75,
+   "mas_frecuentes": [
+    [
+     "讽刺",
+     19
+    ],
+    [
+     "报纸",
+     17
+    ],
+    [
+     "审查",
+     17
+    ],
+    [
+     "报刊",
+     16
+    ],
+    [
+     "刊物",
+     15
+    ]
+   ],
+   "candados": {
+    "a_pct_2_3": true,
+    "b_pares": true,
+    "c_anti_comodin": true
+   },
+   "ok": true
+  }
+ },
+ "control_estructural": {
+  "raices": 400,
+  "listas": 374,
+  "truncadas_K_C": 0,
+  "candidatos": 3779,
+  "por_tipo": {
+   "co_ocurrencia": 1097,
+   "sinonimo_explicito": 2682
+  },
+  "sinonimo_explicito": 2682,
+  "umbrales": {
+   "sinonimo_explicito": 100,
+   "total": 250
+  },
+  "ok": true
+ },
+ "recuerdos_g_zh2": 400,
+ "documentos_g_zh2": 81,
+ "primaria_G_zh2": {
+  "truncadas_K_C": {
+   "truncadas": 0,
+   "listas": 374
+  },
+  "dif_MRR5": {
+   "es": {
+    "medible": false
+   },
+   "en": {
+    "medible": false
+   },
+   "zh": {
+    "nodos": 218,
+    "documentos": 65,
+    "dif": 0.521101,
+    "IC95": [
+     0.446423,
+     0.596336
+    ],
+    "medible": true,
+    "cumple": true
+   },
+   "ja": {
+    "medible": false
+   }
+  },
+  "MRR5": {
+   "es": null,
+   "en": null,
+   "zh": {
+    "piso": 0.331728,
+    "modelo": 0.852829
+   },
+   "ja": null
+  },
+  "Recall5": {
+   "es": null,
+   "en": null,
+   "zh": {
+    "piso": 0.35474,
+    "modelo": 0.825306
+   },
+   "ja": null
+  },
+  "nDCG5": {
+   "es": null,
+   "en": null,
+   "zh": {
+    "piso": 0.3081,
+    "modelo": 0.810705
+   },
+   "ja": null
+  }
+ },
+ "ampliada_E_V_G_zh2": {
+  "truncadas_K_C": {
+   "truncadas": 0,
+   "listas": 374
+  },
+  "dif_MRR5": {
+   "es": {
+    "medible": false
+   },
+   "en": {
+    "medible": false
+   },
+   "zh": {
+    "nodos": 219,
+    "documentos": 65,
+    "dif": 0.531811,
+    "IC95": [
+     0.453286,
+     0.609129
+    ],
+    "medible": true,
+    "cumple": true
+   },
+   "ja": {
+    "medible": false
+   }
+  },
+  "MRR5": {
+   "es": null,
+   "en": null,
+   "zh": {
+    "piso": 0.305708,
+    "modelo": 0.837519
+   },
+   "ja": null
+  },
+  "Recall5": {
+   "es": null,
+   "en": null,
+   "zh": {
+    "piso": 0.32344,
+    "modelo": 0.806317
+   },
+   "ja": null
+  },
+  "nDCG5": {
+   "es": null,
+   "en": null,
+   "zh": {
+    "piso": 0.281425,
+    "modelo": 0.791644
+   },
+   "ja": null
+  }
+ },
+ "por_tipo_del_verdadero_primaria": {
+  "co_ocurrencia": {
+   "nodos": 8,
+   "dif": 0.345833
+  },
+  "sinonimo_explicito": {
+   "nodos": 210,
+   "dif": 0.527778
+  }
+ },
+ "por_tipo_del_verdadero_ampliada": {
+  "co_ocurrencia": {
+   "nodos": 8,
+   "dif": 0.38125
+  },
+  "sinonimo_explicito": {
+   "nodos": 211,
+   "dif": 0.53752
+  }
+ },
+ "nodos_primaria": [
+  {
+   "A": "上海辱骂由隐语转直呼猪猡_zh06dfc1b9",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/“抄靶子”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "下层苦难作品_遭两派艺术观围攻_zhb0a7dc88",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/《竖琴》前记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "与_半农_友情_渐渐_疏远_zh504f5090",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/忆刘半农君",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 28
+  },
+  {
+   "A": "中国脊梁_不失自信的实干者_zh9945e28f",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/中国人失掉自信力了吗",
+   "piso": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "中学生_禁用_时髦_字眼_的_建议_zh5179ad55",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/奇怪(二)",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 20
+  },
+  {
+   "A": "中学生帮助大众_理解新词拓展语汇_zhbda32615",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/奇怪(二)",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "乡人挖塔砖求平安_雷峰塔倒令人畅快_zh77d0c2cb",
+   "idioma": "zh",
+   "doc": "luxun/坟/再论雷峰塔的倒掉.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "书面_词汇_造成_表达_含糊_zh29e5c1e5",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/人生识字胡涂始",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 17
+  },
+  {
+   "A": "交战_双方_各述_胜败_zh22e0236c",
+   "idioma": "zh",
+   "doc": "luxun/故事新编/补天.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "人物拼凑多地特征_中断后性格或变化_zh793d4328",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/我怎么做起小说来",
+   "piso": [
+    0.5,
+    0.3333333333333333,
+    0.2960819109658652
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "人类掌地狱_加重刑罚_zhd66a4d54",
+   "idioma": "zh",
+   "doc": "luxun/野草/失掉的好地狱.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "人间世遭多方攻击_论旨作风不同_zhf11951b7",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/小品文的生机",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "伊索寓言_蝙蝠骑墙意象_zh54601983",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/谈蝙蝠",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "会考文章颂贫重精神_大学生求职业_zhf918b5a6",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/安贫乐道法",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "佛事兼歌剧_信众求娱乐_zh1e9a93da",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/法会和歌剧",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "作品按写作时间编排_两篇全禁_zh13669318",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/且介亭杂文二集后记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "俄国作品为人生_输入中国介绍者_zh99fb8926",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/《竖琴》前记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "保存亡友遗文_坚持出版_zhdceedf9a",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/续记",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "保留笔名承担责任_补删改文字加黑点_zh226cb797",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/准风月谈前记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 19
+  },
+  {
+   "A": "信仰_与_革命_的_功利_利用_zhac8499f9",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/吃教",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "借_国魂_拆解_学界_阵营_zh8804240c",
+   "idioma": "zh",
+   "doc": "luxun/华盖集续编/学界的三魂.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 21
+  },
+  {
+   "A": "催稿_推动_为_人生_写_小说_zhd96eefb4",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/我怎么做起小说来",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "儿童_通过_倾听_习得_语言_zh8ab88e84",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/人生识字胡涂始",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    0.5,
+    0.3333333333333333,
+    0.2960819109658652
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "先哲斥袁屡被囚_瑕不掩坚定革命_zh8d6a83ab",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/关于太炎先生二三事",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "先生革命后失志_与高尔基遭遇对照_zh3e608c4e",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/关于太炎先生二三事",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 21
+  },
+  {
+   "A": "先读原作_再评外国作家_zhf8c7bc2e",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/读几本书",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "共产罪名_成为谋利与解决争议工具_zh6db6b90d",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/中国文坛上的鬼魅",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "内外兵祸后修补老例_县志增烈女_zh93d9f6d6",
+   "idioma": "zh",
+   "doc": "luxun/坟/再论雷峰塔的倒掉.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "冒名_骗稿_与_旧日_通信_zh9b123a02",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/续记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "冷箭_指责_与_坦克_杀人_zhb0c001f6",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/不负责任的坦克车",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 17
+  },
+  {
+   "A": "刊物_停登_作家_秘史_声明_zh406efb8e",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/归厚",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "刊物_更名_预告_刊载_序文_zhcf80016a",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/续记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "刊物名人签约_迟不见撰稿_zha8d35fe8",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/大小骗",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "剪长衣济时艰_阶级视野与谚语_zhd6bd6d66",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/谚语",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "动物受虐_与人的反抗可能_zhfe985be1",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/倒提",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "募捐法会_声称佛力消灾_zh82857967",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/法会和歌剧",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "北京有蛙鸣_爱罗先珂买蝌蚪养荷池_zh407b9991",
+   "idioma": "zh",
+   "doc": "luxun/呐喊/鸭的喜剧.md",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "区别革新破坏与寇盗奴才_观察私利_zhbe3b3eab",
+   "idioma": "zh",
+   "doc": "luxun/坟/再论雷峰塔的倒掉.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 19
+  },
+  {
+   "A": "半农_的_浅_如_清溪_zh32693e4e",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/忆刘半农君",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "半农亲近_与才子艳福观_zhb52893da",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/忆刘半农君",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "半年零散文字集印_记录文网故实_zh430d6cc4",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/准风月谈前记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 21
+  },
+  {
+   "A": "单四嫂子抱病儿_阿五帮忙_zh00fca553",
+   "idioma": "zh",
+   "doc": "luxun/呐喊/明天.md",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "卢布谣言_与文章审禁_zh834ebde3",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/且介亭杂文二集后记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 29
+  },
+  {
+   "A": "参与论战自称小民_推卸责任_zh71ca253f",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/三论“文人相轻”",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "反复修改顺口_取见闻一端生发_zhf28ae4fa",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/我怎么做起小说来",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "反对以牙还牙_防挑拨分裂_zh6da958ee",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/答徐懋庸并关于抗日统一战线问题",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 20
+  },
+  {
+   "A": "反清服饰_从复古愿望转向洋装_zh92cb8553",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/洋服的没落",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 20
+  },
+  {
+   "A": "古文学得艰难_口语习得较普遍_zh2bbb8b91",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/人生识字胡涂始",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "古文阅读驳杂_似懂非懂误以为通_zhb3fed550",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/人生识字胡涂始",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "只看人不看事_造成识人失误_zh9ab3fb79",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/答徐懋庸并关于抗日统一战线问题",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "名人_签名_可能_被盗_用_zh7abcc64d",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/大小骗",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 23
+  },
+  {
+   "A": "名人校阅编辑_真实性难判断_zhac5a7677",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/大小骗",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "名人题签与校阅_真伪疑问_zh20b15872",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/大小骗",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "名利心态_解读萧伯纳言论_zhae78d5b1",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/颂萧",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "名流_高居_与_百姓_受防_zhf5503977",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/“多难之月”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 19
+  },
+  {
+   "A": "后人误以昔日文坛太平_戏场曾打架_zhd03b4a0f",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/“中国文坛的悲观”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "否认入会谣言_请求刊登澄清信_zh9363eef3",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/且介亭杂文二集后记",
+   "piso": [
+    0.3333333333333333,
+    0.5,
+    0.3065735963827292
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 25
+  },
+  {
+   "A": "喜欢民报论争_记得革命家风貌_zh712bc780",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/关于太炎先生二三事",
+   "piso": [
+    0.25,
+    0.5,
+    0.2640681225725909
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6509209298071326
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 23
+  },
+  {
+   "A": "国产用品_宣传与_消费指责_zh668a1265",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/论毛笔之类",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "国联失望后求神_丧失他信未转自信_zh62bfe4cb",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/中国人失掉自信力了吗",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 17
+  },
+  {
+   "A": "国难之难变为权贵为难_集会须军警_zh1cbfd163",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/“多难之月”",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "图书馆借阅增长_修正留学生刻板印象_zhe4d18741",
+   "idioma": "zh",
+   "doc": "luxun/华盖集续编/无题.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "地狱旁梦境_光辉魔鬼诉失落_zhcfdc61ef",
+   "idioma": "zh",
+   "doc": "luxun/野草/失掉的好地狱.md",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "城市隐士招牌_隐与帮闲皆谋生_zhf5be126e",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/隐士",
+   "piso": [
+    0.25,
+    0.5,
+    0.2640681225725909
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 20
+  },
+  {
+   "A": "多疑判断_与不搬家的危险_zh2ec077f7",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/我要骗人",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "大众语倡议_不因倡议者缺陷失效_zh8f1559e1",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/汉字和拉丁化",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "大众语文_与书法拉丁化_zh48566a7f",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/汉字和拉丁化",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "大众语需长期试验_土话文章清晰度_zheb4c226c",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/汉字和拉丁化",
+   "piso": [
+    0.5,
+    0.3333333333333333,
+    0.2960819109658652
+   ],
+   "modelo": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "大学_藏书_少于_私人_收藏_zh43790338",
+   "idioma": "zh",
+   "doc": "luxun/华盖集续编/无题.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "大琦赠刊_读陈源做学问工具_zh36dd12f9",
+   "idioma": "zh",
+   "doc": "luxun/华盖集续编/无题.md",
+   "piso": [
+    0.25,
+    1.0,
+    0.43067655807339306
+   ],
+   "modelo": [
+    0.25,
+    1.0,
+    0.43067655807339306
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 10
+  },
+  {
+   "A": "天下无闲事_通信交通使远事相关_zha8897aff",
+   "idioma": "zh",
+   "doc": "luxun/华盖集续编/无题.md",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "女娲_借巨_鳌_驮_走_山峦_zh245ff268",
+   "idioma": "zh",
+   "doc": "luxun/故事新编/补天.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "女娲洪水醒来_抓住漂流山峰_zhc473f2d2",
+   "idioma": "zh",
+   "doc": "luxun/故事新编/补天.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "女娲见学仙者呕吐_求救仙药_zh932fc2e7",
+   "idioma": "zh",
+   "doc": "luxun/故事新编/补天.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "女师大复校_遭错误类比_zh2d9ae017",
+   "idioma": "zh",
+   "doc": "luxun/华盖集/碎话.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "学者标点古文_平常句亦断错_zh90dc4b61",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/点句的难",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "孩儿塔序文_受骗后的澄清_zh1cd299f8",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/续记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 21
+  },
+  {
+   "A": "官瘾官话_与学界匪号_zhc6759eb6",
+   "idioma": "zh",
+   "doc": "luxun/华盖集续编/学界的三魂.md",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "官绅追悼太炎冷清_学者与时代隔绝_zhd67b3513",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/关于太炎先生二三事",
+   "piso": [
+    0.5,
+    1.0,
+    0.6934264036172708
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 20
+  },
+  {
+   "A": "宝儿服药出黏汗_嫂子摸胸呜咽_zhefce2085",
+   "idioma": "zh",
+   "doc": "luxun/呐喊/明天.md",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "审查删文不留痕_读者误怪作者含糊_zhef31d5a2",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/准风月谈前记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 21
+  },
+  {
+   "A": "小品文_应_兼_看_内容_和_篇幅_zh2499d542",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/杂谈小品文",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "小自利累毁公物_挖塔砖致倒塌_zha7f00680",
+   "idioma": "zh",
+   "doc": "luxun/坟/再论雷峰塔的倒掉.md",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "小说地位低_重译被压迫民族短篇_zhce816b1f",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/我怎么做起小说来",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "希特拉烧异思想与性科学书_压制解放_zh8f2852e2",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/华德焚书异同论",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "常见词与科学名词误用_缺思索指导_zh98cbf95f",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/奇怪(二)",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "幽默大师引古论洁身_远离闲适_zh08b3c967",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/小品文的生机",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "廉价重印珍本_辨识名人模仿_zhd47e543f",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/杂谈小品文",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 18
+  },
+  {
+   "A": "引入技术_制造优质笔墨_zh58c467e3",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/论毛笔之类",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "强者有护甲法律_弱者自卫遭嘲_zh174b59f0",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/不负责任的坦克车",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "影院门口_女学生筹集赈灾款_zhc6d03b2c",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/我要骗人",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "徐懋庸离沪信_未经同意发表_zh439b9289",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/答徐懋庸并关于抗日统一战线问题",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "性灵小品_感愤文字遭销毁_zha399ea9d",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/杂谈小品文",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 21
+  },
+  {
+   "A": "想象飞升与蝙蝠入诗_造飞机却需外购_zh949d8ee1",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/谈蝙蝠",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "戏曲脸谱色彩象征_中西均有_zh6cba7842",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/脸谱臆测",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "战事童尸_与权力者洗手_zhfa278f4b",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/我要骗人",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "战火_与_自由_被_夺_的_处境_zh21443864",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/我要骗人",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 25
+  },
+  {
+   "A": "托丸善购买_彼得斐德译本_zhf23d0c69",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/为了忘却的记念",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "批评_文道_无_是非_的_矛盾_zh495a4ead",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/三论“文人相轻”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "抄袭指控_中日译本澄清_zh96e66235",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/且介亭杂文二集后记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "投稿删改三篇_补全标记停刊_zhe34082db",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/花边文学序言",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 21
+  },
+  {
+   "A": "投稿经多重审删_骨气被剔除_zh7fe86f89",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/花边文学序言",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "投资买名_捐班派应载入著述_zha529bb6f",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/各种捐班",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "报纸避刺激字面_言论恐惧_zh363714f8",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/再谈保留",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 21
+  },
+  {
+   "A": "拟人叙事_误解蜘蛛和螳螂_zh9e604e5b",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/“人话”",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "捐款收条_影院消遣后回家_zh041edfb9",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/我要骗人",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "揭示不幸者病苦_简练写法求疗救_zha15e08ce",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/我怎么做起小说来",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "搜身_背后_的_民族_歧视_zhdefc57d3",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/“抄靶子”",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 12
+  },
+  {
+   "A": "搬家潮后禁迁_警察殴车夫报纸骂愚民_zh80e30d40",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/我要骗人",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "救人易遭诬陷_坏经验导致旁观_zh7a32c2a9",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/经验",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "整顿_学风_下_的_官气_与_阵营_zhc3b01064",
+   "idioma": "zh",
+   "doc": "luxun/华盖集续编/学界的三魂.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 20
+  },
+  {
+   "A": "文人_儒_释道_兼取_的_传统_zhc1aad2d4",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/吃教",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 20
+  },
+  {
+   "A": "文人_隐逸_与_劳动者_现实_zh46ad33cf",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/隐士",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "文坛是非_不能一概抹平_zh1fde7c84",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/“中国文坛的悲观”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "文艺家协会_与战友选择分歧_zhd67a458f",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/答徐懋庸并关于抗日统一战线问题",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "文选宫殿赋_供历史小说参考_zh72ea9b10",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/古书中寻活字汇",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "文选词汇_依注解难称活字_zh2a424dcf",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/古书中寻活字汇",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "新月社忠言_遭国报围攻_zhe31edf1d",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/言论自由的界限",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "新经济政策_助推塞拉皮翁兄弟复苏_zh51ea2d0b",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/《竖琴》前记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "方言屋下合音_误写窝里致歧义_zh3c7083a1",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/汉字和拉丁化",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "无_字画_作中_的_母子_遭遇_zh9bd14b70",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/《一个人的受难》序",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "日文卷头语误译_假冒作者自译_zhdb0d8cac",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/续记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 18
+  },
+  {
+   "A": "日本占东三省_随他人攻苏非民族光荣_zhba9975dc",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/中国文坛上的鬼魅",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "旧艺术精粹融入新作品_非古董杂陈_zh0c864759",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/论“旧形式的采用”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "明清小品超然梦_空言打诨谋利_zh6c4f538a",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/杂谈小品文",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "是非辨别_与黑暗微光比喻_zh33f554fb",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/三论“文人相轻”",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "有名隐士需表白_帮闲啃招牌谋饭_zh2265ea0b",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/隐士",
+   "piso": [
+    0.3333333333333333,
+    0.5,
+    0.3065735963827292
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 27
+  },
+  {
+   "A": "有骨力短文_与明清性灵小品_zh458d1feb",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/杂谈小品文",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "本草_经验_积累_与_神农_传说_zh5a54694e",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/经验",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "杀戮前加标签_否认受害者为人_zh1f18dc17",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/“抄靶子”",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 10
+  },
+  {
+   "A": "杂志_主张_作为_上升_阶梯_zh927b6c0e",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/吃教",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 27
+  },
+  {
+   "A": "权贵保私利_青年为错误流血_zha1341c63",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/中国文坛上的鬼魅",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "杭州法会_邀请歌剧明星演出_zh2d9a5a71",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/法会和歌剧",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "标点破句暴露古文不懂_试金石_zh3953ee93",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/点句的难",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "检查官敏锐禁文章_苏汶被传任职_zh84940f0d",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/且介亭杂文二集后记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 27
+  },
+  {
+   "A": "毛笔_钢笔_适用_效率_比较_zhd2390fdb",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/论毛笔之类",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "汉口来信求序_白莽孩儿塔遗稿_zhd3015fb2",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/续记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.25,
+    0.3903800499921017
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 23
+  },
+  {
+   "A": "汉字混合拼音_横排实验_zhc7a9292f",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/汉字和拉丁化",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "江西坦克捐_与言论压制论_zhe3cda702",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/不负责任的坦克车",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "洋服不合卫生说_顺从身体与刑罚_zh5493794e",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/洋服的没落",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "洋服遭泼镪水_复古服饰难题_zh129ee2e0",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/洋服的没落",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "满洲衣裳_外国服争辩与校服_zh8c8dcbda",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/洋服的没落",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "焦大_直言_遭贾府_惩罚_zh7e407b4e",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/言论自由的界限",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "爱罗先珂观蝌蚪_劝友人种养_zh05965306",
+   "idioma": "zh",
+   "doc": "luxun/呐喊/鸭的喜剧.md",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "爸爸投射己心_指责别人心不干净_zh67e1b713",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/“小童挡驾”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "牛痘救命发明者被忘_杀人英雄受赞_zhfc4d8621",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/拿破仑与隋那",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "狱中诗赠邹容悼沈禹希_出狱东渡_zh44ad13fd",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/关于太炎先生二三事",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    0.5,
+    0.3333333333333333,
+    0.2960819109658652
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "生产者图画_与消费阶层艺术对照_zhed409e98",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/论“旧形式的采用”",
+   "piso": [
+    0.5,
+    0.3333333333333333,
+    0.2960819109658652
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "生搬旧书形容词_白话不够明白_zheebd9fd7",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/人生识字胡涂始",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "电刑酷害_与电力造福的反差_zhb26d3094",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/电的利弊",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "男女分隔规矩_非洲女婿伏地避母_zh867ddf72",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/奇怪",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "病后写序隐名_识破齐涵之骗稿_zh5fbe1340",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/续记",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 21
+  },
+  {
+   "A": "白莽译诗刊奔流_热天穿棉袍来访_zhe157cd5b",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/为了忘却的记念",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "白莽送彼得斐原文_初次见面_zh480dd407",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/为了忘却的记念",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 21
+  },
+  {
+   "A": "盲诗人感北京寂寞_作者觉春秋短缺_zhb0a2336a",
+   "idioma": "zh",
+   "doc": "luxun/呐喊/鸭的喜剧.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "相_人_观念_与_戏剧_脸谱_zhcf872cd9",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/脸谱臆测",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "矛盾_态度_与_睡狮_自喻_zh4a486273",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/黄祸",
+   "piso": [
+    0.2,
+    1.0,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 24
+  },
+  {
+   "A": "破坏_旧_轨道_未必_带来_建设_zhf193cf95",
+   "idioma": "zh",
+   "doc": "luxun/坟/再论雷峰塔的倒掉.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "离沪编书_来信指责身边人物_zh3e879cb5",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/答徐懋庸并关于抗日统一战线问题",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 21
+  },
+  {
+   "A": "私人信件登报_与调和文章_zh1ca2ef7a",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/附记①",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "科普拟人_与鸟粪蜘蛛伪装_zha9eb3483",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/“人话”",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "租界制服人员持枪搜身_蔑视同胞_zh5fe33482",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/“抄靶子”",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "秦夫人一家自杀_公众反响诛责_zhf11caad7",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/论秦理斋夫人事",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 25
+  },
+  {
+   "A": "秦夫人自杀_家族名声乩语殉节压力_zhc292f8ac",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/论秦理斋夫人事",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "秦始皇焚书与希特拉压迫_后果违预想_zh6161ae62",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/华德焚书异同论",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "章氏丛书删去斗争文章_塑造儒宗_zh20a6b2b1",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/关于太炎先生二三事",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 7
+  },
+  {
+   "A": "笔名投稿自由谈_压迫加剧停笔_zh45c1f71e",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/准风月谈后记",
+   "piso": [
+    0.2,
+    1.0,
+    0.38685280723454163
+   ],
+   "modelo": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 25
+  },
+  {
+   "A": "统一战线_不宜_强调_阶层_口号_zh46328d35",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/答徐懋庸并关于抗日统一战线问题",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "统一战线主体_取决于现实能力_zh098f6f5e",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/答徐懋庸并关于抗日统一战线问题",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "编辑会忆陈独秀_武器仓库透明_zh655ffbea",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/忆刘半农君",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "职位甜头_限制言论自由_zhcc54d919",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/言论自由的界限",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "胡风口号论述摇摆_借先生作盾牌_zh20edd6e2",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/答徐懋庸并关于抗日统一战线问题",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "自信者被掩埋_应看中国脊梁_zh0d601c73",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/中国人失掉自信力了吗",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "自杀_责任_与_环境_归因_zha548f6f2",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/论秦理斋夫人事",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "艺术_新旧_形式_的_争论_zh424bd1c8",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/论“旧形式的采用”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "艺术家求学游欧_木刻图画故事_zhb074b827",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/《一个人的受难》序",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "花边文学名称来自战友暗箭_争外国待遇_zh07047dad",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/花边文学序言",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "苏联归国青年_等待绞架与迫害_zh923e6d73",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/中国文坛上的鬼魅",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "药物知识_无名者长期试尝积累_zh92ffff43",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/经验",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "裸体电影标榜健康美_却禁止小童观看_zh59f7803b",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/“小童挡驾”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "言论自由有表象_说开可能丧命_zh9628a138",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/言论自由的界限",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 26
+  },
+  {
+   "A": "认识章太炎_因驳康入狱与革命军序_zhe1c45cbe",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/关于太炎先生二三事",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "讽刺_男女_隔离_与_国粹_zhfe3cd2d0",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/奇怪",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 18
+  },
+  {
+   "A": "译文曲改国民诗人_回信解释初见冷淡_zheb73b098",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/为了忘却的记念",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 18
+  },
+  {
+   "A": "诬陷者露出原形_文坛反而清楚_zh21ba5450",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/“中国文坛的悲观”",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "读海上花_理解方言与汉字借音_zh0fe47cc0",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/汉字和拉丁化",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "谣言作品老套_读者渐厌_zh8657c3cd",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/归厚",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "财钱能买官_不能买文才_zh26d31489",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/准风月谈后记",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "贫穷文人遭富诗人贬_帮闲造势终空街_zh5137ea24",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/准风月谈后记",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "赈灾_善举_引发_不安_zhd7a37dfe",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/我要骗人",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "赠诗集落入捕房_回避会见投稿青年_zh0021902b",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/为了忘却的记念",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 28
+  },
+  {
+   "A": "辨别_民魂与官魂_zh39042f93",
+   "idioma": "zh",
+   "doc": "luxun/华盖集续编/学界的三魂.md",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "选择_管事_与_自身_关联_zhdbfa0bf9",
+   "idioma": "zh",
+   "doc": "luxun/华盖集续编/无题.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    0.8503449055347546
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 22
+  },
+  {
+   "A": "选用_旧_艺术_探索_新_形式_zh87515a60",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/论“旧形式的采用”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "造人欢笑后_疲乏仍不停手_zh12dc7181",
+   "idioma": "zh",
+   "doc": "luxun/故事新编/补天.md",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "造反买卖_李景林谋攻天津_zh54915565",
+   "idioma": "zh",
+   "doc": "luxun/华盖集续编/学界的三魂.md",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "造谣收贿难伤作者_日文译稿说明_zhf12c9aa8",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/且介亭杂文二集后记",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "钢笔实用胜毛笔_方便器具难靠空言阻止_zh36766589",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/论毛笔之类",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "门外文谈被删_补足并标记_zh0896cfe4",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/附记①",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "阅读_经历_与_小说_创作_缘起_zh8ce10fbc",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/我怎么做起小说来",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "防毒面具_讽刺_男女_隔离_zh3ad62792",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/奇怪",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "阿五帮单四嫂抱孩子_触碰令她脸热_zhd0fa2f7c",
+   "idioma": "zh",
+   "doc": "luxun/呐喊/明天.md",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "附文公直指汉奸来信_检查处事件开天窗_zhff368bd6",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/花边文学序言",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 31
+  },
+  {
+   "A": "隐士_闲暇_依赖_奴仆_劳动_zha3879d11",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/隐士",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 19
+  },
+  {
+   "A": "隐士名声_与过高期望_zh456df2a4",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/隐士",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "隐士谋生_关注自身利益_zh7a203041",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/隐士",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "青年奔赴战场_幸存者书写革命_zhd82272b2",
+   "idioma": "zh",
+   "doc": "luxun/三闲集/叶永蓁作《小小十年》小引.md",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "青年求小说秘诀_速成教学不可靠_zh4f6a742c",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/不应该那么写",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "青年负担重被劝用毛笔_制造局未成器_zh9d347f25",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/论毛笔之类",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "青年难想未来_穷人与富人处境_zhfc3fb17b",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/颂萧",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "频换笔名_文章触怒文坛人物_zh904c34df",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/准风月谈后记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 20
+  },
+  {
+   "A": "香港演讲_青年革命与避免僵化_zh9a06b38c",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/颂萧",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "魏先生论是非难定_爱憎为难_zh2a422477",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/三论“文人相轻”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 22
+  },
+  {
+   "A": "魏金枝赞成人应分明是非_文人更甚_zh3c08bb4e",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/三论“文人相轻”",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "魔鬼统治天地狱_荒废刑具与白花_zh2dcd8977",
+   "idioma": "zh",
+   "doc": "luxun/野草/失掉的好地狱.md",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "黄祸_传说_的_来源_与_误读_zh8c499dee",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/黄祸",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "黄祸_幻想_与_殖民_现实_zh2fab05d1",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/黄祸",
+   "piso": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "黑头改丑脚_丑脚转黑头滑稽非幽默_zh6640e8fe",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/小品文的生机",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  }
+ ],
+ "nodos_ampliada": [
+  {
+   "A": "上海辱骂由隐语转直呼猪猡_zh06dfc1b9",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/“抄靶子”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "下层苦难作品_遭两派艺术观围攻_zhb0a7dc88",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/《竖琴》前记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 29
+  },
+  {
+   "A": "与_半农_友情_渐渐_疏远_zh504f5090",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/忆刘半农君",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 55
+  },
+  {
+   "A": "中国脊梁_不失自信的实干者_zh9945e28f",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/中国人失掉自信力了吗",
+   "piso": [
+    1.0,
+    1.0,
+    0.8772153153380493
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 33
+  },
+  {
+   "A": "中学生_禁用_时髦_字眼_的_建议_zh5179ad55",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/奇怪(二)",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 46
+  },
+  {
+   "A": "中学生帮助大众_理解新词拓展语汇_zhbda32615",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/奇怪(二)",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 34
+  },
+  {
+   "A": "乡人挖塔砖求平安_雷峰塔倒令人畅快_zh77d0c2cb",
+   "idioma": "zh",
+   "doc": "luxun/坟/再论雷峰塔的倒掉.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "书面_词汇_造成_表达_含糊_zh29e5c1e5",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/人生识字胡涂始",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 40
+  },
+  {
+   "A": "交战_双方_各述_胜败_zh22e0236c",
+   "idioma": "zh",
+   "doc": "luxun/故事新编/补天.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 46
+  },
+  {
+   "A": "人物拼凑多地特征_中断后性格或变化_zh793d4328",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/我怎么做起小说来",
+   "piso": [
+    0.5,
+    0.3333333333333333,
+    0.2960819109658652
+   ],
+   "modelo": [
+    0.5,
+    0.3333333333333333,
+    0.2960819109658652
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "人类掌地狱_加重刑罚_zhd66a4d54",
+   "idioma": "zh",
+   "doc": "luxun/野草/失掉的好地狱.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "人间世遭多方攻击_论旨作风不同_zhf11951b7",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/小品文的生机",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 19
+  },
+  {
+   "A": "伊索寓言_蝙蝠骑墙意象_zh54601983",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/谈蝙蝠",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "会考文章颂贫重精神_大学生求职业_zhf918b5a6",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/安贫乐道法",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "佛事兼歌剧_信众求娱乐_zh1e9a93da",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/法会和歌剧",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "作品按写作时间编排_两篇全禁_zh13669318",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/且介亭杂文二集后记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "俄国作品为人生_输入中国介绍者_zh99fb8926",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/《竖琴》前记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 18
+  },
+  {
+   "A": "保存亡友遗文_坚持出版_zhdceedf9a",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/续记",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "保留笔名承担责任_补删改文字加黑点_zh226cb797",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/准风月谈前记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 46
+  },
+  {
+   "A": "信仰_与_革命_的_功利_利用_zhac8499f9",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/吃教",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "借_国魂_拆解_学界_阵营_zh8804240c",
+   "idioma": "zh",
+   "doc": "luxun/华盖集续编/学界的三魂.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 29
+  },
+  {
+   "A": "催稿_推动_为_人生_写_小说_zhd96eefb4",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/我怎么做起小说来",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "儿童_通过_倾听_习得_语言_zh8ab88e84",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/人生识字胡涂始",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    0.5,
+    0.3333333333333333,
+    0.2960819109658652
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "先哲斥袁屡被囚_瑕不掩坚定革命_zh8d6a83ab",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/关于太炎先生二三事",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "先生革命后失志_与高尔基遭遇对照_zh3e608c4e",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/关于太炎先生二三事",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 26
+  },
+  {
+   "A": "先读原作_再评外国作家_zhf8c7bc2e",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/读几本书",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "共产罪名_成为谋利与解决争议工具_zh6db6b90d",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/中国文坛上的鬼魅",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "内外兵祸后修补老例_县志增烈女_zh93d9f6d6",
+   "idioma": "zh",
+   "doc": "luxun/坟/再论雷峰塔的倒掉.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "冒名_骗稿_与_旧日_通信_zh9b123a02",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/续记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 18
+  },
+  {
+   "A": "冷箭_指责_与_坦克_杀人_zhb0c001f6",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/不负责任的坦克车",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 35
+  },
+  {
+   "A": "刊物_停登_作家_秘史_声明_zh406efb8e",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/归厚",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "刊物_更名_预告_刊载_序文_zhcf80016a",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/续记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "刊物名人签约_迟不见撰稿_zha8d35fe8",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/大小骗",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "剪长衣济时艰_阶级视野与谚语_zhd6bd6d66",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/谚语",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "动物受虐_与人的反抗可能_zhfe985be1",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/倒提",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "募捐法会_声称佛力消灾_zh82857967",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/法会和歌剧",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "北京有蛙鸣_爱罗先珂买蝌蚪养荷池_zh407b9991",
+   "idioma": "zh",
+   "doc": "luxun/呐喊/鸭的喜剧.md",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "区别革新破坏与寇盗奴才_观察私利_zhbe3b3eab",
+   "idioma": "zh",
+   "doc": "luxun/坟/再论雷峰塔的倒掉.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 46
+  },
+  {
+   "A": "半农_的_浅_如_清溪_zh32693e4e",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/忆刘半农君",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 19
+  },
+  {
+   "A": "半农亲近_与才子艳福观_zhb52893da",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/忆刘半农君",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "半年零散文字集印_记录文网故实_zh430d6cc4",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/准风月谈前记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 27
+  },
+  {
+   "A": "单四嫂子抱病儿_阿五帮忙_zh00fca553",
+   "idioma": "zh",
+   "doc": "luxun/呐喊/明天.md",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 21
+  },
+  {
+   "A": "卢布谣言_与文章审禁_zh834ebde3",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/且介亭杂文二集后记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 60
+  },
+  {
+   "A": "参与论战自称小民_推卸责任_zh71ca253f",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/三论“文人相轻”",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 21
+  },
+  {
+   "A": "反复修改顺口_取见闻一端生发_zhf28ae4fa",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/我怎么做起小说来",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "反对以牙还牙_防挑拨分裂_zh6da958ee",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/答徐懋庸并关于抗日统一战线问题",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 57
+  },
+  {
+   "A": "反清服饰_从复古愿望转向洋装_zh92cb8553",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/洋服的没落",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 42
+  },
+  {
+   "A": "古文学得艰难_口语习得较普遍_zh2bbb8b91",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/人生识字胡涂始",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 17
+  },
+  {
+   "A": "古文阅读驳杂_似懂非懂误以为通_zhb3fed550",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/人生识字胡涂始",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "只看人不看事_造成识人失误_zh9ab3fb79",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/答徐懋庸并关于抗日统一战线问题",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "名人_签名_可能_被盗_用_zh7abcc64d",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/大小骗",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 50
+  },
+  {
+   "A": "名人校阅编辑_真实性难判断_zhac5a7677",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/大小骗",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 45
+  },
+  {
+   "A": "名人题签与校阅_真伪疑问_zh20b15872",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/大小骗",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "名利心态_解读萧伯纳言论_zhae78d5b1",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/颂萧",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "名流_高居_与_百姓_受防_zhf5503977",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/“多难之月”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 21
+  },
+  {
+   "A": "后人误以昔日文坛太平_戏场曾打架_zhd03b4a0f",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/“中国文坛的悲观”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "否认入会谣言_请求刊登澄清信_zh9363eef3",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/且介亭杂文二集后记",
+   "piso": [
+    0.3333333333333333,
+    0.5,
+    0.3065735963827292
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 34
+  },
+  {
+   "A": "喜欢民报论争_记得革命家风貌_zh712bc780",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/关于太炎先生二三事",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6240505200038379
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 50
+  },
+  {
+   "A": "四小鸭入荷池洗澡_蝌蚪消失_zh75f33e4b",
+   "idioma": "zh",
+   "doc": "luxun/呐喊/鸭的喜剧.md",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "国产用品_宣传与_消费指责_zh668a1265",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/论毛笔之类",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "国联失望后求神_丧失他信未转自信_zh62bfe4cb",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/中国人失掉自信力了吗",
+   "piso": [
+    0.25,
+    1.0,
+    0.43067655807339306
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 51
+  },
+  {
+   "A": "国难之难变为权贵为难_集会须军警_zh1cbfd163",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/“多难之月”",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "图书馆借阅增长_修正留学生刻板印象_zhe4d18741",
+   "idioma": "zh",
+   "doc": "luxun/华盖集续编/无题.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 24
+  },
+  {
+   "A": "地狱旁梦境_光辉魔鬼诉失落_zhcfdc61ef",
+   "idioma": "zh",
+   "doc": "luxun/野草/失掉的好地狱.md",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "城市隐士招牌_隐与帮闲皆谋生_zhf5be126e",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/隐士",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 40
+  },
+  {
+   "A": "多疑判断_与不搬家的危险_zh2ec077f7",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/我要骗人",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 20
+  },
+  {
+   "A": "大众语倡议_不因倡议者缺陷失效_zh8f1559e1",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/汉字和拉丁化",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "大众语文_与书法拉丁化_zh48566a7f",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/汉字和拉丁化",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "大众语需长期试验_土话文章清晰度_zheb4c226c",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/汉字和拉丁化",
+   "piso": [
+    0.5,
+    0.3333333333333333,
+    0.2960819109658652
+   ],
+   "modelo": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 17
+  },
+  {
+   "A": "大学_藏书_少于_私人_收藏_zh43790338",
+   "idioma": "zh",
+   "doc": "luxun/华盖集续编/无题.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "大琦赠刊_读陈源做学问工具_zh36dd12f9",
+   "idioma": "zh",
+   "doc": "luxun/华盖集续编/无题.md",
+   "piso": [
+    0.25,
+    1.0,
+    0.43067655807339306
+   ],
+   "modelo": [
+    0.25,
+    1.0,
+    0.43067655807339306
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 12
+  },
+  {
+   "A": "天下无闲事_通信交通使远事相关_zha8897aff",
+   "idioma": "zh",
+   "doc": "luxun/华盖集续编/无题.md",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 21
+  },
+  {
+   "A": "女娲_借巨_鳌_驮_走_山峦_zh245ff268",
+   "idioma": "zh",
+   "doc": "luxun/故事新编/补天.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "女娲洪水醒来_抓住漂流山峰_zhc473f2d2",
+   "idioma": "zh",
+   "doc": "luxun/故事新编/补天.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 28
+  },
+  {
+   "A": "女娲见学仙者呕吐_求救仙药_zh932fc2e7",
+   "idioma": "zh",
+   "doc": "luxun/故事新编/补天.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "女师大复校_遭错误类比_zh2d9ae017",
+   "idioma": "zh",
+   "doc": "luxun/华盖集/碎话.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "学者标点古文_平常句亦断错_zh90dc4b61",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/点句的难",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "孩儿塔序文_受骗后的澄清_zh1cd299f8",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/续记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 25
+  },
+  {
+   "A": "官瘾官话_与学界匪号_zhc6759eb6",
+   "idioma": "zh",
+   "doc": "luxun/华盖集续编/学界的三魂.md",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "官绅追悼太炎冷清_学者与时代隔绝_zhd67b3513",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/关于太炎先生二三事",
+   "piso": [
+    0.5,
+    1.0,
+    0.6934264036172708
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 24
+  },
+  {
+   "A": "宝儿服药出黏汗_嫂子摸胸呜咽_zhefce2085",
+   "idioma": "zh",
+   "doc": "luxun/呐喊/明天.md",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "审查删文不留痕_读者误怪作者含糊_zhef31d5a2",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/准风月谈前记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 25
+  },
+  {
+   "A": "小品文_应_兼_看_内容_和_篇幅_zh2499d542",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/杂谈小品文",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "小自利累毁公物_挖塔砖致倒塌_zha7f00680",
+   "idioma": "zh",
+   "doc": "luxun/坟/再论雷峰塔的倒掉.md",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "小说地位低_重译被压迫民族短篇_zhce816b1f",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/我怎么做起小说来",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 18
+  },
+  {
+   "A": "希特拉烧异思想与性科学书_压制解放_zh8f2852e2",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/华德焚书异同论",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "常见词与科学名词误用_缺思索指导_zh98cbf95f",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/奇怪(二)",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "幽默大师引古论洁身_远离闲适_zh08b3c967",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/小品文的生机",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "廉价重印珍本_辨识名人模仿_zhd47e543f",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/杂谈小品文",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 24
+  },
+  {
+   "A": "引入技术_制造优质笔墨_zh58c467e3",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/论毛笔之类",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "强者有护甲法律_弱者自卫遭嘲_zh174b59f0",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/不负责任的坦克车",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 23
+  },
+  {
+   "A": "影院门口_女学生筹集赈灾款_zhc6d03b2c",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/我要骗人",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "徐懋庸离沪信_未经同意发表_zh439b9289",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/答徐懋庸并关于抗日统一战线问题",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "性灵小品_感愤文字遭销毁_zha399ea9d",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/杂谈小品文",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 53
+  },
+  {
+   "A": "想象飞升与蝙蝠入诗_造飞机却需外购_zh949d8ee1",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/谈蝙蝠",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "戏曲脸谱色彩象征_中西均有_zh6cba7842",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/脸谱臆测",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "战事童尸_与权力者洗手_zhfa278f4b",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/我要骗人",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "战火_与_自由_被_夺_的_处境_zh21443864",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/我要骗人",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 35
+  },
+  {
+   "A": "托丸善购买_彼得斐德译本_zhf23d0c69",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/为了忘却的记念",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "批评_文道_无_是非_的_矛盾_zh495a4ead",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/三论“文人相轻”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "抄袭指控_中日译本澄清_zh96e66235",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/且介亭杂文二集后记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "投稿删改三篇_补全标记停刊_zhe34082db",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/花边文学序言",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 28
+  },
+  {
+   "A": "投稿经多重审删_骨气被剔除_zh7fe86f89",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/花边文学序言",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 20
+  },
+  {
+   "A": "投资买名_捐班派应载入著述_zha529bb6f",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/各种捐班",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "报纸避刺激字面_言论恐惧_zh363714f8",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/再谈保留",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 23
+  },
+  {
+   "A": "拟人叙事_误解蜘蛛和螳螂_zh9e604e5b",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/“人话”",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 30
+  },
+  {
+   "A": "捐款收条_影院消遣后回家_zh041edfb9",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/我要骗人",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "揭示不幸者病苦_简练写法求疗救_zha15e08ce",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/我怎么做起小说来",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 42
+  },
+  {
+   "A": "搜身_背后_的_民族_歧视_zhdefc57d3",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/“抄靶子”",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 16
+  },
+  {
+   "A": "搬家潮后禁迁_警察殴车夫报纸骂愚民_zh80e30d40",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/我要骗人",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "救人易遭诬陷_坏经验导致旁观_zh7a32c2a9",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/经验",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "整顿_学风_下_的_官气_与_阵营_zhc3b01064",
+   "idioma": "zh",
+   "doc": "luxun/华盖集续编/学界的三魂.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 25
+  },
+  {
+   "A": "文人_儒_释道_兼取_的_传统_zhc1aad2d4",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/吃教",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 32
+  },
+  {
+   "A": "文人_隐逸_与_劳动者_现实_zh46ad33cf",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/隐士",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "文坛是非_不能一概抹平_zh1fde7c84",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/“中国文坛的悲观”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 17
+  },
+  {
+   "A": "文艺家协会_与战友选择分歧_zhd67a458f",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/答徐懋庸并关于抗日统一战线问题",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "文选宫殿赋_供历史小说参考_zh72ea9b10",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/古书中寻活字汇",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "文选词汇_依注解难称活字_zh2a424dcf",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/古书中寻活字汇",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "新月社忠言_遭国报围攻_zhe31edf1d",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/言论自由的界限",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 36
+  },
+  {
+   "A": "新经济政策_助推塞拉皮翁兄弟复苏_zh51ea2d0b",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/《竖琴》前记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 27
+  },
+  {
+   "A": "方言屋下合音_误写窝里致歧义_zh3c7083a1",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/汉字和拉丁化",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "无_字画_作中_的_母子_遭遇_zh9bd14b70",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/《一个人的受难》序",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "日文卷头语误译_假冒作者自译_zhdb0d8cac",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/续记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 41
+  },
+  {
+   "A": "日本占东三省_随他人攻苏非民族光荣_zhba9975dc",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/中国文坛上的鬼魅",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "旧艺术精粹融入新作品_非古董杂陈_zh0c864759",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/论“旧形式的采用”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "明清小品超然梦_空言打诨谋利_zh6c4f538a",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/杂谈小品文",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "是非辨别_与黑暗微光比喻_zh33f554fb",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/三论“文人相轻”",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "有名隐士需表白_帮闲啃招牌谋饭_zh2265ea0b",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/隐士",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 56
+  },
+  {
+   "A": "有骨力短文_与明清性灵小品_zh458d1feb",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/杂谈小品文",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "本草_经验_积累_与_神农_传说_zh5a54694e",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/经验",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 38
+  },
+  {
+   "A": "杀戮前加标签_否认受害者为人_zh1f18dc17",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/“抄靶子”",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 13
+  },
+  {
+   "A": "杂志_主张_作为_上升_阶梯_zh927b6c0e",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/吃教",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 69
+  },
+  {
+   "A": "权贵保私利_青年为错误流血_zha1341c63",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/中国文坛上的鬼魅",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "杭州法会_邀请歌剧明星演出_zh2d9a5a71",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/法会和歌剧",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "标点破句暴露古文不懂_试金石_zh3953ee93",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/点句的难",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "检查官敏锐禁文章_苏汶被传任职_zh84940f0d",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/且介亭杂文二集后记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 30
+  },
+  {
+   "A": "毛笔_钢笔_适用_效率_比较_zhd2390fdb",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/论毛笔之类",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "汉口来信求序_白莽孩儿塔遗稿_zhd3015fb2",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/续记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.25,
+    0.3903800499921017
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 31
+  },
+  {
+   "A": "汉字混合拼音_横排实验_zhc7a9292f",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/汉字和拉丁化",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "江西坦克捐_与言论压制论_zhe3cda702",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/不负责任的坦克车",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "洋服不合卫生说_顺从身体与刑罚_zh5493794e",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/洋服的没落",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "洋服遭泼镪水_复古服饰难题_zh129ee2e0",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/洋服的没落",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "满洲衣裳_外国服争辩与校服_zh8c8dcbda",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/洋服的没落",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 32
+  },
+  {
+   "A": "焦大_直言_遭贾府_惩罚_zh7e407b4e",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/言论自由的界限",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "爱罗先珂观蝌蚪_劝友人种养_zh05965306",
+   "idioma": "zh",
+   "doc": "luxun/呐喊/鸭的喜剧.md",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "爸爸投射己心_指责别人心不干净_zh67e1b713",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/“小童挡驾”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "牛痘救命发明者被忘_杀人英雄受赞_zhfc4d8621",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/拿破仑与隋那",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "狱中诗赠邹容悼沈禹希_出狱东渡_zh44ad13fd",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/关于太炎先生二三事",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    0.5,
+    0.3333333333333333,
+    0.2960819109658652
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "生产者图画_与消费阶层艺术对照_zhed409e98",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/论“旧形式的采用”",
+   "piso": [
+    0.5,
+    0.3333333333333333,
+    0.2960819109658652
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "生搬旧书形容词_白话不够明白_zheebd9fd7",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/人生识字胡涂始",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 18
+  },
+  {
+   "A": "电刑酷害_与电力造福的反差_zhb26d3094",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/电的利弊",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "男女分隔规矩_非洲女婿伏地避母_zh867ddf72",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/奇怪",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "病后写序隐名_识破齐涵之骗稿_zh5fbe1340",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/续记",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 41
+  },
+  {
+   "A": "白莽译诗刊奔流_热天穿棉袍来访_zhe157cd5b",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/为了忘却的记念",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 42
+  },
+  {
+   "A": "白莽送彼得斐原文_初次见面_zh480dd407",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/为了忘却的记念",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 25
+  },
+  {
+   "A": "盲诗人感北京寂寞_作者觉春秋短缺_zhb0a2336a",
+   "idioma": "zh",
+   "doc": "luxun/呐喊/鸭的喜剧.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "相_人_观念_与_戏剧_脸谱_zhcf872cd9",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/脸谱臆测",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "矛盾_态度_与_睡狮_自喻_zh4a486273",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/黄祸",
+   "piso": [
+    0.2,
+    1.0,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 30
+  },
+  {
+   "A": "破坏_旧_轨道_未必_带来_建设_zhf193cf95",
+   "idioma": "zh",
+   "doc": "luxun/坟/再论雷峰塔的倒掉.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 20
+  },
+  {
+   "A": "离沪编书_来信指责身边人物_zh3e879cb5",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/答徐懋庸并关于抗日统一战线问题",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 28
+  },
+  {
+   "A": "私人信件登报_与调和文章_zh1ca2ef7a",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/附记①",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "科普拟人_与鸟粪蜘蛛伪装_zha9eb3483",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/“人话”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 27
+  },
+  {
+   "A": "租界制服人员持枪搜身_蔑视同胞_zh5fe33482",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/“抄靶子”",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "秦夫人一家自杀_公众反响诛责_zhf11caad7",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/论秦理斋夫人事",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 54
+  },
+  {
+   "A": "秦夫人自杀_家族名声乩语殉节压力_zhc292f8ac",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/论秦理斋夫人事",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "秦始皇焚书与希特拉压迫_后果违预想_zh6161ae62",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/华德焚书异同论",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "章氏丛书删去斗争文章_塑造儒宗_zh20a6b2b1",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/关于太炎先生二三事",
+   "piso": [
+    0.25,
+    1.0,
+    0.43067655807339306
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 19
+  },
+  {
+   "A": "笔名投稿自由谈_压迫加剧停笔_zh45c1f71e",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/准风月谈后记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.25,
+    1.0,
+    0.43067655807339306
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 55
+  },
+  {
+   "A": "统一战线_不宜_强调_阶层_口号_zh46328d35",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/答徐懋庸并关于抗日统一战线问题",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "统一战线主体_取决于现实能力_zh098f6f5e",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/答徐懋庸并关于抗日统一战线问题",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 35
+  },
+  {
+   "A": "编辑会忆陈独秀_武器仓库透明_zh655ffbea",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/忆刘半农君",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 39
+  },
+  {
+   "A": "职位甜头_限制言论自由_zhcc54d919",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/言论自由的界限",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "胡风口号论述摇摆_借先生作盾牌_zh20edd6e2",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/答徐懋庸并关于抗日统一战线问题",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "自信者被掩埋_应看中国脊梁_zh0d601c73",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/中国人失掉自信力了吗",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 38
+  },
+  {
+   "A": "自杀_责任_与_环境_归因_zha548f6f2",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/论秦理斋夫人事",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 47
+  },
+  {
+   "A": "艺术_新旧_形式_的_争论_zh424bd1c8",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/论“旧形式的采用”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 34
+  },
+  {
+   "A": "艺术家求学游欧_木刻图画故事_zhb074b827",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/《一个人的受难》序",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "花边文学名称来自战友暗箭_争外国待遇_zh07047dad",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/花边文学序言",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 21
+  },
+  {
+   "A": "苏联归国青年_等待绞架与迫害_zh923e6d73",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/中国文坛上的鬼魅",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 39
+  },
+  {
+   "A": "药物知识_无名者长期试尝积累_zh92ffff43",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/经验",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 33
+  },
+  {
+   "A": "裸体电影标榜健康美_却禁止小童观看_zh59f7803b",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/“小童挡驾”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "言论自由有表象_说开可能丧命_zh9628a138",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/言论自由的界限",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 55
+  },
+  {
+   "A": "认识章太炎_因驳康入狱与革命军序_zhe1c45cbe",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/关于太炎先生二三事",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "讽刺_男女_隔离_与_国粹_zhfe3cd2d0",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/奇怪",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 22
+  },
+  {
+   "A": "译文曲改国民诗人_回信解释初见冷淡_zheb73b098",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/为了忘却的记念",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 23
+  },
+  {
+   "A": "诬陷者露出原形_文坛反而清楚_zh21ba5450",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/“中国文坛的悲观”",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "读海上花_理解方言与汉字借音_zh0fe47cc0",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/汉字和拉丁化",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "谣言作品老套_读者渐厌_zh8657c3cd",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/归厚",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "财钱能买官_不能买文才_zh26d31489",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/准风月谈后记",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "贫穷文人遭富诗人贬_帮闲造势终空街_zh5137ea24",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/准风月谈后记",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 19
+  },
+  {
+   "A": "赈灾_善举_引发_不安_zhd7a37dfe",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文末编/我要骗人",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "赠诗集落入捕房_回避会见投稿青年_zh0021902b",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/为了忘却的记念",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 60
+  },
+  {
+   "A": "辨别_民魂与官魂_zh39042f93",
+   "idioma": "zh",
+   "doc": "luxun/华盖集续编/学界的三魂.md",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "选择_管事_与_自身_关联_zhdbfa0bf9",
+   "idioma": "zh",
+   "doc": "luxun/华盖集续编/无题.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    0.8503449055347546
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 24
+  },
+  {
+   "A": "选用_旧_艺术_探索_新_形式_zh87515a60",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/论“旧形式的采用”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "造人欢笑后_疲乏仍不停手_zh12dc7181",
+   "idioma": "zh",
+   "doc": "luxun/故事新编/补天.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 30
+  },
+  {
+   "A": "造反买卖_李景林谋攻天津_zh54915565",
+   "idioma": "zh",
+   "doc": "luxun/华盖集续编/学界的三魂.md",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 37
+  },
+  {
+   "A": "造谣收贿难伤作者_日文译稿说明_zhf12c9aa8",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/且介亭杂文二集后记",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "钢笔实用胜毛笔_方便器具难靠空言阻止_zh36766589",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/论毛笔之类",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "门外文谈被删_补足并标记_zh0896cfe4",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/附记①",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "阅读_经历_与_小说_创作_缘起_zh8ce10fbc",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/我怎么做起小说来",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.25,
+    1.0,
+    0.43067655807339306
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 42
+  },
+  {
+   "A": "防毒面具_讽刺_男女_隔离_zh3ad62792",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/奇怪",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 27
+  },
+  {
+   "A": "阿五帮单四嫂抱孩子_触碰令她脸热_zhd0fa2f7c",
+   "idioma": "zh",
+   "doc": "luxun/呐喊/明天.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "附文公直指汉奸来信_检查处事件开天窗_zhff368bd6",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/花边文学序言",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 68
+  },
+  {
+   "A": "隐士_闲暇_依赖_奴仆_劳动_zha3879d11",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/隐士",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 56
+  },
+  {
+   "A": "隐士名声_与过高期望_zh456df2a4",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/隐士",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 17
+  },
+  {
+   "A": "隐士谋生_关注自身利益_zh7a203041",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/隐士",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 23
+  },
+  {
+   "A": "青年奔赴战场_幸存者书写革命_zhd82272b2",
+   "idioma": "zh",
+   "doc": "luxun/三闲集/叶永蓁作《小小十年》小引.md",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 18
+  },
+  {
+   "A": "青年求小说秘诀_速成教学不可靠_zh4f6a742c",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/不应该那么写",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "青年负担重被劝用毛笔_制造局未成器_zh9d347f25",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/论毛笔之类",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 33
+  },
+  {
+   "A": "青年难想未来_穷人与富人处境_zhfc3fb17b",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/颂萧",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "频换笔名_文章触怒文坛人物_zh904c34df",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/准风月谈后记",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 49
+  },
+  {
+   "A": "香港演讲_青年革命与避免僵化_zh9a06b38c",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/颂萧",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "魏先生论是非难定_爱憎为难_zh2a422477",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/三论“文人相轻”",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 26
+  },
+  {
+   "A": "魏金枝赞成人应分明是非_文人更甚_zh3c08bb4e",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/三论“文人相轻”",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 22
+  },
+  {
+   "A": "魔鬼统治天地狱_荒废刑具与白花_zh2dcd8977",
+   "idioma": "zh",
+   "doc": "luxun/野草/失掉的好地狱.md",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 19
+  },
+  {
+   "A": "黄祸_传说_的_来源_与_误读_zh8c499dee",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/黄祸",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "黄祸_幻想_与_殖民_现实_zh2fab05d1",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/黄祸",
+   "piso": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 23
+  },
+  {
+   "A": "黑头改丑脚_丑脚转黑头滑稽非幽默_zh6640e8fe",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/小品文的生机",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 18
+  }
+ ],
+ "info_construccion": {
+  "guardia_en_base": false,
+  "sha_corpus": "2170aabaabdc42d549c91be5590e59a037f1d0261b269888d7fd9d74490d6e57",
+  "sha_ciego": "93d885d940d1413c2f48b16678902417b0479241f1f05cf4f013b17352020d4f",
+  "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+  "sha_paquete_zh2": "324d33d80a0982254effbf3549395966dbac70a515756e0804f3421c42baca12",
+  "sha_ciego_zh2": "b9bcdc60bf66111e026e8b4288f89ddbd61245dfef45d79a899eea719a9d35aa",
+  "sha_prueba_zh2": "cdaafbee552b4cf032dfc0899bdde70ead3883afb6e0aecfbe42f0c60c57e987",
+  "modo": "final_zh2",
+  "seco": false,
+  "bridges_rechazados": 0,
+  "dims_inventadas": 0,
+  "dims_error": 0,
+  "t_sueno": 524.1309595550001,
+  "n_suenos": 35,
+  "sqlite_now": 1603025744.0,
+  "reloj_final": 1603025744.0,
+  "verificacion_base": {
+   "esperados": 1744,
+   "largo_plazo": 1744,
+   "distintas": 1744,
+   "conjunto_exacto": true,
+   "corto_plazo_ajenas": 0,
+   "guardia_vieja_en_base": 0,
+   "g_nueva_en_base": 0,
+   "g_zh2_en_base": 400,
+   "claves_info_coinciden": true,
+   "ok": true
+  }
+ },
+ "t_total_s": 559.7,
+ "seco": false,
+ "pasa": true
+}
