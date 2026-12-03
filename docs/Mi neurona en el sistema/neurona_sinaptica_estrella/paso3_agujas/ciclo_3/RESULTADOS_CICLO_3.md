@@ -492,3 +492,75 @@ python desglose_final.py            # informativo; exige reproducir exactamente 
 ```
 
 Tiempos medidos: es 35 min (sola), en 40 min, zh 12 min y ja 11 min.
+
+## Ciclo 3b: suplemento de potencia G_zh2, paso previo (sin medir)
+
+Protocolo en `PROTOCOLO_CICLO_3.md` §13. En este commit **no se corrió `final_zh2`**: faltan las declaraciones ciegas
+de una sesión aislada. Los resultados de es, en y ja, los pesos (`0356cb4`), `rareza_EV.json`, `core/` y `tests/` no
+se tocaron.
+
+### Corpus G_zh2 [V] (`g_zh2/corpus_g_zh2.py`, dos corridas con SHA-256 idénticos)
+
+| | valor |
+|---|---|
+| documentos candidatos (fuera de E ∪ V ∪ G vieja ∪ G_nueva) | 317 (278 LuXunWorks, 39 Ac-heron) |
+| excluidos | 2 por fragmentos ya presentes en corpus previos, 1 sin recuerdos |
+| recuerdos | **400**: 339 de LuXunWorks (72 docs), 61 de Ac-heron (9 docs) |
+| documentos usados / con ≥ 2 recuerdos | 81 / **80** (umbral ≥ 50) |
+| largo mediana [mín, máx] | **186** [160, 348] (umbral 180–220); 0 recortados |
+| fragmentos ≥ 12 compartidos con los previos / entre documentos | 0 / 0 |
+| `sha_paquete` | `324d33d80a09…` |
+| `sha_archivo_corpus` | `8125614c749c…` (no se sube: tiene la verdad) |
+
+Los dos documentos excluidos por solapamiento:
+- `热风/六十三“与幼者”`: repite la nota «本篇最初发表于一九一九年十一月一日» de otro ensayo de E ∪ V;
+- `《自选集》自序`: cita una frase de `《野草》简介`.
+
+### Candado de `syn` (`validar_gn_zh2`): comprobación sobre archivos conocidos [V]
+
+| declaraciones | términos 2–3 | pares compartidos | máx. % de recuerdos | resultado |
+|---|---|---|---|---|
+| `ciego_gn_zh` (G_nueva, gastada) | 0,07 % | 6 | 0,57 % | falla (a) y (b) |
+| `ciego_gn_ja` (G_nueva) | 63,4 % | 1231 | 4,29 % | pasa |
+| V zh (Paso 3) | 64,2 % | 952 | 3,88 % | pasa |
+
+Pruebas negativas en seco, todas con código 1:
+- falta una línea;
+- `syn` como mini-frases acuñadas: fallan (a) y (b);
+- `syn` separados con la coma china `，`: fallan (a) y (b), porque el motor corta solo por `,`;
+- un comodín en el 12 % de los recuerdos: falla (c).
+
+Con el archivo restaurado, la salida vuelve a código 0.
+
+### Prueba en seco de `final_zh2` (`CICLO3_SECO=1`, todo en `/tmp/capa_V/final_zh2_seco`)
+
+Los 335 recuerdos de V zh hacen de G_zh2: ids nuevos, sus mismas declaraciones ciegas, y fuera de E ∪ V para no
+duplicarlos.
+
+> **Este número no es evidencia de nada sobre zh:** V formó parte del entrenamiento del modelo congelado. La prueba
+> en seco solo demuestra que el camino funciona de punta a punta.
+
+- **Aborto:** con el umbral de `sinonimo_explicito` subido solo en memoria, sale con **código 2** y **sin archivo de
+  resultado**. Un vigía sobre `open` comprobó que, antes del control, no se abrió para lectura ni
+  `pesos_congelados_ciclo3.json` ni el corpus con la verdad; solo se calcularon sus huellas SHA-256 en binario.
+- **Camino completo:**
+  - base E ∪ V ∪ «G_zh2» con el conjunto exacto: 1344 conceptos, 335 de «G_zh2», 0 de la Guardia vieja, 0 de
+    G_nueva;
+  - control estructural: 234 listas y 1211 candidatos, de ellos 417 `sinonimo_explicito` → cumple;
+  - lista primaria: 76 nodos y 25 documentos, Δ MRR@5 +0,213 [0,103; 0,314];
+  - lista ampliada: 86 nodos y 26 documentos, +0,375 [0,242; 0,494];
+  - K_c no truncó ninguna lista.
+- **Segundo intento:** rechazado con código 1 («ya existe …: un solo intento»).
+
+### Lo que falta (en este orden)
+
+1. El auditor revisa este commit.
+2. Una sesión aislada escribe `g_zh2/declaraciones_ciegas/ciego_gn_zh2.jsonl` con
+   `paquete_ciego/INSTRUCCIONES_ESCRITOR_CIEGO_G_ZH2.md`.
+3. `python g_zh2/prueba_zh2.py validar_gn_zh2`, que debe salir con código 0. Después, commit y push de las
+   declaraciones.
+4. `python g_zh2/prueba_zh2.py final_zh2`: una sola vez, unos 12 minutos.
+
+Para reproducir el corpus:
+`python ../capa_V/corpus_v.py && python g_nueva/corpus_g_nueva.py && python g_zh2/corpus_g_zh2.py`. Los SHA-256
+deben coincidir con `g_zh2/manifiesto_g_zh2.json`.

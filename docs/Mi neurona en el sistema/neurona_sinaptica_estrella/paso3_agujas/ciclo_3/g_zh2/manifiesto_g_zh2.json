@@ -1,0 +1,93 @@
+{
+ "ciclo": "3b",
+ "idioma": "zh",
+ "N": 400,
+ "min": 160,
+ "max": 350,
+ "por_doc": 8,
+ "semilla": 2711,
+ "fragmento_min": 12,
+ "fuentes": [
+  {
+   "url": "https://github.com/Ac-heron/luxun.git",
+   "commit": "b859e5043211b9ead7417ba3f5776e81eaf9213c",
+   "subconjunto": null,
+   "huella_fuente": "01c688ea951f5899357c8df41cc897d7b2b47c64658cb6d2ef948a1684f6014e",
+   "licencia": "dominio público (Lu Xun, †1936); el repositorio no declara licencia",
+   "documentos_leidos": 308
+  },
+  {
+   "url": "https://github.com/BushJiang/LuXunWorks.git",
+   "commit": "e5670a2167f524639f8c572b9094bb2780fd3543",
+   "libros": [
+    "伪自由书",
+    "准风月谈",
+    "花边文学",
+    "南腔北调集",
+    "且介亭杂文",
+    "且介亭杂文二集",
+    "且介亭杂文末编"
+   ],
+   "arbol_git": "245bc6de542d7385fdbb4bc544d2369f6e00ae88",
+   "licencia": "MIT (repositorio); texto de Lu Xun (†1936), dominio público",
+   "documentos_leidos": 332
+  }
+ ],
+ "unidad": {
+  "Ac-heron": "párrafo real (sangría)",
+  "LuXunWorks": "frase completa (la fuente no conserva párrafos); se agrupan frases consecutivas"
+ },
+ "documentos_candidatos": 317,
+ "candidatos_por_fuente": {
+  "https://github.com/BushJiang/LuXunWorks.git": 278,
+  "https://github.com/Ac-heron/luxun.git": 39
+ },
+ "excluidos": {
+  "solapa_previos": 2,
+  "solapa_g_zh2": 0,
+  "sin_recuerdos": 1
+ },
+ "ids_excluidos": {
+  "solapa_previos": [
+   "luxun/热风/六十三“与幼者”.md",
+   "luxunworks/南腔北调集/《自选集》自序"
+  ],
+  "solapa_g_zh2": [],
+  "sin_recuerdos": [
+   "luxun/华盖集续编/后记.md"
+  ]
+ },
+ "documentos_usados": 81,
+ "recuerdos": 400,
+ "docs_con_2_o_mas": 80,
+ "recuerdos_por_fuente": {
+  "https://github.com/BushJiang/LuXunWorks.git": 339,
+  "https://github.com/Ac-heron/luxun.git": 61
+ },
+ "documentos_por_fuente": {
+  "https://github.com/Ac-heron/luxun.git": 9,
+  "https://github.com/BushJiang/LuXunWorks.git": 72
+ },
+ "largo_mediana": 186.0,
+ "largo_min_max": [
+  160,
+  348
+ ],
+ "recortados_a_MAX": 0,
+ "controles": {
+  "doc_id_disjunto": true,
+  "rid_disjunto": true,
+  "fragmentos_compartidos_previos": 0,
+  "fragmentos_compartidos_internos": 0,
+  "previos": "E ∪ V ∪ G vieja (Paso 3) ∪ G_nueva zh",
+  "fragmentos_previos": 5984,
+  "fragmentos_g_zh2": 1275
+ },
+ "huella": "bd48a0f1efe03bec3202ffb25e4d1479fbc29192f3e9aa6a97e28aa2ac4ffb84",
+ "sha_archivo_corpus": "8125614c749c81c6409edf04997dff45554989ef4f3ac58e3f982ca59b0eb30d",
+ "sha_paquete": "324d33d80a0982254effbf3549395966dbac70a515756e0804f3421c42baca12",
+ "sha_corpus_paso3": "2170aabaabdc42d549c91be5590e59a037f1d0261b269888d7fd9d74490d6e57",
+ "sha_corpus_g_nueva_zh": "c8172a58f1a88f5e2d6319b84e50c289ade471562033bde45889979beb8d5e83",
+ "sha_script": "86e4dc479a0957700f073a1d9704cdc1ac46dfde62053e026d8d782cff9ae198",
+ "sha_corpus_g_nueva_py": "6f186ffaafd205171fd7e981f9ef1fac0afb56df248e54115a279a8e668ec971"
+}

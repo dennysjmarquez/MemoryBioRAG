@@ -273,3 +273,99 @@ género del mismo idioma», no un error de código. zh, es y ja siguen en la mis
 - ticket #7 aprobado.
 
 **Pendiente:** presentar el reporte de E ↔ V (paso 6) antes de exportar G_nueva.
+
+## 13. Ciclo 3b: suplemento de potencia G_zh2 (aprobado por Dennys tras auditar `c0536f2`; fijado antes de ver ninguna declaración)
+
+**Por qué.** En la prueba final sobre G_nueva (`c0536f2`), es, en y ja cumplieron el §10.2 y zh no fue medible: 24
+nodos, por debajo de 30. El auditor midió la causa en `ciego_gn_zh.jsonl`:
+- de 2800 términos `syn`, **ninguno** tenía 2 caracteres; 2798 eran mini-frases acuñadas de 4–7 hanzi. Como
+  `vincular_por_sinonimos` exige igualdad exacta, solo hubo 6 pares compartidos y 2 candidatos
+  `sinonimo_explicito`, frente a 287–773 en los otros idiomas;
+- en LuXunWorks, las frases sueltas se cortaban apenas pasaban MIN = 100, con una mediana de 123 hanzi.
+
+**Lo que queda sellado y no se toca:**
+- los resultados aprobados de es, en y ja (no se repiten);
+- `pesos_congelados_ciclo3.json` (`0356cb4`, SHA-256 `92a5caf9b4f3…`), `rareza_EV.json` (`d90325884882…`),
+  `prueba_final.py`, `ciclo3.py` y `unidades3.py`;
+- `core/` y `tests/`.
+
+Cero reentrenamiento y ningún umbral del §10.2 cambia. **G_nueva queda gastada y fuera de la base.**
+
+### 13.1 Prueba
+
+- **Un único intento adicional, solo zh**, con los mismos pesos congelados, la misma `rareza_EV` y el mismo criterio
+  del §10.2: Δ MRR@5 (modelo − piso real) con IC95 inferior > 0, ≥ 30 nodos y ≥ 10 documentos, en la lista primaria
+  G_zh2 → G_zh2.
+- Base: **E ∪ V ∪ G_zh2**, con el motor real, el mismo reloj y los mismos sueños. Se informa también la lista
+  ampliada G_zh2 → E ∪ V ∪ G_zh2.
+- Script: `g_zh2/prueba_zh2.py` (comandos `validar_gn_zh2` y `final_zh2`). Importa `prueba_final.py` y `ciclo3.py`
+  sin modificarlos.
+
+### 13.2 Corpus G_zh2 (`g_zh2/corpus_g_zh2.py`)
+
+- **N_ZH2 = 400** recuerdos, de los **317 ensayos** de Ac-heron/luxun (`b859e50`) y BushJiang/LuXunWorks
+  (`e5670a2`) que no están en E ∪ V ∪ G vieja ∪ G_nueva. Se leen con el mismo código auditado de G_nueva.
+- **Disjunción total** de `doc_id`, `rid` y fragmentos normalizados de ≥ 12 caracteres frente a **E ∪ V ∪ G vieja
+  ∪ G_nueva**, y 0 fragmentos compartidos entre documentos de G_zh2 (assert).
+- **Agrupación: MIN_ZH2 = 160, MAX_ZH2 = 350, POR_DOC = 8.** Se acumulan unidades consecutivas sin cortarlas:
+  - en **Ac-heron**, la unidad es el **párrafo real** (sangría);
+  - en **LuXunWorks** es la **frase completa**, porque **esa fuente no conserva párrafos** [V]: cada fila es una
+    frase, sin saltos de línea ni sangrías; la mediana de una fila es de 34 caracteres. El párrafo real no se
+    puede reconstruir sin otra fuente, y no se añadió ninguna.
+- **Asserts:** docs con ≥ 2 recuerdos ≥ 50 y mediana de largo en [180, 220].
+- **Resultado [V]:** 400 recuerdos de 81 documentos (80 con ≥ 2), mediana de 186 caracteres y 0 recortados.
+  339 recuerdos vienen de LuXunWorks y 61 de Ac-heron. Se excluyeron 2 documentos por fragmentos ya presentes en
+  los corpus previos y 1 sin recuerdos. La corrida es reproducible (dos ejecuciones dan los mismos SHA-256).
+- **Salidas:** `paquete_ciego/recuerdos_gn_zh2.jsonl` (id opaco + contenido, barajado), `LICENCIAS.md`,
+  `INSTRUCCIONES_ESCRITOR_CIEGO_G_ZH2.md` y `manifiesto_g_zh2.json`.
+
+### 13.3 Instrucciones del escritor ciego
+
+Mismo contrato que G_nueva y el Paso 3, más una precisión para `syn` en chino:
+- palabras o términos léxicos reales con los que alguien buscaría: sustantivos, verbos o conceptos de **2–3
+  caracteres**;
+- 成语 de 4 caracteres solo si son expresiones establecidas;
+- **nada de frases descriptivas acuñadas de 4–6 hanzi**;
+- separación con la coma ASCII `,`, porque el motor corta por `,` antes de normalizar.
+
+Los ejemplos son neutros y ajenos al corpus, para no sesgar el vocabulario. Debe escribirlo una sesión aislada
+distinta de la que escribió `ciego_gn_zh.jsonl`.
+
+### 13.4 Dos candados 100 % ciegos (sin `doc_id`, sin verdad, sin puntajes del modelo)
+
+1. **`validar_gn_zh2`**, sobre `ciego_gn_zh2.jsonl`: todas las reglas de `validar_gn` (con un corpus armado desde el
+   paquete: id + contenido), más:
+   - (a) **≥ 50 %** de los términos `syn` tienen 2 o 3 caracteres;
+   - (b) **∑ c·(c−1)/2 ≥ 250**, donde c es el número de recuerdos que contienen el término;
+   - (c) ningún término `syn` aparece en **más del 8 %** de los recuerdos.
+
+   Los términos se obtienen como en el motor: `split(",")`, `core.sinapsis._norma_sinonimo`, sin vacíos ni
+   repetidos dentro de un mismo recuerdo.
+
+   Comprobación previa [V]: la medición del auditor se reproduce exactamente en `ciego_gn_zh` (0,07 %, 6 pares:
+   falla a y b) y en `ciego_gn_ja` (63,4 %, 1231 pares, 4,3 %: pasa). V_zh da 64,2 %, 952 pares y 3,9 %: pasa.
+2. **`final_zh2`: control estructural previo**, sobre SQLite y antes de cargar el mapa rid → doc o los pesos. En la
+   lista primaria G_zh2 → G_zh2 (mismo canal 2, mismo filtro y mismo corte K_c, sin etiquetas) debe haber
+   **≥ 100 candidatos `sinonimo_explicito`** y **≥ 250 candidatos en total**.
+   - Si no se cumple: aborta con código 2, sin leer la verdad ni los pesos y sin escribir resultado.
+   - La base se construye con los recuerdos de G_zh2 sacados del paquete ciego, así que la construcción tampoco
+     recibe el documento de origen.
+
+### 13.5 Intento único
+
+- `final_zh2` rechaza correr si `resultados/final_g_zh2_zh.json` existe en disco **o en la historia de git**.
+- Exige subidos los pesos, el manifiesto, `ciego_gn_zh2.jsonl` y el propio script; huellas de los congelados
+  iguales; control en seco del Ciclo 3 en verde; corpus y paquete iguales al manifiesto; `validar_gn_zh2`; y huellas
+  de corpus, ciego y configuración del Paso 3 iguales a las de las bases congeladas.
+- Antes de subir, el camino se probó entero en seco (`CICLO3_SECO=1`, V zh como G_zh2, todo en `/tmp`): validación,
+  candados, construcción, control estructural, medición y rechazo del segundo intento (ver
+  `RESULTADOS_CICLO_3.md`, «Ciclo 3b»).
+
+### 13.6 Orden
+
+1. Revisión del auditor de este commit.
+2. Sesión aislada → `ciego_gn_zh2.jsonl`.
+3. `validar_gn_zh2`, que debe salir con código 0.
+4. Commit y push de las declaraciones.
+5. `final_zh2`: una vez.
+6. Reporte.
