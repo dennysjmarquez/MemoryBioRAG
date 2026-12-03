@@ -1,6 +1,19 @@
 # Paso 4, Fase 4A: protocolo de la neurona sináptica con el molde completo
 
-**Fecha:** tras el cierre auditado del Ciclo 3/3b (`65c649e`). **Estado:** solo documento, para revisión del auditor. **No se ha corrido ningún experimento.**
+**Fecha:** tras el cierre auditado del Ciclo 3/3b (`65c649e`). **Versión: v1.1** (enmiendas del auditor sobre `40d6551`,
+aplicadas antes de tocar ningún dato). **Estado:** aprobado con enmiendas; luz verde **solo para la Fase 4A.1**.
+
+> **Enmiendas v1.1 (auditor, antes de medir).** Todas se aplicaron en el texto, en su sección:
+> 1. **§5, sesgo de cruce:** las preguntas con h(A) ≠ h(B) solo se descartan en Estudio. Validación y Guardia
+>    conservan todo A y L_A completa.
+> 2. **§8.5, `_calibrar` igual que `neurona.py`** (L741, L748 y L881):
+>    - 0 pérdidas puntuales en Guardia y < 5 % pérdidas/ganancias, frente al **ancla**;
+>    - frente al campeón: `g_ref`, `t_ref + 1` y `_cumple_campeon` con tol = 1.
+> 3. **§7.2, regla de muerte de la ES:** por categoría frente al **ancla**, no frente al piso a mano.
+> 4. **§3.1 y §3.4, tokenizador único U3** para las pistas, el filtro DF y el enmascarado.
+> 5. **§11 E1:** volumen coherente con `neurona._cfg()`.
+>
+> **Decisiones del §14:** 1–5 y 7 aprobadas; la 6 (grupo externo) se decide tras ver 4A.
 **Alcance:** laboratorio en `paso4_neurona/`, en RAM y en copias.
 
 **No se toca:**
@@ -96,10 +109,12 @@ documento de origen ni ninguna verdad del corpus.
 ### 3.1 Pistas de B
 
 Para cada recuerdo B de `W` se usan las pistas del Paso 2b/2c, sin cambios:
-- las unidades Unicode del contenido de B (`e1_repaso.unidades`);
+- las unidades **U3** del contenido de B (`unidades3.unidades_lista`, el mismo tokenizador de las agujas y de la
+  máscara; **enmienda 4**), sin repetir y en orden de aparición;
 - sueños `s ∈ {1, 2, 3}` y niveles `n ∈ {3, 2, 1}` (número de unidades de la pista);
 - muestra determinista con `sha256("B|s|n")`;
-- filtro sin listas de palabras: cada unidad aparece como mucho en `DF_MAX = 10` recuerdos de `W`;
+- filtro sin listas de palabras: cada unidad aparece como mucho en `DF_MAX = 10` recuerdos de `W`. El df se
+  cuenta con `U3.unidades(concepto + contenido)` de cada recuerdo;
 - nunca el nombre de B.
 
 El df del filtro se calcula sobre el texto de todo `W`, como lo haría el motor sobre su propia base. Solo decide
@@ -142,9 +157,16 @@ Sea `top(p)` el top-5 ciego de la pista p de B. Para cada A ∈ top(p) con A ≠
 textuales (C_tfidf, R_max, R_pistas, X_r0, Syn_cruzado, B_r0) verían esa coincidencia y señalarían a B por cómo se
 hizo la pregunta, no por la calidad de la sinapsis.
 
-**Regla:** en toda pregunta de J1, para A y para **todos** los candidatos v ∈ L_A, los rasgos se calculan
-quitando de T, S y K (y de los bridges) las unidades de `U3(p)`, para todas las pistas p que generaron q.
-- Es un `Rasgos` enmascarado, con la misma fórmula y la misma `r0`.
+**Regla (con la enmienda 4):** en toda pregunta de J1 se define `M(q) = ⋃_{p ∈ q} U3(p)` (todas las pistas que
+generaron q). Para A y para **todos** los candidatos v ∈ L_A, los rasgos salen de `Rasgos.f` con M restado:
+
+| campo | cambio |
+|---|---|
+| `vec` | se quitan las claves u ∈ M y se recalcula `norma` |
+| `todas`, `TS`, `txt_x`, `txt_syn` | − M |
+| `kitems`, `sitems`, `bridges` | a cada conjunto de unidades se le resta M; los vacíos se quitan y el peso `rs(u)` de cada ítem se recalcula con sus unidades restantes |
+
+- La fórmula de cada aguja y la `r0` no cambian.
 - S_tem_idf y los indicadores de campos vacíos (§6.2) no cambian.
 - El enmascarado se aplica por igual al ancla, al retador y al piso, para que la comparación sea justa.
 
@@ -190,13 +212,27 @@ Estudio     ⇔ h(B) ∈ {2,3,4} (60 %)
   (`_es_guardia`).
 - Como **sensibilidad**, informativa y sin puerta, se informa también el resultado con la regla del motor.
 
-**Reglas de cruce:**
-- La pregunta `q = (A, B)` pertenece a la partición de B, y se **descarta** si A está en otra partición. Se cuentan
-  las descartadas.
-- **Para entrenar** (gradiente o fitness de ES), de L_A se quitan los candidatos cuyo documento esté en Guardia o en
-  Validación (solo sus filas). Así, ni el texto ni los rasgos de un recuerdo de Guardia entran nunca en un
-  gradiente, ni siquiera como negativos.
-- **Para juzgar** (Guardia y Validación) se usa L_A completa, como al servir.
+**Reglas de cruce (enmienda 1: 0 % de fuga y 0 % de sesgo):**
+
+La pregunta `q = (A, B)` pertenece a la partición de B, `h(B)`.
+
+- **Estudio** (`h(B) ∈ {2,3,4}`):
+  - se exige `h(A) ∈ {2,3,4}`;
+  - se usa `L_A^E = L_A ∩ Estudio` (candidatos v con `h(v) ∈ {2,3,4}`), filtrada antes del corte K_c = 100, como
+    `nodos_lista`;
+  - la pregunta se descarta si A no es de Estudio o si `|L_A^E| < 2`; las descartadas se cuentan;
+  - **esa misma `L_A^E`** se usa para entrenar (gradiente o fitness de ES) **y** para evaluar Estudio en
+    `_evaluar_y_decidir` (detector, `_calibrar` y regla de muerte).
+
+  Así, ni el texto ni los rasgos de un recuerdo de Guardia o Validación entran nunca en un gradiente, ni siquiera
+  como negativos.
+- **Validación** (`h(B) = 1`) y **Guardia** (`h(B) = 0`): se conserva **todo A**, de cualquier partición, y la
+  **L_A completa** (primeros K_c), igual que al servir. No se descarta nada.
+
+**Por qué (auditor):** si se descartara h(A) ≠ h(B) en todas las particiones, los pares del mismo documento
+sobrevivirían al 100 % en todas, y los de documentos distintos, al 60 % en Estudio y solo al 20 % en Validación y
+Guardia. Sería un sesgo artificial de 3× en la tasa de positivos: distorsiona `brecha − brecha0`, quita potencia y
+se aleja del motor real.
 
 **Qué toca cada partición:**
 
@@ -300,8 +336,10 @@ J(θ) = (1/|Q_E|) Σ_q ℓ_q + λ‖θ‖²,   λ = 1e-3,   θ = (Δw, W, b, v)
   F(θ) = MRR@5_J1(θ, ε = 0) − λ‖θ‖²,    λ = 1e-3
   ```
 
-- **Regla de muerte** (§9.1): un hijo cuyo MRR@5 en Estudio quede por debajo del **piso a mano** en alguna
-  categoría tiene F = −∞.
+- **Regla de muerte** (§9.1, **enmienda 3**): un hijo que en Estudio (sobre `L_A^E`) quede por debajo del **ancla**
+  en alguna categoría y métrica (Σ R@1, Σ RR@5, Σ R@5), igual que en el §8.5(c), tiene F = −∞.
+  - No se compara con el piso a mano: si el ancla enmascarada empezara un poco por debajo del piso en alguna
+    categoría (§11), toda la primera generación alrededor de θ = 0 tendría F = −∞.
 - `(μ,λ)`, de coma: los padres no sobreviven a su generación.
 - **30 generaciones por ronda.** La población persiste entre rondas, como el estado de Adam.
 - El retador de la ronda es el mejor hijo de la última generación.
@@ -371,17 +409,20 @@ memoria según su partición:
      - **se revierte al campeón** (o al nacimiento en cero si no lo hay);
      - se reinicia Adam, o se reinicia la población de ES alrededor del campeón con σ₀;
      - `reinicios += 1`.
-5. **Triple piso** (`_calibrar`): el menor ε ∈ ℰ con el que el retador cumple **todo** lo siguiente sobre Estudio ∪
-   Guardia J1:
-   - **(a) cero pérdidas en Guardia:** ningún caso de Guardia que el ancla acertaba en R@1 se pierde, y tampoco
-     ninguno que el **campeón** acertaba. Ningún caso de Guardia que el ancla o el campeón tenían en el top-5 sale
-     de él;
+5. **Triple piso** (`_calibrar`, alineado exactamente con `neurona.py` L741, L748 y L881; **enmienda 2**): el menor
+   ε ∈ ℰ con el que el retador cumple **todo** lo siguiente sobre Estudio ∪ Guardia J1:
+   - **(a) cero pérdidas puntuales en Guardia frente al ancla** (`r_mano`): ningún caso de Guardia que el ancla
+     acertaba en R@1 se pierde, y ninguno que tenía en el top-5 sale de él.
+     - **No** se exigen pérdidas puntuales 0 frente al campeón. El bono `ε·σ·(k − pos_A)` converge hacia el ancla y
+       no hacia el campeón anterior, así que esa exigencia bloquearía los segundos ascensos aunque ε creciera;
    - **(b) razón pérdidas/ganancias < 5 %** en todo el examen, en R@1 y en R@5, frente al ancla;
    - **(c) ninguna caída por categoría:** para cada categoría c y cada métrica (Σ R@1, Σ RR@5, Σ R@5), el retador
      queda ≥ el ancla;
-   - **(d) piso contra el campeón:** por categoría y métrica, retador ≥ campeón − `tol_campeon` (= 1 caso);
-   - **(e) mínimos:** R@1 en Guardia ≥ el del campeón (o el del ancla, si no hay campeón), y R@1 total ≥ ese de
-     referencia + 1. Es decir, tiene que **ganar**.
+   - **(d) frente al campeón saliente** (`_cumple_campeon`): por categoría y métrica (Σ R@1, Σ RR@5, Σ R@5),
+     retador ≥ campeón − `tol_campeon` (= 1 caso);
+   - **(e) mínimos** (`g_ref`, `t_ref + 1`): R@1 en Guardia ≥ `g_ref` y R@1 total ≥ `t_ref + 1`, donde `g_ref` y
+     `t_ref` son los del campeón con su ε recalibrado (o los del ancla, si no hay campeón). Es decir, tiene que
+     **ganar**.
 
    Si hay ε, el retador **asciende** con ese ε y `sin_mejora = 0`. Si no, `sin_mejora += 1`.
 6. **Homeostasis:** con `sin_mejora ≥ PACIENCIA = 12`, el estado pasa a **`tranquila (techo)`** y se cuentan las
@@ -463,12 +504,12 @@ Se miden en la Fase 4A.1, **solo sobre Estudio y Validación**. La Guardia solo 
 
 | id | qué | umbral, en cada idioma |
 |---|---|---|
-| E1 | volumen | Estudio ≥ 600 preguntas, ≥ 200 B y ≥ 100 A distintos; Validación ≥ 150; Guardia ≥ 150 (solo el número) |
+| E1 | volumen (enmienda 5, coherente con `neurona._cfg()`) | **Estudio:** ≥ 150 preguntas (= `min_estudio`), ≥ 60 B distintos, ≥ 40 A distintos y ≥ 20 documentos. **Validación:** ≥ 50 preguntas y ≥ 10 documentos. **Guardia:** ≥ 50 preguntas (> `min_guardia` = 40 y > 30 de potencia) y ≥ 10 documentos, contando solo números, sin leer el contenido |
 | E2 | hubs (Estudio) | ningún A con más del 10 % de las preguntas; los 3 A más frecuentes, ≤ 25 % |
 | E3 | margen para aprender (Estudio, con máscara) | el ancla pone a B primero en ≤ 80 % de las preguntas |
 | E4 | validez del examen (Estudio ∪ Validación; O5 del Paso 2c) | B es del mismo documento que A más a menudo que un vecino cualquiera de L_A: diferencia media con IC95 inferior > 0 (bootstrap por A, 2000 remuestreos, semilla 2026) |
 | E5 | limpieza | copia ciega vacía (0 sinapsis, 0 asociaciones, 0 emergentes); SHA-256 de las bases sin cambio; segundo repaso de los 150 primeros B idéntico |
-| E6 | particiones | 0 documentos en dos particiones; 0 preguntas con A y B en particiones distintas dentro del examen usado (las descartadas se cuentan aparte) |
+| E6 | particiones | 0 documentos en dos particiones; en **Estudio**: 0 preguntas con A fuera de Estudio y 0 candidatos de `L_A^E` fuera de Estudio. En Validación y Guardia **no** se descarta nada (enmienda 1); se cuenta cuántas preguntas tienen A de otra partición |
 
 **Diagnóstico informativo (sin puerta), Estudio ∪ Validación:** el ancla frente al piso a mano en J1, por categoría.
 Es la primera vez que el ancla se examina con J1. Si queda por debajo del piso en alguna categoría, se informa, y el
@@ -536,6 +577,18 @@ en disco o en la historia de git.
 7. **I-apr ≥ 98 %** como tolerancia explícita del aprendizaje. I-func sigue al 100 %.
 
 Mientras no haya luz verde no se ejecuta nada. Esta fase solo añade este archivo.
+
+**Resolución del auditor (v1.1):**
+- **1, 2, 3, 4, 5 y 7: aprobadas** con las enmiendas 1–5: I-func = 100 %, C3.2 = 100 %, I-apr ≥ 98 % y los 8
+  indicadores incluidos.
+- **6: se decide después de 4A.** Solo hace falta si sale R1; con R2, el ancla sola ya pasó su prueba externa en
+  G_nueva y G_zh2.
+- **Luz verde solo para la Fase 4A.1:**
+  - mundos `W` y `D` con huellas exactas;
+  - C3.1 y C3.2 sobre las 25 entradas;
+  - examen congelado;
+  - puertas E1–E6 y diagnósticos de Estudio ∪ Validación;
+  - **sin entrenar ningún brazo**.
 
 ---
 
