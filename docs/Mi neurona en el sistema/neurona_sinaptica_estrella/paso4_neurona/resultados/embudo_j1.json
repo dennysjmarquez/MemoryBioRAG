@@ -2,99 +2,123 @@
  "zh": {
   "recuerdos_W": 1744,
   "activos": 590,
-  "B_con_pistas": 1704,
-  "B_activos_con_pistas": 579,
-  "pistas": 6081,
-  "pistas_B_en_top5": 5765,
+  "B_con_pistas": 590,
+  "B_activos_con_pistas": 590,
+  "pistas": 10504,
+  "pistas_por_nivel": {
+   "1": 3432,
+   "2": 3533,
+   "3": 3539
+  },
+  "pistas_B_en_top5": 10145,
+  "protocolo": "PROTOCOLO_PASO4.md v1.2",
   "largo_top": {
    "0": 2,
-   "1": 1577,
-   "2": 846,
-   "3": 621,
-   "4": 519,
-   "5": 436,
-   "6": 2080
+   "1": 1998,
+   "2": 1307,
+   "3": 1055,
+   "4": 832,
+   "5": 806,
+   "6": 4504
   },
-  "pares_A_B_unicos": 13412,
-  "pares_con_B_activo": 4420,
-  "pares_con_B_en_L_A": 241,
-  "preguntas_congeladas": 206,
+  "pares_A_B_unicos": 21747,
+  "pares_con_B_activo": 21747,
+  "pares_con_B_en_L_A": 1206,
+  "preguntas_congeladas": 960,
   "canal2_raices_con_lista": 1258,
   "canal2_largo_medio": 17.35,
   "canal2_aristas_dirigidas": 21829,
-  "prob_B_en_L_A_dado_par": 0.018
+  "prob_B_en_L_A_dado_par": 0.0555
  },
  "ja": {
   "recuerdos_W": 1744,
   "activos": 685,
-  "B_con_pistas": 1708,
-  "B_activos_con_pistas": 673,
-  "pistas": 5683,
-  "pistas_B_en_top5": 5285,
-  "largo_top": {
-   "0": 2,
-   "1": 942,
-   "2": 678,
-   "3": 544,
-   "4": 488,
-   "5": 377,
-   "6": 2652
+  "B_con_pistas": 685,
+  "B_activos_con_pistas": 685,
+  "pistas": 12049,
+  "pistas_por_nivel": {
+   "1": 3854,
+   "2": 4089,
+   "3": 4106
   },
-  "pares_A_B_unicos": 14667,
-  "pares_con_B_activo": 5765,
-  "pares_con_B_en_L_A": 333,
-  "preguntas_congeladas": 282,
+  "pistas_B_en_top5": 11533,
+  "protocolo": "PROTOCOLO_PASO4.md v1.2",
+  "largo_top": {
+   "0": 5,
+   "1": 1415,
+   "2": 1083,
+   "3": 990,
+   "4": 977,
+   "5": 797,
+   "6": 6782
+  },
+  "pares_A_B_unicos": 26477,
+  "pares_con_B_activo": 26477,
+  "pares_con_B_en_L_A": 1477,
+  "preguntas_congeladas": 1227,
   "canal2_raices_con_lista": 1558,
   "canal2_largo_medio": 10.54,
   "canal2_aristas_dirigidas": 16422,
-  "prob_B_en_L_A_dado_par": 0.0227
+  "prob_B_en_L_A_dado_par": 0.0558
  },
  "es": {
   "recuerdos_W": 1751,
   "activos": 482,
-  "B_con_pistas": 1525,
-  "B_activos_con_pistas": 425,
-  "pistas": 3157,
-  "pistas_B_en_top5": 2579,
-  "largo_top": {
-   "1": 471,
-   "2": 345,
-   "3": 373,
-   "4": 290,
-   "5": 236,
-   "6": 1442
+  "B_con_pistas": 482,
+  "B_activos_con_pistas": 482,
+  "pistas": 8205,
+  "pistas_por_nivel": {
+   "1": 2483,
+   "2": 2840,
+   "3": 2882
   },
-  "pares_A_B_unicos": 9031,
-  "pares_con_B_activo": 2517,
-  "pares_con_B_en_L_A": 155,
-  "preguntas_congeladas": 130,
+  "pistas_B_en_top5": 7481,
+  "protocolo": "PROTOCOLO_PASO4.md v1.2",
+  "largo_top": {
+   "1": 2175,
+   "2": 1277,
+   "3": 884,
+   "4": 671,
+   "5": 485,
+   "6": 2713
+  },
+  "pares_A_B_unicos": 13830,
+  "pares_con_B_activo": 13830,
+  "pares_con_B_en_L_A": 873,
+  "preguntas_congeladas": 729,
   "canal2_raices_con_lista": 1137,
   "canal2_largo_medio": 16.55,
   "canal2_aristas_dirigidas": 18812,
-  "prob_B_en_L_A_dado_par": 0.0172
+  "prob_B_en_L_A_dado_par": 0.0631
  },
  "en": {
   "recuerdos_W": 1661,
   "activos": 617,
-  "B_con_pistas": 1073,
-  "B_activos_con_pistas": 401,
-  "pistas": 1792,
-  "pistas_B_en_top5": 1356,
-  "largo_top": {
-   "1": 244,
-   "2": 201,
-   "3": 130,
-   "4": 130,
-   "5": 101,
-   "6": 986
+  "B_con_pistas": 617,
+  "B_activos_con_pistas": 617,
+  "pistas": 10390,
+  "pistas_por_nivel": {
+   "1": 3172,
+   "2": 3571,
+   "3": 3647
   },
-  "pares_A_B_unicos": 5533,
-  "pares_con_B_activo": 2053,
-  "pares_con_B_en_L_A": 146,
-  "preguntas_congeladas": 118,
+  "pistas_B_en_top5": 9222,
+  "protocolo": "PROTOCOLO_PASO4.md v1.2",
+  "largo_top": {
+   "1": 2460,
+   "2": 1709,
+   "3": 1006,
+   "4": 709,
+   "5": 573,
+   "6": 3933
+  },
+  "pares_A_B_unicos": 18481,
+  "pares_con_B_activo": 18481,
+  "pares_con_B_en_L_A": 1070,
+  "preguntas_congeladas": 854,
   "canal2_raices_con_lista": 1627,
   "canal2_largo_medio": 20.39,
   "canal2_aristas_dirigidas": 33179,
-  "prob_B_en_L_A_dado_par": 0.0264
+  "prob_B_en_L_A_dado_par": 0.0579
  }
 }
