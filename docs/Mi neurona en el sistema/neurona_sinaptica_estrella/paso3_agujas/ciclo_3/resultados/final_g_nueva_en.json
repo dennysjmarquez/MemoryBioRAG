@@ -1,0 +1,3251 @@
+{
+ "idioma": "en",
+ "pesos": {
+  "commit": "0356cb441c42d5b99a9de779fcd302c781b1a74a",
+  "sha256": "92a5caf9b4f35bd27dfa888f04c9661f7a743533d827176f6ee5a12a61dcaf3a"
+ },
+ "manifiesto_g_nueva": "bf2863d05f1071ff900e86cf0bb045f596525e3f",
+ "huellas": {
+  "sha_corpus": "64a96287b1934c2354e280c380725907a71bdaae1879bc552b9d36f87c5446a0",
+  "sha_ciego": "28de3ec2bf239dddb18709bec055c4b9c9e08d3c0764ce20949c4d4bae5f697d",
+  "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+  "sha_corpus_gn": "1b814841b08526682c2b6dd3bc9b6548b203a106206b350da2308a3fed0c6000",
+  "sha_ciego_gn": "4d23059442f2c185570588f772e68e2bd89e14f512d943f41844349a40722350",
+  "sha_prueba_final": "20250011cbd83be92ba9d4f0a2a547cc29977e4aeae35a93788faec85ea6cc56",
+  "modo": "final"
+ },
+ "verificacion_base": {
+  "esperados": 1661,
+  "largo_plazo": 1661,
+  "distintas": 1661,
+  "conjunto_exacto": true,
+  "corto_plazo_ajenas": 0,
+  "guardia_vieja_en_base": 0,
+  "g_nueva_en_base": 350,
+  "claves_info_coinciden": true,
+  "ok": true
+ },
+ "recuerdos_g_nueva": 350,
+ "documentos_g_nueva": 44,
+ "primaria_G_nueva": {
+  "truncadas_K_C": {
+   "truncadas": 0,
+   "listas": 350
+  },
+  "dif_MRR5": {
+   "es": {
+    "medible": false
+   },
+   "en": {
+    "nodos": 180,
+    "documentos": 39,
+    "dif": 0.335185,
+    "IC95": [
+     0.271762,
+     0.401412
+    ],
+    "medible": true,
+    "cumple": true
+   },
+   "zh": {
+    "medible": false
+   },
+   "ja": {
+    "medible": false
+   }
+  },
+  "MRR5": {
+   "es": null,
+   "en": {
+    "piso": 0.436944,
+    "modelo": 0.77213
+   },
+   "zh": null,
+   "ja": null
+  },
+  "Recall5": {
+   "es": null,
+   "en": {
+    "piso": 0.464537,
+    "modelo": 0.787037
+   },
+   "zh": null,
+   "ja": null
+  },
+  "nDCG5": {
+   "es": null,
+   "en": {
+    "piso": 0.394108,
+    "modelo": 0.720731
+   },
+   "zh": null,
+   "ja": null
+  }
+ },
+ "ampliada_E_V_G_nueva": {
+  "truncadas_K_C": {
+   "truncadas": 0,
+   "listas": 350
+  },
+  "dif_MRR5": {
+   "es": {
+    "medible": false
+   },
+   "en": {
+    "nodos": 180,
+    "documentos": 39,
+    "dif": 0.338426,
+    "IC95": [
+     0.274772,
+     0.405617
+    ],
+    "medible": true,
+    "cumple": true
+   },
+   "zh": {
+    "medible": false
+   },
+   "ja": {
+    "medible": false
+   }
+  },
+  "MRR5": {
+   "es": null,
+   "en": {
+    "piso": 0.425556,
+    "modelo": 0.763981
+   },
+   "zh": null,
+   "ja": null
+  },
+  "Recall5": {
+   "es": null,
+   "en": {
+    "piso": 0.431204,
+    "modelo": 0.767593
+   },
+   "zh": null,
+   "ja": null
+  },
+  "nDCG5": {
+   "es": null,
+   "en": {
+    "piso": 0.375409,
+    "modelo": 0.708715
+   },
+   "zh": null,
+   "ja": null
+  }
+ },
+ "por_tipo_del_verdadero": {
+  "co_nombre": {
+   "nodos": 4,
+   "dif": 0.833333
+  },
+  "co_ocurrencia": {
+   "nodos": 16,
+   "dif": 0.232292
+  },
+  "pmi_hebbiano": {
+   "nodos": 17,
+   "dif": 0.27549
+  },
+  "sinonimo_explicito": {
+   "nodos": 143,
+   "dif": 0.33986
+  }
+ },
+ "nodos_primaria": [
+  {
+   "A": "adults_may_enjoy_christmas_more_enb3025f63",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/27",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 17
+  },
+  {
+   "A": "adults_relish_christmas_domestic_ritual_ena25da3a4",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/27",
+   "piso": [
+    1.0,
+    0.2,
+    0.3391602052736161
+   ],
+   "modelo": [
+    1.0,
+    0.2,
+    0.3391602052736161
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 22
+  },
+  {
+   "A": "animal_argument_proves_too_little_or_too_much_ena22fab9b",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/28",
+   "piso": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 17
+  },
+  {
+   "A": "animals_as_outdated_fashion_plates_en832476f9",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/31",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "animals_shaped_by_man_like_dogs_en65b26c45",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/31",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 19
+  },
+  {
+   "A": "another_defense_of_king_john_en0ea39b21",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/33",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 14
+  },
+  {
+   "A": "architecture_as_irrevocable_social_commitment_en36310303",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/09",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 20
+  },
+  {
+   "A": "average_schoolboy_as_tragic_incarnation_end8f6ee48",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/08",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "awe_at_french_cavalry_procession_en5b257a2e",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/09",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 9
+  },
+  {
+   "A": "bank_holiday_crowds_show_real_love_en8f0e54c2",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/22",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "bastille_destruction_as_religious_ritual_en8dce53cd",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/09",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 21
+  },
+  {
+   "A": "battered_battersea_flooded_like_venice_enc6c23202",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/04",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "beautiful_poem_met_with_frigid_criticism_en3a57c8c0",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/04",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "beer_desire_and_man_as_exception_in_nature_enc8cf5a10",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/28",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "big_local_changes_treated_as_private_trivia_enf82b151b",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/03",
+   "piso": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "modelo": [
+    1.0,
+    0.75,
+    0.8048099750039491
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 23
+  },
+  {
+   "A": "bonfire_of_virgin_wood_as_orgy_of_waste_en3890ed87",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/11",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 16
+  },
+  {
+   "A": "boys_hide_poetry_to_avoid_showing_off_en9b1e9503",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/08",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "brown_paper_as_primeval_twilight_canvas_en1ab666a9",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/02",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_nombre",
+   "k": 12
+  },
+  {
+   "A": "brown_paper_as_responsive_surface_not_parcel_ene5b7e0ac",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/02",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "brown_paper_quest_with_six_chalks_enb35650a0",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/02",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_nombre",
+   "k": 14
+  },
+  {
+   "A": "building_and_demolishing_require_conviction_en1611e236",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/09",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "caricature_more_revealing_than_police_photograph_enae77b087",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/28",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "cauliflower_waves_as_green_plant_of_the_sea_enff9f2c94",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/32",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "charter_as_root_of_english_rights_enc885a932",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/36",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "charter_means_granting_rights_not_deprival_en46ab6b7c",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/36",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "charwoman_as_touchstone_for_theories_enc2f370f9",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/08",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 25
+  },
+  {
+   "A": "chasing_a_hat_and_embracing_comedy_enf0c2faa0",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/04",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "cheapness_not_enough_for_communal_kitchens_ene48ff144",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/12",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "chief_shrinks_to_see_like_a_bird_en1297fbf6",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/37",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.25,
+    1.0,
+    0.43067655807339306
+   ],
+   "tipo_verdadero": "pmi_hebbiano",
+   "k": 22
+  },
+  {
+   "A": "child_as_replay_of_human_history_parody_en660cd2c4",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/04",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "childish_instinct_for_disguise_and_mummery_en23daff14",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/24",
+   "piso": [
+    0.5,
+    0.3333333333333333,
+    0.2960819109658652
+   ],
+   "modelo": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "christmas_mummers_at_the_door_en029396f4",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/24",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "city_slang_naming_sins_and_joys_en62284e4f",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/10",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "civilisation_weak_against_one_lawless_man_en5460e726",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/28",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "pmi_hebbiano",
+   "k": 15
+  },
+  {
+   "A": "claim_that_elite_statesmen_prove_class_mixing_en4edecbad",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/11",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "clapham_junction_nuisance_is_perspective_ene927fe25",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/04",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "comic_design_in_animal_forms_end676fa6b",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/31",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "consoling_an_old_man_chasing_his_hat_encd52d2d3",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/04",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "cottage_consumed_by_chaotic_fire_en86f292bc",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/11",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 21
+  },
+  {
+   "A": "country_girl_sea_like_cauliflowers_enf54fd3ba",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/32",
+   "piso": [
+    0.2,
+    0.5,
+    0.23719771276929622
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "craving_blank_walls_for_giant_drawings_en0814ad97",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/10",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "critics_ignore_working_mens_drudgery_ena4c47636",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/12",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "critique_of_success_literature_logic_ene2fca572",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/03",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 29
+  },
+  {
+   "A": "curiosity_breaks_forbidden_containers_en6fc96df5",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/31",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "defence_of_barbers_talk_enfa650227",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/22",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 19
+  },
+  {
+   "A": "defense_of_wealthy_at_universities_enaeb26a17",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/11",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "democracy_not_full_of_fools_en8ec472d0",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/18",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 18
+  },
+  {
+   "A": "descending_into_emerald_twilight_chapel_of_trees_enbd42e1ae",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/21",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "dilemma_of_confiscating_owners_wealth_end42b8367",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/18",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "distaste_for_patterned_wallpaper_en9b5b7aa2",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/10",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "doctors_on_alcohol_moderation_paradox_en33358862",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/28",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 22
+  },
+  {
+   "A": "dog_breeding_as_warning_against_eugenics_ena4dc5937",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/31",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "eastern_idealism_distinct_not_supreme_en5e42a1f6",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/23",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "eastern_poetry_not_uniquely_oriental_enab4f8ece",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/23",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 33
+  },
+  {
+   "A": "eastern_virtues_not_peculiarly_oriental_en75966a0a",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/23",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "elections_ask_voters_about_remote_irrelevancies_end87370cd",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/03",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 18
+  },
+  {
+   "A": "empire_teaching_fate_to_fatalists_enf1172bb3",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/29",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "england_shall_not_die_poem_of_paradise_lanes_en60d63bfd",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/26",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "exuberance_expressed_through_more_clothing_en897d8bf4",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/24",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "failure_of_successful_plutocrats_en15f7afc0",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/31",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 21
+  },
+  {
+   "A": "fairies_like_simple_stupidity_not_yeats_en7fd1dfea",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/31",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 11
+  },
+  {
+   "A": "fairy_tale_doctrine_of_conditional_joy_en7c1fbb24",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/31",
+   "piso": [
+    1.0,
+    0.75,
+    0.787702056960637
+   ],
+   "modelo": [
+    1.0,
+    0.75,
+    0.8318724637288826
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 26
+  },
+  {
+   "A": "fairy_tale_morality_roots_all_law_enf33ece09",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/31",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 20
+  },
+  {
+   "A": "fairy_tales_are_deeply_didactic_enea617c11",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/31",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    0.8772153153380493
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "fairyland_happiness_hinges_on_condition_ena931be39",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/31",
+   "piso": [
+    0.5,
+    0.3333333333333333,
+    0.2960819109658652
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 18
+  },
+  {
+   "A": "fire_is_the_dragon_of_domestic_life_en71fad03c",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/26",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "fireside_not_mild_despite_domesticity_en2e8f1321",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/26",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "fixed_lunch_fluid_principles_reversed_en03f7082d",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/10",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "folk_names_of_wild_flowers_en98a61bb0",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/10",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "forest_darkness_of_life_not_deformity_ene16a01a5",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/21",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.2,
+    1.0,
+    0.38685280723454163
+   ],
+   "tipo_verdadero": "pmi_hebbiano",
+   "k": 20
+  },
+  {
+   "A": "forms_hardening_over_living_reality_enb3cf91e1",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/03",
+   "piso": [
+    0.2,
+    0.3333333333333333,
+    0.18154179253735267
+   ],
+   "modelo": [
+    0.25,
+    0.3333333333333333,
+    0.20210734650054757
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 21
+  },
+  {
+   "A": "freedom_from_drudgery_not_always_wanted_en11f00492",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/12",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "garrick_siddons_knew_costume_not_just_acting_en44fe0b43",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/25",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 20
+  },
+  {
+   "A": "gatty_scrapbook_shows_wyndham_best_away_politics_en3dee78aa",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/32",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 28
+  },
+  {
+   "A": "german_band_drowns_storm_with_jingoism_en9393f365",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/26",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.25,
+    1.0,
+    0.43067655807339306
+   ],
+   "tipo_verdadero": "pmi_hebbiano",
+   "k": 14
+  },
+  {
+   "A": "golden_trace_on_ruined_vault_pathos_enaf458f29",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/15",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "good_news_as_dramatic_as_crime_en2673f764",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/19",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 15
+  },
+  {
+   "A": "height_worth_is_admiring_the_plain_en325463b0",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/37",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "pmi_hebbiano",
+   "k": 8
+  },
+  {
+   "A": "history_repeated_in_a_boys_face_encf8695eb",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/04",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "tipo_verdadero": "pmi_hebbiano",
+   "k": 27
+  },
+  {
+   "A": "house_stays_still_unlike_motorcar_en2b66ec3a",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/27",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 24
+  },
+  {
+   "A": "idealising_the_powerful_in_english_universities_en1c9a2d90",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/11",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "immorality_of_editor_sitting_on_my_head_en08c63870",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/18",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 21
+  },
+  {
+   "A": "imperialists_borrow_eastern_mysticism_en79a98fe4",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/29",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "imperialists_borrow_subject_peoples_ideas_end4342f0f",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/29",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "journalists_and_fairies_share_delusive_gaiety_en6033874f",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/31",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    0.75,
+    0.6096199500078984
+   ],
+   "tipo_verdadero": "pmi_hebbiano",
+   "k": 23
+  },
+  {
+   "A": "jumping_factory_girls_versus_philosophers_en18e55f43",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/22",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 17
+  },
+  {
+   "A": "keeping_a_real_person_behind_abstractions_en139fd89e",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/08",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "pmi_hebbiano",
+   "k": 16
+  },
+  {
+   "A": "landscape_getting_the_best_out_of_the_poet_enf45c781d",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/02",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "liberty_of_the_soul_darkened_by_doom_en5743ecaa",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/33",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "literal_silver_and_real_negro_on_stage_en112e6f65",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/20",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "local_communities_powerless_over_their_own_landscape_en71aefa04",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/03",
+   "piso": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "modelo": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 27
+  },
+  {
+   "A": "local_voter_denied_say_over_his_village_en640c6a39",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/03",
+   "piso": [
+    1.0,
+    0.6,
+    0.6992148198508501
+   ],
+   "modelo": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 18
+  },
+  {
+   "A": "love_humanity_starts_with_the_talkative_barber_en74b39f77",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/22",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "love_of_humanity_absent_in_talkers_en97cbd773",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/22",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "loyalty_does_not_forbid_judging_the_leader_en3c5f9784",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/31",
+   "piso": [
+    0.2,
+    0.5,
+    0.23719771276929622
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 21
+  },
+  {
+   "A": "lying_in_bed_as_source_of_grand_art_encbe962a1",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/10",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 17
+  },
+  {
+   "A": "lying_in_bed_maligned_by_modern_morality_en4f78fe1f",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/10",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "macbeth_fits_eighteenth_century_dress_end98e4ddc",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/25",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 28
+  },
+  {
+   "A": "malatesta_case_police_threat_to_liberty_en91d29395",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/36",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 23
+  },
+  {
+   "A": "man_beyond_animal_perfection_argument_enb8012c52",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/28",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "medieval_drama_bolder_burlesque_than_shakespeare_en95752f21",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/19",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 19
+  },
+  {
+   "A": "medieval_emphasis_on_free_will_end5758e78",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/33",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 22
+  },
+  {
+   "A": "miser_coins_versus_millionaire_ledger_zeros_en2d100324",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/20",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.23463936301137822
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 25
+  },
+  {
+   "A": "misuse_of_word_charter_for_coercive_laws_en0cfd4822",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/36",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 25
+  },
+  {
+   "A": "mocking_oxford_as_social_leveller_en950f8176",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/11",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 29
+  },
+  {
+   "A": "modern_miser_prefers_paper_to_gold_en34614ea4",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/20",
+   "piso": [
+    0.3333333333333333,
+    0.25,
+    0.19519002499605084
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "mumming_as_harmless_violent_play_en0fc20882",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/24",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 18
+  },
+  {
+   "A": "neglected_truths_wyndham_recollection_en8140521a",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/32",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "no_poor_men_at_oxford_misreads_the_poor_en553aa80a",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/11",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 21
+  },
+  {
+   "A": "off_his_head_phrase_captures_madness_en57499c5a",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/10",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 27
+  },
+  {
+   "A": "official_on_throne_while_still_in_the_dock_en1d2e1071",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/36",
+   "piso": [
+    0.2,
+    1.0,
+    0.38685280723454163
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "pmi_hebbiano",
+   "k": 13
+  },
+  {
+   "A": "only_good_work_or_cheating_leads_to_success_end9e586e8",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/03",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 17
+  },
+  {
+   "A": "ordinary_people_are_not_dull_en150fc365",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/18",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "own_house_backyard_romantic_as_neverland_enb401d695",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/27",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "oxford_competition_breaks_aristocratic_exclusivity_en4cd765d6",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/11",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "palestine_within_cosmopolitan_civilisation_en993076c8",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/15",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "peter_pan_wrong_to_refuse_growing_en4e4af702",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/27",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 17
+  },
+  {
+   "A": "plains_rise_with_us_like_walls_en49162035",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/37",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "poets_refine_popular_sentiment_enae824bf5",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/23",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 17
+  },
+  {
+   "A": "poets_understand_prigs_despise_people_en0127051f",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/23",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_nombre",
+   "k": 22
+  },
+  {
+   "A": "popular_slang_beats_cultured_literature_en9acf28b9",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/10",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6934264036172708
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 26
+  },
+  {
+   "A": "press_reform_beyond_rhetoric_en24e386e4",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/18",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "press_reform_should_target_morals_not_taste_enbbf33df3",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/18",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "tipo_verdadero": "co_nombre",
+   "k": 24
+  },
+  {
+   "A": "primordial_view_overshadowed_by_learning_ene8c691a0",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/32",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "privacy_of_home_against_communal_dining_en6dab6fb0",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/12",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "pseudo_scientific_claims_of_recapitulation_enba411b66",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/04",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "tipo_verdadero": "pmi_hebbiano",
+   "k": 17
+  },
+  {
+   "A": "rags_to_riches_through_steam_and_railroads_en9b6aea27",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/03",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "regret_over_statesmans_party_loyalty_en14ccd35d",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/32",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 29
+  },
+  {
+   "A": "rhodes_agent_of_fate_oriental_idea_end76720fc",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/29",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "rhodes_imperialism_without_principles_end1233162",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/29",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "rising_early_not_moral_but_practical_en6af3a117",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/10",
+   "piso": [
+    1.0,
+    0.75,
+    0.8318724637288826
+   ],
+   "modelo": [
+    1.0,
+    0.75,
+    0.8318724637288826
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "ritual_disguise_conceals_and_exalts_self_en93737d1f",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/24",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 18
+  },
+  {
+   "A": "rootedness_beats_restless_wandering_enc621ffa1",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/27",
+   "piso": [
+    0.5,
+    0.3333333333333333,
+    0.2960819109658652
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "sacred_doubt_about_joseph_of_arimathea_legend_en45bb4ad3",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/15",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "schoolmen_imagine_world_without_fall_en0659cad1",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/33",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "sea_assaults_shore_like_cavalry_en7b88c752",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/26",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "sea_edge_like_edge_of_sword_en4059e692",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/32",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 18
+  },
+  {
+   "A": "sea_is_wall_not_boundless_infinity_enaf066ee5",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/32",
+   "piso": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "search_for_a_complete_fool_en16006380",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/18",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "self_government_as_mastery_of_own_life_en6287ec06",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/03",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 17
+  },
+  {
+   "A": "shave_on_the_strand_before_colonial_reception_en80f17a9b",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/22",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "shop_loyalty_differs_from_army_loyalty_in_aim_en2cb0764b",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/31",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "shopkeeper_and_clerk_each_seek_advantage_en1f75ba5e",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/31",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "simple_things_not_mean_fire_worship_enda03b5b9",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/26",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "sketching_on_the_downs_mighty_yet_gentle_en644961e5",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/02",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "snowbound_street_and_hellish_isolation_en8d36af5f",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/36",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 4
+  },
+  {
+   "A": "society_led_by_a_lunatic_dangerous_en0622e9fa",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/20",
+   "piso": [
+    0.2,
+    1.0,
+    0.38685280723454163
+   ],
+   "modelo": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "tipo_verdadero": "pmi_hebbiano",
+   "k": 11
+  },
+  {
+   "A": "soldier_loyalty_differs_from_shop_loyalty_enc610ce39",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/31",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 17
+  },
+  {
+   "A": "soot_blacked_st_george_with_umbrella_en82ecaa74",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/24",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "substitute_mrs_buttons_for_woman_en497b2628",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/08",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "subtlety_hidden_in_common_sentiments_en4dccecd0",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/23",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "success_books_about_nothing_en89716f4c",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/03",
+   "piso": [
+    0.5,
+    0.3333333333333333,
+    0.2960819109658652
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 28
+  },
+  {
+   "A": "success_books_with_no_real_idea_enae05e67f",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/03",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "swarthy_elf_poet_with_fierce_face_enb1cca233",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/28",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "pmi_hebbiano",
+   "k": 10
+  },
+  {
+   "A": "sympathetically_defending_tramps_and_gipsies_end254f084",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/32",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.25,
+    1.0,
+    0.43067655807339306
+   ],
+   "tipo_verdadero": "pmi_hebbiano",
+   "k": 10
+  },
+  {
+   "A": "tennyson_and_confused_popular_evolutionism_ene1b8f051",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/04",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "tennyson_worth_keeping_for_beauty_ena23b334a",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/04",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "the_very_rich_outside_all_common_power_en9d2d0bf5",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/20",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 19
+  },
+  {
+   "A": "three_classes_people_poets_professors_end3d8f8a1",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/23",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 26
+  },
+  {
+   "A": "trippers_pack_together_not_overrun_en1b8a2b86",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/22",
+   "piso": [
+    0.5,
+    1.0,
+    0.6509209298071326
+   ],
+   "modelo": [
+    0.25,
+    1.0,
+    0.5012658353418871
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "two_voices_optimism_and_the_sea_of_invasion_en89fb80a5",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/26",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 7
+  },
+  {
+   "A": "unhealthy_rulers_leave_lasting_stain_now_money_mania_en08b3dfbe",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/20",
+   "piso": [
+    0.25,
+    0.3333333333333333,
+    0.20210734650054757
+   ],
+   "modelo": [
+    0.5,
+    0.3333333333333333,
+    0.2960819109658652
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "unmistakable_man_recognisable_until_photograph_en4c357994",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/28",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "vaughan_line_on_holy_hope_en67719731",
+   "idioma": "en",
+   "doc": "chesterton/Alarms-and-Discursions_9656/37",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.3333333333333333,
+    1.0,
+    0.5437713091520254
+   ],
+   "tipo_verdadero": "pmi_hebbiano",
+   "k": 7
+  },
+  {
+   "A": "verse_on_earl_and_lowly_adorer_en0d77db08",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/11",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "very_rich_lack_generosity_by_nature_end57908c2",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/20",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 23
+  },
+  {
+   "A": "villas_advancing_and_estates_leaving_gentry_en893ee65c",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/03",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "pmi_hebbiano",
+   "k": 19
+  },
+  {
+   "A": "watt_lacked_domestic_fireside_rebellion_end0e140fb",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/26",
+   "piso": [
+    0.5,
+    1.0,
+    0.6934264036172708
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "watt_steam_power_handed_to_capitalists_en4efa0238",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/26",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "waves_as_falling_city_walls_en4593c99c",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/26",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "white_ceiling_as_canvas_for_broom_painting_en87dd251a",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/10",
+   "piso": [
+    1.0,
+    1.0,
+    0.8772153153380493
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    0.8503449055347546
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "white_ceiling_as_unattainable_paradise_en49440ae3",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/10",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "white_chalk_is_a_positive_colour_en18b56b0a",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/02",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 20
+  },
+  {
+   "A": "wind_as_physical_giant_walking_en6fc0ad3d",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/03",
+   "piso": [
+    0.2,
+    1.0,
+    0.38685280723454163
+   ],
+   "modelo": [
+    0.25,
+    1.0,
+    0.43067655807339306
+   ],
+   "tipo_verdadero": "pmi_hebbiano",
+   "k": 5
+  },
+  {
+   "A": "wind_lean_like_wall_above_battering_sea_enaacf1d7f",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/26",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "woman_more_powerful_than_man_en632a59de",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/12",
+   "piso": [
+    1.0,
+    1.0,
+    0.8503449055347546
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 19
+  },
+  {
+   "A": "woodland_walk_toward_dorking_in_fading_light_endfdf3c13",
+   "idioma": "en",
+   "doc": "chesterton/Tremendous-Trifles_8092/21",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 28
+  },
+  {
+   "A": "wyndham_broadened_by_leaving_politics_enda8150e1",
+   "idioma": "en",
+   "doc": "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/32",
+   "piso": [
+    0.2,
+    1.0,
+    0.38685280723454163
+   ],
+   "modelo": [
+    0.2,
+    1.0,
+    0.38685280723454163
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 12
+  },
+  {
+   "A": "yeats_fairy_freedom_as_anarchy_of_art_en163ca6a3",
+   "idioma": "en",
+   "doc": "chesterton/All-Things-Considered_11505/31",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.25,
+    0.6666666666666666,
+    0.38364913903790027
+   ],
+   "tipo_verdadero": "pmi_hebbiano",
+   "k": 26
+  },
+  {
+   "A": "yeomanry_officer_reddens_in_conversation_en4d301cd9",
+   "idioma": "en",
+   "doc": "chesterton/A-Miscellany-of-Men_2015/18",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 4
+  }
+ ],
+ "info_construccion": {
+  "guardia_en_base": false,
+  "sha_corpus": "64a96287b1934c2354e280c380725907a71bdaae1879bc552b9d36f87c5446a0",
+  "sha_ciego": "28de3ec2bf239dddb18709bec055c4b9c9e08d3c0764ce20949c4d4bae5f697d",
+  "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+  "sha_corpus_gn": "1b814841b08526682c2b6dd3bc9b6548b203a106206b350da2308a3fed0c6000",
+  "sha_ciego_gn": "4d23059442f2c185570588f772e68e2bd89e14f512d943f41844349a40722350",
+  "sha_prueba_final": "20250011cbd83be92ba9d4f0a2a547cc29977e4aeae35a93788faec85ea6cc56",
+  "modo": "final",
+  "bridges_rechazados": 0,
+  "dims_inventadas": 2,
+  "dims_error": 0,
+  "t_sueno": 2185.7921915129996,
+  "n_suenos": 34,
+  "sqlite_now": 1602939261.0,
+  "reloj_final": 1602939261.0,
+  "verificacion_base": {
+   "esperados": 1661,
+   "largo_plazo": 1661,
+   "distintas": 1661,
+   "conjunto_exacto": true,
+   "corto_plazo_ajenas": 0,
+   "guardia_vieja_en_base": 0,
+   "g_nueva_en_base": 350,
+   "claves_info_coinciden": true,
+   "ok": true
+  }
+ },
+ "t_total_s": 2371.9,
+ "pasa": true,
+ "seco": false
+}

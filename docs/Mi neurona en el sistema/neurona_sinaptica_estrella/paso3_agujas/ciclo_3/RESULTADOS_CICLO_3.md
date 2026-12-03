@@ -4,7 +4,9 @@ Protocolo: `PROTOCOLO_CICLO_3.md` (`9f338c6`), con los 4 ajustes de Dennys del 1
 Alcance autorizado: pasos 1 a 5. **No se exportó G_nueva ni se preparó nada para ella (paso 6): se espera el OK.**
 
 > **1-12, paso 6 (con luz verde de Dennys):** ver la sección «Paso 6» al final. Modelo congelado en `0356cb4`;
-> G_nueva y su paquete ciego, en el commit siguiente. **La prueba final todavía no se corrió.**
+> G_nueva y su paquete ciego, en `bf2863d`. Declaraciones ciegas en `87f2633`.
+> **Prueba final (intento único, 2/3-12): pasa en es, en y ja; zh no es medible (24 nodos < 30). Según el criterio
+> fijado, el Ciclo 3 NO pasa en los 4 idiomas.** Ver «Prueba final sobre G_nueva» al final.
 
 No se tocó `core/`, `tests/` ni la DB viva. `core/memory/synapses.py` solo se importó en lectura, para verificar
 el piso. La Guardia vieja (gastada) no se leyó: las bases son E ∪ V, reconstruidas con el camino `control` de
@@ -343,3 +345,150 @@ en `g_nueva/manifiesto_g_nueva.json`: fuentes con su commit, SHA-256 y documento
 
   El criterio (§10.2) pide, en cada idioma, IC95 inferior de Δ MRR@5 > 0, con potencia (≥ 30 nodos y ≥ 10
   documentos).
+
+## Prueba final sobre G_nueva (intento único)
+
+**Veredicto, con el criterio fijado de antemano (§10.2: IC95 inferior de Δ MRR@5 > 0 en cada idioma, con ≥ 30
+nodos y ≥ 10 documentos): el Ciclo 3 no pasa.** es, en y ja cumplen con holgura. zh no es medible: solo tiene 24
+nodos evaluables. `resumen` da `pasa_en_los_4: false`. No se cambió ningún umbral ni se repitió ninguna medición.
+
+### Orden de ejecución
+
+1. **Declaraciones:** de cada rama aislada se trajo solo `ciego_gn_<l>.jsonl`, y su SHA-256 coincidió con el
+   auditado.
+
+   | idioma | rama | commit | SHA-256 |
+   |---|---|---|---|
+   | es | `arena/2c08a461` | `7dfc005e93` | `df7cf40f563a440a…` |
+   | en | `arena/bbd6f0d9` | `04eecc2c5a` | `4d23059442f2c185…` |
+   | zh | `arena/bdc27b7d` | `9386355a37` | `df4714582dad3452…` |
+   | ja | `arena/c1452113` | `bde6fbef8a` | `4435732e461a612c…` |
+
+2. **Regeneración en `/tmp`** (el sandbox se había reiniciado): `corpus_v.py` y `corpus_g_nueva.py` dieron EXIT 0.
+   El corpus del Paso 3 y el de G_nueva coinciden con los SHA-256 del manifiesto. El manifiesto, el paquete y el
+   script quedaron byte a byte iguales a los del repositorio.
+3. **`validar_gn es en zh ja`: EXIT 0.** Los 4 son válidos, con 350 recuerdos cada uno, 0 fallos y el control de
+   plantillas en verde.
+4. **Commit `87f2633`:** las 4 declaraciones subidas **antes** de correr `final`.
+5. **`final` en los 4 idiomas, sobre `87f2633`.** Los candados pasaron: git subido, pesos y control sin cambios,
+   corpus = manifiesto, `validar_gn`, y huellas de corpus, ciego y configuración iguales a las de las bases
+   congeladas. Las 4 bases E ∪ V ∪ G_nueva verifican con el conjunto exacto: los 350 de G_nueva están dentro, la
+   Guardia vieja no aparece y hay 0 bridges rechazados.
+6. **`resumen`** y, después, `desglose_final.py`, informativo (se explica más abajo).
+
+**Incidente que declaro (es).** La primera corrida lanzó es+ja y en+zh en dos procesos paralelos. A los ~36 min,
+con dos bases grandes construyéndose a la vez en 3,9 GB de RAM, el kernel mató por falta de memoria al proceso que
+construía es (`dmesg`: «Out of memory: Killed process 2015», 2,57 GB de RSS).
+- El fallo ocurrió **durante la construcción**: `final` aborta antes de medir y no escribió
+  `final_g_nueva_es.json`. **No se llegó a ver ninguna cifra de es.**
+- ja no había empezado; se corrió después, en paralelo con zh.
+- es se relanzó **sola**, con su directorio temporal borrado, sobre el mismo commit y con las mismas huellas, y se
+  midió **una sola vez**. La construcción es determinista: reloj simulado, semilla 2711 y huellas verificadas.
+
+### Lista primaria: G_nueva → G_nueva (raíces y vecinos de G_nueva)
+
+| | es | en | zh | ja |
+|---|---|---|---|---|
+| nodos / documentos | 98 / 37 | 180 / 39 | **24 / 13** | 168 / 40 |
+| MRR@5 piso → modelo | 0,736 → **0,954** | 0,437 → **0,772** | 0,703 → 0,835 | 0,772 → **0,973** |
+| **Δ MRR@5 [IC95]** | **+0,218 [0,147; 0,289]** | **+0,335 [0,272; 0,401]** | +0,132 [0,000; 0,333] | **+0,201 [0,143; 0,264]** |
+| Recall@5 piso → modelo | 0,719 → 0,896 | 0,465 → 0,787 | 0,833 → 0,958 | 0,685 → 0,822 |
+| nDCG@5 piso → modelo | 0,661 → 0,895 | 0,394 → 0,721 | 0,735 → 0,866 | 0,647 → 0,849 |
+| medible / cumple | sí / **sí** | sí / **sí** | **no** / no | sí / **sí** |
+
+### Lista ampliada: G_nueva → E ∪ V ∪ G_nueva (raíces de G_nueva; vecinos de toda la base)
+
+| | es | en | zh | ja |
+|---|---|---|---|---|
+| nodos / documentos | 113 / 41 | 180 / 39 | 26 / 14 | 191 / 40 |
+| MRR@5 piso → modelo | 0,475 → **0,919** | 0,426 → **0,764** | 0,554 → 0,792 | 0,625 → **0,950** |
+| **Δ MRR@5 [IC95]** | **+0,444 [0,356; 0,539]** | **+0,338 [0,275; 0,406]** | +0,237 [0,076; 0,426] | **+0,325 [0,258; 0,396]** |
+| Recall@5 piso → modelo | 0,442 → 0,879 | 0,431 → 0,768 | 0,692 → 0,923 | 0,522 → 0,814 |
+| nDCG@5 piso → modelo | 0,402 → 0,865 | 0,375 → 0,709 | 0,589 → 0,825 | 0,497 → 0,831 |
+| medible | sí | sí | **no** (26 < 30) | sí |
+
+- K_c = 100 no corta ninguna lista en ningún idioma.
+- En la ampliada, el piso cae mucho porque entran vecinos de E ∪ V, que son de otros documentos y por tanto
+  negativos. El modelo los aparta: es la situación real del canal 2, y la ganancia es mayor que en la primaria. En
+  zh el IC95 de la ampliada queda por encima de 0, pero **tampoco es medible** (26 nodos), así que no cuenta.
+
+### Desglose por tipo de arista
+
+`final` solo guarda el desglose de la lista primaria. `desglose_final.py` (nuevo, solo lectura, posterior al
+intento) relee las 4 bases finales, reconstruye las dos listas con las funciones de `prueba_final.py` y los pesos
+congelados, y **comprueba que el criterio y los nodos coinciden exactamente con lo guardado** antes de desglosar
+(si no, aborta; pasó en los 4 idiomas). Archivo: `resultados/desglose_final_g_nueva.json`.
+
+**a) Por tipo del primer vecino verdadero** (en el orden del piso). Formato: nodos, MRR@5 piso → modelo; en es,
+en y ja, solo los tipos con ≥ 4 nodos.
+
+| lista | es | en | zh | ja |
+|---|---|---|---|---|
+| primaria, `sinonimo_explicito` | 94: 0,755 → 0,963 | 143: 0,514 → 0,854 | 2: 1,000 → 1,000 | 158: 0,799 → 0,987 |
+| primaria, `co_ocurrencia` | 2: 0,333 → 0,750 | 16: 0,285 → 0,518 | 22: 0,676 → 0,820 | 9: 0,352 → 0,722 |
+| primaria, `pmi_hebbiano` | 1 | 17: 0,035 → 0,311 | — | — |
+| primaria, `co_nombre` | — | 4: 0,000 → 0,833 | — | — |
+| ampliada, `sinonimo_explicito` | 109: 0,485 → 0,940 | 143: 0,505 → 0,851 | 2: 1,000 → 1,000 | 178: 0,640 → 0,965 |
+| ampliada, `co_ocurrencia` | 2: 0,267 → 0,267 | 16: 0,270 → 0,515 | 24: 0,517 → 0,774 | 12: 0,424 → 0,722 |
+| ampliada, `pmi_hebbiano` | 1 | 17: 0,000 → 0,252 | — | — |
+
+En el JSON, cada fila tiene también Recall@5 y nDCG@5, y los tipos con 1 nodo (`co_semantica`, `pmi_hebbiano`).
+
+**b) Precisión del top-5 por tipo** (de lo que muestra cada orden, qué fracción es del mismo documento; lista
+primaria; n = ítems mostrados).
+
+| tipo | es: piso → modelo | en: piso → modelo | zh: piso → modelo | ja: piso → modelo |
+|---|---|---|---|---|
+| `sinonimo_explicito` | 0,60 → **0,74** (n 183/182) | 0,31 → **0,51** (325/315) | 1,00 → 1,00 (2/2) | 0,63 → **0,79** (317/316) |
+| `co_ocurrencia` | 0,09 → 0,12 (70/51) | 0,05 → 0,08 (507/304) | 0,19 → 0,22 (96/96) | 0,09 → 0,09 (326/327) |
+| `pmi_hebbiano` | 0,02 → 0,03 (159/179) | 0,10 → 0,11 (42/239) | — | — |
+| `co_nombre` | — | 0,00 → **0,56** (2/18) | — | — |
+
+La ganancia sale sobre todo de **ordenar mejor dentro de cada tipo**: entre los `sinonimo_explicito` y, en en,
+subiendo los `co_nombre` útiles, más que de cambiar qué tipos se muestran.
+
+### Por qué zh no es medible (descriptivo)
+
+| lista primaria | es | en | zh | ja |
+|---|---|---|---|---|
+| raíces de G_nueva | 350 | 350 | 350 | 350 |
+| sin lista en el canal 2 | 106 | 0 | 76 | 23 |
+| lista sin vecinos de G_nueva | 54 | 1 | 8 | 24 |
+| **solo negativos** (ningún vecino del mismo documento) | 75 | 169 | **238** | 108 |
+| solo positivos | 17 | 0 | 4 | 27 |
+| **evaluables** | 98 | 180 | **24** | 168 |
+| candidatos `sinonimo_explicito` | 287 | 773 | **2** | 580 |
+
+- **Verificado:** en zh, casi todas las listas tienen solo vecinos de otros documentos. Además, las declaraciones de
+  G_nueva generaron solo 2 aristas `sinonimo_explicito` entre recuerdos de G_nueva, frente a cientos en los otros
+  idiomas. Sin esas aristas, los recuerdos de un mismo ensayo casi no se conectan.
+- **Deducido, sin verificar:** puede influir que en zh cada pieza sea una frase de Lu Xun (mediana de 123
+  caracteres, frente a 203–764 en los otros idiomas), o el estilo de los `syn` de la sesión aislada de zh. Mi
+  estimación previa de 40–70 nodos por idioma falló en zh, y lo declaro.
+
+### Qué deja esto (para que Dennys decida)
+
+- **Lo que sí muestra:** con los pesos congelados y sin tocar nada, sobre textos y autores que el modelo nunca vio
+  (Chesterton, AnCora nuevo, Aozora nuevo), la neurona lineal de 7 agujas mejora el canal 2 en es, en y ja, con
+  IC95 lejos de 0 en las dos listas.
+- **Lo que no muestra:** zh. La regla de potencia (§11) existe justamente para no aceptar un IC95 con 24 nodos, y no
+  se acepta. G_nueva ya está **gastada** y no se reutiliza para medir.
+- **Alternativas, que se fijarían antes de cualquier medición en un ciclo nuevo y con su propio protocolo:**
+  1. una G_nueva₂ solo para zh, con piezas a nivel de párrafo (no de frase) y un tamaño calculado de antemano para
+     llegar a ≥ 30 nodos;
+  2. una prueba previa del número de nodos evaluables, usando solo la estructura del grafo (sin la verdad ni el
+     modelo), antes de gastar el intento;
+  3. revisar con la sesión aislada de zh por qué casi no hubo `syn` compartidos dentro de un mismo ensayo.
+
+### Cómo reproducir
+
+```
+cd paso3_agujas/ciclo_3
+python ../capa_V/corpus_v.py && python g_nueva/corpus_g_nueva.py   # mismos SHA-256 que el manifiesto
+python prueba_final.py validar_gn es en zh ja                       # EXIT 0
+python prueba_final.py final es     # un idioma por vez o de a dos pequeños: con 4 GB de RAM, es+en en paralelo no caben
+python prueba_final.py resumen
+python desglose_final.py            # informativo; exige reproducir exactamente lo guardado
+```
+
+Tiempos medidos: es 35 min (sola), en 40 min, zh 12 min y ja 11 min.
