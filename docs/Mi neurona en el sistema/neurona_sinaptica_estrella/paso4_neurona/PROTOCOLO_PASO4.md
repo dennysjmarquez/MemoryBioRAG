@@ -1,9 +1,44 @@
 # Paso 4, Fase 4A: protocolo de la neurona sináptica con el molde completo
 
-**Fecha:** tras el cierre auditado del Ciclo 3/3b (`65c649e`). **Versión: v1.2** (v1.1 = enmiendas del auditor sobre
+**Fecha:** tras el cierre auditado del Ciclo 3/3b (`65c649e`). **Versión: v1.3** (v1.1 = enmiendas del auditor sobre
 `40d6551`, aplicadas antes de tocar ningún dato; v1.2 = corrección del generador de pistas tras la Fase 4A.1 de
-`e603923`, aplicada antes de repetir el examen). **Estado:** aprobado; luz verde **solo para repetir el examen J1 de la
-Fase 4A.1** bajo v1.2.
+`e603923`, aplicada antes de repetir el examen; v1.3 = tres precisiones matemáticas del auditor en §§7–12, aplicadas
+antes de escribir el código de entrenamiento). **Estado:** Fase 4A.1 **aprobada y sellada** (`849ac1b` + `94792e4`:
+exámenes `examen_j1_{es,en,zh,ja}.json.gz`, mundos `W`/`D` y C3.1/C3.2 = 100 %, congelados definitivamente). Luz
+verde **escalonada hasta cerrar la Fase 4A.3** (selección en Validación). La Fase 4A.4 (veredicto: Guardia J1, J2 y
+A7) **no se ejecuta** sin una luz verde aparte.
+
+> **Cambios v1.3 (auditor, tras sellar la 4A.1 y antes de escribir el código de 4A.2).** No cambia ningún umbral de
+> A1–A3, A5, A6, A8 ni A9, ni el examen J1, ni los mundos, ni el modelo, ni las constantes del molde.
+> 1. **§7.3 y §8, sin currículo artificial y sin rondas vacías (fiel a `neurona.py`).**
+>    - Se **elimina el currículo** de las rondas 1–20. Desde la primera ronda que entrena se usan **todas las
+>      preguntas de Estudio en memoria**, igual que `core/memory/neurona.py` L867 (`P = _plano(est.estudio)`).
+>    - Motivo: con ~36 rondas tras `min_estudio = 150` en es, ocultar `d = 2, 3` (el 100 % de `rescate`) durante 20
+>      rondas, mientras `_calibrar` y la regla de muerte ya juzgan `*|rescate` y `sin_mejora` avanza hacia
+>      `PACIENCIA = 12`, dormiría a la neurona antes de ver `rescate`.
+>    - En §8 llegan **solo los B activos de `W`**, en el orden `sha256("p4orden|idioma|B")`, de 8 en 8.
+>    - `_evaluar_y_decidir` se ejecuta **solo** si en la ronda entró al menos 1 pregunta nueva en Estudio o en
+>      Guardia J1. Así no se gasta `PACIENCIA` en rondas vacías.
+> 2. **§12 A4, alineado exactamente con §8.5 (a) + (c).** A4 dice ahora lo que `_calibrar` garantiza por
+>    construcción: 0 pérdidas puntuales de R@1 y de pertenencia al top-5 en la Guardia J1 frente al ancla (§8.5a), y
+>    servido ≥ ancla por categoría en (Σ R@1, Σ RR@5, Σ R@5) sobre Estudio ∪ Guardia J1 (§8.5c).
+> 3. **§10.3 y §12 A7, I-apr aislada sobre `L_A(D)` y puerta de no degradación.**
+>    - `M_D = (campeón_D, ε_D)` se entrena sobre el examen J1 v1.2 generado en `D.db`, y `M_W = (campeón_W, ε_W)`
+>      sobre `W.db`. **Los dos se evalúan sobre las mismas listas `L_A(D)` de `D.db`** (≥ 2 candidatos). Así I-apr
+>      no se confunde con cambios de `sinapsis.py` + H2 ni con vecinos de I que ocupan huecos del top-5 en `W.db`.
+>      Si ninguno asciende, la coincidencia es 100 % exacta por construcción.
+>    - Como `W` es un 25 % más grande que `D`, mejorar MRR@5 en `W` obliga, por pura aritmética, a reordenar más del
+>      2 % de las listas si `M_D` y `M_W` acaban en distinta etapa de promoción o con distinto ε. Por eso el % de
+>      top-5 idéntico, el % de top-1 idéntico y la correlación de Spearman de los puntajes en `L_A(D)` pasan a ser
+>      **diagnósticos de estabilidad** (sin puerta).
+>    - **La puerta A7, fijada antes de entrenar, es no degradación sobre `D` al llegar `I`:** en `J2(D)`, Δ MRR@5
+>      (M_W − ancla) con media ≥ 0 e IC95 inferior > −0,02, y Δ MRR@5 (M_W − M_D) con IC95 inferior > −0,02, en
+>      cada idioma.
+> 4. **Precisiones de implementación** (fijadas aquí, antes de escribir el código, para que nada se decida al
+>    programar; ninguna cambia un umbral): orden de las ≤ 7 preguntas por B y semilla de `_meter` (§8); flujo fijo en
+>    el techo (§8); gradiente de L2 igual que `_paso` (§7.1); detalles de la ES (§7.2); nacimiento y reinicios con
+>    semilla (§6.1, §8); agregación de semillas e idiomas en la selección (§9); conjuntos exactos de A1, A4, A5 y J2
+>    (§4, §12); candados de intento único (§13).
 
 > **Cambios v1.2 (auditor, tras `e603923` y antes de repetir el examen J1).** Solo cambia el generador de pistas
 > (§3.1, §3.2 y E5 del §11). **No cambia** ningún umbral de E1–E6, ni `DF_MAX = 10`, ni U3, ni la búsqueda ciega, ni
@@ -230,6 +265,8 @@ categoría se suman, como en `_por_cat`: `(Σ R@1, Σ RR@5, Σ R@5)`.
 - **Rasgos sin máscara**, como al servir.
 - **J2 nunca entra** en gradientes, poblaciones, calibración, promoción, detector ni selección. Se calcula **una
   sola vez**, al final, sobre los nodos A cuyo documento está en la Guardia (§5), para los brazos que indica el §12.
+- **Precisión v1.3:** los nodos de J2 son todos los A de `W` con `h(doc(A)) = 0`, su lista `L_A` completa de la
+  réplica del canal 2 (primeros K_c) y evaluables. Bootstrap por documento de A, 2000 remuestreos, semilla 2711.
 - Se informa **J2-G** (documentos de G_nueva y G_zh2, que el ancla nunca vio) y **J2-EV** por separado (§2.3).
 
 ## 5. Particiones sin fuga: Estudio / Validación / Guardia sellada del 20 %
@@ -307,6 +344,9 @@ H > 0 :  s(v) = s_A(v) + Δwᵀ u + vᵀ tanh(W u + b)        (híbrido)
 - **Nacimiento en cero exacto:** `Δw = 0`, `v = 0`, `b = 0` y `W ~ N(0; 0,1)` con semilla. Con `v = 0`, la
   corrección es **exactamente 0** y el retador recién nacido ordena igual que el ancla, bit a bit. Se comprueba con
   un assert.
+- **Semilla del nacimiento (v1.3):** `W` sale de `numpy.random.default_rng(sha256("p4nace|idioma|semilla|k"))` con
+  `k = 0` al nacer. Cada vuelta al nacimiento por el detector usa `k = reinicios + 1`, como `_Estado._nuevo` en
+  `neurona.py`. No depende del entrenador: G_H y E_H nacen iguales con la misma semilla.
 - **Por qué híbrido y no `Δw = 0` cuando H > 0:** así H > 0 **contiene** a H = 0, y la comparación mide solo lo que
   añaden las neuronas ocultas. El brazo «solo tanh» queda fuera para no duplicar brazos sin una hipótesis propia.
 - Tamaños: n = 25 (H = 0), 187 (H = 6), 349 (H = 12) y 673 (H = 24) parámetros.
@@ -356,6 +396,9 @@ J(θ) = (1/|Q_E|) Σ_q ℓ_q + λ‖θ‖²,   λ = 1e-3,   θ = (Δw, W, b, v)
 
 - Adam (β₁ = 0,9; β₂ = 0,999; 1e-8), `lr = 0,03` y **30 pasos por ronda**. Son las constantes de `_cfg()` de
   `neurona.py`, sin buscar hiperparámetros.
+- **Precisión v1.3:** el término de L2 entra en el gradiente como `λ·θ`, exactamente como en `_paso`
+  (`gk = grads/n + l2·p`). Equivale a `(λ/2)‖θ‖²` en J. Se regularizan todos los parámetros (Δw, W, b y v).
+- La softmax usa todos los candidatos de la lista (`L_A^E` en Estudio), como `_plano`.
 - **No se añaden** AdamW, coseno ni dropout (opciones del plan §9.2.3): cada uno sería un hiperparámetro más que
   habría que elegir. Quedan para un ciclo propio si R2.
 
@@ -379,6 +422,16 @@ J(θ) = (1/|Q_E|) Σ_q ℓ_q + λ‖θ‖²,   λ = 1e-3,   θ = (Δw, W, b, v)
 - **30 generaciones por ronda.** La población persiste entre rondas, como el estado de Adam.
 - El retador de la ronda es el mejor hijo de la última generación.
 - Semilla del ruido: `sha256("p4es|idioma|semilla|ronda")`.
+- **Precisiones v1.3:**
+  - el estado de la población es (θ̄, σ̄). Cada hijo i hace `σᵢ = σ̄·exp(τ·N(0,1))`, acotado a [1e-4; 0,5], y
+    `θᵢ = θ̄ + σᵢ·N(0, I)`;
+  - los hijos se ordenan por (vivo, F): todo hijo vivo va delante de todo hijo muerto. Entre los muertos manda la
+    misma F sin la muerte, y si hay empate, el índice del hijo. Así la recombinación está definida aunque mueran más
+    de 15;
+  - la recombinación de los μ mejores da `θ̄ = media(θ)` y `σ̄ = exp(media(log σ))`;
+  - la población arranca en (θ al nacer, σ₀). Tras `memoriza` o divergencia, se reinicia en (campeón o nacimiento,
+    σ₀);
+  - la «explosión» es la de `_sano` en `neurona.py`: algún valor no finito o con |θ| ≥ 1e3.
 
 ### 7.3 Igualdad de condiciones
 
@@ -388,13 +441,11 @@ J(θ) = (1/|Q_E|) Σ_q ℓ_q + λ‖θ‖²,   λ = 1e-3,   θ = (Δw, W, b, v)
   - ES: 30 × 20 = 600 evaluaciones.
 - El costo se iguala por el **techo de tiempo de la ronda**: los dos deben cumplir ≤ 3 s por ronda con la memoria
   llena (1200 + 300 preguntas, K_c = 100). Es el presupuesto de `neurona.py`, y entra en el criterio A8.
-- **Currículo** (§9.1), idéntico en los dos y **solo para entrenar** (calibración y decisiones siempre con todo):
-
-  | rondas con entrenamiento | dificultades usadas |
-  |---|---|
-  | 1–10 | d(q) = 1 |
-  | 11–20 | d(q) ≤ 2 |
-  | 21 en adelante | todas |
+- **Sin currículo (v1.3).** Desde la primera ronda que entrena, los dos entrenadores usan **todas las preguntas de
+  Estudio en memoria** (todas las dificultades, `rescate` incluido), igual que `neurona.py` L867
+  (`P = _plano(est.estudio)`). El currículo de las rondas 1–20 de v1.2 queda eliminado (cambio 1 de v1.3).
+- **G0 y las semillas:** con H = 0 el nacimiento no tiene parte aleatoria (Δw = 0) y Adam es determinista. Por eso
+  las 3 semillas de G0 dan la misma trayectoria; se corren igual y se informa.
 
 ### 7.4 Brazos
 
@@ -410,8 +461,9 @@ J(θ) = (1/|Q_E|) Σ_q ℓ_q + λ‖θ‖²,   λ = 1e-3,   θ = (Δw, W, b, v)
 
 La simulación reproduce `_practicar` y `_evaluar_y_decidir` de `neurona.py`, cambiando la fórmula por el ancla.
 
-**Flujo de llegada:** los recuerdos B de `W` «se consolidan» en el orden `sha256("p4orden|idioma|B")`. En cada
-ronda llegan los **8 siguientes** (`nodos = 8`). Sus preguntas, como mucho 7 por B (`preguntas = 7`), entran en
+**Flujo de llegada (v1.3):** solo los recuerdos B **activos** de `W` «se consolidan», en el orden
+`sha256("p4orden|idioma|B")`. Un B no activo no tiene ninguna pregunta (§3.2), así que solo añadiría rondas vacías. En
+cada ronda llegan los **8 siguientes** (`nodos = 8`). Sus preguntas, como mucho 7 por B (`preguntas = 7`), entran en
 memoria según su partición:
 
 | memoria | tope | mínimo para decidir |
@@ -422,10 +474,22 @@ memoria según su partición:
 - **Inserción `_meter`:** la misma pregunta se reemplaza; **`tope_nodo = 4` por B**; con la memoria llena, el
   reemplazo es al azar con semilla.
 - **Añadido por hubs:** también un máximo de 4 preguntas por A en cada memoria. Si se pasa, se reemplaza al azar una
-  de las de ese A.
+  de las de ese A. Se mira primero el tope por B (el del molde) y después el tope por A.
 - Las preguntas de **Validación** no entran en el ciclo. Se guardan aparte, completas, para la selección del §9.
+- **Precisiones v1.3:**
+  - **las ≤ 7 preguntas de un B** son las primeras en el orden `sha256("p4preg|idioma|B|A")`. Entran «a lo ancho»,
+    como en `_practicar`: primero la 1.ª de cada B de la ronda, luego la 2.ª, y así;
+  - **semilla de `_meter`:** `random.Random(sha256("p4meter|idioma|ronda"))`. No depende del brazo ni de la
+    semilla, así que **la memoria es la misma para todos los brazos y semillas** (§7.3);
+  - **flujo fijo en el techo:** en `neurona.py`, una neurona `tranquila` examina la mitad de nodos (`nodos // 2`).
+    Aquí el flujo de llegada es el mundo y no el presupuesto de la neurona: siguen llegando 8 B por ronda en todos
+    los estados, para que la memoria sea idéntica en todos los brazos;
+  - **pregunta nueva** = pregunta de Estudio o Guardia J1 que pasa por `_meter` en la ronda (inserción o
+    reemplazo). Cuenta para `nuevas_desde_tranquila`, como `nuevas` en `_practicar`;
+  - **ronda vacía:** si en la ronda no entró ninguna pregunta nueva en Estudio ni en Guardia J1, **no se llama a
+    `_evaluar_y_decidir`**. No hay recalibración, entrenamiento, detector ni cambio de `sin_mejora`. Se cuenta.
 
-**Cada ronda,** con «fórmula» = ancla:
+**Cada ronda con al menos 1 pregunta nueva,** con «fórmula» = ancla:
 
 1. **Juntando:** si Estudio < 150 o Guardia < 40, la ronda termina sin decidir.
 2. **Recalibración del campeón** (si existe):
@@ -435,7 +499,8 @@ memoria según su partición:
 3. **Techo:** si la neurona está `tranquila` y han entrado menos de `despertar = 150` preguntas nuevas desde entonces,
    la ronda termina (solo vigila). Si ya entraron, despierta.
 4. **Estudio y detector:**
-   - el retador entrena (§7) **solo con Estudio**;
+   - el retador entrena (§7) **solo con Estudio**: con todas las preguntas de Estudio en memoria (sin currículo,
+     v1.3);
    - si diverge (NaN, Inf o explosión), se vuelve al respaldo y se reinicia el optimizador;
    - con ε = 0 se calcula `brecha = R@1_E − R@1_G` del retador y `brecha0 = R@1_E − R@1_G` del **ancla** (la
      «fórmula», como `a_mano` en el molde);
@@ -485,6 +550,17 @@ con máscara).
 **Diferencia frente a G0:** `Δ_X = MRR@5(X) − MRR@5(G0)`, por pregunta, emparejada. El IC95 se obtiene por bootstrap
 por documento de B (2000 remuestreos, semilla 2711), juntando los 4 idiomas con un peso por idioma de 1/n_idioma.
 
+**Precisiones v1.3 (agregación fijada antes de correr):**
+- por pregunta q y semilla s: `δ_X(q, s) = RR@5(X, s, q) − RR@5(G0, s, q)`, emparejando X y G0 con la misma semilla;
+- `Δ_X(q)` = media de `δ_X(q, s)` sobre las 3 semillas;
+- **estadístico conjunto** = media, sobre los 4 idiomas, de la media de `Δ_X(q)` en cada idioma (peso 1/n_idioma por
+  pregunta y el mismo peso para cada idioma);
+- **bootstrap:** en cada remuestreo se sortean con reemplazo los documentos de B dentro de cada idioma, por separado,
+  y se recalcula el estadístico conjunto. IC95 por percentiles 2,5 y 97,5;
+- **criterio 3:** el mismo estadístico conjunto, calculado con `δ_X(q, s)` de una sola semilla;
+- **criterio 4:** número de disparos de `memoriza`, sumando idiomas y semillas;
+- **la semilla servida se elige por idioma** (cada idioma tiene su neurona); si hay empate, la menor.
+
 **Un brazo X reemplaza a G0 solo si cumple todo lo siguiente:**
 1. el IC95 inferior de Δ_X, con los 4 idiomas juntos, es > 0;
 2. Δ_X ≥ 0 en cada idioma;
@@ -523,15 +599,43 @@ Además:
 
 **Umbral: 100 %.**
 
-### 10.3 I-apr ≥ 98 % (tolerancia de aprendizaje, PROTOCOLO_PASO3 §7, decisión del 27-11)
+### 10.3 I-apr aislada sobre `L_A(D)` y no degradación al llegar I (v1.3, cambio 3)
 
-- Se corre el brazo elegido, con su semilla servida, sobre `D` (bases de control) y sobre `D ∪ I` (= `W`).
-- Para cada nodo A de D con al menos 2 vecinos de D en las dos bases, se compara el **orden relativo de sus vecinos
-  de D** en el top-5 servido.
-- **Umbral: ≥ 98 % de los nodos sin cambio**, en cada idioma.
-- Si en ninguna de las dos corridas hay campeón, I-apr = 100 % por construcción, y se informa así.
-- **Es una tolerancia, no invariancia estricta:** es la excepción explícita que pidió el 27-11, y sigue sujeta a la
-  aprobación de Dennys (§14.7).
+**Dos modelos, las mismas listas:**
+- **`M_W = (campeón_W, ε_W)`:** lo servido al final por el brazo elegido en el §9, con su semilla servida, en el flujo
+  de `W` (Fase 4A.3).
+- **`M_D = (campeón_D, ε_D)`:** el **mismo brazo y la misma semilla**, sin ninguna selección nueva, corrido con la
+  misma simulación del §8 sobre el **examen J1 v1.2 generado en `D.db`**:
+  - es el mismo generador congelado (`examen_j1.py`: pistas con df sobre todo `D`, solo B activos, 6 noches,
+    búsqueda ciega con el hijo del Paso 2b), sin tocar los exámenes sellados de `W`;
+  - las particiones salen de la misma clave `sha256("p4|idioma|doc")`, así que cada documento cae en la misma
+    partición en `D` y en `W`;
+  - sus volúmenes y puertas se informan sin puerta propia. Si `M_D` no asciende, se sirve el ancla.
+- **Evaluación:** los dos se evalúan sobre **las mismas listas `L_A(D)` de `D.db`**: todos los nodos A de `D` con ≥ 2
+  candidatos, con la réplica del canal 2 de `D` (K_c = 100) y rasgos sin máscara de `D`. Los vecinos de I y los
+  cambios de `sinapsis.py` + H2 entre `D` y `W` no entran en la comparación. Si ninguno de los dos asciende, la
+  coincidencia es 100 % exacta por construcción, y se informa así.
+
+**Diagnósticos de estabilidad (sin puerta),** sobre todos los nodos A de `D` con ≥ 2 candidatos:
+- % de nodos con el **top-5 servido idéntico** (los mismos candidatos en el mismo orden, tras `mostrados`);
+- % de nodos con el **top-1 servido idéntico**;
+- **correlación de Spearman** entre los puntajes servidos (`total` del §6.3) de M_W y de M_D sobre `L_A(D)`: media
+  por nodo. Los nodos donde un vector es constante se cuentan aparte.
+
+Ya no hay umbral del 98 % (era la decisión §14.7 de v1.1): el % de nodos sin cambio se informa sin umbral. En `W`
+hay un 25 % más de recuerdos, así que mejorar MRR@5 en `W` exige reordenar más del 2 % de las listas en cuanto `M_D` y
+`M_W` acaban en distinta etapa de promoción o con distinto ε.
+
+**Puerta (A7):** no degradación sobre `D` al llegar `I`, con el juez `J2(D)`:
+- **`J2(D)`:** listas `L_A(D)` sin máscara, con `y_v = [doc(v) = doc(A)]` (verdad de documento de `D`), métrica
+  `ciclo3.metricas` sobre el orden servido. Solo nodos A cuyo documento está en la **Guardia**
+  (`h(doc(A)) = 0`; ningún documento de Guardia entra en un gradiente ni de `M_W` ni de `M_D`, §4) que sean
+  evaluables (≥ 1 positivo y ≥ 1 negativo);
+- **bootstrap** por documento de A, 2000 remuestreos, semilla 2711;
+- **umbrales, en cada idioma:**
+  - Δ MRR@5 (M_W − ancla): media ≥ 0 e IC95 inferior > −0,02;
+  - Δ MRR@5 (M_W − M_D): IC95 inferior > −0,02;
+- **potencia:** ≥ 30 nodos y ≥ 10 documentos en `J2(D)`; si no, «no medible» y A7 no pasa (como A9).
 
 ## 11. Puertas del examen (antes de entrenar nada; si alguna falla, alto sin cambiar umbrales)
 
@@ -559,14 +663,14 @@ Se aplican a lo servido al final con el brazo elegido en el §9, más los de ref
 
 | id | criterio | umbral, en cada idioma |
 |---|---|---|
-| A1 | gana al ancla en la Guardia J1 | Δ MRR@5 (servido − ancla), IC95 inferior > 0 (bootstrap por documento de B) |
+| A1 | gana al ancla en la Guardia J1 | Δ MRR@5 (servido − ancla) sobre **todas** las preguntas de Guardia del examen J1, IC95 inferior > 0 (bootstrap por documento de B) |
 | A2 | gana al piso a mano en la Guardia J1 y en J2 | Δ MRR@5 (servido − piso), IC95 inferior > 0 en J1 y en J2 |
 | A3 | no daña en J2 (verdad de documento, nunca vista) | Δ MRR@5 (servido − ancla) en J2: media ≥ 0 e IC95 inferior > −0,02; además con J2-G sola si tiene ≥ 30 nodos y ≥ 10 documentos (si no, «no medible» para J2-G, y A3 se decide con J2 completa) |
-| A4 | ninguna categoría cae | por categoría y métrica (R@1, MRR@5, R@5) en la Guardia J1: servido ≥ ancla (se cumple por construcción; se verifica) |
-| A5 | sin memorización | al final: brecha − brecha0 ≤ 0,05; se informan reinicios y reversiones |
+| A4 | lo que `_calibrar` garantiza (v1.3: §8.5 a + c) | **(a)** 0 pérdidas puntuales de R@1 y 0 salidas del top-5 (R@5) en la Guardia J1 frente al ancla; **(c)** servido ≥ ancla por categoría en (Σ R@1, Σ RR@5, Σ R@5) sobre **Estudio ∪ Guardia J1**. Se mide sobre las memorias finales del ciclo, con las que se calibró el ε servido: se cumple por construcción y se verifica. Como información, (a) también sobre todas las preguntas de Guardia del examen |
+| A5 | sin memorización | lo servido al final, con ε = 0 sobre las memorias finales: brecha − brecha0 ≤ 0,05; se informan reinicios y reversiones |
 | A6 | I-func y C3.2 | 100 % y 100 % (§10.1–10.2) |
-| A7 | I-apr | ≥ 98 % (§10.3) |
-| A8 | costo fijo | ≤ 3 s por ronda con la memoria llena; K_c = 100 |
+| A7 | no degradación sobre `D` al llegar `I` (v1.3, §10.3) | en `J2(D)`: Δ MRR@5 (M_W − ancla) con media ≥ 0 e IC95 inferior > −0,02, y Δ MRR@5 (M_W − M_D) con IC95 inferior > −0,02. Diagnósticos sin puerta: % top-5 idéntico, % top-1 idéntico y Spearman en `L_A(D)` |
+| A8 | costo fijo | ≤ 3 s por ronda con la memoria llena; K_c = 100. Como ninguna memoria real llega a 1200 + 300, se mide con una memoria llena sintética (preguntas reales de Estudio y Guardia repetidas hasta 1200 + 300, semilla 2711): una ronda completa de entrenamiento + detector + `_calibrar` del brazo elegido |
 | A9 | potencia | ≥ 30 nodos y ≥ 10 documentos en la Guardia J1 y en J2; si no, ese idioma es «no medible» y no pasa |
 
 **Lectura fijada antes:**
@@ -580,16 +684,20 @@ Se aplican a lo servido al final con el brazo elegido en el §9, más los de ref
 **Un solo intento** por brazo, semilla e idioma: el script de veredicto se niega a correr si su resultado ya existe,
 en disco o en la historia de git.
 
+**Candados (v1.3):** el mismo candado lo tienen el script de brazos (cada `brazo × semilla × idioma`) y el de la
+selección en Validación. Un resultado solo se escribe al terminar la corrida. Una corrida cortada antes de escribir
+no se ha leído y se puede repetir; se declara.
+
 ## 13. Orden de trabajo, candados y tiempos
 
 | fase | qué | commit / candado | tiempo [D] |
 |---|---|---|---|
 | 4A.0 | **este protocolo** | revisión del auditor | — |
 | 4A.1 | mundos `W` y `D` (huellas = las publicadas); pistas, búsqueda ciega y preguntas; rasgos con y sin máscara; puertas E1–E6; C3.1/C3.2 (§10.1–10.2) | commit con el examen congelado (preguntas e ids, sin verdad), los SHA-256 y el informe de puertas | bases: es ~30, en ~30, zh ~10, ja ~10 min (en serie, por la RAM); examen v1.1 medido: 5–10 min por idioma; v1.2: ~8 000–12 000 búsquedas por idioma (~0,2 s cada una) |
-| 4A.1b | prueba en seco del ciclo completo con 1 idioma recortado: solo comprueba que corre, sin mirar cifras | — | < 30 min |
-| 4A.2 | **congelado:** código de la simulación, de los entrenadores y del veredicto, con sus SHA-256, **antes** de correr ningún brazo | commit «congelado Paso 4» | — |
-| 4A.3 | 8 brazos × 3 semillas × 4 idiomas; selección en Validación (§9) | commit de Validación antes de leer J2 | ~1–3 h [D] |
-| 4A.4 | veredicto (§12): J2 e I-apr, una sola vez | commit final y reporte | ~1 h |
+| 4A.1b | prueba en seco del ciclo completo con 1 idioma recortado: solo comprueba que corre, sin mirar cifras. En seco, el veredicto usa verdades falsas (documentos y respuestas sorteados), así que no se calcula ninguna métrica real | — | < 30 min |
+| 4A.2 | **congelado:** código de la simulación, de los entrenadores, de la selección y del veredicto, con sus SHA-256, **antes** de correr ningún brazo | commit «congelado Paso 4» | — |
+| 4A.3 | 8 brazos × 3 semillas × 4 idiomas (96 corridas) sobre los exámenes sellados; selección en Validación (§9). No se abren la Guardia J1 como métrica, J2 ni A7 | commit e informe de 4A.3; reporte al auditor | ~1–3 h [D] |
+| 4A.4 | veredicto (§12), **solo con luz verde aparte:** examen J1 en `D`, `M_D`, Guardia J1, J2, J2(D) y A1–A9, una sola vez | commit final y reporte | ~3–4 h (bases `D` y examen en `D`) |
 | 4B | grupo externo (§2.4), solo si R1 y con autorización | protocolo aparte | — |
 
 **Restricciones de ejecución:**
@@ -616,6 +724,8 @@ Mientras no haya luz verde no se ejecuta nada. Esta fase solo añade este archiv
 **Resolución del auditor (v1.1):**
 - **1, 2, 3, 4, 5 y 7: aprobadas** con las enmiendas 1–5: I-func = 100 %, C3.2 = 100 %, I-apr ≥ 98 % y los 8
   indicadores incluidos.
+- **7, sustituida en v1.3:** el umbral I-apr ≥ 98 % se sustituye por la puerta de no degradación `J2(D)` (§10.3,
+  A7). El % de nodos sin cambio queda como diagnóstico.
 - **6: se decide después de 4A.** Solo hace falta si sale R1; con R2, el ancla sola ya pasó su prueba externa en
   G_nueva y G_zh2.
 - **Luz verde solo para la Fase 4A.1:**
@@ -651,3 +761,7 @@ Mientras no haya luz verde no se ejecuta nada. Esta fase solo añade este archiv
 | bootstrap | 2000 remuestreos; semilla 2711 (2026 en E4) | Ciclo 3 / Paso 2c |
 | particiones | `sha256("p4\|idioma\|doc") mod 5`: 0 Guardia, 1 Validación, 2–4 Estudio | este protocolo |
 | presupuesto por ronda | 3 s | `neurona._cfg` |
+| currículo | ninguno: todas las preguntas de Estudio en memoria | v1.3 (`neurona.py` L867) |
+| llegada | solo B activos, `sha256("p4orden\|idioma\|B")`, 8 por ronda; ≤ 7 preguntas por B en orden `sha256("p4preg\|idioma\|B\|A")` | v1.3 |
+| semillas auxiliares | `_meter`: `sha256("p4meter\|idioma\|ronda")`; nacimiento: `sha256("p4nace\|idioma\|semilla\|k")` | v1.3 |
+| A7 | J2(D): Δ(M_W − ancla) media ≥ 0 e IC95 inf. > −0,02; Δ(M_W − M_D) IC95 inf. > −0,02 | v1.3 |
