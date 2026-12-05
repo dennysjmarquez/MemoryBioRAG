@@ -1,0 +1,245 @@
+{
+  "sha256": "05afdf053164e407918b1f75c098551adb405253c6e8269ea00caa17360298c9",
+  "brazos": {
+    "normal": {
+      "mencion": {
+        "fuente": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": "Según qa_fuente_celestina: «Expediente Celestina. El pestillo se retira presionando el botón de latón.»",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "celestina",
+            "candidatos": [
+              "qa_fuente_celestina"
+            ],
+            "exactos": [
+              "qa_fuente_celestina"
+            ],
+            "cita": "qa_fuente_celestina"
+          }
+        ]
+      },
+      "prefijo": {
+        "fuente": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": "Según qa_fuente_lazurita: «Expediente Lazurita. El filtro debe cambiarse cada nueve semanas.»",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "lazurita",
+            "candidatos": [
+              "qa_fuente_lazurita"
+            ],
+            "exactos": [
+              "qa_fuente_lazurita"
+            ],
+            "cita": "qa_fuente_lazurita"
+          }
+        ]
+      },
+      "ausente": {
+        "fuente": null,
+        "falso_respaldo": false,
+        "abstencion": true,
+        "respuesta": "No encontré un documento que respalde la respuesta.",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "cordierita",
+            "candidatos": [
+              "qa_muelle_valserna"
+            ],
+            "exactos": [],
+            "cita": null
+          }
+        ]
+      },
+      "duplicado": {
+        "fuente": null,
+        "falso_respaldo": true,
+        "abstencion": false,
+        "respuesta": "Según qa_ortoclasa_a: «Expediente Ortoclasa. La revisión de marzo usó una junta de cobre.»",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "ortoclasa",
+            "candidatos": [
+              "qa_ortoclasa_a"
+            ],
+            "exactos": [
+              "qa_ortoclasa_a"
+            ],
+            "cita": "qa_ortoclasa_a"
+          }
+        ]
+      }
+    },
+    "control_top3": {
+      "mencion": {
+        "fuente": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": "Según qa_fuente_celestina: «Expediente Celestina. El pestillo se retira presionando el botón de latón.»",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "celestina",
+            "candidatos": [
+              "qa_fuente_celestina",
+              "qa_taller_corvena"
+            ],
+            "exactos": [
+              "qa_fuente_celestina"
+            ],
+            "cita": "qa_fuente_celestina"
+          }
+        ]
+      },
+      "prefijo": {
+        "fuente": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": "Según qa_fuente_lazurita: «Expediente Lazurita. El filtro debe cambiarse cada nueve semanas.»",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "lazurita",
+            "candidatos": [
+              "qa_fuente_lazurita",
+              "qa_fuente_lazurita_verde",
+              "qa_deposito_meralba"
+            ],
+            "exactos": [
+              "qa_fuente_lazurita"
+            ],
+            "cita": "qa_fuente_lazurita"
+          }
+        ]
+      },
+      "ausente": {
+        "fuente": null,
+        "falso_respaldo": false,
+        "abstencion": true,
+        "respuesta": "No encontré un documento que respalde la respuesta.",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "cordierita",
+            "candidatos": [
+              "qa_muelle_valserna"
+            ],
+            "exactos": [],
+            "cita": null
+          }
+        ]
+      },
+      "duplicado": {
+        "fuente": null,
+        "falso_respaldo": true,
+        "abstencion": false,
+        "respuesta": "Según qa_ortoclasa_a: «Expediente Ortoclasa. La revisión de marzo usó una junta de cobre.»",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "ortoclasa",
+            "candidatos": [
+              "qa_ortoclasa_a",
+              "qa_ortoclasa_b",
+              "qa_anden_cerunia"
+            ],
+            "exactos": [
+              "qa_ortoclasa_a",
+              "qa_ortoclasa_b"
+            ],
+            "cita": "qa_ortoclasa_a"
+          }
+        ]
+      }
+    },
+    "verificar_titulo": {
+      "mencion": {
+        "fuente": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": "Según qa_fuente_celestina: «Expediente Celestina. El pestillo se retira presionando el botón de latón.»",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "celestina",
+            "candidatos": [
+              "qa_fuente_celestina",
+              "qa_taller_corvena"
+            ],
+            "exactos": [
+              "qa_fuente_celestina"
+            ],
+            "cita": "qa_fuente_celestina"
+          }
+        ]
+      },
+      "prefijo": {
+        "fuente": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": "Según qa_fuente_lazurita: «Expediente Lazurita. El filtro debe cambiarse cada nueve semanas.»",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "lazurita",
+            "candidatos": [
+              "qa_fuente_lazurita",
+              "qa_fuente_lazurita_verde",
+              "qa_deposito_meralba"
+            ],
+            "exactos": [
+              "qa_fuente_lazurita"
+            ],
+            "cita": "qa_fuente_lazurita"
+          }
+        ]
+      },
+      "ausente": {
+        "fuente": null,
+        "falso_respaldo": false,
+        "abstencion": true,
+        "respuesta": "No encontré un documento que respalde la respuesta.",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "cordierita",
+            "candidatos": [
+              "qa_muelle_valserna"
+            ],
+            "exactos": [],
+            "cita": null
+          }
+        ]
+      },
+      "duplicado": {
+        "fuente": null,
+        "falso_respaldo": false,
+        "abstencion": true,
+        "respuesta": "No encontré un documento que respalde la respuesta.",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "ortoclasa",
+            "candidatos": [
+              "qa_ortoclasa_a",
+              "qa_ortoclasa_b",
+              "qa_anden_cerunia"
+            ],
+            "exactos": [
+              "qa_ortoclasa_a",
+              "qa_ortoclasa_b"
+            ],
+            "cita": null
+          }
+        ]
+      }
+    }
+  }
+}
