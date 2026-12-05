@@ -54,3 +54,21 @@ sesión. Para otra corrida hará falta una fixture nueva que cubra el quinto
 puesto con un acierto histórico verificable, comunicaciones y señal no nula
 sin saturación. No se cambió configuración, producción, README principal ni
 ilustración; tampoco se ejecutó el gate canónico.
+
+## Segundo lote congelado: comunicaciones
+
+Fixture y protocolo congelados en `0d4f6b2`. [Trazas completas](../scripts/fixtures/fuerza_vinculo/resultado_comunicaciones.json).
+
+| Caso | Nacimiento histórico → neuronal | Puesto gold | Fuente | Llamadas |
+|---|---|---|---|---|
+| Melvara | .400 → .860 | 5 → fuera | sí → no | 2 → 2 |
+| Vardena | .400 → .634 | fuera → 2 | no → sí | 1 → 2 |
+
+Ambos nacimientos cruzaron .50 sin saturar. Melvara tuvo señal léxica,
+semántica y de rareza no nula; Vardena tuvo las cinco agujas a cero. En
+Melvara la pista nueva desplaza la pista gold preexistente y la fuente deja
+de recuperarse. En Vardena la pista nueva lleva a la fuente correcta. Son
+**una ganancia y una pérdida**, con tres llamadas históricas frente a cuatro
+neuronales. **No pasa el criterio de protección**, aunque el total de fuentes
+sea idéntico. La pérdida es de visibilidad y recuperación, no de borrado ni
+reescritura de la arista protegida. No se cambiaron producción, el umbral ni C3.

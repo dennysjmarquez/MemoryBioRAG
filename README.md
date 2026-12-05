@@ -191,10 +191,12 @@ El README conserva más abajo el detalle histórico de cada etapa. Este resumen 
 
 ## 🧬 Novedades de la Versión v35.0 — La Neurona Asociativa (sináptica)
 
+> **Historia de v35.0, no estado actual.** La ilustración y los experimentos de esta sección documentan el diseño original. En la rama actual, **Fuerza de vínculo** solo asigna el peso inicial de nuevos enlaces de co-ocurrencia de sesión y comunicaciones; el motor sigue decidiendo qué nace. `BIORAG_NEURONA_ASOCIATIVA=0` y reinicio restauran el cálculo histórico para futuros nacimientos, sin reescribir los existentes. El [piloto pareado por MCP](docs/PILOTO_FUERZA_VINCULO_MCP.md) encontró tanto una recuperación nueva como la pérdida de un acierto protegido: no es una validación de mejora. Esto no es Estrella C3 ni la neurona de reordenamiento de resultados principales.
+
 <p align="center">
   <img src="docs/Mi%20neurona%20en%20el%20sistema/imagenes/neurona_asociativa_biorag.jpg" alt="La neurona asociativa de BioRAG: un cuerpo dentro de la silueta de un hipocampo, cinco dendritas que tocan dos recuerdos y un puente de luz que nace entre ellos" width="100%">
 </p>
-<p align="center"><em>La neurona asociativa de BioRAG (ilustración). El cuerpo vive dentro de la silueta de un hipocampo, la parte del cerebro que decide qué se une con qué. Sus cinco dendritas (oro: el texto; celeste: el tiempo; verde: las etiquetas) tocan dos recuerdos. Arriba nace la sinapsis entre ellos. Los hilos grises del fondo son las conexiones con ruido que la neurona sabe reconocer.</em></p>
+<p align="center"><em>La neurona asociativa de BioRAG (ilustración). El cuerpo vive dentro de la silueta de un hipocampo, la parte del cerebro que decide qué se une con qué. Sus cinco dendritas representan señales de texto, tiempo y etiquetas. El puente de luz simboliza el enlace: la imagen no describe quién decide el nacimiento ni garantiza distinguir el ruido.</em></p>
 
 > **En una frase:** BioRAG ya tiene su **segunda neurona**. Mira dos recuerdos y responde una sola pregunta: **¿de verdad tienen que ver?** Nace calibrada de fábrica, no aprende de tu memoria, decide en tiempo constante y **ya está examinada**, también por una persona a mano.
 
