@@ -105,3 +105,31 @@ for fixture in comunicaciones sombra_plazas_libres; do
     --json "/tmp/fuerza-sombra-$fixture.json"
 done
 ```
+
+## Sombra con presupuesto y nacimientos consecutivos
+
+Casos congelados en `6756399`. [Trazas, vecinos, seguimientos y tiempos](../scripts/fixtures/fuerza_vinculo/resultado_sombra_presupuesto.json).
+
+| Caso | Histórico | Neuronal | Sombra por pertenencia |
+|---|---|---|---|
+| Maldria | fuente sí / 3 llamadas | no / 3 | neuronal: no / 3 |
+| Serquena | no / 1 | sí / 2 | neuronal: sí / 2 |
+| Ulmeria (4 nacimientos) | no / 1 | sí / 2 | histórico: no / 1 |
+
+Maldria retiene todos los vecinos, pero la pista gold cae del segundo al tercer
+seguimiento: `mica → zircón` pasa a `mica → topacio`. La regla incumple la
+protección de fuente. Serquena confirma una ganancia en otro episodio. En
+Ulmeria el lote neuronal desplaza un vecino histórico; la regla rechaza el
+grado de cambio del lote completo. **No** se simuló una política incremental
+capaz de aceptar algunos de esos cuatro nacimientos y rechazar otros.
+
+Mediciones diagnósticas locales: nacimientos históricos 1,58–4,02 ms;
+neuronales 2,09–3,98 ms. El render por brazo en caliente observado fue
+2,03–5,16 ms; primera invocación 95,15 ms incluyendo arranque. No incluyen el
+coste de una integración real ni permiten estimar percentiles de producción.
+
+**No integrar la regla por pertenencia.** Como hipótesis de laboratorio,
+proteger además las dos primeras pistas accionables según la política medida
+(no los dos primeros vecinos sin más). Validar con casos nuevos y una secuencia
+incremental; el marcador explícito es un recurso de la fixture, no una definición
+universal de utilidad. No cambiar C3 ni apagar Fuerza por estos resultados.
