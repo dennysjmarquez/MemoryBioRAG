@@ -4,6 +4,8 @@ import hashlib
 import asyncio
 import json
 import os
+import re
+from collections import Counter
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -83,15 +85,33 @@ def shadow_choice(old, new):
     return ('historico' if any(exits.values()) else 'neuronal'), exits
 
 
+def document_policy(fixture):
+    """Shadow-only resolver: unique document titles, without using the expected source."""
+    docs = r'expediente|memorando|acta|ficha|registro|informe'
+    word = r'([^\W\d_]{5,})'
+    heading = re.compile(rf'^\s*(?:{docs}) {word}\.', re.IGNORECASE)
+    mention = re.compile(rf'\b(?:{docs}|bajo el nombre) '
+                         rf'(?:(?:se archivó como|denominado|titulado) )?{word}', re.IGNORECASE)
+    with sqlite3.connect(fixture.as_uri() + '?mode=ro', uri=True) as db:
+        titles = Counter(match[1].casefold() for (text,) in db.execute(
+            "SELECT contenido FROM largo_plazo WHERE estado='activo'")
+            if (match := heading.search(text or '')))
+
+    def resolve(summary):
+        matches = {m[1].casefold() for m in mention.finditer(summary) if titles[m[1].casefold()] == 1}
+        return next(iter(matches)) if len(matches) == 1 else None
+
+    return resolve
+
+
 def actionable(pool, *, natural=False):
     return [(n['concepto'], term) for n in pool
             if (term := termino_seguimiento(n, natural=natural))][:2]
 
 
-async def incremental(fixture, temp, route, nodes, case, args, evidence):
+async def incremental(fixture, temp, route, nodes, case, args, evidence, natural):
     """Speculate only on disposable copies, carrying the chosen state forward."""
     root, clue, source = (n[0] for n in nodes[:3])
-    natural = case.get('natural', False)
     steps = [dict(destino=clue, message=case.get('message'))] + case.get('nacimientos_extra', [])
     roots = list(dict.fromkeys([root] + [step['destino'] for step in steps]))
     by_name = {n[0]: n for n in nodes}
@@ -117,7 +137,7 @@ async def incremental(fixture, temp, route, nodes, case, args, evidence):
             ms_simulacion_copias=(perf_counter_ns() - started) / 1e6))
     final = visible_c3(chosen, roots, detalles=True)[root]
     async with MCPProcess(chosen, temp) as mcp:
-        trace = await trial(mcp, args, source, evidence, raiz=root, traza_detallada=True, natural=case.get("natural", False))
+        trace = await trial(mcp, args, source, evidence, raiz=root, traza_detallada=True, natural=natural)
     plan = actionable(final, natural=natural)
     followed = [(hit['pista'], hit['consulta']) for hit in trace['seguimientos']]
     if ([n['concepto'] for n in final] != trace['vecinos'] or followed != plan[:len(followed)]
@@ -147,6 +167,9 @@ async def pilot(case=None, *, sombra=False, enlace_a_enlace=False):
                                [(root, neighbor, kind) for neighbor, kind in competitors])
                 if construir(db.cursor()) is None:
                     raise RuntimeError('Falta artefacto neuronal')
+            natural = case.get("natural", False)
+            if natural == "documentos":
+                natural = document_policy(fixture)
             report = {}
             for route in case.get('routes', ('sesion', 'comunicaciones')):
                 arms = {}
@@ -167,7 +190,7 @@ async def pilot(case=None, *, sombra=False, enlace_a_enlace=False):
                         render_ms = (perf_counter_ns() - started) / 1e6
 
                     async with MCPProcess(path, temp) as mcp:
-                        trace = await trial(mcp, args, source, evidence, raiz=root, traza_detallada=True, natural=case.get("natural", False))
+                        trace = await trial(mcp, args, source, evidence, raiz=root, traza_detallada=True, natural=natural)
                     if sombra and pools[name][root] != trace['vecinos']:
                         raise RuntimeError(f'C3 local y MCP discrepan en {route}/{name}')
                     edge['visible'] = clue in trace['vecinos']
@@ -190,7 +213,7 @@ async def pilot(case=None, *, sombra=False, enlace_a_enlace=False):
                         fuente_recuperada=chosen['verificado'], llamadas=chosen['llamadas'],
                         puesto_gold=chosen['vecinos'].index(gold) + 1 if gold in chosen['vecinos'] else None)
                 if enlace_a_enlace:
-                    report[route]['enlace_a_enlace'] = await incremental(fixture, temp, route, nodes, case, args, evidence)
+                    report[route]['enlace_a_enlace'] = await incremental(fixture, temp, route, nodes, case, args, evidence, natural)
             return report
 
 

@@ -38,6 +38,8 @@ def por_intencion(query, neighbors, *, variantes=False):
 
 def termino_seguimiento(neighbor, *, natural=False):
     summary = neighbor.get('resumen', '')
+    if callable(natural):
+        return natural(summary)
     if natural == 'referencia':
         # Shadow-only: recognize explicit named document references, not arbitrary tails.
         match = re.search(r'\b(?:expediente|memorando|acta|ficha|registro) '

@@ -81,3 +81,12 @@ pérdidas de fuentes históricas y al menos un rescate nuevo. Registrar aparte
 si se alcanza la referencia indirecta, si el patrón ambiguo consume una llamada
 irrelevante y si hay divergencia con varios pesos aceptados. Pasar el conteo de
 fuentes no exonera esos límites ni autoriza integración.
+
+## Resolución contra títulos (diagnóstico)
+
+`sombra_documentos.json` repite Belmora y Eldavia. Congelar antes de ejecutar.
+Reconocer menciones directas o «bajo el nombre», pero solo seguir una referencia
+si coincide con exactamente un título entre nodos activos; no consultar gold.
+Exigir rescate en Belmora y preservar Eldavia sin gastar una llamada en
+`provisional`. Este diseño usa toda la fixture para armar el catálogo y no
+constituye una implementación ni una medición de coste en producción.
