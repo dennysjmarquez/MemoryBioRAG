@@ -128,3 +128,49 @@ El replay no es confirmación externa ni autoriza subir el selector a
 producción. Se cierra la implementación y prueba del control en sombra;
 la promoción sigue bloqueada hasta una evaluación ciega de extremo a
 extremo en corpus real, incluidas citas directas y preguntas parafraseadas.
+
+## Evaluación con etiquetas separadas y fuentes reales nuevas
+
+**Decisión: no activar el control léxico.** En 16 preguntas sobre cuatro
+extractos nuevos de CPython v3.11.9 (`queue`, `sqlite3`, `shutil`, `logging`),
+el gate de seguimiento perdió un respaldo correcto y no eliminó ninguno de
+los falsos respaldos negativos. Extenderlo a las citas directas produjo
+abstención en los 16 casos; no se considera una mejora de seguridad útil.
+
+| Brazo (mismas recuperaciones) | Respaldos correctos / 8 positivas | Falsos respaldos / 8 negativas | Abstenciones / 16 |
+|---|---:|---:|---:|
+| Borrador base | 4 | 2 | 9 |
+| Gate solo en seguimiento | 3 | 2 | 10 |
+| Gate también en citas directas (diagnóstico) | 0 | 0 | 16 |
+
+Dos de los ocho negativos compartían la misma pregunta sobre `queue` con
+distinta ruta prevista, y ambos recuperaron el documento directamente:
+los dos falsos respaldos no constituyen fallos independientes. En citas
+directas positivas, la base verificó 3/4 y el gate extendido 0/4. De las
+cuatro paráfrasis positivas previstas como laterales, solo `logging` abrió
+un índice y realizó seguimiento: la base encontró la frase correcta, pero
+el gate no reconoció la intención. Las otras tres recuperaron el documento
+sin paso lateral; no se les forzó una pista después de observar resultados.
+Son 17 llamadas MCP totales, compartidas por los tres borradores. Esta prueba
+mide elección de cita una vez recuperado el texto; no mide activación de la
+pista opcional ni falso respaldo de un agente libre.
+
+Los extractos son reales; las preguntas, índices y alias son de QA. Se
+congelaron entradas y etiquetas antes de predecir. La primera preparación
+no emitió predicciones: MCP rechazó términos de índice demasiado largos;
+se acortaron los términos y se congeló el ajuste en `fa45dd9` sin tocar
+preguntas, etiquetas, fuentes ni gate. `predict` no abre `gold.json`; el
+paso de puntuación consume predicciones ya guardadas. Ciego para el
+predictor, **no** adjudicación externa. El gate quedó congelado (SHA‑256
+`901e8f20030c539d118e2599cb635c905f68612bfff4f4ba6a894f6eaef624ea`).
+
+```sh
+D=scripts/fixtures/pertinencia_ciega
+python scripts/qa_pertinencia_ciega.py predict "$D/entradas.json" > /tmp/predicciones.json
+python scripts/qa_pertinencia_ciega.py score /tmp/predicciones.json "$D/gold.json"
+```
+
+[Entradas y procedencia](../scripts/fixtures/pertinencia_ciega/entradas.json),
+[predicciones](../scripts/fixtures/pertinencia_ciega/predicciones.json) y
+[resultado por caso](../scripts/fixtures/pertinencia_ciega/resultado.json).
+El gate de 921 y la configuración de producción no se modificaron.
