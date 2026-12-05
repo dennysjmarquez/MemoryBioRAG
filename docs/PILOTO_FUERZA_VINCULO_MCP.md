@@ -563,3 +563,27 @@ control normal y profundo. El seguimiento vuelve a la ruta normal en
 cada copia, observando el estado dejado por la primera llamada. Registrar
 fragmento, falso soporte, abstención y pérdidas protegidas, además del
 cambio de estado y top‑5. La auditoría de un salto no sustituye esta prueba.
+
+#### Reproducción MCP: capacidad con un único nacimiento y plazas libres
+
+```bash
+python scripts/qa_fuerza_vinculo_mcp.py --sombra \
+  --fixture scripts/fixtures/fuerza_vinculo/sombra_plazas_libres.json \
+  --json /tmp/capacidad-mcp.json
+```
+
+Fixture congelado SHA‑256
+`1b97340ea728ca64c24e0e6fdccf5aa9e57ffeb92cefe157c247633ada193189`.
+Corrida local exit 0: en Tevrana, comunicaciones creó el mismo enlace en
+ambos brazos. Histórica (.400) no llegó a la fuente en una llamada. La
+puerta en sombra eligió el peso neuronal (.634): el índice entró segundo,
+los tres vecinos históricos permanecieron en la raíz y no hubo salidas en
+el otro extremo. El recorrido MCP recuperó el fragmento literal **«Se libera
+girando el seguro rojo.»** en dos llamadas. La sonda verifica que el top‑5
+local coincide con el servido por MCP.
+
+Es una reproducción de un caso sintético congelado ya conocido, no una
+nueva muestra ni una demostración en raíces saturadas. Con un único
+nacimiento, comparar el brazo tentativo con el histórico realiza el veto
+de plazas; no valida la equivalencia en tandas con refuerzos, despertares
+ni nacimientos simultáneos. No evalúa falsos soportes en negativos.
