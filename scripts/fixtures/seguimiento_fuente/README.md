@@ -18,3 +18,9 @@ El piloto aísla el seguimiento usando solo la mención en el texto de la raíz.
 El redactor cita literalmente el candidato elegido; el baseline no cita su
 propia raíz, pero no verifica el encabezado de otros candidatos. Se exige el
 mismo pool MCP top‑3 en el primer seguimiento del control y la variante.
+
+Primer intento abortado sin informe: la extracción de menciones podía incluir
+la prosa posterior al nombre y enviar una clave inválida a MCP. Corrección
+común a todos los brazos: extraer una palabra tras «expediente», que es el
+formato de alias de esta fixture; el encabezado se compara completo. No se
+modificaron las preguntas, documentos ni criterios.

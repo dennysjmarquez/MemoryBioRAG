@@ -11,7 +11,7 @@ from unittest.mock import patch
 from qa_torneo_memoria import MCPProcess, build_fixture, copy_sqlite
 
 FIXTURE = Path(__file__).resolve().parent / 'fixtures/seguimiento_fuente/casos.json'
-REFERENCE = re.compile(r'\bexpediente\s+([^.!?]+)\.', re.I)
+REFERENCE = re.compile(r'\bexpediente\s+([^\W\d_]+)', re.I)
 HEADING = re.compile(r'^\s*expediente\s+([^.!?]+)\.', re.I)
 
 
@@ -30,7 +30,7 @@ async def trial(mcp, case, mode):
     root = initial['resultados'][0]
     if root['concepto'] != case['raiz']:
         raise RuntimeError(f"La raíz prevista no abre el recorrido: {case['id']}")
-    references = list(dict.fromkeys(normalize(m[1].split(',')[0]) for m in REFERENCE.finditer(root['contenido'])))[:2]
+    references = list(dict.fromkeys(normalize(m[1]) for m in REFERENCE.finditer(root['contenido'])))[:2]
     if not references:
         raise RuntimeError(f"Sin referencia en la raíz para {case['id']}")
     steps = []
@@ -38,7 +38,9 @@ async def trial(mcp, case, mode):
     for reference in references:
         _, response = await mcp.call('recordar', dict(query=reference, sustantivos_clave=reference,
             limite=1 if mode=='normal' else 3, completo=True, asociados=False, context_window=0))
-        rows = response['resultados']
+        rows = response.get('resultados')
+        if not isinstance(rows, list):
+            raise RuntimeError(f'Respuesta MCP inválida para {reference}: {response}')
         exact = [r for r in rows if matches(r, reference)]
         if mode == 'verificar_titulo':
             chosen = exact[0] if len(exact) == 1 else None
