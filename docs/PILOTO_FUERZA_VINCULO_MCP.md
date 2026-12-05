@@ -72,3 +72,36 @@ de recuperarse. En Vardena la pista nueva lleva a la fuente correcta. Son
 neuronales. **No pasa el criterio de protección**, aunque el total de fuentes
 sea idéntico. La pérdida es de visibilidad y recuperación, no de borrado ni
 reescritura de la arista protegida. No se cambiaron producción, el umbral ni C3.
+
+## Protección en sombra: preservar miembros, no puestos
+
+Regla congelada en `53f09e1`: conservar el peso neuronal si, y solo si, para
+cada extremo `top5(histórico) ⊆ top5(neuronal)`. No usa la pista gold. El
+simulador abre los brazos temporales en solo lectura, calcula los dos extremos
+con el renderizador y C3 congelados y exige que el orden de la raíz coincida
+con lo que realmente sirvió MCP. Proyecta el recorrido ya observado del brazo
+seleccionado; no aplica un tercer peso ni cambia producción.
+
+| Caso | Histórico: fuente / llamadas | Neuronal: fuente / llamadas | Sombra: peso / fuente / llamadas |
+|---|---|---|---|
+| Melvara | sí / 2 | no / 2 | .400 / sí / 2 |
+| Vardena | no / 1 | sí / 2 | .400 / no / 1 |
+| Tevrana (tres competidores) | no / 1 | sí / 2 | .634 / sí / 2 |
+
+[Traza Melvara y Vardena](../scripts/fixtures/fuerza_vinculo/fuerza-sombra-comunicaciones.json) ·
+[Traza Tevrana](../scripts/fixtures/fuerza_vinculo/fuerza-sombra-sombra_plazas_libres.json).
+Tevrana es un control derivado, no evidencia independiente. La inclusión
+protege pertenencia, no orden ni recuperación bajo presupuesto: un vecino
+puede conservarse en la lista pero caer fuera de los seguimientos. Tampoco se
+ha probado el efecto acumulado de varios nacimientos, refuerzo posterior, ni
+coste de inferencia en consolidación. Antes de integrar, probar esos límites
+con casos nuevos y medir el coste; no ampliar el top‑5 ni tocar C3 para dar
+por resuelta la pérdida.
+
+```sh
+for fixture in comunicaciones sombra_plazas_libres; do
+  python3 scripts/qa_fuerza_vinculo_mcp.py --sombra \
+    --fixture "scripts/fixtures/fuerza_vinculo/$fixture.json" \
+    --json "/tmp/fuerza-sombra-$fixture.json"
+done
+```

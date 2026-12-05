@@ -1,0 +1,284 @@
+{
+  "sha256": "7184b7dfa88348ebf0de0dd52a370050ed41bb4ce3c0a86f0391cb1e25e7474e",
+  "casos": {
+    "proteccion_melvara": {
+      "comunicaciones": {
+        "historico": {
+          "nacimiento": {
+            "origen": "qa_recinto_melvara",
+            "destino": "qa_indice_escotilla",
+            "tipo": "co_ocurrencia",
+            "peso": 0.4,
+            "agujas": [
+              0.42593292684854955,
+              0.425932915554735,
+              0.6666666666666667,
+              0.0,
+              0.0
+            ],
+            "elegible": false,
+            "tope": false,
+            "visible": false
+          },
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 5,
+            "raiz": "qa_recinto_melvara",
+            "vecinos": [
+              "qa_nota_0",
+              "qa_nota_1",
+              "qa_nota_2",
+              "qa_nota_3",
+              "qa_nota_4"
+            ],
+            "consultas_extra": [
+              "berilo"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_nota_4",
+                "consulta": "berilo",
+                "devueltos": [
+                  "qa_registro_berilo",
+                  "qa_nota_4"
+                ],
+                "fuente_verificada": "qa_registro_berilo"
+              }
+            ]
+          }
+        },
+        "neuronal": {
+          "nacimiento": {
+            "origen": "qa_recinto_melvara",
+            "destino": "qa_indice_escotilla",
+            "tipo": "co_ocurrencia",
+            "peso": 0.86,
+            "agujas": [
+              0.42593292684854955,
+              0.425932915554735,
+              0.6666666666666667,
+              0.0,
+              0.0
+            ],
+            "elegible": true,
+            "tope": false,
+            "visible": true
+          },
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 2,
+            "posicion_pista": null,
+            "raiz": "qa_recinto_melvara",
+            "vecinos": [
+              "qa_nota_0",
+              "qa_nota_1",
+              "qa_nota_2",
+              "qa_nota_3",
+              "qa_indice_escotilla"
+            ],
+            "consultas_extra": [
+              "magnetita"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_indice_escotilla",
+                "consulta": "magnetita",
+                "devueltos": [
+                  "qa_indice_escotilla"
+                ],
+                "fuente_verificada": null
+              }
+            ]
+          }
+        },
+        "fuente_esperada": "qa_registro_berilo",
+        "evidencia_esperada": "Para abrir la escotilla se gira el mando azul.",
+        "pista_gold": "qa_nota_4",
+        "rank_gold": [
+          5,
+          null
+        ],
+        "entradas": [
+          "qa_indice_escotilla"
+        ],
+        "salidas": [
+          "qa_nota_4"
+        ],
+        "perdida_top5_protegida": true,
+        "delta_llamadas": 0,
+        "sombra": {
+          "brazo": "historico",
+          "top5_por_extremo": {
+            "historico": {
+              "qa_recinto_melvara": [
+                "qa_nota_0",
+                "qa_nota_1",
+                "qa_nota_2",
+                "qa_nota_3",
+                "qa_nota_4"
+              ],
+              "qa_indice_escotilla": []
+            },
+            "neuronal": {
+              "qa_recinto_melvara": [
+                "qa_nota_0",
+                "qa_nota_1",
+                "qa_nota_2",
+                "qa_nota_3",
+                "qa_indice_escotilla"
+              ],
+              "qa_indice_escotilla": [
+                "qa_recinto_melvara"
+              ]
+            }
+          },
+          "salidas_evitadas": {
+            "qa_recinto_melvara": [
+              "qa_nota_4"
+            ],
+            "qa_indice_escotilla": []
+          },
+          "peso": 0.4,
+          "fuente_recuperada": true,
+          "llamadas": 2,
+          "puesto_gold": 5
+        }
+      }
+    },
+    "senal_vardena": {
+      "comunicaciones": {
+        "historico": {
+          "nacimiento": {
+            "origen": "qa_torre_vardena",
+            "destino": "qa_indice_faro",
+            "tipo": "co_ocurrencia",
+            "peso": 0.4,
+            "agujas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "elegible": false,
+            "tope": false,
+            "visible": false
+          },
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 1,
+            "posicion_pista": null,
+            "raiz": "qa_torre_vardena",
+            "vecinos": [
+              "qa_apunte_1",
+              "qa_apunte_0",
+              "qa_apunte_4",
+              "qa_apunte_3",
+              "qa_apunte_2"
+            ],
+            "consultas_extra": [],
+            "seguimientos": []
+          }
+        },
+        "neuronal": {
+          "nacimiento": {
+            "origen": "qa_torre_vardena",
+            "destino": "qa_indice_faro",
+            "tipo": "co_ocurrencia",
+            "peso": 0.634,
+            "agujas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "elegible": true,
+            "tope": false,
+            "visible": true
+          },
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 2,
+            "raiz": "qa_torre_vardena",
+            "vecinos": [
+              "qa_apunte_1",
+              "qa_indice_faro",
+              "qa_apunte_0",
+              "qa_apunte_4",
+              "qa_apunte_3"
+            ],
+            "consultas_extra": [
+              "jadeíta"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_indice_faro",
+                "consulta": "jadeíta",
+                "devueltos": [
+                  "qa_registro_jadeita",
+                  "qa_indice_faro"
+                ],
+                "fuente_verificada": "qa_registro_jadeita"
+              }
+            ]
+          }
+        },
+        "fuente_esperada": "qa_registro_jadeita",
+        "evidencia_esperada": "Se libera girando el seguro rojo.",
+        "pista_gold": "qa_indice_faro",
+        "rank_gold": [
+          null,
+          2
+        ],
+        "entradas": [
+          "qa_indice_faro"
+        ],
+        "salidas": [
+          "qa_apunte_2"
+        ],
+        "perdida_top5_protegida": false,
+        "delta_llamadas": 1,
+        "sombra": {
+          "brazo": "historico",
+          "top5_por_extremo": {
+            "historico": {
+              "qa_torre_vardena": [
+                "qa_apunte_1",
+                "qa_apunte_0",
+                "qa_apunte_4",
+                "qa_apunte_3",
+                "qa_apunte_2"
+              ],
+              "qa_indice_faro": []
+            },
+            "neuronal": {
+              "qa_torre_vardena": [
+                "qa_apunte_1",
+                "qa_indice_faro",
+                "qa_apunte_0",
+                "qa_apunte_4",
+                "qa_apunte_3"
+              ],
+              "qa_indice_faro": [
+                "qa_torre_vardena"
+              ]
+            }
+          },
+          "salidas_evitadas": {
+            "qa_torre_vardena": [
+              "qa_apunte_2"
+            ],
+            "qa_indice_faro": []
+          },
+          "peso": 0.4,
+          "fuente_recuperada": false,
+          "llamadas": 1,
+          "puesto_gold": null
+        }
+      }
+    }
+  }
+}
