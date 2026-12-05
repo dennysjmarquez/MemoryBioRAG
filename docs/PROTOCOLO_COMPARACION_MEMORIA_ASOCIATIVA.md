@@ -397,3 +397,45 @@ ni sus tokens; exportar telemetría del backend antes de comparar coste. Una
 llamada al motor no equivale a una llamada al LLM. Los intervalos externos y
 el barrido E3 de escala 1×/10×/100× siguen pendientes; no extrapolar el lote
 mixto a esa prueba. No se cambia motor, pesos ni gate de BioRAG.
+
+### Cara a cara ejecutado: HippoRAG oficial con Ollama
+
+Esta corrida en el portátil del usuario **levanta el bloqueo anterior** para
+esta configuración. La [traza de las tres semillas](../scripts/fixtures/torneo_ampliado/resultado_hipporag_ollama.json)
+coincide en SHA-256 de corpus con la corrida local (`c8778e9d…`) y registra el
+commit oficial `d5c8329`, `qwen2.5:1.5b` y `nomic-embed-text:latest` (IDs locales
+observados `65ec06548149` y `0a109f422b47`). La salida de la corrida normal
+quedó vacía: falló NER en 2/33 fragmentos. El reintento usó la configuración
+oficial `BaseConfig(..., response_format={"type": "json_object"})`, sin cambiar
+corpus, gold ni presupuesto; completó 11, 29 y 53. Para repetir, al comando
+anterior, con ambos endpoints `http://127.0.0.1:11434/v1`, aplicar esa opción
+al adaptador local. No es el mismo perfil que sin modo JSON. El log del
+reintento aún contiene dos errores de parseo de `fact_after_filter`; no se
+considera una ejecución sin advertencias.
+
+| Caso | BioRAG C3 y sin canal 2 | HippoRAG (11 / 29 / 53) |
+|---|---|---|
+| `gzip` | no | no / no / no |
+| `tempfile` | no | sí / sí / sí |
+| `collections` | no | sí / no / no |
+| `secrets` | sí | sí / sí / sí |
+| `unicodedata` | sí | sí / sí / sí |
+| `json` | sí | no / no / no |
+
+HippoRAG recuperó 4/6, 3/6 y 3/6 frente a 3/6 en cada repetición de BioRAG.
+Δ BioRAG − HippoRAG: −5,6 pp, IC95 bootstrap pareado por episodio
+[−50,0; +44,4] pp (5.000 remuestras, semilla 913; media por episodio sobre las
+semillas antes de remuestrear). Sin ganador general. Respuestas respaldadas
+3/6 en cada semilla y brazo: HippoRAG sí recuperó `collections` en 11 pero el
+redactor se abstuvo. Negativos: ambos citaron material insuficiente en
+`inventor` y se abstuvieron en `budget` y `color` en las tres repeticiones.
+En contestables, HippoRAG tuvo 2/6, 3/6 y 3/6 falsos respaldos; ambos brazos
+BioRAG, 3/6 en cada repetición.
+
+HippoRAG hizo 14/16/16 llamadas de recuperación, C3 11/11/11 y BioRAG sin
+pistas 9/9/9. HippoRAG: 106–133 s de indexación por semilla y mediana por
+llamada de 1,89–2,19 s en el portátil. Los tiempos BioRAG previos son de
+**otra máquina y otro entorno**: no publicar un factor de velocidad ni coste
+monetario. No se midieron tokens totales de backend ni se ejecutó E3 de
+escala. Los 33 textos, anotaciones asimétricas y el modelo pequeño limitan
+la generalización. No se cambió producción ni el gate de 921.
