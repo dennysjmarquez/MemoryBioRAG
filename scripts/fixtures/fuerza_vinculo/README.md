@@ -35,3 +35,15 @@ validación independiente. Seleccionar el peso neuronal solo si en **ambos**
 extremos se conserva el conjunto histórico visible. Exigir conservar Melvara,
 mostrar explícitamente qué ocurre con Vardena y comprobar si queda una ganancia
 con plazas libres. No usar gold al decidir. No aplicar la regla en producción.
+
+## Presupuesto y secuencia (congelado)
+
+`--sombra --fixture scripts/fixtures/fuerza_vinculo/sombra_presupuesto.json`
+comprueba una posible pérdida por orden (Maldria), un episodio nuevo sin
+saturación de plazas (Serquena) y cuatro nacimientos por comunicaciones
+(Ulmeria). Evaluar la secuencia como comparación de lotes completos, no como
+simulación de una decisión incremental por enlace. Informar coste diagnóstico
+de cada nacimiento y del renderizado en ambos brazos; una sola ejecución no
+establece un presupuesto de producción. Exigir cero pérdidas de fuente y al
+menos una ganancia; si Maldria no produce competencia por el presupuesto, la
+cobertura de ese riesgo queda pendiente, sin retocar el caso.

@@ -1,0 +1,176 @@
+{
+  "orden": {
+    "nodes": [
+      [
+        "qa_taller_maldria",
+        "Taller Maldria: contrapeso giratorio del puente.",
+        "taller,maldria,contrapeso"
+      ],
+      [
+        "qa_indice_maldria",
+        "Índice del contrapeso giratorio. Término de consulta: topacio.",
+        "índice,contrapeso"
+      ],
+      [
+        "qa_registro_maldria",
+        "Registro zircón. El contrapeso correcto es de siete kilos.",
+        "registro,zircón,kilos"
+      ],
+      [
+        "qa_bitacora_maldria",
+        "Bitácora auxiliar. Término de consulta: mica.",
+        "bitácora,auxiliar"
+      ],
+      [
+        "qa_acta_maldria",
+        "Acta independiente. Término de consulta: zircón.",
+        "acta,independiente"
+      ]
+    ],
+    "args": {
+      "query": "¿Cuál es el contrapeso del puente del taller Maldria?",
+      "sustantivos_clave": "taller,maldria,contrapeso"
+    },
+    "evidence": "El contrapeso correcto es de siete kilos.",
+    "routes": [
+      "comunicaciones"
+    ],
+    "message": "contrapeso giratorio",
+    "competidores": [
+      [
+        "qa_bitacora_maldria",
+        "manual"
+      ],
+      [
+        "qa_acta_maldria",
+        "co_semantica"
+      ]
+    ],
+    "gold": "qa_acta_maldria"
+  },
+  "ganancia": {
+    "nodes": [
+      [
+        "qa_taller_serquena",
+        "Taller Serquena: contrapeso giratorio del puente.",
+        "taller,serquena,contrapeso"
+      ],
+      [
+        "qa_indice_serquena",
+        "Índice del contrapeso giratorio. Término de consulta: ágata.",
+        "índice,contrapeso"
+      ],
+      [
+        "qa_registro_serquena",
+        "Registro ágata. El contrapeso correcto es de siete kilos.",
+        "registro,ágata,kilos"
+      ],
+      [
+        "qa_bitacora_serquena",
+        "Bitácora auxiliar.",
+        "bitácora,auxiliar"
+      ],
+      [
+        "qa_acta_serquena",
+        "Acta independiente.",
+        "acta,independiente"
+      ]
+    ],
+    "args": {
+      "query": "¿Cuál es el contrapeso del puente del taller Serquena?",
+      "sustantivos_clave": "taller,serquena,contrapeso"
+    },
+    "evidence": "El contrapeso correcto es de siete kilos.",
+    "routes": [
+      "comunicaciones"
+    ],
+    "message": "contrapeso giratorio",
+    "competidores": [
+      [
+        "qa_bitacora_serquena",
+        "co_semantica"
+      ],
+      [
+        "qa_acta_serquena",
+        "co_semantica"
+      ]
+    ]
+  },
+  "secuencia": {
+    "nodes": [
+      [
+        "qa_taller_ulmeria",
+        "Taller Ulmeria: contrapeso giratorio del puente. balanza calibrada. repuesto mecánico. anclaje regulable.",
+        "taller,ulmeria,contrapeso"
+      ],
+      [
+        "qa_indice_ulmeria",
+        "Índice del contrapeso giratorio. Término de consulta: ónice.",
+        "índice,contrapeso"
+      ],
+      [
+        "qa_registro_ulmeria",
+        "Registro ónice. El contrapeso correcto es de siete kilos.",
+        "registro,ónice,kilos"
+      ],
+      [
+        "qa_bitacora_ulmeria",
+        "Bitácora auxiliar.",
+        "bitácora,auxiliar"
+      ],
+      [
+        "qa_acta_ulmeria",
+        "Acta independiente.",
+        "acta,independiente"
+      ],
+      [
+        "qa_anexo_0",
+        "Anexo balanza calibrada.",
+        "anexo,balanza,calibrada"
+      ],
+      [
+        "qa_anexo_1",
+        "Anexo repuesto mecánico.",
+        "anexo,repuesto,mecánico"
+      ],
+      [
+        "qa_anexo_2",
+        "Anexo anclaje regulable.",
+        "anexo,anclaje,regulable"
+      ]
+    ],
+    "args": {
+      "query": "¿Cuál es el contrapeso del puente del taller Ulmeria?",
+      "sustantivos_clave": "taller,ulmeria,contrapeso"
+    },
+    "evidence": "El contrapeso correcto es de siete kilos.",
+    "routes": [
+      "comunicaciones"
+    ],
+    "message": "contrapeso giratorio",
+    "competidores": [
+      [
+        "qa_bitacora_ulmeria",
+        "co_semantica"
+      ],
+      [
+        "qa_acta_ulmeria",
+        "co_semantica"
+      ]
+    ],
+    "nacimientos_extra": [
+      {
+        "destino": "qa_anexo_0",
+        "message": "balanza calibrada"
+      },
+      {
+        "destino": "qa_anexo_1",
+        "message": "repuesto mecánico"
+      },
+      {
+        "destino": "qa_anexo_2",
+        "message": "anclaje regulable"
+      }
+    ]
+  }
+}

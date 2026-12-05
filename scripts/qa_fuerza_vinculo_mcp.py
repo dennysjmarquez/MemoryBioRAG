@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import sqlite3
 import tempfile
+from time import perf_counter_ns
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -41,12 +42,15 @@ def birth(path, route, active, nodes, message=None):
     with sqlite3.connect(path) as db:
         before = graph(db)
         if route == 'comunicaciones':
+            db.execute('DELETE FROM comunicaciones')
             db.execute("INSERT INTO comunicaciones(origen,contenido,timestamp) VALUES ('qa',?,1)",
                        (message or 'compuerta hidráulica estación Neravia',))
         cursor = db.cursor()
+        start = perf_counter_ns()
         with patch.dict(os.environ, {'BIORAG_NEURONA_ASOCIATIVA': str(int(active))}):
             _auto_generar_co_ocurrencia(SimpleNamespace(cursor=cursor, conn=db),
                                        [n[:2] for n in nodes[:2 if route == 'sesion' else 1]])
+        elapsed = (perf_counter_ns() - start) / 1e6
         after = graph(db)
         expected = (root, clue, 'co_ocurrencia')
         if after.keys() - before.keys() != {expected} or any(after.get(k) != w for k,w in before.items()):
@@ -56,7 +60,7 @@ def birth(path, route, active, nodes, message=None):
         if (not active and weight != historical) or (active and not historical <= weight <= .9):
             raise RuntimeError(f'Peso inesperado en {route}: {weight}')
         judge = Juez.desde_artefacto(cursor, root)
-        return dict(origen=root, destino=clue, tipo=expected[2], peso=weight,
+        return dict(origen=root, destino=clue, tipo=expected[2], peso=weight, ms_nacimiento=elapsed,
                     agujas=judge.agujas(clue) if judge else None,
                     elegible=weight >= .5, tope=weight == .9)
 
@@ -103,18 +107,31 @@ async def pilot(case=None, *, sombra=False):
             for route in case.get('routes', ('sesion', 'comunicaciones')):
                 arms = {}
                 pools = {}
+                extra = case.get("nacimientos_extra", [])
+                roots = list(dict.fromkeys([root, clue] + [step["destino"] for step in extra]))
                 for active, name in [(False, 'historico'), (True, 'neuronal')]:
                     path = temp / f'{route}-{name}.db'
                     copy_sqlite(fixture, path)
                     edge = birth(path, route, active, nodes, case.get("message"))
+                    sequence = [edge]
+                    by_name = {n[0]: n for n in nodes}
+                    for step in extra:
+                        sequence.append(birth(path, route, active, [nodes[0], by_name[step['destino']]], step['message']))
                     if sombra:
-                        pools[name] = visible_c3(path, [root, clue])
+                        started = perf_counter_ns()
+                        pools[name] = visible_c3(path, roots)
+                        render_ms = (perf_counter_ns() - started) / 1e6
+
                     async with MCPProcess(path, temp) as mcp:
                         trace = await trial(mcp, args, source, evidence, raiz=root, traza_detallada=True)
                     if sombra and pools[name][root] != trace['vecinos']:
                         raise RuntimeError(f'C3 local y MCP discrepan en {route}/{name}')
                     edge['visible'] = clue in trace['vecinos']
                     arms[name] = dict(nacimiento=edge, recorrido=trace)
+                    if extra:
+                        arms[name]['secuencia'] = sequence
+                    if sombra:
+                        arms[name]['ms_render_sombra'] = render_ms
                 old, new = (arms[n]['recorrido'] for n in ('historico', 'neuronal'))
                 report[route] = dict(**arms, fuente_esperada=source, evidencia_esperada=evidence, pista_gold=gold,
                     rank_gold=[r['vecinos'].index(gold) + 1 if gold in r['vecinos'] else None for r in (old, new)], entradas=[n for n in new['vecinos'] if n not in old['vecinos']],
