@@ -164,3 +164,49 @@ persistieron como 0,634: ninguna saturó el techo ni cruzó el umbral, y la señ
 no distinguió esos grupos. No usar esos tiempos aislados como estimación de
 latencia; el brazo activo preconstruye su artefacto, cuyo coste se reporta aparte.
 Esta sonda no valida la calidad de los vecinos ni la utilidad del agente.
+
+### Control exploratorio: arista manual con tipo oculto
+
+`python scripts/auditar_manual_oculta_c3.py RUTA_DB` abre el origen en solo
+lectura, modifica exclusivamente una copia en memoria y emite agregados. Exige
+que el ancla haya puntuado y que el objetivo estuviera en el pool. Compara
+histórico, estable y C3, ocultando tipo manual y opcionalmente neutralizando su
+peso con la mediana superior. El ZIP externo reportaba 43 raíces; en la copia
+local autorizada se seleccionaron 71. Por ello es una comprobación independiente
+con el mismo principio, no una reproducción exacta del conjunto externo.
+
+En las seis condiciones subió MRR@5 frente a histórico y estable en la copia
+local; frente a estable entraron entre 8 y 31 objetivos al top-5 y salieron entre
+3 y 6. Las seis condiciones reutilizan las mismas raíces; el objetivo manual
+es un proxy de asociación, no de utilidad para una pregunta. No estima
+respuestas verificadas, no abre artefactos sellados y no mide el cambio de peso
+al nacer. Para confirmación, etiquetar episodios por pregunta e incluir objetivos
+no manuales, raíces de distinto grado y búsquedas sin evidencia.
+
+### Preparación de episodios confirmatorios (propuesta, sin ejecutar)
+
+- Separar el fichero de entrada del gold. La política ve pregunta, sustantivos
+  iniciales y respuestas MCP; nunca nombres de pistas esperadas ni evidencia
+  gold. La evaluación verifica al final la fuente y el fragmento. No parar
+  un recorrido usando coincidencias con gold: eso sería un oráculo.
+- Usar una llamada inicial y hasta dos de seguimiento como presupuesto
+  propuesto. Una consulta repetida no genera otro candidato; si se hace,
+  cuenta igual. Registrar respuestas no verificadas y abstenciones.
+- En la comparación de orden, aplicar la misma política de seguimiento en
+  histórico, estable y C3, sobre copias del mismo índice ya construido.
+  Congelar Fuerza de vínculo al construir la fixture para no mezclar cambios
+  de nacimiento con cambios de orden. El brazo `asociados:false` es una
+  ablación separada, no el histórico.
+- Mantener las 71 raíces de arista oculta, el cofre y el telescopio fuera del
+  conjunto confirmatorio. Antes de correr, verificar que ninguna respuesta
+  marcada como dependiente de pistas ya venga en el resultado principal y
+  registrar exclusiones sin escoger según el brazo que ganó.
+
+### Referencia canónica disponible
+
+La corrida histórica `run_qa_suite.sh --qa-only` sobre copia del snapshot
+completó `evaluar_qa.py`: `[GATE] OK`, R@5 100 %, R@1 93,03 %, MRR 0,9566,
+0 falsos positivos en 40, 921 casos totales (875 consultas en recuperación).
+El envoltorio shell emitió un error después de la exportación; `bash -n` del
+archivo actual pasa. No confundir el gate del evaluador con un exit exitoso
+del envoltorio, ni con la evaluación del enriquecimiento MCP.
