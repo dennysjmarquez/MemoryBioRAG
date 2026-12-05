@@ -439,3 +439,29 @@ llamada de 1,89–2,19 s en el portátil. Los tiempos BioRAG previos son de
 monetario. No se midieron tokens totales de backend ni se ejecutó E3 de
 escala. Los 33 textos, anotaciones asimétricas y el modelo pequeño limitan
 la generalización. No se cambió producción ni el gate de 921.
+
+### Piloto posterior: mención frente a documento fuente
+
+[Protocolo congelado y trazas](../scripts/fixtures/seguimiento_fuente/) (`5e92496`,
+`6448875`). Un intento abortó por una clave inválida de seguimiento; `ad91ba9`
+corrigió la extracción común, no el conjunto. La corrida completa comparó tres
+brazos sobre copias aisladas vía MCP, con el mismo pool en los brazos top‑3.
+
+| Caso | Normal top‑1 | Control top‑3 (primero) | Top‑3 con título único exacto |
+|---|---|---|---|
+| Corvena, mención | fuente | fuente | fuente |
+| Meralba, prefijo compartido | fuente | fuente | fuente |
+| Valserna, ausente | abstención | abstención | abstención |
+| Cerunia, título duplicado | respaldo ambiguo | respaldo ambiguo | abstención |
+
+Dos llamadas por caso en cada brazo. La búsqueda normal ya trajo las fuentes
+positivas en primer lugar. La verificación reduce de 1/2 a 0/2 los falsos
+respaldos en negativos, pero **no cumple el criterio de conseguir un rescate
+nuevo**. El duplicado se detecta solo si ambas copias llegan al pool; no hay
+verificación de unicidad mundial ni de respaldo semántico por el título.
+No es una corrección demostrada para `gzip`, no autoriza integrar y no evalúa
+ni cambia Estrella C3 o Fuerza. El barrido de escala está pendiente.
+
+```sh
+python3 scripts/qa_seguimiento_fuente.py > seguimiento.json
+```
