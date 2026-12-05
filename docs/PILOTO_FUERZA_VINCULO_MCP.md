@@ -205,3 +205,32 @@ python3 scripts/qa_fuerza_vinculo_mcp.py --enlace-a-enlace \
   --fixture scripts/fixtures/fuerza_vinculo/sombra_natural_secuencia.json \
   --json /tmp/fuerza-natural-secuencia.json
 ```
+
+## Política de referencias a documentos
+
+Repetición diagnóstica congelada en `ea484ec`. La política de laboratorio
+sigue solamente referencias nombradas a un documento en el resumen. Los tres
+brazos usan la misma política y el mismo presupuesto. No usa gold.
+
+| Caso | Histórico: fuente / llamadas | Neuronal | Incremental |
+|---|---|---|---|
+| Ildavia | sí / 2 | sí / 2 | sí / 2 |
+| Tersuna | no / 2 | sí / 2 | sí / 2 |
+| Valdoria | sí / 3 | no / 3 | sí / 3 |
+| Caldruna | no / 2 | sí / 2 | sí / 2 |
+
+El incremental conserva los dos aciertos históricos y rescata dos fuentes, con
+nueve llamadas por brazo histórico e incremental. En Caldruna conserva tres
+pesos neuronales y veta el cuarto: vuelve a existir divergencia acumulada en un
+caso en prosa. El patrón se propuso después de observar estos episodios; los
+resultados son diagnósticos, no certificación. No ampliar a producción: faltan
+referencias nuevas, ambiguas e indirectas, otros idiomas y medición de coste en
+consolidación real. No cambia C3, Fuerza ni el ranking principal.
+
+[Traza completa](../scripts/fixtures/fuerza_vinculo/resultado_sombra_referencias.json).
+
+```sh
+python3 scripts/qa_fuerza_vinculo_mcp.py --enlace-a-enlace \
+  --fixture scripts/fixtures/fuerza_vinculo/sombra_referencias.json \
+  --json /tmp/fuerza-referencias.json
+```
