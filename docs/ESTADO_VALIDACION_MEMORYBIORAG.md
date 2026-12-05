@@ -43,3 +43,26 @@ el selector. El control sin fragmento sigue sin verificar. No contar este
 caso como ganancia de la pista opcional. La variante tiene una arista extra;
 no es una comparación causal aislada de `context_window` con la sonda base.
 [Traza del control](../scripts/fixtures/pista_adicional/resultado_contexto.json).
+
+**Transferencia sintética sin retocar el selector.** Dos casos nuevos, no
+usados para ajustar la política, con negativos pareados. Fixture
+SHA‑256 `a4061a2d58c81c61258beef6fa3b5d051dc30970b0193e2835d277399458a22f`.
+
+```sh
+python scripts/qa_pista_adicional_real.py --cases scripts/fixtures/pista_adicional/transferencia.json
+```
+
+| Caso | Histórica (fragmento, llamadas) | Pista opcional (fragmento, llamadas) |
+|---|---|---|
+| Muelle | No, 1 | Sí, 2 |
+| Archivo (paráfrasis) | No, 1 | No, 1 |
+| Muelle negativo | No, 1 | No, 2 |
+| Archivo negativo | No, 1 | No, 1 |
+
+Los cinco vecinos servidos se conservaron en los cuatro pares. El selector
+léxico no propone la pista cuando permiso y credenciales no comparten una
+palabra distintiva. En el muelle negativo se gastó una llamada adicional
+sin verificar evidencia. Es transferencia entre casos sintéticos de QA, no
+un corpus real adjudicado por un equipo independiente. El verificador
+literal no estima falso soporte de un agente que redacta respuestas.
+[Resultados por brazo](../scripts/fixtures/pista_adicional/resultado_transferencia.json).
