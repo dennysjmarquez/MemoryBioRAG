@@ -30,3 +30,42 @@ causa. Añadir un control sintético largo/corto con evidencia etiquetada. Para
 abstención y placeholders, separar «el motor recuperó un candidato» de «hay
 un fragmento que sustenta la respuesta». No fijar un umbral global ni borrar
 nodos antes de verificar regresiones, incluidas las de abismo léxico.
+
+## Reproducción local: Papa Pitufo
+
+El auditor abre el origen en solo lectura, hace una copia SQLite por variante
+y utiliza MCP stdio con el perfil aislado de QA (neurona de ranking, expansión automática
+semántico por paráfrasis/dimensiones y autoguardado desactivados en el helper;
+se respetan las paráfrasis que se pasan explícitamente). El JSON no incluye
+contenido, rutas ni nombres de recuerdos; los identificadores de comparación
+son locales al informe. Los logs de diagnóstico de MCP pueden contener nombres:
+no compartir stderr sin revisarlo.
+
+```sh
+python3 scripts/auditar_ruido_recordar.py /ruta/a/copia.db --caso papa_pitufo > pitufo.json
+```
+
+En el snapshot QA, la petición reportada y los controles sin asociaciones y
+sin paráfrasis devolvieron cero resultados. En una copia local previamente
+auditada se reprodujo exactamente el score reportado:
+
+| Variante | Resultados servidos | Score del mismo candidato |
+|---|---:|---:|
+| Reportada | 1 | .1856 |
+| Sin asociaciones | 1 | .1856 |
+| Sin paráfrasis | 1 (total indicado: 2) | .3015 |
+| Sin inferencia | 1 | .1701 |
+| `modo_estricto: true` | 0 | — |
+
+No hubo match exacto, ráfaga ni fallback dimensional en la llamada reportada.
+La evidencia descarta que quitar asociaciones o inferencia resuelva este
+caso. **Para esta consulta puntual**, `modo_estricto: true` ofrece una salida
+vacía sin modificar el motor. No convertir esa opción en valor por defecto:
+no se midió cuántos rescates válidos perdería. Tener el mismo score no
+establece paridad completa de base, build o configuración con OpenCode.
+
+Para auditar los otros reportes, usar `--caso vehiculos_1`, `--caso vehiculos_2`
+o `--caso gustos`. La corrida conjunta en el snapshot excedió el tiempo de
+esta sesión y no produjo un informe completo. El auditor compara identidades
+y scores, no juzga tema o evidencia. La validación de una corrección general
+requiere etiquetar positivos de rescate y negativos, y ejecutar el gate.
