@@ -210,3 +210,5 @@ cambió el manifiesto ni se preparó un paquete en este cierre.
 - 28 pruebas dirigidas (metadatos de paquete más las 27 guardias del cierre).
 - No se reejecutó el gate 921 para atribuirlo a v36.3: la evidencia archivada
   identifica expresamente v36.2. No se ejecutó ni certificó staging Stable.
+
+Ruta de trabajo futura: [requisitos para cortes Stable auditables](REQUISITOS_CORTES_STABLE.md).
