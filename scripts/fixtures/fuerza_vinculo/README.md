@@ -18,3 +18,11 @@ por el quinto puesto contra el nacimiento. No retocar los textos tras ver result
 ```sh
 python3 scripts/qa_fuerza_vinculo_mcp.py --fixture scripts/fixtures/fuerza_vinculo/confirmacion.json --json /tmp/fuerza-confirmacion.json
 ```
+
+## Segundo lote congelado: comunicaciones
+
+`comunicaciones.json` aplica el mismo criterio. Melvara usa cuatro enlaces
+manuales sin marcadores y un gold automático preexistente: el nacimiento de
+comunicaciones queda bajo .50 en el control. Vardena intenta producir señal
+no nula sin tope con vocabulario compartido y términos propios recurrentes.
+Registrar si ambas condiciones se cumplen, sin ajustar la fixture tras correr.
