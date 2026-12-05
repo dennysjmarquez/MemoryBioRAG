@@ -1,0 +1,911 @@
+{
+  "sha256": "25100ef80fb56af083407cec26f800b7a37ec042d0a9a4f04e804689208063a7",
+  "casos": {
+    "directa": {
+      "comunicaciones": {
+        "historico": {
+          "nacimiento": {
+            "origen": "qa_muelle_nerelda",
+            "destino": "qa_indice_nerelda",
+            "tipo": "co_ocurrencia",
+            "peso": 0.4,
+            "ms_nacimiento": 3.64362,
+            "agujas": [
+              0.30151134457776363,
+              0.30151136121208744,
+              0.6666666666666667,
+              0.0,
+              0.0
+            ],
+            "elegible": false,
+            "tope": false,
+            "visible": false
+          },
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 1,
+            "posicion_pista": null,
+            "raiz": "qa_muelle_nerelda",
+            "vecinos": [
+              "qa_nota_nerelda"
+            ],
+            "consultas_extra": [],
+            "seguimientos": []
+          },
+          "secuencia": [
+            {
+              "origen": "qa_muelle_nerelda",
+              "destino": "qa_indice_nerelda",
+              "tipo": "co_ocurrencia",
+              "peso": 0.4,
+              "ms_nacimiento": 3.64362,
+              "agujas": [
+                0.30151134457776363,
+                0.30151136121208744,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": false,
+              "tope": false,
+              "visible": false
+            },
+            {
+              "origen": "qa_muelle_nerelda",
+              "destino": "qa_bitacora_0",
+              "tipo": "co_ocurrencia",
+              "peso": 0.4,
+              "ms_nacimiento": 1.618367,
+              "agujas": [
+                0.4264014327112209,
+                0.42640142858770996,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": false,
+              "tope": false
+            },
+            {
+              "origen": "qa_muelle_nerelda",
+              "destino": "qa_bitacora_1",
+              "tipo": "co_ocurrencia",
+              "peso": 0.4,
+              "ms_nacimiento": 1.619222,
+              "agujas": [
+                0.4264014327112209,
+                0.42640143785784357,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": false,
+              "tope": false
+            },
+            {
+              "origen": "qa_muelle_nerelda",
+              "destino": "qa_bitacora_2",
+              "tipo": "co_ocurrencia",
+              "peso": 0.4,
+              "ms_nacimiento": 1.563846,
+              "agujas": [
+                0.4264014327112209,
+                0.4264014294430643,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": false,
+              "tope": false
+            },
+            {
+              "origen": "qa_muelle_nerelda",
+              "destino": "qa_bitacora_3",
+              "tipo": "co_ocurrencia",
+              "peso": 0.4,
+              "ms_nacimiento": 1.670087,
+              "agujas": [
+                0.4264014327112209,
+                0.42640142405717374,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": false,
+              "tope": false
+            }
+          ]
+        },
+        "neuronal": {
+          "nacimiento": {
+            "origen": "qa_muelle_nerelda",
+            "destino": "qa_indice_nerelda",
+            "tipo": "co_ocurrencia",
+            "peso": 0.82,
+            "ms_nacimiento": 2.937646,
+            "agujas": [
+              0.30151134457776363,
+              0.30151136121208744,
+              0.6666666666666667,
+              0.0,
+              0.0
+            ],
+            "elegible": true,
+            "tope": false,
+            "visible": true
+          },
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 1,
+            "raiz": "qa_muelle_nerelda",
+            "vecinos": [
+              "qa_indice_nerelda",
+              "qa_bitacora_2",
+              "qa_bitacora_3",
+              "qa_bitacora_1",
+              "qa_nota_nerelda"
+            ],
+            "consultas_extra": [
+              "calcedonia"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_indice_nerelda",
+                "consulta": "calcedonia",
+                "devueltos": [
+                  "qa_fuente_nerelda",
+                  "qa_indice_nerelda"
+                ],
+                "fuente_verificada": "qa_fuente_nerelda"
+              }
+            ]
+          },
+          "secuencia": [
+            {
+              "origen": "qa_muelle_nerelda",
+              "destino": "qa_indice_nerelda",
+              "tipo": "co_ocurrencia",
+              "peso": 0.82,
+              "ms_nacimiento": 2.937646,
+              "agujas": [
+                0.30151134457776363,
+                0.30151136121208744,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": true,
+              "tope": false,
+              "visible": true
+            },
+            {
+              "origen": "qa_muelle_nerelda",
+              "destino": "qa_bitacora_0",
+              "tipo": "co_ocurrencia",
+              "peso": 0.86,
+              "ms_nacimiento": 2.225026,
+              "agujas": [
+                0.4264014327112209,
+                0.42640142858770996,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": true,
+              "tope": false
+            },
+            {
+              "origen": "qa_muelle_nerelda",
+              "destino": "qa_bitacora_1",
+              "tipo": "co_ocurrencia",
+              "peso": 0.86,
+              "ms_nacimiento": 2.260374,
+              "agujas": [
+                0.4264014327112209,
+                0.42640143785784357,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": true,
+              "tope": false
+            },
+            {
+              "origen": "qa_muelle_nerelda",
+              "destino": "qa_bitacora_2",
+              "tipo": "co_ocurrencia",
+              "peso": 0.86,
+              "ms_nacimiento": 2.087234,
+              "agujas": [
+                0.4264014327112209,
+                0.4264014294430643,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": true,
+              "tope": false
+            },
+            {
+              "origen": "qa_muelle_nerelda",
+              "destino": "qa_bitacora_3",
+              "tipo": "co_ocurrencia",
+              "peso": 0.86,
+              "ms_nacimiento": 1.96268,
+              "agujas": [
+                0.4264014327112209,
+                0.42640142405717374,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": true,
+              "tope": false
+            }
+          ]
+        },
+        "fuente_esperada": "qa_fuente_nerelda",
+        "evidencia_esperada": "La bisagra pesa cuatro kilos.",
+        "pista_gold": "qa_indice_nerelda",
+        "rank_gold": [
+          null,
+          1
+        ],
+        "entradas": [
+          "qa_indice_nerelda",
+          "qa_bitacora_2",
+          "qa_bitacora_3",
+          "qa_bitacora_1"
+        ],
+        "salidas": [],
+        "perdida_top5_protegida": false,
+        "delta_llamadas": 1,
+        "enlace_a_enlace": {
+          "pasos": [
+            {
+              "brazo": "neuronal",
+              "peso": 0.82,
+              "propuestas": {
+                "historico": {
+                  "origen": "qa_muelle_nerelda",
+                  "destino": "qa_indice_nerelda",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.4,
+                  "ms_nacimiento": 2.036749,
+                  "agujas": [
+                    0.30151134457776363,
+                    0.30151136121208744,
+                    0.6666666666666667,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": false,
+                  "tope": false
+                },
+                "neuronal": {
+                  "origen": "qa_muelle_nerelda",
+                  "destino": "qa_indice_nerelda",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.82,
+                  "ms_nacimiento": 2.555502,
+                  "agujas": [
+                    0.30151134457776363,
+                    0.30151136121208744,
+                    0.6666666666666667,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": true,
+                  "tope": false
+                }
+              },
+              "salidas_evitadas": {
+                "qa_muelle_nerelda": [],
+                "qa_indice_nerelda": [],
+                "qa_bitacora_0": [],
+                "qa_bitacora_1": [],
+                "qa_bitacora_2": [],
+                "qa_bitacora_3": []
+              },
+              "seguimientos_fuera_de_presupuesto": {
+                "qa_muelle_nerelda": [],
+                "qa_indice_nerelda": [],
+                "qa_bitacora_0": [],
+                "qa_bitacora_1": [],
+                "qa_bitacora_2": [],
+                "qa_bitacora_3": []
+              },
+              "ms_simulacion_copias": 93.243484
+            },
+            {
+              "brazo": "neuronal",
+              "peso": 0.86,
+              "propuestas": {
+                "historico": {
+                  "origen": "qa_muelle_nerelda",
+                  "destino": "qa_bitacora_0",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.4,
+                  "ms_nacimiento": 2.247147,
+                  "agujas": [
+                    0.4264014327112209,
+                    0.42640142858770996,
+                    0.6666666666666667,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": false,
+                  "tope": false
+                },
+                "neuronal": {
+                  "origen": "qa_muelle_nerelda",
+                  "destino": "qa_bitacora_0",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.86,
+                  "ms_nacimiento": 3.022392,
+                  "agujas": [
+                    0.4264014327112209,
+                    0.42640142858770996,
+                    0.6666666666666667,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": true,
+                  "tope": false
+                }
+              },
+              "salidas_evitadas": {
+                "qa_muelle_nerelda": [],
+                "qa_indice_nerelda": [],
+                "qa_bitacora_0": [],
+                "qa_bitacora_1": [],
+                "qa_bitacora_2": [],
+                "qa_bitacora_3": []
+              },
+              "seguimientos_fuera_de_presupuesto": {
+                "qa_muelle_nerelda": [],
+                "qa_indice_nerelda": [],
+                "qa_bitacora_0": [],
+                "qa_bitacora_1": [],
+                "qa_bitacora_2": [],
+                "qa_bitacora_3": []
+              },
+              "ms_simulacion_copias": 26.689591
+            },
+            {
+              "brazo": "neuronal",
+              "peso": 0.86,
+              "propuestas": {
+                "historico": {
+                  "origen": "qa_muelle_nerelda",
+                  "destino": "qa_bitacora_1",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.4,
+                  "ms_nacimiento": 2.2279,
+                  "agujas": [
+                    0.4264014327112209,
+                    0.42640143785784357,
+                    0.6666666666666667,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": false,
+                  "tope": false
+                },
+                "neuronal": {
+                  "origen": "qa_muelle_nerelda",
+                  "destino": "qa_bitacora_1",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.86,
+                  "ms_nacimiento": 2.472555,
+                  "agujas": [
+                    0.4264014327112209,
+                    0.42640143785784357,
+                    0.6666666666666667,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": true,
+                  "tope": false
+                }
+              },
+              "salidas_evitadas": {
+                "qa_muelle_nerelda": [],
+                "qa_indice_nerelda": [],
+                "qa_bitacora_0": [],
+                "qa_bitacora_1": [],
+                "qa_bitacora_2": [],
+                "qa_bitacora_3": []
+              },
+              "seguimientos_fuera_de_presupuesto": {
+                "qa_muelle_nerelda": [],
+                "qa_indice_nerelda": [],
+                "qa_bitacora_0": [],
+                "qa_bitacora_1": [],
+                "qa_bitacora_2": [],
+                "qa_bitacora_3": []
+              },
+              "ms_simulacion_copias": 23.519139
+            },
+            {
+              "brazo": "neuronal",
+              "peso": 0.86,
+              "propuestas": {
+                "historico": {
+                  "origen": "qa_muelle_nerelda",
+                  "destino": "qa_bitacora_2",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.4,
+                  "ms_nacimiento": 2.319825,
+                  "agujas": [
+                    0.4264014327112209,
+                    0.4264014294430643,
+                    0.6666666666666667,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": false,
+                  "tope": false
+                },
+                "neuronal": {
+                  "origen": "qa_muelle_nerelda",
+                  "destino": "qa_bitacora_2",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.86,
+                  "ms_nacimiento": 2.566033,
+                  "agujas": [
+                    0.4264014327112209,
+                    0.4264014294430643,
+                    0.6666666666666667,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": true,
+                  "tope": false
+                }
+              },
+              "salidas_evitadas": {
+                "qa_muelle_nerelda": [],
+                "qa_indice_nerelda": [],
+                "qa_bitacora_0": [],
+                "qa_bitacora_1": [],
+                "qa_bitacora_2": [],
+                "qa_bitacora_3": []
+              },
+              "seguimientos_fuera_de_presupuesto": {
+                "qa_muelle_nerelda": [],
+                "qa_indice_nerelda": [],
+                "qa_bitacora_0": [],
+                "qa_bitacora_1": [],
+                "qa_bitacora_2": [],
+                "qa_bitacora_3": []
+              },
+              "ms_simulacion_copias": 24.261088
+            },
+            {
+              "brazo": "historico",
+              "peso": 0.4,
+              "propuestas": {
+                "historico": {
+                  "origen": "qa_muelle_nerelda",
+                  "destino": "qa_bitacora_3",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.4,
+                  "ms_nacimiento": 1.950794,
+                  "agujas": [
+                    0.4264014327112209,
+                    0.42640142405717374,
+                    0.6666666666666667,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": false,
+                  "tope": false
+                },
+                "neuronal": {
+                  "origen": "qa_muelle_nerelda",
+                  "destino": "qa_bitacora_3",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.86,
+                  "ms_nacimiento": 2.403029,
+                  "agujas": [
+                    0.4264014327112209,
+                    0.42640142405717374,
+                    0.6666666666666667,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": true,
+                  "tope": false
+                }
+              },
+              "salidas_evitadas": {
+                "qa_muelle_nerelda": [
+                  "qa_bitacora_0"
+                ],
+                "qa_indice_nerelda": [],
+                "qa_bitacora_0": [],
+                "qa_bitacora_1": [],
+                "qa_bitacora_2": [],
+                "qa_bitacora_3": []
+              },
+              "seguimientos_fuera_de_presupuesto": {
+                "qa_muelle_nerelda": [],
+                "qa_indice_nerelda": [],
+                "qa_bitacora_0": [],
+                "qa_bitacora_1": [],
+                "qa_bitacora_2": [],
+                "qa_bitacora_3": []
+              },
+              "ms_simulacion_copias": 22.361511
+            }
+          ],
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 1,
+            "raiz": "qa_muelle_nerelda",
+            "vecinos": [
+              "qa_indice_nerelda",
+              "qa_bitacora_2",
+              "qa_bitacora_1",
+              "qa_nota_nerelda",
+              "qa_bitacora_0"
+            ],
+            "consultas_extra": [
+              "calcedonia"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_indice_nerelda",
+                "consulta": "calcedonia",
+                "devueltos": [
+                  "qa_fuente_nerelda",
+                  "qa_indice_nerelda"
+                ],
+                "fuente_verificada": "qa_fuente_nerelda"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "indirecta": {
+      "comunicaciones": {
+        "historico": {
+          "nacimiento": {
+            "origen": "qa_muelle_belmora",
+            "destino": "qa_indice_belmora",
+            "tipo": "co_ocurrencia",
+            "peso": 0.4,
+            "ms_nacimiento": 1.933086,
+            "agujas": [
+              0.6666666666666666,
+              0.666666676174595,
+              0.5,
+              0.0,
+              0.0
+            ],
+            "elegible": false,
+            "tope": false,
+            "visible": false
+          },
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 1,
+            "posicion_pista": null,
+            "raiz": "qa_muelle_belmora",
+            "vecinos": [
+              "qa_nota_belmora"
+            ],
+            "consultas_extra": [],
+            "seguimientos": []
+          }
+        },
+        "neuronal": {
+          "nacimiento": {
+            "origen": "qa_muelle_belmora",
+            "destino": "qa_indice_belmora",
+            "tipo": "co_ocurrencia",
+            "peso": 0.9,
+            "ms_nacimiento": 2.742237,
+            "agujas": [
+              0.6666666666666666,
+              0.666666676174595,
+              0.5,
+              0.0,
+              0.0
+            ],
+            "elegible": true,
+            "tope": true,
+            "visible": true
+          },
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 1,
+            "posicion_pista": null,
+            "raiz": "qa_muelle_belmora",
+            "vecinos": [
+              "qa_indice_belmora",
+              "qa_nota_belmora"
+            ],
+            "consultas_extra": [],
+            "seguimientos": []
+          }
+        },
+        "fuente_esperada": "qa_fuente_belmora",
+        "evidencia_esperada": "La bisagra pesa cuatro kilos.",
+        "pista_gold": "qa_indice_belmora",
+        "rank_gold": [
+          null,
+          1
+        ],
+        "entradas": [
+          "qa_indice_belmora"
+        ],
+        "salidas": [],
+        "perdida_top5_protegida": false,
+        "delta_llamadas": 0,
+        "enlace_a_enlace": {
+          "pasos": [
+            {
+              "brazo": "neuronal",
+              "peso": 0.9,
+              "propuestas": {
+                "historico": {
+                  "origen": "qa_muelle_belmora",
+                  "destino": "qa_indice_belmora",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.4,
+                  "ms_nacimiento": 2.115894,
+                  "agujas": [
+                    0.6666666666666666,
+                    0.666666676174595,
+                    0.5,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": false,
+                  "tope": false
+                },
+                "neuronal": {
+                  "origen": "qa_muelle_belmora",
+                  "destino": "qa_indice_belmora",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.9,
+                  "ms_nacimiento": 2.366385,
+                  "agujas": [
+                    0.6666666666666666,
+                    0.666666676174595,
+                    0.5,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": true,
+                  "tope": true
+                }
+              },
+              "salidas_evitadas": {
+                "qa_muelle_belmora": [],
+                "qa_indice_belmora": []
+              },
+              "seguimientos_fuera_de_presupuesto": {
+                "qa_muelle_belmora": [],
+                "qa_indice_belmora": []
+              },
+              "ms_simulacion_copias": 17.743245
+            }
+          ],
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 1,
+            "posicion_pista": null,
+            "raiz": "qa_muelle_belmora",
+            "vecinos": [
+              "qa_indice_belmora",
+              "qa_nota_belmora"
+            ],
+            "consultas_extra": [],
+            "seguimientos": []
+          }
+        }
+      }
+    },
+    "ambigua": {
+      "comunicaciones": {
+        "historico": {
+          "nacimiento": {
+            "origen": "qa_muelle_eldavia",
+            "destino": "qa_indice_eldavia",
+            "tipo": "co_ocurrencia",
+            "peso": 0.4,
+            "ms_nacimiento": 2.053644,
+            "agujas": [
+              0.6666666666666666,
+              1.0,
+              0.5,
+              0.0,
+              0.0
+            ],
+            "elegible": false,
+            "tope": false,
+            "visible": false
+          },
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 1,
+            "raiz": "qa_muelle_eldavia",
+            "vecinos": [
+              "qa_nota_eldavia"
+            ],
+            "consultas_extra": [
+              "turmalina"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_nota_eldavia",
+                "consulta": "turmalina",
+                "devueltos": [
+                  "qa_fuente_eldavia",
+                  "qa_nota_eldavia"
+                ],
+                "fuente_verificada": "qa_fuente_eldavia"
+              }
+            ]
+          }
+        },
+        "neuronal": {
+          "nacimiento": {
+            "origen": "qa_muelle_eldavia",
+            "destino": "qa_indice_eldavia",
+            "tipo": "co_ocurrencia",
+            "peso": 0.9,
+            "ms_nacimiento": 2.888723,
+            "agujas": [
+              0.6666666666666666,
+              1.0,
+              0.5,
+              0.0,
+              0.0
+            ],
+            "elegible": true,
+            "tope": true,
+            "visible": true
+          },
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 3,
+            "posicion_pista": 2,
+            "raiz": "qa_muelle_eldavia",
+            "vecinos": [
+              "qa_indice_eldavia",
+              "qa_nota_eldavia"
+            ],
+            "consultas_extra": [
+              "provisional",
+              "turmalina"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_indice_eldavia",
+                "consulta": "provisional",
+                "devueltos": [
+                  "qa_indice_eldavia"
+                ],
+                "fuente_verificada": null
+              },
+              {
+                "pista": "qa_nota_eldavia",
+                "consulta": "turmalina",
+                "devueltos": [
+                  "qa_fuente_eldavia",
+                  "qa_nota_eldavia"
+                ],
+                "fuente_verificada": "qa_fuente_eldavia"
+              }
+            ]
+          }
+        },
+        "fuente_esperada": "qa_fuente_eldavia",
+        "evidencia_esperada": "La bisagra pesa cuatro kilos.",
+        "pista_gold": "qa_nota_eldavia",
+        "rank_gold": [
+          1,
+          2
+        ],
+        "entradas": [
+          "qa_indice_eldavia"
+        ],
+        "salidas": [],
+        "perdida_top5_protegida": false,
+        "delta_llamadas": 1,
+        "enlace_a_enlace": {
+          "pasos": [
+            {
+              "brazo": "neuronal",
+              "peso": 0.9,
+              "propuestas": {
+                "historico": {
+                  "origen": "qa_muelle_eldavia",
+                  "destino": "qa_indice_eldavia",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.4,
+                  "ms_nacimiento": 2.309902,
+                  "agujas": [
+                    0.6666666666666666,
+                    1.0,
+                    0.5,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": false,
+                  "tope": false
+                },
+                "neuronal": {
+                  "origen": "qa_muelle_eldavia",
+                  "destino": "qa_indice_eldavia",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.9,
+                  "ms_nacimiento": 2.440597,
+                  "agujas": [
+                    0.6666666666666666,
+                    1.0,
+                    0.5,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": true,
+                  "tope": true
+                }
+              },
+              "salidas_evitadas": {
+                "qa_muelle_eldavia": [],
+                "qa_indice_eldavia": []
+              },
+              "seguimientos_fuera_de_presupuesto": {
+                "qa_muelle_eldavia": [],
+                "qa_indice_eldavia": []
+              },
+              "ms_simulacion_copias": 18.587585
+            }
+          ],
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 3,
+            "posicion_pista": 2,
+            "raiz": "qa_muelle_eldavia",
+            "vecinos": [
+              "qa_indice_eldavia",
+              "qa_nota_eldavia"
+            ],
+            "consultas_extra": [
+              "provisional",
+              "turmalina"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_indice_eldavia",
+                "consulta": "provisional",
+                "devueltos": [
+                  "qa_indice_eldavia"
+                ],
+                "fuente_verificada": null
+              },
+              {
+                "pista": "qa_nota_eldavia",
+                "consulta": "turmalina",
+                "devueltos": [
+                  "qa_fuente_eldavia",
+                  "qa_nota_eldavia"
+                ],
+                "fuente_verificada": "qa_fuente_eldavia"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

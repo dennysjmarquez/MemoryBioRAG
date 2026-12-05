@@ -234,3 +234,28 @@ python3 scripts/qa_fuerza_vinculo_mcp.py --enlace-a-enlace \
   --fixture scripts/fixtures/fuerza_vinculo/sombra_referencias.json \
   --json /tmp/fuerza-referencias.json
 ```
+
+## Validación inédita con la regla de referencias congelada
+
+Casos congelados en `f459984`. [Trazas](../scripts/fixtures/fuerza_vinculo/resultado_validacion_referencias.json).
+
+| Caso | Histórico: fuente / llamadas | Incremental: fuente / llamadas |
+|---|---|---|
+| Nerelda, referencia directa y cinco nacimientos | no / 1 | sí / 2 |
+| Belmora, referencia indirecta | no / 1 | no / 1 |
+| Eldavia, referencia ambigua | sí / 2 | sí / 3 |
+
+Cero pérdidas y un rescate en tres episodios, respetando tres llamadas por caso,
+pero seis llamadas incrementales frente a cuatro históricas. Nerelda acepta
+*.820, .860, .860, .860* y veta el quinto peso, conservando *.400*. Belmora
+no genera seguimientos: el patrón no alcanza la referencia indirecta.
+Eldavia gasta una consulta en `provisional` antes de recuperar la fuente con
+`turmalina`. Un resultado satisfactorio en fuentes no demuestra cobertura de
+referencias naturales ni coste aceptable en producción. No se integra todavía,
+no se cambia C3 y no se ejecuta el gate canónico en esta corrida.
+
+```sh
+python3 scripts/qa_fuerza_vinculo_mcp.py --enlace-a-enlace \
+  --fixture scripts/fixtures/fuerza_vinculo/validacion_referencias.json \
+  --json /tmp/fuerza-validacion.json
+```
