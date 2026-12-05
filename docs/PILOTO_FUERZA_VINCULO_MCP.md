@@ -407,3 +407,73 @@ refuerzos, elegibilidad y selección C3 por ambos extremos, y seguir las pistas
 por MCP hasta fragmento. Exigir **cero pérdidas de fuente protegida** y al
 menos un rescate nuevo con el presupuesto fijo. No integrar parches, no
 reescribir pesos existentes y no alterar el valor por defecto en esta revisión.
+
+## Piloto externo v4 y condiciones para ampliarlo
+
+[Paquete del autor](https://drive.google.com/file/d/1OEl8KfSDk9V9q5_h6PoSZhb67MN7OW2D/view),
+SHA‑256 `32bc7892464afe41aad379a8118d3a10d7b608b4556105c12c26bc2a5229f847`.
+Resultados externos, no reproducidos aquí. Se borraron enlaces manuales,
+se adelantaron recuerdos por `rowid` en copias y se llamó a la función real
+que consolida comunicaciones. «Rescate» aquí es recuperar el vecino conocido
+en top‑5 C3, no encontrar un fragmento por MCP.
+
+| Política | Vecinos objetivo (27) | Señuelos en top‑5 | Pérdidas frente al top‑5 inicial | Nacimientos con peso final ≥ .50 (73) |
+|---|---:|---:|---:|---:|
+| Histórica | 0 | 0 | 1 | 0 |
+| Neurona | 8 | 4 | 5 | 73 |
+| p25 | 6 | 2 | 5 | 36 |
+| p50 | 4 | 1 | 4 | 24 |
+| Capacidad | 5 | 4 | 1 | 56 |
+| Capacidad o p50 | 7 | 4 | 4 | 66 |
+| Capacidad y p25 | 3 | 2 | 1 | 23 |
+
+Capacidad obtuvo dos objetivos en 24 saturadas y tres en tres escasas;
+en las escasas también admitió tres señuelos, frente a cero con p25. En el
+brazo de textos «naturales» (recortes concatenados, no tráfico observado),
+la histórica acabó con 136/334 nacimientos ≥ .50; en saturadas todas las
+políticas empataron en los conteos informados. El coste de ~70 ms extra por
+nacimiento es una estimación externa, no una medición local.
+
+El código coteja cada brazo contra su top‑5 **previo**, no contra el top‑5
+**final histórico** por raíz. Dos conteos de una pérdida pueden corresponder
+a vecinos distintos: el empate no demuestra cero pérdidas adicionales
+pareadas. Además, la puerta comprueba una inserción provisional, no los
+refuerzos posteriores. Los percentiles se calibran sobre el snapshot que
+contiene las aristas objetivo. No tratar estos resultados como confirmación.
+
+### Diseño propuesto antes de la corrida de 200 casos
+
+1. Congelar hash de snapshot, código, semilla, mensajes, reloj, orden de
+   consolidación, política y presupuesto MCP (una llamada inicial y hasta
+   dos seguimientos). Separar 100 saturadas para desarrollo y 100 para
+   confirmación, sin reutilizar raíces ni enlaces del piloto en confirmación;
+   comprobar también solapamiento de extremos y tandas. Confirmar primero que
+   hay suficientes unidades independientes; 575 pares no son 575 raíces.
+   Excluir de la calibración las aristas de confirmación. Medir aparte con
+   orden original, sin mover `rowid`, y no mezclar escasas con saturadas.
+2. En desarrollo elegir entre capacidad, híbrida y p25: descartar pérdida
+   protegida o aumento de falso soporte en la submuestra verificada; entre
+   las restantes elegir más objetivos recuperados, desempatar por menos
+   pérdidas pareadas, menos señuelos y finalmente capacidad, p25, híbrida
+   en ese orden. Congelar una sola candidata antes de abrir confirmación.
+3. Guardar por caso los top‑5 ordenados e identidades tipadas, más fragmento
+   esperado, llamadas y veredicto donde se ejecute MCP. Pérdida adicional =
+   vecino servido al final por histórica y ausente en candidata; no compensar
+   con ganancias. Exigir cero pérdidas manuales y protegidas. Para la tasa
+   de raíces con cualquier pérdida adicional, exigir límite superior exacto
+   unilateral 95 % ≤ 3 %: 0/100 da 2.95 % **solo si las unidades son
+   independientes**. Si comparten tanda o nodos, diseñar episodios independientes
+   o analizar por bloques y declarar inconcluso si falta precisión.
+4. Exigir mejora en objetivos con McNemar exacto bilateral (`p < .05` sobre
+   victorias y derrotas discordantes), sin atribuir potencia fija solo al
+   8 % neto. Separar textos de estrés, recortes y mensajes reales. En el
+   estrato natural exigir ausencia de regresión observada en rescates,
+   retención y falso soporte; no llamar a eso no inferioridad estadística.
+   La submuestra MCP, fijada y etiquetada sin ver brazos, debe conservar las
+   fuentes protegidas, no aumentar falso soporte y recuperar al menos un
+   fragmento adicional. Un candidato top‑5 o un señuelo no equivale por sí
+   solo a soporte. Publicar todos los resultados, incluso si no hay ganador.
+
+Pasar esta prueba justificaría una validación en un segundo snapshot, no
+activación automática. La lista de 100 raíces no está etiquetada en esta
+revisión; el ZIP trae el generador, no las etiquetas de utilidad adjudicadas.
