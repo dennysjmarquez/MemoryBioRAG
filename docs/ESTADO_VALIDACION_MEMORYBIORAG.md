@@ -1,10 +1,12 @@
 # MemoryBioRAG: estado de validación técnica
 
-**Veredicto: listo para evaluación técnica, no certificado externamente.**
-Este documento separa resultados reproducibles de requisitos aún abiertos.
-No implica aprobación de Google ni autoriza una activación en producción.
+**Producción v1: corte cerrado sobre la base validada `0e403a7`.**
+La [nota del corte](releases/PRODUCCION-v1.md) fija C3 y Fuerza activos y deja
+los filtros de pertinencia y la pista opcional fuera de producción. Los seis
+casos restantes de comunicaciones y la comparativa completa con HippoRAG
+quedan en v1.1, fuera de este cierre. No implica certificación ni despliegue ejecutado.
 
-| Frente | Evidencia disponible | Qué falta para cerrar |
+| Frente | Evidencia disponible | Validación posterior o experimental (fuera de v1) |
 |---|---|---|
 | Regresión canónica | Gate aprobado: 921 casos cargados, 875 consultas de recuperación, R@5 100 %, 0/40 falsos positivos. C3 y Fuerza activos; ranker no entrenado. | Repetir en la configuración final si cambia el motor o se activa el ranker. |
 | Recuperación por pistas | Tevrana: fragmento verificado en dos llamadas frente a no recuperado por el histórico. | Validación independiente: rescate nuevo, cero pérdidas protegidas y sin aumento de falso soporte, con máximo tres llamadas. |
