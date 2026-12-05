@@ -70,12 +70,16 @@ def _records(cursor, names):
     return records
 
 
-def rank(cursor, root, pool):
+def rank(cursor, root, pool, *, omitir_aguja=None):
     c, model, rarity = _load()
     candidates = [(a['concepto'], a['tipo_sinapsis'], a['peso_crudo']) for a in pool]
     records = _records(cursor, [root] + [v for v, _, _ in candidates])
     x = c.phi({'A': root, 'cand': candidates}, c.Rasgos(records, rarity), _FEATURES)
     if x.shape != (len(pool), 17) or not c.np.isfinite(x).all():
         raise ValueError('Invalid C3 features')
+    if omitir_aguja is not None:
+        # Solo laboratorio: anular la contribución centrada, sin cambiar pesos.
+        j = 10 + _FEATURES.index(omitir_aguja)
+        x[:, j] = model['mu'][j]
     manual = [i for i, (_, t, _) in enumerate(candidates) if t in c.MANUALES]
     return manual + [int(i) for i in c.ordenar(model, x, 0) if candidates[i][1] not in c.MANUALES]

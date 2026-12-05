@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 790" width="1260" height="790" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 1055" width="1260" height="1055" role="img" aria-labelledby="title desc">
 <title id="title">Estrella C3 — reordenador asociativo lineal</title>
 <desc id="desc">Diecisiete entradas convergen en una suma ponderada, sin capa oculta, antes del corte a cinco vecinos.</desc>
-<rect width="1260" height="790" rx="14" fill="#0e1628"/>
+<rect width="1260" height="1055" rx="14" fill="#0e1628"/>
 <g font-family="system-ui, sans-serif" fill="#edf2ff">
 <text x="630" y="48" fill="#edf2ff" font-size="31" text-anchor="middle" font-weight="700">ESTRELLA C3</text>
 <text x="630" y="79" fill="#b6c8eb" font-size="18" text-anchor="middle">Neurona Sináptica Estrella · reordenador asociativo lineal del canal 2</text>
@@ -57,4 +57,13 @@
 <text x="802" y="526" fill="#b6c8eb" font-size="17" text-anchor="start">No recibe la pregunta ni reentrena en servicio.</text>
 <text x="802" y="556" fill="#b6c8eb" font-size="17" text-anchor="start">El agente elige la pista y verifica la fuente.</text>
 <text x="630" y="742" fill="#b6c8eb" font-size="19" text-anchor="middle">17 entradas por arista  →  1 puntaje congelado  →  hasta 5 pistas visibles</text>
+<rect x="40" y="775" width="1180" height="130" rx="10" fill="#192845"/>
+<text x="60" y="806" font-size="19" font-weight="700" fill="#79e6b3">AUDITORÍA DE LABORATORIO · no es una garantía de producción</text>
+<text x="60" y="838" font-size="16">R_pistas: al neutralizarla, 3 objetivos ES salen del top-5. X_r0_max: al neutralizarla, 2 entran y ninguno sale.</text>
+<text x="60" y="866" font-size="16">Tipos: test y tipos desconocidos pueden aparecer. Cinco vínculos manuales pueden ocupar todo el top-5.</text>
+<text x="60" y="891" font-size="15" fill="#b6c8eb">Ver README para el método, los conteos, las limitaciones y las pruebas reproducibles.</text>
+<rect x="40" y="922" width="1180" height="105" rx="10" fill="#192845"/>
+<text x="60" y="951" font-size="19" font-weight="700" fill="#f6ca6b">QUÉ DEBE DEMOSTRAR · evaluación confirmatoria pendiente</text>
+<text x="60" y="979" font-size="16">Respuestas verificadas ganadas y perdidas · llamadas y latencia, incluidos los intentos fallidos.</text>
+<text x="60" y="1006" font-size="16">Pista ausente, elegible fuera del top-5 o visible no seguida · vigilar tipos, topes y fallback.</text>
 </g></svg>

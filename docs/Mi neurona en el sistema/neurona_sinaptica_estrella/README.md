@@ -64,3 +64,20 @@ python scripts/qa_pista_reformulacion_c2.py --competencia
 En el episodio sintético con competidores, C3 verificó en dos llamadas donde histórico y manual estable no verificaron dentro de tres. En un nuevo episodio sintético, C3 verificó 2/2 en cinco llamadas totales frente a 1/2 en seis del histórico. También existe un caso en el que C3 gana una pregunta y pierde otra sobre la misma raíz. Estos son resultados de laboratorio, **no equivalen a una certificación de producción, generalización lingüística o superioridad externa**. La QA canónica y la evaluación confirmatoria del canal 2 son controles separados.
 
 El rescate histórico cuando una pista no verifica la respuesta, y la selección guiada por la pregunta, siguen como experimentos separados. Una variante no puede perder aciertos del top-5 de C3 en los casos pareados de protección. Véase el [protocolo de comparación](../../PROTOCOLO_COMPARACION_MEMORIA_ASOCIATIVA.md).
+
+## Auditoría de agujas y tipos
+
+- `python scripts/auditar_agujas_canal2.py`: ablación de una señal a la vez,
+  neutralizando su contribución estandarizada sin reentrenar. En 27 casos ES,
+  omitir `R_pistas` causó tres salidas del top-5 (MRR@5 0,889 → 0,778);
+  omitir `X_r0_max` produjo dos entradas y ninguna salida, pero un acierto
+  de rango 1 se perdió (MRR@5 0,889 → 0,944). Omitir `C_tfidf` perdió un
+  acierto de rango 1 y ninguno de top-5. En los nueve casos EN, ningún puesto
+  del objetivo cambió. No generalizar a otros corpus ni modificar C3 con esto.
+- `python scripts/auditar_tipos_canal2.py`: el snapshot oficial, leído en solo
+  lectura, contiene una fila `test`, 566 `manual` y 13 `manual_v7` entre las
+  aristas de peso ≥ 0,50 con al menos un extremo activo, antes de deduplicar.
+  Es un inventario de aristas, no frecuencia de exposición a agentes. Una
+  sonda sintética confirma que `test` y un tipo desconocido pueden mostrarse,
+  y que cinco aristas manuales pueden desplazar una pista que el puntaje
+  simulado pondría primera. No se alteraron los filtros ni el grafo real.

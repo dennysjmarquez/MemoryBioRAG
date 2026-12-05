@@ -81,3 +81,20 @@ confirmatoria faltan el corpus y sus hashes, el presupuesto y la política de
 recorrido congelados. Este registro no modifica los artefactos congelados, no
 se aplica retroactivamente a pruebas de desarrollo y no autoriza 4A.4 ni abrir
 exámenes sellados.
+
+## Siguiente pieza: Fuerza de vínculo (separada de C3)
+
+No conectar directamente `Juez` ni `estado()` al recorrido de `recordar`:
+`estado()` reconstruye y persiste el artefacto si falta o dejó de estar vigente;
+`Juez.peso()` está diseñado para decidir el peso de nacimiento y devolver un
+peso de respaldo, no para distinguir una señal ausente de una puntuación válida.
+
+Primera prueba propuesta: construir el artefacto explícitamente en una copia
+sintética de laboratorio, congelar su versión y huella y cargarlo en modo solo
+lectura. Exponer el juicio como diagnóstico por candidato sin mutar pesos,
+aristas ni resultados del canal 1. Verificar cobertura, finitud y coste de la
+señal antes de definir cómo mezclarla con C3. Antes de comparar una variante,
+fijar la regla de mezcla y ejecutar sobre los mismos candidatos y episodios;
+si falta el artefacto o la señal no es válida, conservar C3. No ajustar la
+mezcla sobre los episodios confirmatorios. No activar una variante que pierda
+un objetivo de protección que C3 ya muestra en su top-5.

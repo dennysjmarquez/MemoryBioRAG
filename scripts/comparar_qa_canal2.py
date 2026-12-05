@@ -7,6 +7,7 @@ estable, ancla. Los últimos cuatro campos son listas de conceptos ordenados
 import argparse
 from collections import defaultdict
 import json
+from math import log2
 from pathlib import Path
 
 MODOS = ('historico', 'estable', 'ancla')
@@ -43,7 +44,11 @@ def comparar(casos):
         metricas = {}
         for modo in MODOS:
             ps = [f['puestos'][modo] for f in filas]
-            metricas[modo] = dict(R1=sum(p == 1 for p in ps) / n,
+            # One binary gold target per row. Treat unjudged positions as
+            # non-hits for these diagnostics; not graded/multi-label precision.
+            metricas[modo] = dict(P5_objetivo=sum(p is not None for p in ps) / (5 * n),
+                                  NDCG5_objetivo=sum(1 / log2(p + 1) for p in ps if p is not None) / n,
+                                  R1=sum(p == 1 for p in ps) / n,
                                   R5=sum(p is not None for p in ps) / n,
                                   MRR5=sum(1 / p for p in ps if p is not None) / n)
         cambios = {}

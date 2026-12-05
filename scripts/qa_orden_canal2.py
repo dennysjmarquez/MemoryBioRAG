@@ -13,7 +13,7 @@ from core.memory.synapses import obtener_asociaciones_enriquecidas
 from comparar_qa_canal2 import comparar
 
 
-def ejecutar(*, distractores=False, invertir=False):
+def ejecutar(*, distractores=False, invertir=False, omitir_aguja=None):
     episodes = [json.loads(line) for line in Path(__file__).with_name(
         'casos_qa_intuicion_asociaciones_e1.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
     _load()  # Exclude artifact import from warm timing.
@@ -58,7 +58,7 @@ def ejecutar(*, distractores=False, invertir=False):
             for i, (root, target) in enumerate(ep['aristas_gold']):
                 captured = []
                 def ordenar(root, pool):
-                    order = rank(store.cursor, root, pool)
+                    order = rank(store.cursor, root, pool, omitir_aguja=omitir_aguja)
                     captured.extend(row['concepto'] for row in pool)
                     return order
 
@@ -79,7 +79,7 @@ def ejecutar(*, distractores=False, invertir=False):
                 timing.append(dict(id=case_id, raices=1, aristas_incidentes=incident,
                                    historico_ms=th, estable_ms=te, ancla_ms=ta))
     return dict(alcance='Motor SQLite sintético; aristas gold; no mide MCP ni promoción',
-                distractores=distractores, insercion_inversa=invertir,
+                distractores=distractores, insercion_inversa=invertir, omitir_aguja=omitir_aguja,
                 metricas=comparar(cases), capturas=cases, latencia=timing)
 
 
