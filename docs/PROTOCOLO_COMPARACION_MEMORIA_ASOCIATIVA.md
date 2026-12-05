@@ -489,3 +489,29 @@ Implicación: evaluar selección de fuente en un top‑3 de seguimiento, no un
 umbral global de score. El caso conocido demuestra disponibilidad, no una
 mejora independiente. Siguen pendientes la prueba confirmatoria sin pérdidas
 protegidas, la comparación de escala en la misma máquina y el gate de 921.
+
+### Segundo lote de selección top‑3, congelado
+
+Fixture y criterios fijados en `0123207` antes de la corrida. [Trazas por brazo
+con candidatos y citas](../scripts/fixtures/seguimiento_fuente/resultado_validacion_top3.json).
+
+| Caso | Normal top‑1 | Control top‑3 (primero) | Top‑3 verificando título |
+|---|---|---|---|
+| Bravena, mención | fuente | fuente | fuente |
+| Talmoria, prefijo compartido | fuente | fuente | fuente |
+| Veldora, fuente ausente | abstención | abstención | abstención |
+| Floravia, título duplicado | respaldo ambiguo | respaldo ambiguo | abstención |
+
+Dos llamadas por caso y brazo. Cero pérdidas de fuente y un falso respaldo
+evitado, **pero ningún rescate adicional**, porque ambas fuentes contestables
+ya aparecieron en primer lugar. El caso Bravena no replicó el desplazamiento
+visto en `gzip`. Estos episodios derivados no confirman generalización. Se
+conserva la variante en sombra: no se promueve a producción ni se toca C3,
+Fuerza o el gate. El gate completo y la comparación 1×/10×/100× en la misma
+máquina no se ejecutaron en esta etapa.
+
+```sh
+python3 scripts/qa_seguimiento_fuente.py \
+  --fixture scripts/fixtures/seguimiento_fuente/validacion_top3.json \
+  > seguimiento-validacion.json
+```
