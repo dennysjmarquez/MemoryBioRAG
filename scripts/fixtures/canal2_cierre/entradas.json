@@ -1,0 +1,16 @@
+[
+  {
+    "id": "brinas",
+    "episodio": "brinas",
+    "idioma": "es",
+    "query": "¿Con qué lubricaron el eje del molino de Brinas?",
+    "sustantivos_clave": "eje,molino,brinas"
+  },
+  {
+    "id": "selvia",
+    "episodio": "selvia",
+    "idioma": "en",
+    "query": "How dim was the lamp at Selvia during inspection?",
+    "sustantivos_clave": "lamp,selvia,inspection"
+  }
+]
