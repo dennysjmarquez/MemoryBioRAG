@@ -189,6 +189,17 @@ El README conserva más abajo el detalle histórico de cada etapa. Este resumen 
 
 ---
 
+### Comandos de QA: suite, gate y sondas
+
+| Comando | Qué ejecuta |
+|---|---|
+| `./scripts/run_qa_suite.sh` | Suite normal: incluye el resumen del piloto C3 y la sonda de Fuerza antes del gate canónico. |
+| `./scripts/run_qa_suite.sh --qa-only` | Solo el evaluador canónico de 921 casos; omite ambos bloques exploratorios. |
+| `./scripts/run_qa_suite.sh --canal2` | Solo el piloto sintético de Estrella C3 por MCP; emite trazas JSON y no ejecuta el gate. |
+| `./scripts/run_qa_suite.sh --fuerza-vinculo` | Solo la sonda sintética de peso inicial y visibilidad en C3; no evalúa recuperación de fuentes ni ejecuta el gate. |
+
+`--canal2` y `--fuerza-vinculo` se usan solos. Las sondas no cambian el veredicto del gate ni prueban protección en producción.
+
 ## Fuerza de vínculo — estado actual
 
 **Activa por defecto. Su única función es poner el peso de nacimiento de nuevas sinapsis `co_ocurrencia`**, tanto de sesión como de comunicaciones. El motor decide primero si el enlace nace, sus extremos y su tipo; solo entonces le pide a Fuerza un peso. Esto no se aplica a los enlaces existentes, los manuales ni los demás tipos de enlace.
