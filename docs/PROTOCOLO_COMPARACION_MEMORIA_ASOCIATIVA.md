@@ -515,3 +515,24 @@ python3 scripts/qa_seguimiento_fuente.py \
   --fixture scripts/fixtures/seguimiento_fuente/validacion_top3.json \
   > seguimiento-validacion.json
 ```
+
+#### Repetición con selección por encabezado en sombra
+
+El auditor `--auditar-gzip` repite también la regla del piloto de seguimiento:
+entre los resultados del segundo `recordar`, selecciona un único encabezado
+`Expediente NOMBRE.` con coincidencia exacta al alias de la pista. No utiliza
+gold al seleccionar; fuente y fragmento se verifican después. Resultado:
+top‑1 se abstiene; top‑3, top‑5 y top‑10 seleccionan `bench_source_gzip` y
+recuperan el fragmento, en **dos llamadas totales**. Es un rescate del fallo
+conocido, no una prueba nueva ni una selección integrada en el MCP.
+
+En la misma sesión se repitió `sombra_referencias.json`: la protección por
+nacimiento conservó Ildavia y Valdoria y volvió a rescatar Tersuna y Caldruna.
+Son repeticiones diagnósticas con catálogo de laboratorio, no una garantía de
+producción. El auditor de ruido volvió a dar cero para todas las variantes
+`papa_pitufo` en el snapshot de QA, que no reproduce el falso positivo de la
+copia local descrito en [el triage](TRIAGE_RUIDO_RECORDAR.md). La corrida
+canónica se inició aparte, con métricas fuera del repositorio; no mezclar su
+veredicto con los resultados exploratorios. La comparación oficial de escala
+con todas las neuronas requiere una máquina con los dos motores y los
+backends de HippoRAG; no sustituirlos ni extrapolar el lote pequeño.

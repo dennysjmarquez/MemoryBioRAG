@@ -14,6 +14,8 @@
         "match_exacto": false,
         "total_candidatos_todos": 2
       },
+      "seleccion_sombra": null,
+      "fuente_sombra": false,
       "candidatos": [
         {
           "concepto": "bench_clue_gzip",
@@ -35,6 +37,8 @@
         "match_exacto": false,
         "total_candidatos_todos": 2
       },
+      "seleccion_sombra": "bench_source_gzip",
+      "fuente_sombra": true,
       "candidatos": [
         {
           "concepto": "bench_clue_gzip",
@@ -61,6 +65,8 @@
         "match_exacto": false,
         "total_candidatos_todos": 2
       },
+      "seleccion_sombra": "bench_source_gzip",
+      "fuente_sombra": true,
       "candidatos": [
         {
           "concepto": "bench_clue_gzip",
@@ -87,6 +93,8 @@
         "match_exacto": false,
         "total_candidatos_todos": 2
       },
+      "seleccion_sombra": "bench_source_gzip",
+      "fuente_sombra": true,
       "candidatos": [
         {
           "concepto": "bench_clue_gzip",

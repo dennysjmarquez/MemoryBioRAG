@@ -17,6 +17,7 @@ from unittest.mock import patch
 import numpy as np
 
 from qa_torneo_memoria import MCPProcess, build_fixture, copy_sqlite, lexical, REF
+from qa_seguimiento_fuente import matches
 from core.memory.anchor_c2 import rank
 from core.memory.synapses import obtener_asociaciones_enriquecidas
 
@@ -173,8 +174,13 @@ async def main(*, auditar_gzip=False):
                         sustantivos_clave=term, limite=limit, completo=True,
                         context_window=0, asociados=True))
                     rows = follow['resultados']
+                    exact = [r for r in rows if matches(r, term)]
+                    selected = exact[0] if len(exact) == 1 else None
                     arms[limit] = dict(raiz=primary['concepto'], pista=clue['concepto'], consulta=term,
                         total=follow.get('total'), trazabilidad=follow.get('trazabilidad'),
+                        seleccion_sombra=selected['concepto'] if selected else None,
+                        fuente_sombra=bool(selected and selected['concepto'] == case['fuente'] and
+                            case['fragmento'] in selected['contenido']),
                         candidatos=[dict(concepto=r['concepto'], score=r['score_hibrido'],
                             fragmento_verificado=r['concepto'] == case['fuente'] and
                                 case['fragmento'] in r['contenido']) for r in rows])
