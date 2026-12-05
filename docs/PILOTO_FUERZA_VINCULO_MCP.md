@@ -259,3 +259,23 @@ python3 scripts/qa_fuerza_vinculo_mcp.py --enlace-a-enlace \
   --fixture scripts/fixtures/fuerza_vinculo/validacion_referencias.json \
   --json /tmp/fuerza-validacion.json
 ```
+
+## Resolver referencias contra documentos existentes
+
+Diagnóstico congelado en `30ca3f5`: indexar títulos reconocibles de nodos
+activos en la fixture, seguir una mención solo si resuelve a un título único,
+y compartir el resolver entre el simulador y el recorrido MCP. La decisión
+no consulta la fuente esperada ni su fragmento. No se añade una llamada MCP
+para consultar el catálogo; su construcción tiene un coste no medido aquí.
+
+| Caso | Histórico con resolver | Incremental con resolver |
+|---|---|---|
+| Belmora | no / 1 llamada | sí / 2, `obsidiana` |
+| Eldavia | sí / 2 | sí / 2, `turmalina`; no se sigue `provisional` |
+
+[Traza](../scripts/fixtures/fuerza_vinculo/resultado_sombra_documentos.json).
+La hipótesis resuelve ambas lagunas observadas en la repetición, pero no
+confirma generalización: los casos son conocidos, el catálogo es sintético y
+esta comparación no incluye títulos duplicados o referencias reales que no
+siguen el formato reconocido. Probar esos casos antes de considerar una
+integración; no introducir este escaneo en consolidación de producción.
