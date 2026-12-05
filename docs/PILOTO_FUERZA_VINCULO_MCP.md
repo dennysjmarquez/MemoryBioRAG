@@ -175,3 +175,33 @@ una fuente nueva (2 → 2; serpentina falló, dolerita devolvió el fragmento).
 La protección eligió el peso neuronal en ambos casos, así que este lote no
 prueba un veto con pistas naturales ni efectos acumulados. No es autorización
 para integrar ni evidencia sobre el ranking principal de `recordar`.
+
+## Veto y secuencia en prosa sin marcadores
+
+Casos derivados de estrés congelados en `7019c51`. [Traza por caso](../scripts/fixtures/fuerza_vinculo/resultado_sombra_natural_secuencia.json).
+
+| Caso | Histórico | Neuronal | Incremental |
+|---|---|---|---|
+| Valdoria | sí / 3 llamadas | no / 3 | sí / 3; un veto de presupuesto |
+| Caldruna | no / 3 | sí / 2 | no / 3; cuatro vetos de presupuesto |
+
+En Valdoria, conservar la pista gold en top‑5 no basta: la consulta `topacio`
+reemplaza a `zircón` en el segundo seguimiento. El veto restaura `zircón` sin
+usar gold. En Caldruna, la misma regla protege `independiente`, una consulta
+que no devuelve la fuente: impide el rescate que sí consigue `ónice`. Las cuatro
+decisiones se tomaron contra el estado aceptado anterior, con comparación final
+contra todo el brazo histórico. Como los cuatro pesos elegidos fueron los
+históricos, este caso no prueba una divergencia acumulada en prosa.
+
+No hubo pérdida frente al histórico, pero tampoco ganancia en este lote. No
+integrar la política de última palabra tal como está. La siguiente hipótesis
+es distinguir una referencia concreta a un documento de una palabra genérica
+antes de reservar un seguimiento; validar primero sin usar gold y en casos
+nuevos. El control Tersuna anterior sigue siendo una ganancia observada, no
+compensa el límite de utilidad aquí. Sin cambios de producción ni de C3.
+
+```sh
+python3 scripts/qa_fuerza_vinculo_mcp.py --enlace-a-enlace \
+  --fixture scripts/fixtures/fuerza_vinculo/sombra_natural_secuencia.json \
+  --json /tmp/fuerza-natural-secuencia.json
+```
