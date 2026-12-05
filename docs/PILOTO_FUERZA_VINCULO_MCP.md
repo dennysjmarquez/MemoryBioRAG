@@ -522,3 +522,28 @@ nodos, pero no valida la cobertura natural. El control sin moverlos mide
 esa diferencia. Antes de producción, medir misma carga y grado local a
 1×/10×/100× con índices, hubs y distractores; no ajustar la política al
 tamaño del snapshot.
+
+### Control separado: despertar y volver a leer C3
+
+`python scripts/qa_despertar_c3.py snapshots/qa_escape_qcr_20260811.db`
+recorre las 103 raíces activas adyacentes a algún dormido. Por raíz restaura
+la misma copia y ejecuta la expansión real de un salto (`activos` frente a
+`profundo`); luego consulta C3. No cambia producción ni el snapshot.
+
+| Resultado | Conteo |
+|---|---:|
+| Dormidos en snapshot | 15 |
+| Raíces con despertar profundo | 19/103 |
+| Dormidos distintos despertados | 11/15 |
+| Raíces con un recién despertado en top‑5 C3 | 4/103 |
+| Raíces con pérdida de un vecino del top‑5 normal | 1/103 |
+| Raíces con pérdida de vecino manual | 0/103 |
+
+El control normal no despertó nodos. El caso con pérdida demuestra que
+proteger plazas al nacimiento no protege frente a cambios posteriores de
+estado. No se sabe si el vecino perdido sustentaba una respuesta. La prueba
+fuerza una raíz conocida y no mide ranking inicial, recuperación de
+fragmentos por MCP ni interacciones con refuerzos o nuevos nacimientos.
+Mantener este estrato separado de los casos activos. Al evaluar evidencia,
+comparar también en el siguiente recuerdo tras el despertar, no solo en
+la respuesta que lo provocó.
