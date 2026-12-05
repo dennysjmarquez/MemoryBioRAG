@@ -12,6 +12,21 @@ Esta es la ilustración original del **reordenador de resultados principales**. 
 
 ![Anatomía original: 29 señales, seis ocultas y una corrección del canal 1](../imagenes/anatomia_neurona.png)
 
+## Tres nombres, tres funciones
+
+| Nombre corto | Función | Estado |
+|---|---|---|
+| Ranking (canal 1) | Reordena los resultados principales de búsqueda. | Integrada en el motor; su actuación depende de su configuración y campeón. |
+| Estrella C3 (canal 2) | Ordena los vecinos que ya existen para mostrar pistas al agente. | Activa por defecto en esta rama. |
+| Fuerza de vínculo | Puntúa qué relación tienen dos recuerdos (`core/neurona_asociativa.py`). | Sin llamada desde el flujo normal. No es C3. |
+
+Para incorporar Fuerza de vínculo, la primera prueba debe ser de solo lectura en
+inferencia y sobre una copia: comparar C3 sola con una variante que use esa señal
+sobre los mismos candidatos. No conectar su constructor al MCP: construye y
+persiste un artefacto ligado a un corpus. Tampoco cambiar pesos del grafo ni
+inventar una puntuación cuando falte el artefacto. El comparador debe reportar
+pérdidas top-5 frente a C3 y el coste adicional antes de considerar su activación.
+
 ## Anatomía exacta de C3
 
 - **9 entradas one-hot de tipo:** `sinonimo_explicito`, `co_semantica`, `latente_confirmada`, `co_ocurrencia`, `co_nombre`, `legacy_csv`, `test`, `pmi_hebbiano` y `_otro`.

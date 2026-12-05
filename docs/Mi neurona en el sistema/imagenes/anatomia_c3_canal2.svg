@@ -1,14 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" role="img" aria-labelledby="title">
-<title id="title">Neurona Sináptica Estrella C3: anatomía del canal 2</title>
-<rect width="1100" height="470" rx="16" fill="#10182b"/>
-<g font-family="sans-serif" fill="#eef2ff">
-<text x="45" y="56" font-size="30" font-weight="bold">NEURONA SINÁPTICA ESTRELLA · C3</text>
-<text x="45" y="90" font-size="18" fill="#b0c2e5">Ordena los vecinos del recuerdo, no los resultados principales.</text>
-<g fill="#192845" stroke="#4c648d"><rect x="45" y="124" width="350" height="249" rx="12"/><rect x="435" y="124" width="270" height="249" rx="12"/><rect x="745" y="124" width="310" height="249" rx="12"/></g>
-<g font-size="20" font-weight="bold"><text x="65" y="162" fill="#f9cc70">17 entradas por arista</text><text x="455" y="162" fill="#c6a4ff">Puntaje lineal congelado</text><text x="765" y="162" fill="#7be5b3">Hasta 5 vecinos</text></g>
-<g font-size="17"><text x="65" y="202">9 indicadores del tipo de vínculo</text><text x="65" y="230">1 peso crudo de la arista</text><text x="65" y="258">7 agujas de contenido y pistas:</text><text x="65" y="286">C_tfidf · R_max · R_pistas</text><text x="65" y="314">X_r0_max · X_r0_min</text><text x="65" y="342">S_tem_idf · B_r0</text>
-<text x="455" y="202">z = (x − μ) / σ</text><text x="455" y="230">puntaje = w · z</text><text x="455" y="258">Sin capa oculta</text><text x="455" y="286">Sin reentrenar en servicio</text><text x="455" y="314">No recibe la pregunta</text>
-<text x="765" y="202">Prioridad manual / manual_v7</text><text x="765" y="230">Máx. 2 sinónimos explícitos</text><text x="765" y="258">Solo candidatos del grafo</text><text x="765" y="286">Fallback: orden histórico</text><text x="765" y="314">El agente decide qué seguir</text></g>
-<g fill="#7be5b3" font-size="24"><text x="405" y="240">→</text><text x="715" y="240">→</text></g>
-<text x="45" y="422" font-size="17" fill="#b0c2e5">C3 aporta una pista antes; el agente reformula y abre la fuente para verificar.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 790" width="1260" height="790" role="img" aria-labelledby="title desc">
+<title id="title">Estrella C3 — reordenador asociativo lineal</title>
+<desc id="desc">Diecisiete entradas convergen en una suma ponderada, sin capa oculta, antes del corte a cinco vecinos.</desc>
+<rect width="1260" height="790" rx="14" fill="#0e1628"/>
+<g font-family="system-ui, sans-serif" fill="#edf2ff">
+<text x="630" y="48" fill="#edf2ff" font-size="31" text-anchor="middle" font-weight="700">ESTRELLA C3</text>
+<text x="630" y="79" fill="#b6c8eb" font-size="18" text-anchor="middle">Neurona Sináptica Estrella · reordenador asociativo lineal del canal 2</text>
+<path d="M330 157 L638 397" stroke="#f6ca6b" opacity=".24" fill="none"/><circle cx="330" cy="157" r="5" fill="#f6ca6b"/>
+<text x="310" y="162" fill="#edf2ff" font-size="15" text-anchor="end">sinonimo_explicito</text>
+<path d="M330 183 L638 397" stroke="#f6ca6b" opacity=".24" fill="none"/><circle cx="330" cy="183" r="5" fill="#f6ca6b"/>
+<text x="310" y="188" fill="#edf2ff" font-size="15" text-anchor="end">co_semantica</text>
+<path d="M330 209 L638 397" stroke="#f6ca6b" opacity=".24" fill="none"/><circle cx="330" cy="209" r="5" fill="#f6ca6b"/>
+<text x="310" y="214" fill="#edf2ff" font-size="15" text-anchor="end">latente_confirmada</text>
+<path d="M330 235 L638 397" stroke="#f6ca6b" opacity=".24" fill="none"/><circle cx="330" cy="235" r="5" fill="#f6ca6b"/>
+<text x="310" y="240" fill="#edf2ff" font-size="15" text-anchor="end">co_ocurrencia</text>
+<path d="M330 261 L638 397" stroke="#f6ca6b" opacity=".24" fill="none"/><circle cx="330" cy="261" r="5" fill="#f6ca6b"/>
+<text x="310" y="266" fill="#edf2ff" font-size="15" text-anchor="end">co_nombre</text>
+<path d="M330 287 L638 397" stroke="#f6ca6b" opacity=".24" fill="none"/><circle cx="330" cy="287" r="5" fill="#f6ca6b"/>
+<text x="310" y="292" fill="#edf2ff" font-size="15" text-anchor="end">legacy_csv</text>
+<path d="M330 313 L638 397" stroke="#f6ca6b" opacity=".24" fill="none"/><circle cx="330" cy="313" r="5" fill="#f6ca6b"/>
+<text x="310" y="318" fill="#edf2ff" font-size="15" text-anchor="end">test</text>
+<path d="M330 339 L638 397" stroke="#f6ca6b" opacity=".24" fill="none"/><circle cx="330" cy="339" r="5" fill="#f6ca6b"/>
+<text x="310" y="344" fill="#edf2ff" font-size="15" text-anchor="end">pmi_hebbiano</text>
+<path d="M330 365 L638 397" stroke="#f6ca6b" opacity=".24" fill="none"/><circle cx="330" cy="365" r="5" fill="#f6ca6b"/>
+<text x="310" y="370" fill="#edf2ff" font-size="15" text-anchor="end">_otro</text>
+<path d="M330 421 L638 397" stroke="#eeb397" opacity=".24" fill="none"/><circle cx="330" cy="421" r="5" fill="#eeb397"/>
+<text x="310" y="426" fill="#edf2ff" font-size="15" text-anchor="end">peso crudo de la arista</text>
+<path d="M330 477 L638 397" stroke="#6ce2f2" opacity=".24" fill="none"/><circle cx="330" cy="477" r="5" fill="#6ce2f2"/>
+<text x="310" y="482" fill="#edf2ff" font-size="15" text-anchor="end">C_tfidf</text>
+<path d="M330 503 L638 397" stroke="#6ce2f2" opacity=".24" fill="none"/><circle cx="330" cy="503" r="5" fill="#6ce2f2"/>
+<text x="310" y="508" fill="#edf2ff" font-size="15" text-anchor="end">R_max</text>
+<path d="M330 529 L638 397" stroke="#6ce2f2" opacity=".24" fill="none"/><circle cx="330" cy="529" r="5" fill="#6ce2f2"/>
+<text x="310" y="534" fill="#edf2ff" font-size="15" text-anchor="end">R_pistas</text>
+<path d="M330 555 L638 397" stroke="#6ce2f2" opacity=".24" fill="none"/><circle cx="330" cy="555" r="5" fill="#6ce2f2"/>
+<text x="310" y="560" fill="#edf2ff" font-size="15" text-anchor="end">X_r0_max</text>
+<path d="M330 581 L638 397" stroke="#6ce2f2" opacity=".24" fill="none"/><circle cx="330" cy="581" r="5" fill="#6ce2f2"/>
+<text x="310" y="586" fill="#edf2ff" font-size="15" text-anchor="end">X_r0_min</text>
+<path d="M330 607 L638 397" stroke="#6ce2f2" opacity=".24" fill="none"/><circle cx="330" cy="607" r="5" fill="#6ce2f2"/>
+<text x="310" y="612" fill="#edf2ff" font-size="15" text-anchor="end">S_tem_idf</text>
+<path d="M330 633 L638 397" stroke="#6ce2f2" opacity=".24" fill="none"/><circle cx="330" cy="633" r="5" fill="#6ce2f2"/>
+<text x="310" y="638" fill="#edf2ff" font-size="15" text-anchor="end">B_r0</text>
+<text x="40" y="132" fill="#f6ca6b" font-size="17" text-anchor="start" font-weight="700">9 INDICADORES DE TIPO</text>
+<text x="40" y="390" fill="#eeb397" font-size="17" text-anchor="start" font-weight="700">1 ENTRADA DE FUERZA</text>
+<text x="40" y="446" fill="#6ce2f2" font-size="17" text-anchor="start" font-weight="700">7 AGUJAS DE PISTAS</text>
+<path d="M680 397 H760" stroke="#79e6b3" stroke-width="2"/><path d="m750 390 10 7-10 7" fill="none" stroke="#79e6b3" stroke-width="2"/><circle cx="638" cy="397" r="42" fill="#462d75" stroke="#c9a7ff" stroke-width="2"/>
+<text x="638" y="411" fill="#faf2ff" font-size="39" text-anchor="middle" font-weight="700">Σ</text>
+<text x="638" y="466" fill="#c9a7ff" font-size="16" text-anchor="middle">Sin capa oculta</text>
+<text x="638" y="493" fill="#b6c8eb" font-size="14" text-anchor="middle">17 coeficientes aprendidos</text>
+<rect x="774" y="201" width="446" height="392" rx="12" fill="#15233a" stroke="#79e6b3" stroke-width="2"/>
+<text x="802" y="248" fill="#79e6b3" font-size="20" text-anchor="start" font-weight="700">CÓMO ORDENA LOS VECINOS</text>
+<text x="802" y="294" fill="#edf2ff" font-size="21" text-anchor="start">zⱼ = (xⱼ − μⱼ) / sdⱼ</text>
+<text x="802" y="332" fill="#edf2ff" font-size="21" text-anchor="start">puntaje = Σ wⱼ · zⱼ</text>
+<text x="802" y="374" fill="#edf2ff" font-size="17" text-anchor="start">Prioridad para manual y manual_v7</text>
+<text x="802" y="406" fill="#edf2ff" font-size="17" text-anchor="start">Hasta 5 vecinos · máximo 2 sinónimos explícitos</text>
+<text x="802" y="438" fill="#edf2ff" font-size="17" text-anchor="start">Si no puede puntuar, vuelve al orden histórico</text>
+<text x="802" y="496" fill="#b6c8eb" font-size="17" text-anchor="start">No cambia el ranking principal.</text>
+<text x="802" y="526" fill="#b6c8eb" font-size="17" text-anchor="start">No recibe la pregunta ni reentrena en servicio.</text>
+<text x="802" y="556" fill="#b6c8eb" font-size="17" text-anchor="start">El agente elige la pista y verifica la fuente.</text>
+<text x="630" y="742" fill="#b6c8eb" font-size="19" text-anchor="middle">17 entradas por arista  →  1 puntaje congelado  →  hasta 5 pistas visibles</text>
 </g></svg>
