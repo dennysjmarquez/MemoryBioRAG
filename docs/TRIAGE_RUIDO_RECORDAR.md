@@ -69,3 +69,19 @@ o `--caso gustos`. La corrida conjunta en el snapshot excedió el tiempo de
 esta sesión y no produjo un informe completo. El auditor compara identidades
 y scores, no juzga tema o evidencia. La validación de una corrección general
 requiere etiquetar positivos de rescate y negativos, y ejecutar el gate.
+
+## Matriz completa de controles en el snapshot de QA
+
+Se completaron las cuatro consultas y sus variantes en el snapshot. Papa
+Pitufo dio cero en todos los brazos. Para las otras tres, `asociados=false`
+conservó exactamente el orden y los IDs principales. Quitar ráfaga conservó
+el top‑10 de `vehiculos_1`, pero redujo lo servido de 8 a 4 en `vehiculos_2`
+y de 10 a 2 en `gustos`. Quitar paráfrasis alteró las tres listas. El `total`
+reportado para gustos fue 7 con 10 filas servidas en ráfaga: **no debe leerse
+como el número de filas que el agente recibió**. Esta matriz no etiqueta
+contenido ni reproduce por sí misma la dominancia de CVs de la base reportada.
+No se modificó el formato MCP, el score, ni la política de abstención.
+
+```sh
+python3 scripts/auditar_ruido_recordar.py snapshots/qa_escape_qcr_20260811.db
+```
