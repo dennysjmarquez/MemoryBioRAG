@@ -10,7 +10,7 @@
     {
       "id": "indice_granate",
       "text": "Índice queue: la documentación de referencia está en expediente granate.",
-      "keywords": "indice,queue,granatearchivo"
+      "keywords": "indice,queue,granateidx"
     },
     {
       "id": "doc_sqlite3",
@@ -22,7 +22,7 @@
     {
       "id": "indice_turmalina",
       "text": "Índice sqlite3: la documentación de referencia está en expediente turmalina.",
-      "keywords": "indice,sqlite3,turmalinaarchivo"
+      "keywords": "indice,sqlite3,turmalinaidx"
     },
     {
       "id": "doc_shutil",
@@ -34,7 +34,7 @@
     {
       "id": "indice_azurita",
       "text": "Índice shutil: la documentación de referencia está en expediente azurita.",
-      "keywords": "indice,shutil,azuritaarchivo"
+      "keywords": "indice,shutil,azuritaidx"
     },
     {
       "id": "doc_logging",
@@ -46,7 +46,7 @@
     {
       "id": "indice_obsidiana",
       "text": "Índice logging: la documentación de referencia está en expediente obsidiana.",
-      "keywords": "indice,logging,obsidianaarchivo"
+      "keywords": "indice,logging,obsidianaidx"
     }
   ],
   "cases": [
@@ -60,7 +60,7 @@
       "id": "queue_parafrasis",
       "query": "What happens if you try adding another job to a full queue?",
       "route": "seguimiento",
-      "keywords": "indice,queue,granatearchivo"
+      "keywords": "indice,queue,granateidx"
     },
     {
       "id": "queue_neg_directa",
@@ -72,7 +72,7 @@
       "id": "queue_neg_seguimiento",
       "query": "What is the retention period for items in the queue?",
       "route": "seguimiento",
-      "keywords": "indice,queue,granatearchivo"
+      "keywords": "indice,queue,granateidx"
     },
     {
       "id": "sqlite3_directa",
@@ -84,7 +84,7 @@
       "id": "sqlite3_parafrasis",
       "query": "How many rows come back on each fetchmany call by default?",
       "route": "seguimiento",
-      "keywords": "indice,sqlite3,turmalinaarchivo"
+      "keywords": "indice,sqlite3,turmalinaidx"
     },
     {
       "id": "sqlite3_neg_directa",
@@ -96,7 +96,7 @@
       "id": "sqlite3_neg_seguimiento",
       "query": "Where are fetchmany results automatically exported?",
       "route": "seguimiento",
-      "keywords": "indice,sqlite3,turmalinaarchivo"
+      "keywords": "indice,sqlite3,turmalinaidx"
     },
     {
       "id": "shutil_directa",
@@ -108,7 +108,7 @@
       "id": "shutil_parafrasis",
       "query": "What becomes of the original when relocation crosses devices?",
       "route": "seguimiento",
-      "keywords": "indice,shutil,azuritaarchivo"
+      "keywords": "indice,shutil,azuritaidx"
     },
     {
       "id": "shutil_neg_directa",
@@ -120,7 +120,7 @@
       "id": "shutil_neg_seguimiento",
       "query": "What is the maximum number of files supported by shutil move?",
       "route": "seguimiento",
-      "keywords": "indice,shutil,azuritaarchivo"
+      "keywords": "indice,shutil,azuritaidx"
     },
     {
       "id": "logging_directa",
@@ -132,7 +132,7 @@
       "id": "logging_parafrasis",
       "query": "If diagnostics are turned off, what becomes of handler failures?",
       "route": "seguimiento",
-      "keywords": "indice,logging,obsidianaarchivo"
+      "keywords": "indice,logging,obsidianaidx"
     },
     {
       "id": "logging_neg_directa",
@@ -144,7 +144,7 @@
       "id": "logging_neg_seguimiento",
       "query": "Who designed the logging raiseExceptions setting?",
       "route": "seguimiento",
-      "keywords": "indice,logging,obsidianaarchivo"
+      "keywords": "indice,logging,obsidianaidx"
     }
   ]
 }
