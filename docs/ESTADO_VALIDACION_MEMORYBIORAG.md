@@ -23,3 +23,14 @@ un gate interno aprobado no los sustituye.
 - [Protocolo de comparación y gate oficial](PROTOCOLO_COMPARACION_MEMORIA_ASOCIATIVA.md)
 - [Comunicaciones, auditoría de dormidos y seguimiento por MCP](PILOTO_FUERZA_VINCULO_MCP.md)
 - [Auditoría de ruido y evidencia](TRIAGE_RUIDO_RECORDAR.md)
+
+## Sonda MCP con cinco plazas ocupadas
+
+`python scripts/qa_pista_adicional_real.py` conserva los cinco vecinos en
+los tres brazos. La pista local número seis lleva al fragmento en el brazo
+opcional; el histórico no lo recupera y el verificador rechaza el documento
+cuando se retira el fragmento en el control negativo. La [traza sintética](../scripts/fixtures/pista_adicional/resultado_sonda.json)
+permite reproducir la comparación. Los pesos se fijan en la fixture y la
+pista se obtiene con un render local en sombra: no es una validación de
+nacimientos, ni una evaluación de falso soporte de un agente libre, ni una
+función activada en producción.
