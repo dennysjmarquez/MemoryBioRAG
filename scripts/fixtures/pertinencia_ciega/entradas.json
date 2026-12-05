@@ -1,0 +1,150 @@
+{
+  "documents": [
+    {
+      "id": "doc_queue",
+      "text": "Expediente granate. Constructor for a :abbr:`FIFO (first-in, first-out)` queue. *maxsize* is an integer that sets the upperbound limit on the number of items that can be placed in the queue. Insertion will block once this size has been reached, until queue items are consumed. If *maxsize* is less than or equal to zero, the queue size is infinite.",
+      "keywords": "queue,maxsize,items,granate",
+      "source": "https://github.com/python/cpython/blob/v3.11.9/Doc/library/queue.rst#L37-L41",
+      "sha256_rst": "e05e6b8e9d4dc5d4b12ebd2d256d06e390be4673fa158f20c2a580d24c7e62a7"
+    },
+    {
+      "id": "indice_granate",
+      "text": "Índice queue: la documentación de referencia está en expediente granate.",
+      "keywords": "indice,queue,granatearchivo"
+    },
+    {
+      "id": "doc_sqlite3",
+      "text": "Expediente turmalina. Read/write attribute that controls the number of rows returned by :meth:`fetchmany`. The default value is 1 which means a single row would be fetched per call.",
+      "keywords": "sqlite3,arraysize,fetchmany,turmalina",
+      "source": "https://github.com/python/cpython/blob/v3.11.9/Doc/library/sqlite3.rst#L1451-L1452",
+      "sha256_rst": "dcd2fdc3b61e2a9a893300a7979ecc48f49f30f3b4765ccafb1196c4a182c03c"
+    },
+    {
+      "id": "indice_turmalina",
+      "text": "Índice sqlite3: la documentación de referencia está en expediente turmalina.",
+      "keywords": "indice,sqlite3,turmalinaarchivo"
+    },
+    {
+      "id": "doc_shutil",
+      "text": "Expediente azurita. If the destination is on the current filesystem, then :func:`os.rename` is used. Otherwise, *src* is copied to the destination using *copy_function* and then removed. In case of symlinks, a new symlink pointing to the target of *src* will be created as the destination and *src* will be removed.",
+      "keywords": "shutil,move,copy_function,azurita",
+      "source": "https://github.com/python/cpython/blob/v3.11.9/Doc/library/shutil.rst#L361-L364",
+      "sha256_rst": "3359088f7b4756888cccada3da5257c5b5e2e281e2036e3519d0b8605d05f198"
+    },
+    {
+      "id": "indice_azurita",
+      "text": "Índice shutil: la documentación de referencia está en expediente azurita.",
+      "keywords": "indice,shutil,azuritaarchivo"
+    },
+    {
+      "id": "doc_logging",
+      "text": "Expediente obsidiana. :data:`raiseExceptions` is ``False``, exceptions get silently ignored. This is what is mostly wanted for a logging system - most users will not care about errors in the logging system, they are more interested in application errors. You could, however, replace this with a custom handler if you wish. The specified record is the one which was being processed when the exception occurred. (The default value of :data:`raiseExceptions` is ``True``, as that is more useful during development).",
+      "keywords": "logging,raiseExceptions,exceptions,obsidiana",
+      "source": "https://github.com/python/cpython/blob/v3.11.9/Doc/library/logging.rst#L598-L604",
+      "sha256_rst": "4a7722e8f573070b08f3770e017ab0277f255bae1e2bef6c37674688acfce35e"
+    },
+    {
+      "id": "indice_obsidiana",
+      "text": "Índice logging: la documentación de referencia está en expediente obsidiana.",
+      "keywords": "indice,logging,obsidianaarchivo"
+    }
+  ],
+  "cases": [
+    {
+      "id": "queue_directa",
+      "query": "What limit does queue maxsize set on the number of items?",
+      "route": "directa",
+      "keywords": "queue,maxsize,items"
+    },
+    {
+      "id": "queue_parafrasis",
+      "query": "What happens if you try adding another job to a full queue?",
+      "route": "seguimiento",
+      "keywords": "indice,queue,granatearchivo"
+    },
+    {
+      "id": "queue_neg_directa",
+      "query": "What is the retention period for items in the queue?",
+      "route": "directa",
+      "keywords": "queue,maxsize,items"
+    },
+    {
+      "id": "queue_neg_seguimiento",
+      "query": "What is the retention period for items in the queue?",
+      "route": "seguimiento",
+      "keywords": "indice,queue,granatearchivo"
+    },
+    {
+      "id": "sqlite3_directa",
+      "query": "What is the default value of sqlite3 cursor arraysize?",
+      "route": "directa",
+      "keywords": "sqlite3,arraysize,fetchmany"
+    },
+    {
+      "id": "sqlite3_parafrasis",
+      "query": "How many rows come back on each fetchmany call by default?",
+      "route": "seguimiento",
+      "keywords": "indice,sqlite3,turmalinaarchivo"
+    },
+    {
+      "id": "sqlite3_neg_directa",
+      "query": "Where are fetchmany results automatically exported?",
+      "route": "directa",
+      "keywords": "sqlite3,arraysize,fetchmany"
+    },
+    {
+      "id": "sqlite3_neg_seguimiento",
+      "query": "Where are fetchmany results automatically exported?",
+      "route": "seguimiento",
+      "keywords": "indice,sqlite3,turmalinaarchivo"
+    },
+    {
+      "id": "shutil_directa",
+      "query": "How does shutil move handle the destination on another filesystem?",
+      "route": "directa",
+      "keywords": "shutil,move,copy_function"
+    },
+    {
+      "id": "shutil_parafrasis",
+      "query": "What becomes of the original when relocation crosses devices?",
+      "route": "seguimiento",
+      "keywords": "indice,shutil,azuritaarchivo"
+    },
+    {
+      "id": "shutil_neg_directa",
+      "query": "What is the maximum number of files supported by shutil move?",
+      "route": "directa",
+      "keywords": "shutil,move,copy_function"
+    },
+    {
+      "id": "shutil_neg_seguimiento",
+      "query": "What is the maximum number of files supported by shutil move?",
+      "route": "seguimiento",
+      "keywords": "indice,shutil,azuritaarchivo"
+    },
+    {
+      "id": "logging_directa",
+      "query": "What is the default value of logging raiseExceptions?",
+      "route": "directa",
+      "keywords": "logging,raiseExceptions,exceptions"
+    },
+    {
+      "id": "logging_parafrasis",
+      "query": "If diagnostics are turned off, what becomes of handler failures?",
+      "route": "seguimiento",
+      "keywords": "indice,logging,obsidianaarchivo"
+    },
+    {
+      "id": "logging_neg_directa",
+      "query": "Who designed the logging raiseExceptions setting?",
+      "route": "directa",
+      "keywords": "logging,raiseExceptions,exceptions"
+    },
+    {
+      "id": "logging_neg_seguimiento",
+      "query": "Who designed the logging raiseExceptions setting?",
+      "route": "seguimiento",
+      "keywords": "indice,logging,obsidianaarchivo"
+    }
+  ]
+}
