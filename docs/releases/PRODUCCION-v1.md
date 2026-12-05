@@ -13,6 +13,10 @@ históricas del motor ni constituye una certificación externa.
 | Pista opcional fuera del top‑5 | No activada; solo QA. |
 | Neurona de re-ranqueo | El snapshot validado no tenía campeón entrenado; este corte no depende de uno. |
 
+Los interruptores admitidos y sus valores de ejemplo están en
+[`.env.example`](../../.env.example). Los prototipos de QA no tienen variables
+de activación en producción.
+
 La [corrida canónica archivada](../../scripts/fixtures/pertinencia_ciega/gate_921_motor.json)
 pasó con 921 casos cargados: 875 consultas de recuperación, R@5 100 %, R@1
 93,03 %, MRR .9566 y 0/40 falsos positivos canónicos. Las 27 pruebas dirigidas
