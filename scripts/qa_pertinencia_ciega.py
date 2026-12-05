@@ -18,7 +18,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-async def predict(path):
+async def predict(path, *, engine=False):
     inputs = json.loads(path.read_text())
     results = {}
     with TemporaryDirectory(prefix='qa-pertinencia-ciega-') as folder:
@@ -32,9 +32,10 @@ async def predict(path):
             copy_sqlite(base, db)
             async with MCPProcess(db, temp) as mcp:
                 async def search(query, keywords, limit):
-                    _, reply = await mcp.call('recordar', dict(query=query,
-                        sustantivos_clave=keywords, limite=limit, completo=True,
-                        asociados=False, context_window=0))
+                    args = dict(query=query, limite=limit, completo=True, asociados=False, context_window=0)
+                    if keywords is not None:
+                        args['sustantivos_clave'] = keywords
+                    _, reply = await mcp.call('recordar', args)
                     return reply['resultados']
 
                 first = await search(case['query'], case['keywords'], 1)
@@ -50,6 +51,22 @@ async def predict(path):
                         retrieved.extend((1, term, row) for row in rows)
                         steps.append(dict(query=term, nodes=[r['concepto'] for r in rows]))
                 baseline = draft(case, retrieved)
+                if engine:
+                    from qa_pertinencia_motor import corroborate
+
+                    # One extra call only when a citation was proposed. Ask the
+                    # original question, never the discovered title or gold.
+                    evidence = await search(case['query'], None, 3) if baseline['cita'] else []
+                    accepted, reason = corroborate(baseline['cita'], evidence)
+                    verified = baseline if accepted else dict(
+                        cita=None, fragmento=None, texto='No encontré evidencia suficiente.')
+                    signals = [{k: row[k] for k in (
+                        'concepto', 'score_hibrido', 'score_hibrido_base', 'nivel_certeza',
+                        'confianza_calibrada', 'bonus_convergencia_multicampo') if k in row} for row in evidence]
+                    results[case['id']] = dict(route=case['route'], steps=steps,
+                        corroboracion=dict(llamadas=int(bool(baseline['cita'])), motivo=reason, senales=signals),
+                        arms=dict(control=baseline, motor=verified))
+                    continue
                 follow = draft(case, retrieved, gate=relevant_fragment)
                 # Diagnostic arm: also check a proposed primary citation against its document.
                 full = follow.copy()
@@ -71,7 +88,7 @@ async def predict(path):
 def score(predictions, gold):
     if predictions['cases'].keys() != gold.keys():
         raise ValueError('La predicción y las etiquetas deben cubrir los mismos casos')
-    totals = {name: Counter() for name in ('control', 'seguimiento', 'todas')}
+    totals = {}
     details = {}
     for cid, prediction in predictions['cases'].items():
         expected = gold[cid]
@@ -82,7 +99,7 @@ def score(predictions, gold):
             abstained = response['cita'] is None
             false_support = not abstained and not supported
             details[cid][name] = dict(respaldo=supported, falso_respaldo=false_support, abstencion=abstained)
-            totals[name].update(positivos=int(bool(expected['source'])), respaldo=int(supported),
+            totals.setdefault(name, Counter()).update(positivos=int(bool(expected['source'])), respaldo=int(supported),
                 negativos=int(not expected['source']), falso_negativo_cita=int(false_support and not expected['source']),
                 falso_total=int(false_support), abstencion=int(abstained))
     return dict(totales=totals, casos=details)
@@ -93,13 +110,14 @@ if __name__ == '__main__':
     sub = parser.add_subparsers(dest='command', required=True)
     infer = sub.add_parser('predict')
     infer.add_argument('inputs', type=Path)
+    infer.add_argument('--motor', action='store_true')
     judge = sub.add_parser('score')
     judge.add_argument('predictions', type=Path)
     judge.add_argument('gold', type=Path)
     args = parser.parse_args()
     if args.command == 'predict':
         with patch.dict(os.environ, {'BIORAG_CANAL2_MODO': 'ancla_c3', 'BIORAG_NEURONA_ASOCIATIVA': '0'}):
-            result = asyncio.run(predict(args.inputs))
+            result = asyncio.run(predict(args.inputs, engine=args.motor))
     else:
         result = score(json.loads(args.predictions.read_text()), json.loads(args.gold.read_text()))
     print(json.dumps(result, indent=2, ensure_ascii=False))
