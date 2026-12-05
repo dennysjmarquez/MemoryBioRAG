@@ -4,6 +4,7 @@ import hashlib
 import asyncio
 import json
 import os
+import re
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -65,14 +66,14 @@ def birth(path, route, active, nodes, message=None):
                     elegible=weight >= .5, tope=weight == .9)
 
 
-def visible_c3(path, roots):
+def visible_c3(path, roots, *, detalles=False):
     """Use the frozen renderer on the existing arm, with SQLite writes disabled."""
     with sqlite3.connect(path.as_uri() + '?mode=ro', uri=True) as db:
         cursor = db.cursor()
         store = SimpleNamespace(cursor=cursor, conn=db)
         result = obtener_asociaciones_enriquecidas(store, roots, estable_por_raiz=True,
             _ordenar=lambda root, pool: rank(cursor, root, pool))
-        return {root: [n['concepto'] for n in result[root]] for root in roots}
+        return result if detalles else {root: [n['concepto'] for n in result[root]] for root in roots}
 
 
 def shadow_choice(old, new):
@@ -82,7 +83,49 @@ def shadow_choice(old, new):
     return ('historico' if any(exits.values()) else 'neuronal'), exits
 
 
-async def pilot(case=None, *, sombra=False):
+def actionable(pool):
+    return [(n['concepto'], match[1]) for n in pool
+            if (match := re.search(r'Término de consulta: (\w+)', n.get('resumen', '')))][:2]
+
+
+async def incremental(fixture, temp, route, nodes, case, args, evidence):
+    """Speculate only on disposable copies, carrying the chosen state forward."""
+    root, clue, source = (n[0] for n in nodes[:3])
+    steps = [dict(destino=clue, message=case.get('message'))] + case.get('nacimientos_extra', [])
+    roots = list(dict.fromkeys([root] + [step['destino'] for step in steps]))
+    by_name = {n[0]: n for n in nodes}
+    chosen = fixture
+    history = []
+    for index, step in enumerate(steps):
+        started = perf_counter_ns()
+        candidates, edges, pools = {}, {}, {}
+        for active, name in [(False, 'historico'), (True, 'neuronal')]:
+            path = temp / f'{route}-incr-{index}-{name}.db'
+            copy_sqlite(chosen, path)
+            candidates[name] = path
+            edges[name] = birth(path, route, active, [nodes[0], by_name[step['destino']]], step['message'])
+            pools[name] = visible_c3(path, roots, detalles=True)
+        old, new = (pools[key] for key in ('historico', 'neuronal'))
+        members = lambda data: {k: [n['concepto'] for n in v] for k,v in data.items()}
+        _, exits = shadow_choice(members(old), members(new))
+        prefix_losses = {k: [hit for hit in actionable(old[k]) if hit not in actionable(new[k])] for k in roots}
+        selected = 'historico' if any(exits.values()) or any(prefix_losses.values()) else 'neuronal'
+        chosen = candidates[selected]
+        history.append(dict(brazo=selected, peso=edges[selected]['peso'], propuestas=edges,
+            salidas_evitadas=exits, seguimientos_fuera_de_presupuesto=prefix_losses,
+            ms_simulacion_copias=(perf_counter_ns() - started) / 1e6))
+    final = visible_c3(chosen, roots, detalles=True)[root]
+    async with MCPProcess(chosen, temp) as mcp:
+        trace = await trial(mcp, args, source, evidence, raiz=root, traza_detallada=True)
+    plan = actionable(final)
+    followed = [(hit['pista'], hit['consulta']) for hit in trace['seguimientos']]
+    if ([n['concepto'] for n in final] != trace['vecinos'] or followed != plan[:len(followed)]
+            or (not trace['verificado'] and followed != plan)):
+        raise RuntimeError('El plan de seguimiento no coincide con MCP')
+    return dict(pasos=history, recorrido=trace)
+
+
+async def pilot(case=None, *, sombra=False, enlace_a_enlace=False):
     case = case or {}
     nodes = case.get('nodes', NODES + DECOYS)
     root, clue, source = (n[0] for n in nodes[:3])
@@ -145,13 +188,15 @@ async def pilot(case=None, *, sombra=False):
                         salidas_evitadas=exits, peso=arms[selected]['nacimiento']['peso'],
                         fuente_recuperada=chosen['verificado'], llamadas=chosen['llamadas'],
                         puesto_gold=chosen['vecinos'].index(gold) + 1 if gold in chosen['vecinos'] else None)
+                if enlace_a_enlace:
+                    report[route]['enlace_a_enlace'] = await incremental(fixture, temp, route, nodes, case, args, evidence)
             return report
 
 
-async def frozen(path, *, sombra=False):
+async def frozen(path, *, sombra=False, enlace_a_enlace=False):
     raw = path.read_bytes()
     cases = json.loads(raw)
-    return dict(sha256=hashlib.sha256(raw).hexdigest(), casos={key: await pilot(case, sombra=sombra) for key, case in cases.items()})
+    return dict(sha256=hashlib.sha256(raw).hexdigest(), casos={key: await pilot(case, sombra=sombra, enlace_a_enlace=enlace_a_enlace) for key, case in cases.items()})
 
 
 if __name__ == '__main__':
@@ -159,8 +204,9 @@ if __name__ == '__main__':
     parser.add_argument('--json', type=Path, help='Guardar trazas en este archivo')
     parser.add_argument('--fixture', type=Path)
     parser.add_argument('--sombra', action='store_true')
+    parser.add_argument('--enlace-a-enlace', action='store_true')
     args = parser.parse_args()
-    text = json.dumps(asyncio.run(frozen(args.fixture, sombra=args.sombra) if args.fixture else pilot(sombra=args.sombra)), ensure_ascii=False, indent=2)
+    text = json.dumps(asyncio.run(frozen(args.fixture, sombra=args.sombra, enlace_a_enlace=args.enlace_a_enlace) if args.fixture else pilot(sombra=args.sombra, enlace_a_enlace=args.enlace_a_enlace)), ensure_ascii=False, indent=2)
     if args.json:
         args.json.write_text(text + '\n', encoding='utf-8')
     print(text)

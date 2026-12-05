@@ -133,3 +133,35 @@ proteger además las dos primeras pistas accionables según la política medida
 (no los dos primeros vecinos sin más). Validar con casos nuevos y una secuencia
 incremental; el marcador explícito es un recurso de la fixture, no una definición
 universal de utilidad. No cambiar C3 ni apagar Fuerza por estos resultados.
+
+## Segunda regla en sombra: preservar seguimientos y decidir por nacimiento
+
+Por cada enlace, partir de la misma copia del estado ya aceptado y ejecutar el
+nacimiento histórico y el neuronal en dos copias temporales. Rechazar el peso
+neuronal si elimina un vecino del top‑5 histórico o una de sus dos primeras
+pistas accionables, evaluando todos los extremos del episodio. No usar gold al
+decidir. Arrastrar solo la copia elegida al paso siguiente. Comprobar el recorrido
+final por MCP y cotejarlo con el plan de seguimiento del renderizador. No se
+modificó producción.
+
+| Caso | Decisiones | Histórico: fuente / llamadas | Incremental: fuente / llamadas |
+|---|---|---|---|
+| Maldria | histórico | sí / 3 | sí / 3 |
+| Serquena | neuronal | no / 1 | sí / 2 |
+| Ulmeria | neuronal ×3, histórico ×1 | no / 1 | sí / 2 |
+
+[Traza reproducible](../scripts/fixtures/fuerza_vinculo/resultado_enlace_a_enlace.json).
+En Ulmeria, los pesos elegidos son .855, .881, .881 y .400. En Maldria se
+protege la consulta `zircón`. No se midió coste de producción: las simulaciones
+con copias en caliente tomaron 18,57–42,92 ms por paso; la primera, 122,21 ms.
+
+Es una **repetición diagnóstica de casos conocidos**, no confirmación. La política
+reconoce marcadores artificiales. Una garantía local por paso no prueba la
+protección frente a una secuencia histórica que haya divergido previamente.
+Validar ambos límites con casos nuevos antes de integrar.
+
+```sh
+python3 scripts/qa_fuerza_vinculo_mcp.py --enlace-a-enlace \
+  --fixture scripts/fixtures/fuerza_vinculo/sombra_presupuesto.json \
+  --json /tmp/fuerza-incremental.json
+```
