@@ -3,7 +3,7 @@ import math
 
 
 def corroborate(candidate, rows):
-    """Only the served leader of the unguided original query can corroborate.
+    """Only the served leader of the strict original query can corroborate.
 
     The engine's existing certainty tier is a retrieval signal, not proof of
     entailment. Missing, inconsistent or non-finite signals fail closed.

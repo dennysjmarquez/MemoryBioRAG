@@ -31,10 +31,9 @@ async def predict(path, *, engine=False):
             db = temp / f'caso-{i}.db'
             copy_sqlite(base, db)
             async with MCPProcess(db, temp) as mcp:
-                async def search(query, keywords, limit):
-                    args = dict(query=query, limite=limit, completo=True, asociados=False, context_window=0)
-                    if keywords is not None:
-                        args['sustantivos_clave'] = keywords
+                async def search(query, keywords, limit, *, strict=False):
+                    args = dict(query=query, sustantivos_clave=keywords, limite=limit, completo=True,
+                                asociados=False, context_window=0, modo_estricto=strict)
                     _, reply = await mcp.call('recordar', args)
                     return reply['resultados']
 
@@ -56,7 +55,7 @@ async def predict(path, *, engine=False):
 
                     # One extra call only when a citation was proposed. Ask the
                     # original question, never the discovered title or gold.
-                    evidence = await search(case['query'], None, 3) if baseline['cita'] else []
+                    evidence = await search(case['query'], case['keywords'], 3, strict=True) if baseline['cita'] else []
                     accepted, reason = corroborate(baseline['cita'], evidence)
                     verified = baseline if accepted else dict(
                         cita=None, fragmento=None, texto='No encontré evidencia suficiente.')
