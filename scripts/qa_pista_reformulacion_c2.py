@@ -38,6 +38,12 @@ def por_intencion(query, neighbors, *, variantes=False):
 
 def termino_seguimiento(neighbor, *, natural=False):
     summary = neighbor.get('resumen', '')
+    if natural == 'referencia':
+        # Shadow-only: recognize explicit named document references, not arbitrary tails.
+        match = re.search(r'\b(?:expediente|memorando|acta|ficha|registro) '
+                          r'(?:(?:se archivó como|denominado|titulado) )?([^\W\d_]{5,})[.!?]\s*$',
+                          summary, flags=re.IGNORECASE)
+        return match[1].lower() if match else None
     if natural:
         # Baseline intentionally simple: last long word of the visible summary.
         words = re.findall(r'[^\W\d_]{5,}', summary)

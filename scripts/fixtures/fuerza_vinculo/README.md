@@ -63,3 +63,11 @@ con otros identificadores y resúmenes en prosa. No son casos independientes.
 Congelar antes de correr. Comparar la política incremental al histórico
 completo, informar si hay veto por presupuesto y si hay alguna ganancia neta
 sin pérdidas de fuente. No ajustar los textos después de observar resultados.
+
+## Política de referencias (repetición diagnóstica)
+
+`sombra_referencias.json` conserva los cuatro casos en prosa ya observados y
+cambia solo la política, igual en los tres brazos: seguir referencias nombradas
+a documentos. Exigir conservar Valdoria e Ildavia y permitir al menos un
+rescate que el histórico no consiga. El resultado no es confirmatorio ni
+cubre referencias indirectas, otros idiomas o falsos patrones documentales.
