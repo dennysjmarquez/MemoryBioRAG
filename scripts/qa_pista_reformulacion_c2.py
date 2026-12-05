@@ -36,7 +36,17 @@ def por_intencion(query, neighbors, *, variantes=False):
         rf'\b{scope}\b', n.get('resumen', '').lower()))
 
 
-async def trial(mcp, args=ARGS, target=TARGET, evidence=EVIDENCE, *, elegir=False, pista_oraculo=None, variantes=False, raiz=ROOT, traza_detallada=False):
+def termino_seguimiento(neighbor, *, natural=False):
+    summary = neighbor.get('resumen', '')
+    if natural:
+        # Baseline intentionally simple: last long word of the visible summary.
+        words = re.findall(r'[^\W\d_]{5,}', summary)
+        return words[-1].lower() if words else None
+    match = re.search(r'Término de consulta: (\w+)', summary)
+    return match[1] if match else None
+
+
+async def trial(mcp, args=ARGS, target=TARGET, evidence=EVIDENCE, *, elegir=False, pista_oraculo=None, variantes=False, raiz=ROOT, traza_detallada=False, natural=False):
     _, first = await mcp.call('recordar', dict(args, asociados=True))
     hits = first.get('resultados', [])
     if len(hits) != 1 or hits[0]['concepto'] != raiz or evidence in hits[0].get('contenido', ''):
@@ -52,10 +62,10 @@ async def trial(mcp, args=ARGS, target=TARGET, evidence=EVIDENCE, *, elegir=Fals
         # Diagnostic upper bound: may move a visible gold clue, never inject it.
         neighbors = sorted(neighbors, key=lambda n: n['concepto'] != pista_oraculo)
     for pos, neighbor in enumerate(neighbors, 1):
-        term = re.search(r'Término de consulta: (\w+)', neighbor.get('resumen', ''))
+        term = termino_seguimiento(neighbor, natural=natural)
         if not term or calls >= 3:
             continue
-        keyword = term[1]
+        keyword = term
         recorrido['consultas_extra'].append(keyword)
         _, result = await mcp.call('recordar', dict(query=keyword, sustantivos_clave=keyword,
                                                     completo=True, asociados=False, limite=3, context_window=0))

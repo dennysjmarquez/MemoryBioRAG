@@ -47,3 +47,11 @@ de cada nacimiento y del renderizado en ambos brazos; una sola ejecución no
 establece un presupuesto de producción. Exigir cero pérdidas de fuente y al
 menos una ganancia; si Maldria no produce competencia por el presupuesto, la
 cobertura de ese riesgo queda pendiente, sin retocar el caso.
+
+## Pistas sin marcador explícito
+
+`sombra_natural.json`: regla congelada de seguimiento, última palabra de al menos
+cinco letras en el resumen. Dos episodios sintéticos con prosa y referencias
+nombradas, no política universal. Comparar histórico, neuronal e incremental
+con el mismo máximo de tres llamadas. Exigir cero pérdidas de fuente y alguna
+ganancia; no retocar al ver resultados. Esta fixture no prueba acumulación.

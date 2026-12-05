@@ -4,7 +4,6 @@ import hashlib
 import asyncio
 import json
 import os
-import re
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -13,6 +12,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from qa_transferencia_pistas_c2 import MCPProcess, build_fixture, copy_sqlite, trial
+from qa_pista_reformulacion_c2 import termino_seguimiento
 from core.memory.anchor_c2 import rank
 from core.memory.synapses import obtener_asociaciones_enriquecidas
 from core.memory.consolidation import _auto_generar_co_ocurrencia
@@ -83,14 +83,15 @@ def shadow_choice(old, new):
     return ('historico' if any(exits.values()) else 'neuronal'), exits
 
 
-def actionable(pool):
-    return [(n['concepto'], match[1]) for n in pool
-            if (match := re.search(r'Término de consulta: (\w+)', n.get('resumen', '')))][:2]
+def actionable(pool, *, natural=False):
+    return [(n['concepto'], term) for n in pool
+            if (term := termino_seguimiento(n, natural=natural))][:2]
 
 
 async def incremental(fixture, temp, route, nodes, case, args, evidence):
     """Speculate only on disposable copies, carrying the chosen state forward."""
     root, clue, source = (n[0] for n in nodes[:3])
+    natural = case.get('natural', False)
     steps = [dict(destino=clue, message=case.get('message'))] + case.get('nacimientos_extra', [])
     roots = list(dict.fromkeys([root] + [step['destino'] for step in steps]))
     by_name = {n[0]: n for n in nodes}
@@ -108,7 +109,7 @@ async def incremental(fixture, temp, route, nodes, case, args, evidence):
         old, new = (pools[key] for key in ('historico', 'neuronal'))
         members = lambda data: {k: [n['concepto'] for n in v] for k,v in data.items()}
         _, exits = shadow_choice(members(old), members(new))
-        prefix_losses = {k: [hit for hit in actionable(old[k]) if hit not in actionable(new[k])] for k in roots}
+        prefix_losses = {k: [hit for hit in actionable(old[k], natural=natural) if hit not in actionable(new[k], natural=natural)] for k in roots}
         selected = 'historico' if any(exits.values()) or any(prefix_losses.values()) else 'neuronal'
         chosen = candidates[selected]
         history.append(dict(brazo=selected, peso=edges[selected]['peso'], propuestas=edges,
@@ -116,8 +117,8 @@ async def incremental(fixture, temp, route, nodes, case, args, evidence):
             ms_simulacion_copias=(perf_counter_ns() - started) / 1e6))
     final = visible_c3(chosen, roots, detalles=True)[root]
     async with MCPProcess(chosen, temp) as mcp:
-        trace = await trial(mcp, args, source, evidence, raiz=root, traza_detallada=True)
-    plan = actionable(final)
+        trace = await trial(mcp, args, source, evidence, raiz=root, traza_detallada=True, natural=case.get("natural", False))
+    plan = actionable(final, natural=natural)
     followed = [(hit['pista'], hit['consulta']) for hit in trace['seguimientos']]
     if ([n['concepto'] for n in final] != trace['vecinos'] or followed != plan[:len(followed)]
             or (not trace['verificado'] and followed != plan)):
@@ -166,7 +167,7 @@ async def pilot(case=None, *, sombra=False, enlace_a_enlace=False):
                         render_ms = (perf_counter_ns() - started) / 1e6
 
                     async with MCPProcess(path, temp) as mcp:
-                        trace = await trial(mcp, args, source, evidence, raiz=root, traza_detallada=True)
+                        trace = await trial(mcp, args, source, evidence, raiz=root, traza_detallada=True, natural=case.get("natural", False))
                     if sombra and pools[name][root] != trace['vecinos']:
                         raise RuntimeError(f'C3 local y MCP discrepan en {route}/{name}')
                     edge['visible'] = clue in trace['vecinos']
