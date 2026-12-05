@@ -13,3 +13,8 @@ solo al puntuar. Exigir algún rescate frente a normal y frente al control
 pareado top‑3, sin perder fuentes ni aumentar falsos respaldos. No editar
 corpus según resultados. No extrapolar a títulos libres, a agentes LLM ni
 atribuir la mejora al canal 2: el caso a aislar es el seguimiento.
+
+El piloto aísla el seguimiento usando solo la mención en el texto de la raíz.
+El redactor cita literalmente el candidato elegido; el baseline no cita su
+propia raíz, pero no verifica el encabezado de otros candidatos. Se exige el
+mismo pool MCP top‑3 en el primer seguimiento del control y la variante.
