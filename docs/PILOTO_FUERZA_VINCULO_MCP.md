@@ -335,3 +335,28 @@ No usar la cobertura como prueba de eficacia ni cambiar producción.
 python3 scripts/auditar_catalogo_pistas.py snapshots/qa_escape_qcr_20260811.db
 python3 scripts/auditar_catalogo_pistas.py /ruta/a/una/copia-local.db
 ```
+
+## Seguimiento: procedencia y alias que ya conserva la ingestión
+
+Se revisó `core/mcp_server/write.py` (`_aprender_impl`) y la inserción de
+`largo_plazo` en `core/memory/consolidation.py`: el flujo ordinario conserva
+concepto, contenido, sinónimos, categoría y claves; no tiene un campo de
+identidad documental o procedencia de archivo. No se infiere que ningún
+importador pueda escribir esa información dentro del contenido.
+
+| Señal existente | Snapshot QA (851 activos) | Copia local (1.357 activos) | Qué acredita |
+|---|---:|---:|---|
+| Sinónimos no vacíos | 821 | 1.326 | Alias de búsqueda; no identidad documental |
+| Activos vinculados a Concept Hubs | 7 | 1.130 | Agrupación de conceptos; no procedencia documental |
+| Hubs con más de un activo | 2 | 8 | La pertenencia no implica un documento único |
+| Episodios de aprendizaje léxico / formas indexadas | 0 / 0 | 0 / 0 | Sin cobertura utilizable en estas bases |
+| Claims / revisiones contextuales con tabla de procedencia | no hay tablas | 0 / 0 | Infraestructura contextual, no catálogo de ingestión |
+
+Conteos agregados en SQLite `mode=ro`. `source` de episodios léxicos,
+procedencia de claims y origen de aristas no equivalen al origen de un
+recuerdo documental. No convertir los alias existentes en evidencia de
+identidad. **Resultado de decisión: cerrar este camino de catálogo obligatorio**.
+Si se retoma, definir un contrato opcional de ingestión con identificador y
+alias atribuibles a la fuente, empezando con datos nuevos y sin backfill
+inferido. No introducir ni activar ese contrato en este cambio. La protección
+continúa como experimento reproducible; Fuerza y C3 siguen sin modificaciones.
