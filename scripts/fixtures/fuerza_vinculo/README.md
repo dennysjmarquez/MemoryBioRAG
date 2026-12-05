@@ -55,3 +55,11 @@ cinco letras en el resumen. Dos episodios sintéticos con prosa y referencias
 nombradas, no política universal. Comparar histórico, neuronal e incremental
 con el mismo máximo de tres llamadas. Exigir cero pérdidas de fuente y alguna
 ganancia; no retocar al ver resultados. Esta fixture no prueba acumulación.
+
+## Veto y secuencia sin marcadores
+
+`sombra_natural_secuencia.json` adapta los mecanismos de Maldria y Ulmeria
+con otros identificadores y resúmenes en prosa. No son casos independientes.
+Congelar antes de correr. Comparar la política incremental al histórico
+completo, informar si hay veto por presupuesto y si hay alguna ganancia neta
+sin pérdidas de fuente. No ajustar los textos después de observar resultados.
