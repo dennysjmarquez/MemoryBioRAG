@@ -164,8 +164,18 @@ fi
 if [ "$RUN_UNIT" = true ]; then
     echo ""
     echo "─── PILOTO ADICIONAL: ESTRELLA C3 POR MCP ──────────────────────────────────"
-    if ! python3 "$PARENT_DIR/scripts/qa_transferencia_pistas_c2.py" --resumen; then
-        echo "Piloto C3 sin resultado; el gate canónico se ejecutará por separado." >&2
+    # El resumen no necesita trazas rutinarias de las bases temporales.
+    # Capturar ambos flujos y mostrar todo si falla el piloto.
+    if piloto_log=$(mktemp); then
+        if python3 "$PARENT_DIR/scripts/qa_transferencia_pistas_c2.py" --resumen >"$piloto_log" 2>&1; then
+            awk '!/^\[PMI\] Corpus recalculado: 0 nodos, 0 pares, 0\.0ms$/ && !/^\[TRACE\] 1\.8 Snap: /' "$piloto_log"
+        else
+            cat "$piloto_log" >&2
+            echo "Piloto C3 sin resultado; el gate canónico se ejecutará por separado." >&2
+        fi
+        rm -f "$piloto_log"
+    else
+        echo "Piloto C3 sin resultado: no se pudo crear el log temporal." >&2
     fi
     echo ""
     echo "─── SONDA ADICIONAL: FUERZA DE VÍNCULO → ESTRELLA C3 ──────────────────────"
