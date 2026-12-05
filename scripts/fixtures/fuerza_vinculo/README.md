@@ -26,3 +26,12 @@ manuales sin marcadores y un gold automático preexistente: el nacimiento de
 comunicaciones queda bajo .50 en el control. Vardena intenta producir señal
 no nula sin tope con vocabulario compartido y términos propios recurrentes.
 Registrar si ambas condiciones se cumplen, sin ajustar la fixture tras correr.
+
+## Sombra de preservación de vecinos
+
+Rejugar `comunicaciones.json` y congelar `sombra_plazas_libres.json` antes de
+correr. Tevrana es un control derivado de Vardena con tres competidores, no una
+validación independiente. Seleccionar el peso neuronal solo si en **ambos**
+extremos se conserva el conjunto histórico visible. Exigir conservar Melvara,
+mostrar explícitamente qué ocurre con Vardena y comprobar si queda una ganancia
+con plazas libres. No usar gold al decidir. No aplicar la regla en producción.

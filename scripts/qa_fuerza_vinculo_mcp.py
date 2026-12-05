@@ -11,6 +11,8 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from qa_transferencia_pistas_c2 import MCPProcess, build_fixture, copy_sqlite, trial
+from core.memory.anchor_c2 import rank
+from core.memory.synapses import obtener_asociaciones_enriquecidas
 from core.memory.consolidation import _auto_generar_co_ocurrencia
 from core.neurona_asociativa import Juez, construir
 
@@ -59,7 +61,24 @@ def birth(path, route, active, nodes, message=None):
                     elegible=weight >= .5, tope=weight == .9)
 
 
-async def pilot(case=None):
+def visible_c3(path, roots):
+    """Use the frozen renderer on the existing arm, with SQLite writes disabled."""
+    with sqlite3.connect(path.as_uri() + '?mode=ro', uri=True) as db:
+        cursor = db.cursor()
+        store = SimpleNamespace(cursor=cursor, conn=db)
+        result = obtener_asociaciones_enriquecidas(store, roots, estable_por_raiz=True,
+            _ordenar=lambda root, pool: rank(cursor, root, pool))
+        return {root: [n['concepto'] for n in result[root]] for root in roots}
+
+
+def shadow_choice(old, new):
+    if not old or old.keys() != new.keys():
+        raise ValueError('Se requieren ambos extremos en los dos brazos')
+    exits = {root: [n for n in old[root] if n not in new[root]] for root in old}
+    return ('historico' if any(exits.values()) else 'neuronal'), exits
+
+
+async def pilot(case=None, *, sombra=False):
     case = case or {}
     nodes = case.get('nodes', NODES + DECOYS)
     root, clue, source = (n[0] for n in nodes[:3])
@@ -83,12 +102,17 @@ async def pilot(case=None):
             report = {}
             for route in case.get('routes', ('sesion', 'comunicaciones')):
                 arms = {}
+                pools = {}
                 for active, name in [(False, 'historico'), (True, 'neuronal')]:
                     path = temp / f'{route}-{name}.db'
                     copy_sqlite(fixture, path)
                     edge = birth(path, route, active, nodes, case.get("message"))
+                    if sombra:
+                        pools[name] = visible_c3(path, [root, clue])
                     async with MCPProcess(path, temp) as mcp:
                         trace = await trial(mcp, args, source, evidence, raiz=root, traza_detallada=True)
+                    if sombra and pools[name][root] != trace['vecinos']:
+                        raise RuntimeError(f'C3 local y MCP discrepan en {route}/{name}')
                     edge['visible'] = clue in trace['vecinos']
                     arms[name] = dict(nacimiento=edge, recorrido=trace)
                 old, new = (arms[n]['recorrido'] for n in ('historico', 'neuronal'))
@@ -97,21 +121,29 @@ async def pilot(case=None):
                     salidas=[n for n in old['vecinos'] if n not in new['vecinos']],
                     perdida_top5_protegida=gold in old['vecinos'] and gold not in new['vecinos'],
                     delta_llamadas=new['llamadas'] - old['llamadas'])
+                if sombra:
+                    selected, exits = shadow_choice(pools['historico'], pools['neuronal'])
+                    chosen = arms[selected]['recorrido']
+                    report[route]['sombra'] = dict(brazo=selected, top5_por_extremo=pools,
+                        salidas_evitadas=exits, peso=arms[selected]['nacimiento']['peso'],
+                        fuente_recuperada=chosen['verificado'], llamadas=chosen['llamadas'],
+                        puesto_gold=chosen['vecinos'].index(gold) + 1 if gold in chosen['vecinos'] else None)
             return report
 
 
-async def frozen(path):
+async def frozen(path, *, sombra=False):
     raw = path.read_bytes()
     cases = json.loads(raw)
-    return dict(sha256=hashlib.sha256(raw).hexdigest(), casos={key: await pilot(case) for key, case in cases.items()})
+    return dict(sha256=hashlib.sha256(raw).hexdigest(), casos={key: await pilot(case, sombra=sombra) for key, case in cases.items()})
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--json', type=Path, help='Guardar trazas en este archivo')
     parser.add_argument('--fixture', type=Path)
+    parser.add_argument('--sombra', action='store_true')
     args = parser.parse_args()
-    text = json.dumps(asyncio.run(frozen(args.fixture) if args.fixture else pilot()), ensure_ascii=False, indent=2)
+    text = json.dumps(asyncio.run(frozen(args.fixture, sombra=args.sombra) if args.fixture else pilot(sombra=args.sombra)), ensure_ascii=False, indent=2)
     if args.json:
         args.json.write_text(text + '\n', encoding='utf-8')
     print(text)
