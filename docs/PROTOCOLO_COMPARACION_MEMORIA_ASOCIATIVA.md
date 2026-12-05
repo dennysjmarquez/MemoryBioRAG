@@ -297,3 +297,57 @@ abortó **antes de ejecutar brazos**. Se corrigió solo la carga del corpus en l
 base temporal: inicialización de esquema con MCP e inserción exacta de los
 nodos congelados, con triggers FTS. No se cambian textos, gold, pesos, modelos,
 política ni semillas. Esto prueba recuperación, no ingestión natural.
+
+### Resultado del lote mixto: tres repeticiones en una invocación
+
+[Traza completa, por caso y semilla](../scripts/fixtures/torneo_ampliado/resultado.json).
+Se ejecutaron 33 documentos (seis fragmentos reales de CPython con procedencia,
+y 27 piezas sintéticas) y nueve preguntas. El primer y segundo intento
+abortaron antes de los brazos por preparación del esquema/corpus; `c5d24b4`
+corrigió la inicialización con un recuerdo temporal descartado. La ejecución
+completa no alteró corpus, reglas, gold ni semillas.
+
+| Brazo | Fuentes / contestables (por repetición) | Falsos respaldos en negativos | Falsos respaldos en contestables | Llamadas por repetición | Mediana por llamada, rango de las 3 medianas |
+|---|---:|---:|---:|---:|---:|
+| BM25 | 3/6 | 1/3 | 3/6 | 11 | 0,043–0,047 ms |
+| Denso TF-IDF+SVD | 3/6 | 1/3 | 2/6 | 10 | 0,051–0,064 ms |
+| BioRAG sin canal 2 | 3/6 | 1/3 | 3/6 | 9 | 27,657–30,203 ms |
+| BioRAG C3 | 3/6 | 1/3 | 3/6 | 11 | 28,597–33,820 ms |
+| BioRAG azar | 3/6 | 1/3 | 3/6 | 9 | 27,944–30,016 ms |
+
+Todos respaldaron las tres preguntas directas (`secrets`, `unicodedata`,
+`json`) y fallaron las tres laterales (`gzip`, `tempfile`, `collections`).
+Todos citaron material no pertinente en `inventor` y se abstuvieron en
+`budget` y `color`. En `tempfile` el denso se abstuvo donde los demás citaron
+material insuficiente. No hubo victorias ni derrotas pareadas **en recuperación
+verificada de fuentes**. C3 gastó dos llamadas más que el mismo canal 1 sin
+pistas. La latencia es de recuperación y extracción de pistas, no una
+comparación de servidores equivalentes: FTS/SVD corren en el proceso, MCP por
+stdio. Construcción en ms: BM25 0,535, SVD 2,948, BioRAG 4.173 (incluye arranque,
+esquema y carga, no una ingestión equivalente). No hay costes de LLM.
+
+| Pista lateral | Pool | Primera barrera en C3 |
+|---|---:|---|
+| `gzip` | 8 | Visible y seguida; `calcedonia` devuelve el índice, no la fuente. |
+| `tempfile` | 8 | Las cinco plazas manuales la excluyen; retirándolas entra en el corte. |
+| `collections` | 7 | No candidata: no hay arista anotada al índice útil. |
+
+Cero gold excluidos **solo por puntaje** en el diagnóstico C3 de estas raíces.
+En todas las vistas emitidas (tres repeticiones, incluidos negativos y visitas
+repetidas): C3 mostró `test` 6/96 y desconocidos 12/96; azar, `test` 17/90 y
+desconocidos 17/90. Son tipos inyectados, no prevalencias de producción.
+Bootstrap pareado por episodio, 5.000 remuestras: Δ de C3 frente a cada brazo
+local **0 pp, intervalo empírico [0, 0] pp** porque todos los pares empatan.
+El intervalo degenerado no establece equivalencia fuera de este lote. Tres
+repeticiones no multiplican los seis episodios contestables.
+
+**HippoRAG no ejecutado**: el repositorio oficial es accesible, pero en este
+entorno no se disponía de un backend de modelo configurado y fijado para
+indexación/consulta; no se sustituyó por una aproximación. El agente extractivo
+sí redacta y cita, pero no mide variación de un agente LLM. Tampoco se presenta
+la SVD como un encoder semántico preentrenado. No se cambiaron motor, pesos
+productivos ni gate; no se ejecutó la QA de 921.
+
+```sh
+OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0 python3 scripts/qa_torneo_ampliado.py > torneo-ampliado.json
+```
