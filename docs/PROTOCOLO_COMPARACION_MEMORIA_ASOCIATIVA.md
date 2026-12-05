@@ -351,3 +351,49 @@ productivos ni gate; no se ejecutó la QA de 921.
 ```sh
 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0 python3 scripts/qa_torneo_ampliado.py > torneo-ampliado.json
 ```
+
+### Cara a cara: adaptador para HippoRAG oficial
+
+Implementación fijada: [OSU-NLP-Group/HippoRAG @ d5c8329](https://github.com/OSU-NLP-Group/HippoRAG/tree/d5c8329422e0a0b834a15874545cb6a74b4f9b26).
+Se verificaron el README y las interfaces `index(docs=...)` y
+`retrieve(queries=..., num_to_retrieve=1)` de ese commit. El adaptador exige
+checkout limpio en ese SHA, no instala un sustituto y no reusa índices entre
+semillas. Usa los mismos 33 textos y las nueve preguntas del lote mixto con
+el mismo redactor/verificador, una consulta inicial y hasta dos seguimientos.
+No pasa gold a HippoRAG. No se le importan las aristas anotadas de BioRAG:
+construye su propio grafo. Se coteja el hash del corpus local y se emite el
+delta por pregunta contra C3 y el control BioRAG sin canal 2. Un texto devuelto
+sin correspondencia exacta invalida el brazo en vez de asignarle una fuente
+aproximada. Esta comparación es de sistemas completos; las anotaciones
+manuales de BioRAG siguen siendo una asimetría de este lote.
+
+**Estado: bloqueado, sin resultados externos.** En este entorno no hay
+backend LLM/embeddings configurado, servidor local disponible ni credenciales
+configuradas para el backend oficial; la red de ejecución tampoco permite
+llamar a los endpoints de modelos públicos. El acceso a GitHub no equivale
+a disponibilidad de inferencia. No se ejecutaron `index` ni `retrieve` de
+HippoRAG. Solo se verificaron la API fuente, sintaxis y CLI del adaptador.
+
+Preparación en una máquina con backends compatibles, en un entorno aislado
+con dependencias de HippoRAG y BioRAG. Fijar y registrar **antes** de correr
+las revisiones de ambos modelos, versiones de servidores y de dependencias.
+Los endpoints reciben el corpus público/sintético del manifiesto; no usar
+una base privada para este adaptador. Las claves, si hacen falta, se configuran
+localmente conforme a la documentación oficial y no van en el comando.
+
+```sh
+# En un checkout separado de HippoRAG fijado al SHA indicado e instalado
+# según su README oficial, con ambos backends activos:
+OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0 python3 scripts/qa_hipporag_oficial.py \
+  --checkout /ruta/al/checkout-oficial \
+  --llm "$MODELO_LLM_FIJADO" --llm-url "$ENDPOINT_LLM" \
+  --embedding "$MODELO_EMBEDDING_FIJADO" --embedding-url "$ENDPOINT_EMBEDDING" \
+  > hipporag-torneo.json
+```
+
+El JSON registra tiempo de índice, tiempo por llamada externa de recuperación,
+fuentes, falsos respaldos y deltas. No cuenta las llamadas internas a modelos
+ni sus tokens; exportar telemetría del backend antes de comparar coste. Una
+llamada al motor no equivale a una llamada al LLM. Los intervalos externos y
+el barrido E3 de escala 1×/10×/100× siguen pendientes; no extrapolar el lote
+mixto a esa prueba. No se cambia motor, pesos ni gate de BioRAG.
