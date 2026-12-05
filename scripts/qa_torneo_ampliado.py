@@ -88,7 +88,7 @@ def draft(case, retrieved):
     return dict(texto=f'Según {key}: «{quote}»', cita=key, fragmento=quote)
 
 
-async def route(search, case, budget):
+async def route(search, case, budget, *, plan=None):
     queue = [(case['query'], case['keywords'])]
     seen = {case['query'].casefold()}
     retrieved, steps = [], []
@@ -102,6 +102,10 @@ async def route(search, case, budget):
         steps.append(dict(query=q, nodos=[r['concepto'] for r in rows],
             pistas=[(p['concepto'],p['tipo_sinapsis']) for p in neighbors], meta=meta,
             ms=(perf_counter_ns()-started)/1e6))
+        if plan is not None:
+            if i == 0:
+                queue.extend((word, word) for word in plan(rows, case['query']))
+            continue
         for text in [p['resumen'] for p in neighbors] + [r.get('contenido', '') for r in rows]:
             for match in REF.finditer(text):
                 word = match[1].casefold()
@@ -129,7 +133,7 @@ def intervals(runs, cases, config):
     return result
 
 
-async def main(*, auditar_gzip=False):
+async def main(*, auditar_gzip=False, pista_opcional=False):
     raw = FIXTURE.read_bytes()
     conf = json.loads(raw)
     docs, cases = conf['documentos'], conf['casos']
@@ -154,6 +158,53 @@ async def main(*, auditar_gzip=False):
             if actual != len(docs):
                 raise RuntimeError('El corpus activo no coincide con el manifiesto')
             db.executemany('INSERT INTO sinapsis(origen,destino,peso,tipo) VALUES (?,?,?,?)',conf['aristas'])
+        if pista_opcional:
+            from qa_pista_adicional import reserve_followups
+
+            def resolve(node):
+                terms = {m[1].casefold() for m in REF.finditer(node['resumen'])}
+                return next(iter(terms)) if len(terms) == 1 else None
+
+            results = {}
+            for enabled in (False, True):
+                label = 'opcional' if enabled else 'control'
+                results[label] = {}
+                for case in cases:
+                    path = root / f"{label}-{case['id']}.db"
+                    copy_sqlite(base, path)
+                    with sqlite3.connect(path.as_uri() + '?mode=ro', uri=True) as db:
+                        cursor = db.cursor()
+                        async with MCPProcess(path, root) as mcp:
+                            async def search(q, keywords, first):
+                                _, result = await mcp.call('recordar', dict(query=q,
+                                    sustantivos_clave=keywords, completo=True, context_window=0,
+                                    asociados=first, limite=1 if first else 3))
+                                return result['resultados'], None
+
+                            def plan(rows, query):
+                                if not rows:
+                                    return []
+                                primary = rows[0]
+                                top = primary.get('asociaciones_enriquecidas', [])
+                                extra = []
+                                if enabled and len(top) == 5:
+                                    key = primary['concepto']
+                                    pool = obtener_asociaciones_enriquecidas(
+                                        SimpleNamespace(cursor=cursor, conn=db), [key],
+                                        top_vecinos=7, estable_por_raiz=True,
+                                        _ordenar=lambda r, p: rank(cursor, r, p))[key]
+                                    if [n['concepto'] for n in pool[:5]] != [n['concepto'] for n in top]:
+                                        raise RuntimeError('El top-5 local no coincide con MCP')
+                                    extra = pool[5:]
+                                visible = top + [dict(concepto=primary['concepto'], resumen=primary['contenido'])]
+                                return reserve_followups(query, visible, extra, resolve)
+
+                            results[label][case['id']] = await route(search, case, conf['presupuesto'], plan=plan)
+            for case in cases:
+                a, b = (results[k][case['id']]['pasos'][0] for k in ('control', 'opcional'))
+                if (a['nodos'], a['pistas']) != (b['nodos'], b['pistas']):
+                    raise RuntimeError('Cambió la recuperación inicial entre brazos')
+            return dict(sha256=hashlib.sha256(raw).hexdigest(), brazos=results)
         if auditar_gzip:
             case = next(c for c in cases if c['id'] == 'gzip')
             arms = {}
@@ -243,4 +294,10 @@ async def main(*, auditar_gzip=False):
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--auditar-gzip", action="store_true")
-    asyncio.run(main(auditar_gzip=parser.parse_args().auditar_gzip))
+    parser.add_argument("--pista-opcional", action="store_true")
+    args = parser.parse_args()
+    if args.auditar_gzip and args.pista_opcional:
+        parser.error("Son dos contrastes separados")
+    result = asyncio.run(main(auditar_gzip=args.auditar_gzip, pista_opcional=args.pista_opcional))
+    if args.pista_opcional:
+        print(json.dumps(result, indent=2, ensure_ascii=False))

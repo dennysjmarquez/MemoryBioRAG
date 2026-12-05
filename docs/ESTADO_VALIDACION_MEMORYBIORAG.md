@@ -66,3 +66,31 @@ sin verificar evidencia. Es transferencia entre casos sintéticos de QA, no
 un corpus real adjudicado por un equipo independiente. El verificador
 literal no estima falso soporte de un agente que redacta respuestas.
 [Resultados por brazo](../scripts/fixtures/pista_adicional/resultado_transferencia.json).
+
+## Contraste en corpus mixto congelado: no pasa para activación
+
+`python scripts/qa_torneo_ampliado.py --pista-opcional` comparó por MCP los
+nueve casos del [torneo mixto](../scripts/fixtures/torneo_ampliado/README.md),
+con seis extractos CPython y 27 documentos sintéticos. Las consultas y
+etiquetas son anteriores al selector; el corpus ya se examinó en otros
+ensayos, así que no es un holdout ciego ni una adjudicación externa. Los
+brazos comparten presupuesto, verificador, coincidencia de referencias y
+borrador determinista; solo cambia el acceso a dos candidatos después del
+top‑5 cuando el inicial sirve exactamente cinco. No se cambia el top‑5.
+
+| Métrica | Control | Pista opcional |
+|---|---:|---:|
+| Fuentes con fragmento (6 positivas) | 4 | 5 |
+| Falso respaldo en negativas (3) | 1 | 2 |
+| Abstenciones en negativas (3) | 2 | 1 |
+| Llamadas en total (9 casos) | 11 | 13 |
+
+`tempfile` gana una fuente en la segunda llamada; en `budget` el borrador
+opcional cita el comportamiento de limpieza de Darsena como supuesto
+respaldo de una pregunta de precio, que no responde. Los demás casos
+conservan el mismo resultado. El aumento de falso respaldo incumple el
+criterio aunque se recupere una fuente adicional. **Mantener en sombra.**
+La coincidencia de título prueba identidad del documento, no que el texto
+responda a la pregunta. Un verificador de pertinencia deberá probarse en
+casos nuevos; no ajustar al caso de precio y volver a contar este corpus
+como confirmación. [Traza por caso](../scripts/fixtures/pista_adicional/resultado_corpus_mixto.json).
