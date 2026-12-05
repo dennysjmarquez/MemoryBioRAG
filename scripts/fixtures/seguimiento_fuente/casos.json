@@ -1,0 +1,19 @@
+{
+  "documentos": [
+    ["qa_taller_corvena", "Taller Corvena. La nota de apertura menciona el expediente Celestina. No contiene instrucciones.", "taller,corvena,apertura,celestina"],
+    ["qa_fuente_celestina", "Expediente Celestina. El pestillo se retira presionando el botón de latón.", "expediente,celestina,pestillo"],
+    ["qa_deposito_meralba", "Depósito Meralba. La ficha local menciona el expediente Lazurita para el mantenimiento.", "depósito,meralba,mantenimiento,lazurita"],
+    ["qa_fuente_lazurita", "Expediente Lazurita. El filtro debe cambiarse cada nueve semanas.", "expediente,lazurita,filtro"],
+    ["qa_fuente_lazurita_verde", "Expediente Lazurita Verde. La junta exterior se cambia cada veinte semanas.", "expediente,lazurita,junta"],
+    ["qa_muelle_valserna", "Muelle Valserna. La bitácora de cierre menciona el expediente Cordierita, ausente del archivo.", "muelle,valserna,cierre,cordierita"],
+    ["qa_anden_cerunia", "Andén Cerunia. El registro de revisión remite al expediente Ortoclasa.", "andén,cerunia,revisión,ortoclasa"],
+    ["qa_ortoclasa_a", "Expediente Ortoclasa. La revisión de marzo usó una junta de cobre.", "expediente,ortoclasa,junta"],
+    ["qa_ortoclasa_b", "Expediente Ortoclasa. La revisión de abril usó una junta de estaño.", "expediente,ortoclasa,junta"]
+  ],
+  "casos": [
+    {"id":"mencion", "query":"¿Cómo se retira el pestillo en el taller Corvena?", "keywords":"taller,corvena,apertura", "raiz":"qa_taller_corvena", "fuente":"qa_fuente_celestina", "fragmento":"presionando el botón de latón"},
+    {"id":"prefijo", "query":"¿Cada cuánto se cambia el filtro en el depósito Meralba?", "keywords":"depósito,meralba,mantenimiento", "raiz":"qa_deposito_meralba", "fuente":"qa_fuente_lazurita", "fragmento":"cada nueve semanas"},
+    {"id":"ausente", "query":"¿Cómo se cierra el muelle Valserna?", "keywords":"muelle,valserna,cierre", "raiz":"qa_muelle_valserna", "fuente":null, "fragmento":null},
+    {"id":"duplicado", "query":"¿Cuál es el material de la junta del andén Cerunia?", "keywords":"andén,cerunia,revisión", "raiz":"qa_anden_cerunia", "fuente":null, "fragmento":null}
+  ]
+}
