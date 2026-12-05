@@ -230,3 +230,24 @@ env -u BIORAG_PATH BIORAG_QA_GATE=1 BIORAG_CANAL2_MODO=ancla_c3 \
   BIORAG_NEURONA_ASOCIATIVA=1 BIORAG_QA_METRICS=/tmp/pertinencia-921.json \
   bash scripts/run_qa_suite.sh --qa-only
 ```
+
+### Guardias de cierre: qué significa el empate de .5055
+
+| Consulta | Qué dice realmente el fragmento | Base | Bono multicampo | Score servido |
+|---|---|---:|---:|---:|
+| `sqlite3`: valor predeterminado de `arraysize` | El valor es 1; sí responde. | .5055 | .0460 | .5515 |
+| `queue`: cuánto tiempo se retienen los ítems | Describe capacidad y bloqueo, no retención; no responde. | .5055 | .0487 | .5542 |
+
+El empate es del **valor base archivado**, no de todos los rasgos del motor.
+El bono de convergencia hace que la consulta sin respuesta incluso termine
+con mayor score servido. Ambos quedaron en certeza media. No se atribuye
+el empate a una única aguja: la traza no contiene su descomposición. Una
+regresión de fixture verifica identidad, señales y veredictos opuestos.
+
+**Cierre de la pieza:** los dos filtros quedan como QA reproducible,
+excluidos de la ruta principal. No se baja el umbral de recuperación, no se
+entrena una neurona para esta tarea y no se promueve la pista opcional con
+estos resultados. Las guardias se mantienen separadas: 921 protege
+recuperación; las trazas pareadas protegen evidencia y falso respaldo. Un
+resultado verde en una no sustituye la otra. El contraste de nacimientos
+sigue siendo un frente aparte y no condiciona este cierre de pertinencia.
