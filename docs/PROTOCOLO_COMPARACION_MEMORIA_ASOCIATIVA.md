@@ -465,3 +465,53 @@ ni cambia Estrella C3 o Fuerza. El barrido de escala está pendiente.
 ```sh
 python3 scripts/qa_seguimiento_fuente.py > seguimiento.json
 ```
+
+### Diagnóstico de `gzip`: la fuente sí era candidata
+
+Repetición por MCP sobre el mismo manifiesto (`c8778e9d…`), con copias idénticas
+por brazo y la consulta de seguimiento `calcedonia` tomada de la pista visible.
+Solo cambia `limite` del seguimiento (1, 3, 5 o 10). La traza indica dos
+candidatos en los cuatro brazos: primero el índice (0,2444) y, cuando se pide
+más de uno, **la fuente en segundo lugar (0,0992), con el fragmento esperado**.
+No apareció un tercero. No era una pista ausente ni un fallo de C3: el top‑1
+del seguimiento ocultó una fuente recuperable. Este diagnóstico no promueve
+la fuente con gold ni demuestra que una regla general pueda seleccionarla.
+Tampoco atribuye causalidad a un componente del score híbrido.
+
+[Traza](../scripts/fixtures/torneo_ampliado/diagnostico_gzip.json).
+
+```sh
+OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0 python3 scripts/qa_torneo_ampliado.py \
+  --auditar-gzip > gzip-diagnostico.json
+```
+
+Implicación: evaluar selección de fuente en un top‑3 de seguimiento, no un
+umbral global de score. El caso conocido demuestra disponibilidad, no una
+mejora independiente. Siguen pendientes la prueba confirmatoria sin pérdidas
+protegidas, la comparación de escala en la misma máquina y el gate de 921.
+
+### Segundo lote de selección top‑3, congelado
+
+Fixture y criterios fijados en `0123207` antes de la corrida. [Trazas por brazo
+con candidatos y citas](../scripts/fixtures/seguimiento_fuente/resultado_validacion_top3.json).
+
+| Caso | Normal top‑1 | Control top‑3 (primero) | Top‑3 verificando título |
+|---|---|---|---|
+| Bravena, mención | fuente | fuente | fuente |
+| Talmoria, prefijo compartido | fuente | fuente | fuente |
+| Veldora, fuente ausente | abstención | abstención | abstención |
+| Floravia, título duplicado | respaldo ambiguo | respaldo ambiguo | abstención |
+
+Dos llamadas por caso y brazo. Cero pérdidas de fuente y un falso respaldo
+evitado, **pero ningún rescate adicional**, porque ambas fuentes contestables
+ya aparecieron en primer lugar. El caso Bravena no replicó el desplazamiento
+visto en `gzip`. Estos episodios derivados no confirman generalización. Se
+conserva la variante en sombra: no se promueve a producción ni se toca C3,
+Fuerza o el gate. El gate completo y la comparación 1×/10×/100× en la misma
+máquina no se ejecutaron en esta etapa.
+
+```sh
+python3 scripts/qa_seguimiento_fuente.py \
+  --fixture scripts/fixtures/seguimiento_fuente/validacion_top3.json \
+  > seguimiento-validacion.json
+```

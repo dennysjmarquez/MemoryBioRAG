@@ -1,4 +1,5 @@
 """Paired MCP shadow pilot: follow a named reference, not merely a mention."""
+import argparse
 import asyncio
 import hashlib
 import json
@@ -59,8 +60,8 @@ async def trial(mcp, case, mode):
                 'No encontré un documento que respalde la respuesta.'), llamadas=1+len(steps), pasos=steps)
 
 
-async def main():
-    raw = FIXTURE.read_bytes()
+async def main(fixture=FIXTURE):
+    raw = fixture.read_bytes()
     spec = json.loads(raw)
     with tempfile.TemporaryDirectory(prefix='qa-seguimiento-') as folder, patch.dict(os.environ, {'BIORAG_CANAL2_MODO':'ancla_c3'}):
         temp = Path(folder)
@@ -82,4 +83,6 @@ async def main():
 
 
 if __name__ == '__main__':
-    asyncio.run(main())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fixture", type=Path, default=FIXTURE)
+    asyncio.run(main(parser.parse_args().fixture))
