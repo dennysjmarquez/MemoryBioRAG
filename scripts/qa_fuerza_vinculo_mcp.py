@@ -168,8 +168,11 @@ async def pilot(case=None, *, sombra=False, enlace_a_enlace=False):
                 if construir(db.cursor()) is None:
                     raise RuntimeError('Falta artefacto neuronal')
             natural = case.get("natural", False)
+            catalog_ms = None
             if natural == "documentos":
+                started = perf_counter_ns()
                 natural = document_policy(fixture)
+                catalog_ms = (perf_counter_ns() - started) / 1e6
             report = {}
             for route in case.get('routes', ('sesion', 'comunicaciones')):
                 arms = {}
@@ -205,6 +208,8 @@ async def pilot(case=None, *, sombra=False, enlace_a_enlace=False):
                     salidas=[n for n in old['vecinos'] if n not in new['vecinos']],
                     perdida_top5_protegida=gold in old['vecinos'] and gold not in new['vecinos'],
                     delta_llamadas=new['llamadas'] - old['llamadas'])
+                if catalog_ms is not None:
+                    report[route]['ms_catalogo_fixture'] = catalog_ms
                 if sombra:
                     selected, exits = shadow_choice(pools['historico'], pools['neuronal'])
                     chosen = arms[selected]['recorrido']

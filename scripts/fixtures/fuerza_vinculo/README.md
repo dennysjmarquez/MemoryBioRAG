@@ -90,3 +90,11 @@ si coincide con exactamente un título entre nodos activos; no consultar gold.
 Exigir rescate en Belmora y preservar Eldavia sin gastar una llamada en
 `provisional`. Este diseño usa toda la fixture para armar el catálogo y no
 constituye una implementación ni una medición de coste en producción.
+
+## Validación inédita del catálogo
+
+`validacion_documentos.json`: un título duplicado (abstenerse de seguirlo),
+una ficha con título único (recuperar el fragmento si se vuelve visible) y
+un encabezado fuera del vocabulario (informar omisión). Medir la construcción
+local una vez por fixture, no extrapolar a producción. Las tres ramas reciben
+el mismo catálogo. No modificar el resolver tras observar los casos.
