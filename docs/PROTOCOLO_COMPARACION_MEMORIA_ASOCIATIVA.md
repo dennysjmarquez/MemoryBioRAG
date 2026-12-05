@@ -258,3 +258,28 @@ por separado, incluso si un externo requiere llamadas de modelo para indexar.
 Siguiente entregable antes de correr: manifiesto versionado con corpus, gold,
 particiones, modelos, semillas, política de seguimiento y hashes. Este diseño
 no modifica el motor ni el gate; aún no hay resultados comparativos externos.
+
+### Primera ejecución: prueba de funcionamiento del comparador local
+
+Fixture congelada en `65279cc` (ocho documentos sintéticos, dos consultas
+con referencia, una directa, una negativa). [Diseño y trazas](../scripts/fixtures/torneo_memoria/).
+
+| Brazo | Fuentes contestables | Llamadas contestables |
+|---|---:|---:|
+| BM25 FTS5 sencillo (texto, OR, top‑1) | 1/3 | 5 |
+| BioRAG sin canal 2 | 3/3 | 5 |
+| BioRAG con C3 | 3/3 | 5 |
+| BioRAG aleatorio (11, 29 y 53; cada semilla) | 3/3 | 5 |
+
+BioRAG gana Vermina y Dalmera frente a este baseline mínimo y empata Neralia.
+No hay ganancia incremental de pistas ni de orden: la referencia ya está en
+el texto primario y el pool no llena cinco plazas. Todas las variantes hacen
+dos llamadas en el negativo; no hay generador, por lo que no se miden
+abstención ni falsos respaldos. Los enlaces se anotaron a mano; la muestra
+solo valida el arnés. No usar para afirmar superioridad. Faltan el denso y el
+rival externo, y un corpus independiente con casos que discriminen orden y
+presupuesto. Motor y gate intactos.
+
+```sh
+python3 scripts/qa_torneo_memoria.py > torneo.json
+```
