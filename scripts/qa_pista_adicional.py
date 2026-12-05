@@ -9,19 +9,23 @@ def words(text):
         ch for ch in text if not unicodedata.combining(ch))))
 
 
-def reserve_followups(query, top, overflow, resolve):
+def reserve_followups(query, top, overflow, resolve, *, limit=2):
     """Reserve up to two distinct terms; admit only a unique better match.
 
     Inputs are hypothesis summaries, not evidence. `overflow` is a local
     candidate pool from the same root, not a corpus scan. Return terms only;
     caller still has to retrieve and independently verify the fragment.
     """
+    if limit not in (0, 1, 2):
+        raise ValueError("El presupuesto es de cero a dos seguimientos")
+    if not limit:
+        return []
     baseline = {}
     for neighbor in top:
         term = resolve(neighbor)
         if term and term.casefold() not in baseline:
             baseline[term.casefold()] = (term, neighbor)
-    baseline = list(baseline.values())[:2]
+    baseline = list(baseline.values())[:limit]
     q = words(query)
 
     def score(neighbor):
@@ -42,7 +46,7 @@ def reserve_followups(query, top, overflow, resolve):
     if not pool or (len(pool) > 1 and pool[0][0] == pool[1][0]):
         return output
     strength, term = pool[0]
-    if len(output) < 2:
+    if len(output) < limit:
         output.append(term)
     elif strength > score(baseline[-1][1]):
         output[-1] = term

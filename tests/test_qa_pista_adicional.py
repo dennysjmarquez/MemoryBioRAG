@@ -19,3 +19,11 @@ def test_abstains_on_ambiguous_or_unrelated_overflow():
     overflow = [node('a', 'válvula'), node('b', 'válvula'), node('c', 'ventana')]
     assert reserve_followups('válvula', top, overflow, lambda n: n['concepto']) == ['base']
     assert reserve_followups('interruptor', top, overflow, lambda n: n['concepto']) == ['base']
+
+
+def test_first_call_evidence_requires_no_followup_and_last_slot_is_shared():
+    top = [node('base', 'revisión rutinaria')]
+    overflow = [node('local', 'apertura válvula')]
+    resolve = lambda n: n['concepto']
+    assert reserve_followups('apertura válvula', top, overflow, resolve, limit=0) == []
+    assert reserve_followups('apertura válvula', top, overflow, resolve, limit=1) == ['local']
