@@ -1,0 +1,28 @@
+[
+  {
+    "id": "brinas",
+    "pistas": [
+      "qa_pista_brinas"
+    ],
+    "evidencia": [
+      {
+        "fuente": "qa_registro_nogal",
+        "fragmento": "Usaron aceite de linaza."
+      }
+    ],
+    "abstencion": false
+  },
+  {
+    "id": "selvia",
+    "pistas": [
+      "qa_pista_selvia"
+    ],
+    "evidencia": [
+      {
+        "fuente": "qa_registro_garnet",
+        "fragmento": "It measured seven lumens."
+      }
+    ],
+    "abstencion": false
+  }
+]

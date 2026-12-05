@@ -1,0 +1,575 @@
+{
+  "sha256": "7b35defd6d6a1755751846e76d3b55054b86793f43768d1a05e675a571ddf48a",
+  "brazos": {
+    "bm25": {
+      "vermina": {
+        "fuente": false,
+        "llamadas": 2,
+        "pasos": [
+          {
+            "consulta": "¿Cómo se abre la compuerta de la estación Vermina?",
+            "resultados": [
+              "qa_estacion_vermina"
+            ],
+            "pistas": [],
+            "fuente": false,
+            "ms": 0.320097
+          },
+          {
+            "consulta": "berilia",
+            "resultados": [
+              "qa_estacion_vermina"
+            ],
+            "pistas": [],
+            "fuente": false,
+            "ms": 0.048704
+          }
+        ]
+      },
+      "dalmera": {
+        "fuente": false,
+        "llamadas": 2,
+        "pasos": [
+          {
+            "consulta": "¿Cuánto mide el cable del puente Dalmera?",
+            "resultados": [
+              "qa_puente_dalmera"
+            ],
+            "pistas": [],
+            "fuente": false,
+            "ms": 0.055183
+          },
+          {
+            "consulta": "orsina",
+            "resultados": [
+              "qa_puente_dalmera"
+            ],
+            "pistas": [],
+            "fuente": false,
+            "ms": 0.036809
+          }
+        ]
+      },
+      "neralia": {
+        "fuente": true,
+        "llamadas": 1,
+        "pasos": [
+          {
+            "consulta": "¿A qué hora comienza la carga en el almacén Neralia?",
+            "resultados": [
+              "qa_almacen_neralia"
+            ],
+            "pistas": [],
+            "fuente": true,
+            "ms": 0.049385
+          }
+        ]
+      },
+      "sin_fecha": {
+        "fuente": null,
+        "llamadas": 2,
+        "pasos": [
+          {
+            "consulta": "¿Qué día se inauguró el puente Dalmera?",
+            "resultados": [
+              "qa_puente_dalmera"
+            ],
+            "pistas": [],
+            "fuente": false,
+            "ms": 0.035473
+          },
+          {
+            "consulta": "orsina",
+            "resultados": [
+              "qa_puente_dalmera"
+            ],
+            "pistas": [],
+            "fuente": false,
+            "ms": 0.028665
+          }
+        ]
+      }
+    },
+    "sin_canal2": {
+      "vermina": {
+        "fuente": true,
+        "llamadas": 2,
+        "pasos": [
+          {
+            "consulta": "¿Cómo se abre la compuerta de la estación Vermina?",
+            "resultados": [
+              "qa_estacion_vermina"
+            ],
+            "pistas": [],
+            "fuente": false,
+            "ms": 58.699957
+          },
+          {
+            "consulta": "berilia",
+            "resultados": [
+              "qa_acta_berilia"
+            ],
+            "pistas": [],
+            "fuente": true,
+            "ms": 8.851901
+          }
+        ]
+      },
+      "dalmera": {
+        "fuente": true,
+        "llamadas": 2,
+        "pasos": [
+          {
+            "consulta": "¿Cuánto mide el cable del puente Dalmera?",
+            "resultados": [
+              "qa_puente_dalmera"
+            ],
+            "pistas": [],
+            "fuente": false,
+            "ms": 11.709203
+          },
+          {
+            "consulta": "orsina",
+            "resultados": [
+              "qa_acta_orsina"
+            ],
+            "pistas": [],
+            "fuente": true,
+            "ms": 6.901653
+          }
+        ]
+      },
+      "neralia": {
+        "fuente": true,
+        "llamadas": 1,
+        "pasos": [
+          {
+            "consulta": "¿A qué hora comienza la carga en el almacén Neralia?",
+            "resultados": [
+              "qa_almacen_neralia"
+            ],
+            "pistas": [],
+            "fuente": true,
+            "ms": 18.463975
+          }
+        ]
+      },
+      "sin_fecha": {
+        "fuente": null,
+        "llamadas": 2,
+        "pasos": [
+          {
+            "consulta": "¿Qué día se inauguró el puente Dalmera?",
+            "resultados": [
+              "qa_puente_dalmera"
+            ],
+            "pistas": [],
+            "fuente": false,
+            "ms": 13.952346
+          },
+          {
+            "consulta": "orsina",
+            "resultados": [
+              "qa_acta_orsina"
+            ],
+            "pistas": [],
+            "fuente": false,
+            "ms": 6.208556
+          }
+        ]
+      }
+    },
+    "c3": {
+      "vermina": {
+        "fuente": true,
+        "llamadas": 2,
+        "pasos": [
+          {
+            "consulta": "¿Cómo se abre la compuerta de la estación Vermina?",
+            "resultados": [
+              "qa_estacion_vermina"
+            ],
+            "pistas": [
+              "qa_indice_vermina",
+              "qa_nota_archivo"
+            ],
+            "fuente": false,
+            "ms": 131.353527
+          },
+          {
+            "consulta": "berilia",
+            "resultados": [
+              "qa_acta_berilia"
+            ],
+            "pistas": [],
+            "fuente": true,
+            "ms": 9.265738
+          }
+        ]
+      },
+      "dalmera": {
+        "fuente": true,
+        "llamadas": 2,
+        "pasos": [
+          {
+            "consulta": "¿Cuánto mide el cable del puente Dalmera?",
+            "resultados": [
+              "qa_puente_dalmera"
+            ],
+            "pistas": [
+              "qa_indice_dalmera",
+              "qa_nota_archivo"
+            ],
+            "fuente": false,
+            "ms": 13.277956
+          },
+          {
+            "consulta": "orsina",
+            "resultados": [
+              "qa_acta_orsina"
+            ],
+            "pistas": [],
+            "fuente": true,
+            "ms": 7.119305
+          }
+        ]
+      },
+      "neralia": {
+        "fuente": true,
+        "llamadas": 1,
+        "pasos": [
+          {
+            "consulta": "¿A qué hora comienza la carga en el almacén Neralia?",
+            "resultados": [
+              "qa_almacen_neralia"
+            ],
+            "pistas": [],
+            "fuente": true,
+            "ms": 20.400818
+          }
+        ]
+      },
+      "sin_fecha": {
+        "fuente": null,
+        "llamadas": 2,
+        "pasos": [
+          {
+            "consulta": "¿Qué día se inauguró el puente Dalmera?",
+            "resultados": [
+              "qa_puente_dalmera"
+            ],
+            "pistas": [
+              "qa_indice_dalmera",
+              "qa_nota_archivo"
+            ],
+            "fuente": false,
+            "ms": 15.898292
+          },
+          {
+            "consulta": "orsina",
+            "resultados": [
+              "qa_acta_orsina"
+            ],
+            "pistas": [],
+            "fuente": false,
+            "ms": 6.298129
+          }
+        ]
+      }
+    },
+    "azar_11": {
+      "vermina": {
+        "fuente": true,
+        "llamadas": 2,
+        "pasos": [
+          {
+            "consulta": "¿Cómo se abre la compuerta de la estación Vermina?",
+            "resultados": [
+              "qa_estacion_vermina"
+            ],
+            "pistas": [
+              "qa_nota_archivo",
+              "qa_indice_vermina"
+            ],
+            "fuente": false,
+            "ms": 63.172132
+          },
+          {
+            "consulta": "berilia",
+            "resultados": [
+              "qa_acta_berilia"
+            ],
+            "pistas": [],
+            "fuente": true,
+            "ms": 11.712194
+          }
+        ]
+      },
+      "dalmera": {
+        "fuente": true,
+        "llamadas": 2,
+        "pasos": [
+          {
+            "consulta": "¿Cuánto mide el cable del puente Dalmera?",
+            "resultados": [
+              "qa_puente_dalmera"
+            ],
+            "pistas": [
+              "qa_nota_archivo",
+              "qa_indice_dalmera"
+            ],
+            "fuente": false,
+            "ms": 13.272708
+          },
+          {
+            "consulta": "orsina",
+            "resultados": [
+              "qa_acta_orsina"
+            ],
+            "pistas": [],
+            "fuente": true,
+            "ms": 7.803399
+          }
+        ]
+      },
+      "neralia": {
+        "fuente": true,
+        "llamadas": 1,
+        "pasos": [
+          {
+            "consulta": "¿A qué hora comienza la carga en el almacén Neralia?",
+            "resultados": [
+              "qa_almacen_neralia"
+            ],
+            "pistas": [],
+            "fuente": true,
+            "ms": 20.353972
+          }
+        ]
+      },
+      "sin_fecha": {
+        "fuente": null,
+        "llamadas": 2,
+        "pasos": [
+          {
+            "consulta": "¿Qué día se inauguró el puente Dalmera?",
+            "resultados": [
+              "qa_puente_dalmera"
+            ],
+            "pistas": [
+              "qa_indice_dalmera",
+              "qa_nota_archivo"
+            ],
+            "fuente": false,
+            "ms": 15.920939
+          },
+          {
+            "consulta": "orsina",
+            "resultados": [
+              "qa_acta_orsina"
+            ],
+            "pistas": [],
+            "fuente": false,
+            "ms": 6.956345
+          }
+        ]
+      }
+    },
+    "azar_29": {
+      "vermina": {
+        "fuente": true,
+        "llamadas": 2,
+        "pasos": [
+          {
+            "consulta": "¿Cómo se abre la compuerta de la estación Vermina?",
+            "resultados": [
+              "qa_estacion_vermina"
+            ],
+            "pistas": [
+              "qa_indice_vermina",
+              "qa_nota_archivo"
+            ],
+            "fuente": false,
+            "ms": 69.285225
+          },
+          {
+            "consulta": "berilia",
+            "resultados": [
+              "qa_acta_berilia"
+            ],
+            "pistas": [],
+            "fuente": true,
+            "ms": 9.242551
+          }
+        ]
+      },
+      "dalmera": {
+        "fuente": true,
+        "llamadas": 2,
+        "pasos": [
+          {
+            "consulta": "¿Cuánto mide el cable del puente Dalmera?",
+            "resultados": [
+              "qa_puente_dalmera"
+            ],
+            "pistas": [
+              "qa_nota_archivo",
+              "qa_indice_dalmera"
+            ],
+            "fuente": false,
+            "ms": 12.11543
+          },
+          {
+            "consulta": "orsina",
+            "resultados": [
+              "qa_acta_orsina"
+            ],
+            "pistas": [],
+            "fuente": true,
+            "ms": 7.025865
+          }
+        ]
+      },
+      "neralia": {
+        "fuente": true,
+        "llamadas": 1,
+        "pasos": [
+          {
+            "consulta": "¿A qué hora comienza la carga en el almacén Neralia?",
+            "resultados": [
+              "qa_almacen_neralia"
+            ],
+            "pistas": [],
+            "fuente": true,
+            "ms": 19.094231
+          }
+        ]
+      },
+      "sin_fecha": {
+        "fuente": null,
+        "llamadas": 2,
+        "pasos": [
+          {
+            "consulta": "¿Qué día se inauguró el puente Dalmera?",
+            "resultados": [
+              "qa_puente_dalmera"
+            ],
+            "pistas": [
+              "qa_nota_archivo",
+              "qa_indice_dalmera"
+            ],
+            "fuente": false,
+            "ms": 14.91344
+          },
+          {
+            "consulta": "orsina",
+            "resultados": [
+              "qa_acta_orsina"
+            ],
+            "pistas": [],
+            "fuente": false,
+            "ms": 6.579172
+          }
+        ]
+      }
+    },
+    "azar_53": {
+      "vermina": {
+        "fuente": true,
+        "llamadas": 2,
+        "pasos": [
+          {
+            "consulta": "¿Cómo se abre la compuerta de la estación Vermina?",
+            "resultados": [
+              "qa_estacion_vermina"
+            ],
+            "pistas": [
+              "qa_indice_vermina",
+              "qa_nota_archivo"
+            ],
+            "fuente": false,
+            "ms": 58.870342
+          },
+          {
+            "consulta": "berilia",
+            "resultados": [
+              "qa_acta_berilia"
+            ],
+            "pistas": [],
+            "fuente": true,
+            "ms": 8.588342
+          }
+        ]
+      },
+      "dalmera": {
+        "fuente": true,
+        "llamadas": 2,
+        "pasos": [
+          {
+            "consulta": "¿Cuánto mide el cable del puente Dalmera?",
+            "resultados": [
+              "qa_puente_dalmera"
+            ],
+            "pistas": [
+              "qa_nota_archivo",
+              "qa_indice_dalmera"
+            ],
+            "fuente": false,
+            "ms": 12.051788
+          },
+          {
+            "consulta": "orsina",
+            "resultados": [
+              "qa_acta_orsina"
+            ],
+            "pistas": [],
+            "fuente": true,
+            "ms": 7.09997
+          }
+        ]
+      },
+      "neralia": {
+        "fuente": true,
+        "llamadas": 1,
+        "pasos": [
+          {
+            "consulta": "¿A qué hora comienza la carga en el almacén Neralia?",
+            "resultados": [
+              "qa_almacen_neralia"
+            ],
+            "pistas": [],
+            "fuente": true,
+            "ms": 18.814765
+          }
+        ]
+      },
+      "sin_fecha": {
+        "fuente": null,
+        "llamadas": 2,
+        "pasos": [
+          {
+            "consulta": "¿Qué día se inauguró el puente Dalmera?",
+            "resultados": [
+              "qa_puente_dalmera"
+            ],
+            "pistas": [
+              "qa_nota_archivo",
+              "qa_indice_dalmera"
+            ],
+            "fuente": false,
+            "ms": 14.652945
+          },
+          {
+            "consulta": "orsina",
+            "resultados": [
+              "qa_acta_orsina"
+            ],
+            "pistas": [],
+            "fuente": false,
+            "ms": 6.543072
+          }
+        ]
+      }
+    }
+  }
+}

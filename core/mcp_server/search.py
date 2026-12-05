@@ -786,7 +786,9 @@ def _recordar_impl(
         if asociados and resultados:
             try:
                 _asoc_enriquecidas = cerebro.obtener_asociaciones_enriquecidas(
-                    [r[0] for r in resultados]
+                    [r[0] for r in resultados],
+                    **({"manual_estable": {"estable_por_raiz": True},
+                        "ancla_c3": {"ancla_c3": True}}.get(os.environ.get("BIORAG_CANAL2_MODO", "ancla_c3"), {})),
                 )
             except Exception as _exc_asoc:
                 logger.warning("No se pudieron enriquecer asociaciones: %s", _exc_asoc)
@@ -1206,7 +1208,7 @@ def register(mcp: Any) -> None:
             "CAMPO ASOCIACIONES — QUÉ ES Y CUÁNDO PEDIR MÁS\n"
             "═══════════════════════════════════════════════════════\n"
             "Cada resultado trae DOS campos de asociaciones (si asociados=True):\n"
-            "- asociaciones_enriquecidas: top-5 POR PESO con fuerza_arista, tipo_sinapsis,\n"
+            "- asociaciones_enriquecidas: hasta 5 vecinos ordenados por el canal 2 (C3 por defecto, histórico configurable), con fuerza_arista, tipo_sinapsis,\n"
             "  peso_vecino y resumen. Es la navegación semántica: lo que importa para explorar.\n"
             "- asociaciones: objeto {total, items, truncada}. total es SIEMPRE el conteo real\n"
             "  de conexiones del nodo (la información nunca se pierde); items son los nombres\n"

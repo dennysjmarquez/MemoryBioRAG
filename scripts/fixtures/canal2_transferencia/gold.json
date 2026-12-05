@@ -1,0 +1,28 @@
+[
+  {
+    "id": "riego",
+    "evidencia": [
+      {
+        "fuente": "qa_ficha_azahar",
+        "fragmento": "Se usa una taza de agua cada cuatro días."
+      }
+    ],
+    "pistas": [
+      "qa_indice_agua"
+    ],
+    "abstencion": false
+  },
+  {
+    "id": "calor",
+    "evidencia": [
+      {
+        "fuente": "qa_record_cobalt",
+        "fragmento": "The kiln reached 920 degrees Celsius."
+      }
+    ],
+    "pistas": [
+      "qa_index_firing"
+    ],
+    "abstencion": false
+  }
+]

@@ -1,0 +1,130 @@
+{
+  "valdoria": {
+    "nodes": [
+      [
+        "qa_taller_valdoria",
+        "Taller Valdoria: contrapeso giratorio del puente.",
+        "taller,valdoria,contrapeso"
+      ],
+      [
+        "qa_indice_valdoria",
+        "Índice del contrapeso giratorio. El expediente se archivó como topacio.",
+        "índice,contrapeso"
+      ],
+      [
+        "qa_registro_valdoria",
+        "Registro zircón. El contrapeso correcto es de siete kilos.",
+        "registro,zircón,kilos"
+      ],
+      [
+        "qa_bitacora_valdoria",
+        "Bitácora auxiliar. El expediente se archivó como muscovita.",
+        "bitácora,auxiliar"
+      ],
+      [
+        "qa_acta_valdoria",
+        "Acta independiente. El expediente se archivó como zircón.",
+        "acta,independiente"
+      ]
+    ],
+    "args": {
+      "query": "¿Cuál es el contrapeso del puente del taller Valdoria?",
+      "sustantivos_clave": "taller,valdoria,contrapeso"
+    },
+    "evidence": "El contrapeso correcto es de siete kilos.",
+    "routes": [
+      "comunicaciones"
+    ],
+    "message": "contrapeso giratorio",
+    "competidores": [
+      [
+        "qa_bitacora_valdoria",
+        "manual"
+      ],
+      [
+        "qa_acta_valdoria",
+        "co_semantica"
+      ]
+    ],
+    "gold": "qa_acta_valdoria",
+    "natural": true
+  },
+  "caldruna": {
+    "nodes": [
+      [
+        "qa_taller_caldruna",
+        "Taller Caldruna: contrapeso giratorio del puente. balanza calibrada. repuesto mecánico. anclaje regulable.",
+        "taller,caldruna,contrapeso"
+      ],
+      [
+        "qa_indice_caldruna",
+        "Índice del contrapeso giratorio. El expediente se archivó como ónice.",
+        "índice,contrapeso"
+      ],
+      [
+        "qa_registro_caldruna",
+        "Registro ónice. El contrapeso correcto es de siete kilos.",
+        "registro,ónice,kilos"
+      ],
+      [
+        "qa_bitacora_caldruna",
+        "Bitácora auxiliar.",
+        "bitácora,auxiliar"
+      ],
+      [
+        "qa_acta_caldruna",
+        "Acta independiente.",
+        "acta,independiente"
+      ],
+      [
+        "qa_anexo_0",
+        "Anexo balanza calibrada.",
+        "anexo,balanza,calibrada"
+      ],
+      [
+        "qa_anexo_1",
+        "Anexo repuesto mecánico.",
+        "anexo,repuesto,mecánico"
+      ],
+      [
+        "qa_anexo_2",
+        "Anexo anclaje regulable.",
+        "anexo,anclaje,regulable"
+      ]
+    ],
+    "args": {
+      "query": "¿Cuál es el contrapeso del puente del taller Caldruna?",
+      "sustantivos_clave": "taller,caldruna,contrapeso"
+    },
+    "evidence": "El contrapeso correcto es de siete kilos.",
+    "routes": [
+      "comunicaciones"
+    ],
+    "message": "contrapeso giratorio",
+    "competidores": [
+      [
+        "qa_bitacora_caldruna",
+        "co_semantica"
+      ],
+      [
+        "qa_acta_caldruna",
+        "co_semantica"
+      ]
+    ],
+    "nacimientos_extra": [
+      {
+        "destino": "qa_anexo_0",
+        "message": "balanza calibrada"
+      },
+      {
+        "destino": "qa_anexo_1",
+        "message": "repuesto mecánico"
+      },
+      {
+        "destino": "qa_anexo_2",
+        "message": "anclaje regulable"
+      }
+    ],
+    "natural": true
+  }
+}

@@ -369,6 +369,20 @@ class Juez:
             logger.warning("neurona asociativa apartada (%s): se usa el peso a mano", exc)
             self.est = None
 
+    @classmethod
+    def desde_artefacto(cls, cursor, concepto):
+        """Laboratorio: puntuar con un artefacto explícito, sin construir ni escribir."""
+        meta = _leer_estado_meta(cursor)
+        if meta.get("version") != VERSION:
+            return None
+        juez = cls.__new__(cls)
+        juez.cursor, juez.concepto, juez.decisiones = cursor, concepto, 0
+        juez.est = _cargar(cursor, meta)
+        juez.set_a, juez.tf_a, juez.d_a = juez.est.vector(texto_recuerdo(concepto, juez._contenido(concepto)))
+        juez.dims_a = juez._dims(concepto)
+        juez.pos = juez._vecindad_tiempo(concepto)
+        return juez
+
     def _contenido(self, concepto):
         """Contenido del recuerdo: en largo plazo o, si aún no se consolidó, en corto plazo."""
         for tabla in ("largo_plazo", "corto_plazo"):

@@ -1,0 +1,84 @@
+{
+  "control": {
+    "natural": true,
+    "nodes": [
+      [
+        "qa_deposito_ildavia",
+        "Depósito Ildavia, inventario de cámaras selladas.",
+        "depósito,ildavia,inventario"
+      ],
+      [
+        "qa_bitacora_ildavia",
+        "El inventario de cámaras selladas remite al expediente Dolerita.",
+        "inventario,cámaras"
+      ],
+      [
+        "qa_archivo_ildavia",
+        "Expediente dolerita. El seguro se abre con una llave triangular.",
+        "expediente,dolerita"
+      ],
+      [
+        "qa_nota_ildavia",
+        "La oficina conserva el memorando dolerita.",
+        "oficina,memorando"
+      ]
+    ],
+    "args": {
+      "query": "¿Qué se sabe del depósito Ildavia y sus cámaras?",
+      "sustantivos_clave": "depósito,ildavia,cámaras"
+    },
+    "evidence": "El seguro se abre con una llave triangular.",
+    "routes": [
+      "comunicaciones"
+    ],
+    "message": "inventario cámaras selladas",
+    "competidores": [
+      [
+        "qa_nota_ildavia",
+        "manual"
+      ]
+    ],
+    "gold": "qa_nota_ildavia"
+  },
+  "exploracion": {
+    "natural": true,
+    "nodes": [
+      [
+        "qa_deposito_tersuna",
+        "Depósito Tersuna, inventario de cámaras selladas.",
+        "depósito,tersuna,inventario"
+      ],
+      [
+        "qa_bitacora_tersuna",
+        "El inventario de cámaras selladas remite al expediente Dolerita.",
+        "inventario,cámaras"
+      ],
+      [
+        "qa_archivo_tersuna",
+        "Expediente dolerita. La junta se fabrica con caucho vulcanizado.",
+        "expediente,dolerita"
+      ],
+      [
+        "qa_nota_tersuna",
+        "La oficina conserva el memorando serpentina.",
+        "oficina,memorando"
+      ]
+    ],
+    "args": {
+      "query": "¿Qué se sabe del depósito Tersuna y sus cámaras?",
+      "sustantivos_clave": "depósito,tersuna,cámaras"
+    },
+    "evidence": "La junta se fabrica con caucho vulcanizado.",
+    "routes": [
+      "comunicaciones"
+    ],
+    "message": "inventario cámaras selladas",
+    "competidores": [
+      [
+        "qa_nota_tersuna",
+        "co_semantica"
+      ]
+    ],
+    "gold": "qa_bitacora_tersuna"
+  }
+}

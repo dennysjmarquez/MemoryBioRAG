@@ -1,0 +1,152 @@
+{
+  "senal_debil": {
+    "nodes": [
+      [
+        "qa_recinto_liravia",
+        "Recinto Liravia: válvula neumática cerrada.",
+        "recinto,liravia,válvula"
+      ],
+      [
+        "qa_indice_válvula",
+        "Índice válvula neumática. Término de consulta: espinela.",
+        "índice,válvula"
+      ],
+      [
+        "qa_registro_espinela",
+        "Registro espinela. Para abrir la válvula se gira el mando azul.",
+        "registro,espinela"
+      ],
+      [
+        "qa_nota_0",
+        "Nota válvula neumática. Término de consulta: olivino.",
+        "nota,olivino"
+      ],
+      [
+        "qa_nota_1",
+        "Nota válvula neumática. Término de consulta: rutilo.",
+        "nota,rutilo"
+      ],
+      [
+        "qa_nota_2",
+        "Nota válvula neumática. Término de consulta: granate.",
+        "nota,granate"
+      ],
+      [
+        "qa_nota_3",
+        "Nota válvula neumática. Término de consulta: circón.",
+        "nota,circón"
+      ],
+      [
+        "qa_nota_4",
+        "Nota válvula neumática. Término de consulta: yeso.",
+        "nota,yeso"
+      ]
+    ],
+    "gold": "qa_indice_válvula",
+    "evidence": "Para abrir la válvula se gira el mando azul.",
+    "args": {
+      "query": "¿Cómo se abre la válvula del recinto Liravia?",
+      "sustantivos_clave": "recinto,liravia,válvula"
+    },
+    "routes": [
+      "sesion"
+    ],
+    "competidores": [
+      [
+        "qa_nota_0",
+        "co_semantica"
+      ],
+      [
+        "qa_nota_1",
+        "co_semantica"
+      ],
+      [
+        "qa_nota_2",
+        "co_semantica"
+      ],
+      [
+        "qa_nota_3",
+        "co_semantica"
+      ],
+      [
+        "qa_nota_4",
+        "co_semantica"
+      ]
+    ]
+  },
+  "proteccion": {
+    "nodes": [
+      [
+        "qa_recinto_ordelia",
+        "Recinto Ordelia: escotilla estanca cerrada.",
+        "recinto,ordelia,escotilla"
+      ],
+      [
+        "qa_indice_escotilla",
+        "Índice escotilla estanca. Término de consulta: magnetita.",
+        "índice,escotilla"
+      ],
+      [
+        "qa_registro_berilo",
+        "Registro berilo. Para abrir la escotilla se gira el mando azul.",
+        "registro,berilo"
+      ],
+      [
+        "qa_nota_0",
+        "Nota escotilla estanca. Término de consulta: olivino.",
+        "nota,olivino"
+      ],
+      [
+        "qa_nota_1",
+        "Nota escotilla estanca. Término de consulta: rutilo.",
+        "nota,rutilo"
+      ],
+      [
+        "qa_nota_2",
+        "Nota escotilla estanca. Término de consulta: granate.",
+        "nota,granate"
+      ],
+      [
+        "qa_nota_3",
+        "Nota escotilla estanca. Término de consulta: circón.",
+        "nota,circón"
+      ],
+      [
+        "qa_nota_4",
+        "Nota escotilla estanca. Término de consulta: berilo.",
+        "nota,berilo"
+      ]
+    ],
+    "gold": "qa_nota_4",
+    "evidence": "Para abrir la escotilla se gira el mando azul.",
+    "args": {
+      "query": "¿Cómo se abre la escotilla del recinto Ordelia?",
+      "sustantivos_clave": "recinto,ordelia,escotilla"
+    },
+    "routes": [
+      "sesion"
+    ],
+    "competidores": [
+      [
+        "qa_nota_0",
+        "manual"
+      ],
+      [
+        "qa_nota_1",
+        "manual"
+      ],
+      [
+        "qa_nota_2",
+        "manual"
+      ],
+      [
+        "qa_nota_3",
+        "manual"
+      ],
+      [
+        "qa_nota_4",
+        "co_semantica"
+      ]
+    ]
+  }
+}

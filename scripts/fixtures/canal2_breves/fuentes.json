@@ -1,0 +1,52 @@
+{
+  "nodos": {
+    "qa_lab_norelia": "Norelia laboratory logs describe a sealed chamber. Its index links calibration, labels and chamber conditions.",
+    "qa_breve_pista_0": "The humidity control report is filed under quartz in the archive.",
+    "qa_breve_evidencia_0": "quartz record. Relative humidity remained at twelve percent.",
+    "qa_breve_ruido_uno_0": "The paint and labels are filed under jasper in the archive.",
+    "qa_breve_ruido_dos_0": "The parts and crates are filed under opal in the archive.",
+    "qa_depot_arelvia": "Arelvia depot dispatch notes describe the wagon. Its indexes cover the axle, paint and route.",
+    "qa_breve_pista_1": "The distance log is filed under topaz in the archive.",
+    "qa_breve_evidencia_1": "topaz record. The wagon travelled fourteen kilometres.",
+    "qa_breve_ruido_uno_1": "The paint and labels are filed under jasper in the archive.",
+    "qa_breve_ruido_dos_1": "The parts and crates are filed under opal in the archive."
+  },
+  "aristas": [
+    [
+      "qa_lab_norelia",
+      "qa_breve_pista_0",
+      "co_semantica",
+      0.66
+    ],
+    [
+      "qa_lab_norelia",
+      "qa_breve_ruido_uno_0",
+      "co_semantica",
+      0.81
+    ],
+    [
+      "qa_lab_norelia",
+      "qa_breve_ruido_dos_0",
+      "co_semantica",
+      0.79
+    ],
+    [
+      "qa_depot_arelvia",
+      "qa_breve_pista_1",
+      "co_semantica",
+      0.66
+    ],
+    [
+      "qa_depot_arelvia",
+      "qa_breve_ruido_uno_1",
+      "co_semantica",
+      0.81
+    ],
+    [
+      "qa_depot_arelvia",
+      "qa_breve_ruido_dos_1",
+      "co_semantica",
+      0.79
+    ]
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "nodos": {
+    "qa_archivo_lumeria": "Los planos de Lumeria entraron en el archivo. El inventario remite a índices de conservación y custodia.",
+    "qa_indice_conservacion": "El índice de tratamiento de tinta remite al registro reseda.",
+    "qa_indice_custodia": "El índice de depósitos y salas remite al inventario espino.",
+    "qa_indice_formatos": "La lista de formatos de los planos pertenece al catálogo enebro.",
+    "qa_ficha_reseda": "Registro reseda. Se seca con aire frío durante veinte minutos.",
+    "qa_inventario_espino": "Inventario espino. Los planos se guardaron en la sala norte.",
+    "qa_estacion_velora": "Velora station installed a sensor. The inventory references maintenance, shipping and permissions records.",
+    "qa_index_maintenance": "The recalibration interval is listed under saffron in the service register.",
+    "qa_index_shipping": "The shipping index identifies the crate as alder.",
+    "qa_index_permissions": "The permission index lists shift codes but includes no approval record.",
+    "qa_register_saffron": "Saffron service entry. The sensor is recalibrated every nine days."
+  },
+  "aristas": [
+    ["qa_archivo_lumeria", "qa_indice_conservacion", "co_semantica", 0.72],
+    ["qa_archivo_lumeria", "qa_indice_custodia", "co_semantica", 0.72],
+    ["qa_archivo_lumeria", "qa_indice_formatos", "co_ocurrencia", 0.81],
+    ["qa_estacion_velora", "qa_index_maintenance", "co_semantica", 0.72],
+    ["qa_estacion_velora", "qa_index_shipping", "co_ocurrencia", 0.81],
+    ["qa_estacion_velora", "qa_index_permissions", "co_semantica", 0.75]
+  ]
+}

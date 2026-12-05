@@ -85,7 +85,22 @@ def _auto_generar_co_ocurrencia(self, recuerdos_sesion):
     
     # Mapa de concepto → tokens de contenido (para matching)
     concepto_tokens = {}
-    
+    jueces = {}
+
+    def peso_nacimiento(origen, destino, historico):
+        if os.getenv("BIORAG_NEURONA_ASOCIATIVA", "1") == "0":
+            return historico
+        try:
+            from core.neurona_asociativa import Juez
+            if origen not in jueces:
+                jueces[origen] = Juez(self.cursor, origen)
+            peso = jueces[origen].peso(destino, peso_mano=historico)
+            # Preserve the existing ceiling: the next +0.1/+0.05 must
+            # not lower a weight born above the reinforcement cap.
+            return min(0.9, peso) if math.isfinite(peso) and 0 <= peso <= 1 else historico
+        except Exception:
+            return historico
+
     # 1. Co-ocurrencia en corto_plazo (conceptos de la misma sesión)
     if len(recuerdos_sesion) >= 2:
         for item in recuerdos_sesion:
@@ -125,6 +140,8 @@ def _auto_generar_co_ocurrencia(self, recuerdos_sesion):
                     (c1, c2)
                 )
                 es_nueva = self.cursor.fetchone() is None
+                if es_nueva:
+                    peso = peso_nacimiento(c1, c2, peso)
                 self.cursor.execute(
                     "INSERT INTO sinapsis (origen, destino, peso, tipo, creado_en) "
                     "VALUES (?, ?, ?, 'co_ocurrencia', ?) "
@@ -187,13 +204,14 @@ def _auto_generar_co_ocurrencia(self, recuerdos_sesion):
                         (c1, c2)
                     )
                     es_nueva = self.cursor.fetchone() is None
+                    peso = peso_nacimiento(c1, c2, 0.4) if es_nueva else 0.4
                     self.cursor.execute(
                         "INSERT INTO sinapsis (origen, destino, peso, tipo, creado_en) "
-                        "VALUES (?, ?, 0.4, 'co_ocurrencia', ?) "
+                        "VALUES (?, ?, ?, 'co_ocurrencia', ?) "
                         "ON CONFLICT(origen, destino) DO UPDATE SET "
                         "peso = MIN(0.9, peso + 0.05), ultimo_uso = ? "
                         "WHERE " + constants.SQL_UPSERT_NO_ES_DEL_AGENTE,
-                        (c1, c2, time.time(), time.time())
+                        (c1, c2, peso, time.time(), time.time())
                     )
                     if es_nueva:
                         dirty.add(c1)

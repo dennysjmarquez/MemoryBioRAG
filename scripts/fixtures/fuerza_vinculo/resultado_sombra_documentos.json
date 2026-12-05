@@ -1,0 +1,347 @@
+{
+  "sha256": "972946e57fb5026ab2c54c7bb997de53bdd7278894ccc90988f5a7759646342d",
+  "casos": {
+    "indirecta": {
+      "comunicaciones": {
+        "historico": {
+          "nacimiento": {
+            "origen": "qa_muelle_belmora",
+            "destino": "qa_indice_belmora",
+            "tipo": "co_ocurrencia",
+            "peso": 0.4,
+            "ms_nacimiento": 4.686041,
+            "agujas": [
+              0.6666666666666666,
+              0.666666676174595,
+              0.5,
+              0.0,
+              0.0
+            ],
+            "elegible": false,
+            "tope": false,
+            "visible": false
+          },
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 1,
+            "posicion_pista": null,
+            "raiz": "qa_muelle_belmora",
+            "vecinos": [
+              "qa_nota_belmora"
+            ],
+            "consultas_extra": [],
+            "seguimientos": []
+          }
+        },
+        "neuronal": {
+          "nacimiento": {
+            "origen": "qa_muelle_belmora",
+            "destino": "qa_indice_belmora",
+            "tipo": "co_ocurrencia",
+            "peso": 0.9,
+            "ms_nacimiento": 2.58117,
+            "agujas": [
+              0.6666666666666666,
+              0.666666676174595,
+              0.5,
+              0.0,
+              0.0
+            ],
+            "elegible": true,
+            "tope": true,
+            "visible": true
+          },
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 1,
+            "raiz": "qa_muelle_belmora",
+            "vecinos": [
+              "qa_indice_belmora",
+              "qa_nota_belmora"
+            ],
+            "consultas_extra": [
+              "obsidiana"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_indice_belmora",
+                "consulta": "obsidiana",
+                "devueltos": [
+                  "qa_fuente_belmora",
+                  "qa_indice_belmora"
+                ],
+                "fuente_verificada": "qa_fuente_belmora"
+              }
+            ]
+          }
+        },
+        "fuente_esperada": "qa_fuente_belmora",
+        "evidencia_esperada": "La bisagra pesa cuatro kilos.",
+        "pista_gold": "qa_indice_belmora",
+        "rank_gold": [
+          null,
+          1
+        ],
+        "entradas": [
+          "qa_indice_belmora"
+        ],
+        "salidas": [],
+        "perdida_top5_protegida": false,
+        "delta_llamadas": 1,
+        "enlace_a_enlace": {
+          "pasos": [
+            {
+              "brazo": "neuronal",
+              "peso": 0.9,
+              "propuestas": {
+                "historico": {
+                  "origen": "qa_muelle_belmora",
+                  "destino": "qa_indice_belmora",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.4,
+                  "ms_nacimiento": 2.084159,
+                  "agujas": [
+                    0.6666666666666666,
+                    0.666666676174595,
+                    0.5,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": false,
+                  "tope": false
+                },
+                "neuronal": {
+                  "origen": "qa_muelle_belmora",
+                  "destino": "qa_indice_belmora",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.9,
+                  "ms_nacimiento": 2.447157,
+                  "agujas": [
+                    0.6666666666666666,
+                    0.666666676174595,
+                    0.5,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": true,
+                  "tope": true
+                }
+              },
+              "salidas_evitadas": {
+                "qa_muelle_belmora": [],
+                "qa_indice_belmora": []
+              },
+              "seguimientos_fuera_de_presupuesto": {
+                "qa_muelle_belmora": [],
+                "qa_indice_belmora": []
+              },
+              "ms_simulacion_copias": 98.111092
+            }
+          ],
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 1,
+            "raiz": "qa_muelle_belmora",
+            "vecinos": [
+              "qa_indice_belmora",
+              "qa_nota_belmora"
+            ],
+            "consultas_extra": [
+              "obsidiana"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_indice_belmora",
+                "consulta": "obsidiana",
+                "devueltos": [
+                  "qa_fuente_belmora",
+                  "qa_indice_belmora"
+                ],
+                "fuente_verificada": "qa_fuente_belmora"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "ambigua": {
+      "comunicaciones": {
+        "historico": {
+          "nacimiento": {
+            "origen": "qa_muelle_eldavia",
+            "destino": "qa_indice_eldavia",
+            "tipo": "co_ocurrencia",
+            "peso": 0.4,
+            "ms_nacimiento": 2.035155,
+            "agujas": [
+              0.6666666666666666,
+              1.0,
+              0.5,
+              0.0,
+              0.0
+            ],
+            "elegible": false,
+            "tope": false,
+            "visible": false
+          },
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 1,
+            "raiz": "qa_muelle_eldavia",
+            "vecinos": [
+              "qa_nota_eldavia"
+            ],
+            "consultas_extra": [
+              "turmalina"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_nota_eldavia",
+                "consulta": "turmalina",
+                "devueltos": [
+                  "qa_fuente_eldavia",
+                  "qa_nota_eldavia"
+                ],
+                "fuente_verificada": "qa_fuente_eldavia"
+              }
+            ]
+          }
+        },
+        "neuronal": {
+          "nacimiento": {
+            "origen": "qa_muelle_eldavia",
+            "destino": "qa_indice_eldavia",
+            "tipo": "co_ocurrencia",
+            "peso": 0.9,
+            "ms_nacimiento": 2.530883,
+            "agujas": [
+              0.6666666666666666,
+              1.0,
+              0.5,
+              0.0,
+              0.0
+            ],
+            "elegible": true,
+            "tope": true,
+            "visible": true
+          },
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 2,
+            "raiz": "qa_muelle_eldavia",
+            "vecinos": [
+              "qa_indice_eldavia",
+              "qa_nota_eldavia"
+            ],
+            "consultas_extra": [
+              "turmalina"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_nota_eldavia",
+                "consulta": "turmalina",
+                "devueltos": [
+                  "qa_fuente_eldavia",
+                  "qa_nota_eldavia"
+                ],
+                "fuente_verificada": "qa_fuente_eldavia"
+              }
+            ]
+          }
+        },
+        "fuente_esperada": "qa_fuente_eldavia",
+        "evidencia_esperada": "La bisagra pesa cuatro kilos.",
+        "pista_gold": "qa_nota_eldavia",
+        "rank_gold": [
+          1,
+          2
+        ],
+        "entradas": [
+          "qa_indice_eldavia"
+        ],
+        "salidas": [],
+        "perdida_top5_protegida": false,
+        "delta_llamadas": 0,
+        "enlace_a_enlace": {
+          "pasos": [
+            {
+              "brazo": "neuronal",
+              "peso": 0.9,
+              "propuestas": {
+                "historico": {
+                  "origen": "qa_muelle_eldavia",
+                  "destino": "qa_indice_eldavia",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.4,
+                  "ms_nacimiento": 1.994729,
+                  "agujas": [
+                    0.6666666666666666,
+                    1.0,
+                    0.5,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": false,
+                  "tope": false
+                },
+                "neuronal": {
+                  "origen": "qa_muelle_eldavia",
+                  "destino": "qa_indice_eldavia",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.9,
+                  "ms_nacimiento": 2.218008,
+                  "agujas": [
+                    0.6666666666666666,
+                    1.0,
+                    0.5,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": true,
+                  "tope": true
+                }
+              },
+              "salidas_evitadas": {
+                "qa_muelle_eldavia": [],
+                "qa_indice_eldavia": []
+              },
+              "seguimientos_fuera_de_presupuesto": {
+                "qa_muelle_eldavia": [],
+                "qa_indice_eldavia": []
+              },
+              "ms_simulacion_copias": 17.776505
+            }
+          ],
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 2,
+            "raiz": "qa_muelle_eldavia",
+            "vecinos": [
+              "qa_indice_eldavia",
+              "qa_nota_eldavia"
+            ],
+            "consultas_extra": [
+              "turmalina"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_nota_eldavia",
+                "consulta": "turmalina",
+                "devueltos": [
+                  "qa_fuente_eldavia",
+                  "qa_nota_eldavia"
+                ],
+                "fuente_verificada": "qa_fuente_eldavia"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

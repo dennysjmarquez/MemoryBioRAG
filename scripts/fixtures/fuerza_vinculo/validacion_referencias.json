@@ -1,0 +1,161 @@
+{
+  "directa": {
+    "natural": "referencia",
+    "nodes": [
+      [
+        "qa_muelle_nerelda",
+        "Muelle Nerelda: grúa portuaria y bisagra. cadena galvanizada. freno magnético. gancho rotatorio. cable trenzado.",
+        "muelle,nerelda,grúa"
+      ],
+      [
+        "qa_indice_nerelda",
+        "La grúa portuaria remite al expediente calcedonia.",
+        "índice,grúa"
+      ],
+      [
+        "qa_fuente_nerelda",
+        "Expediente calcedonia. La bisagra pesa cuatro kilos.",
+        "expediente,calcedonia,bisagra"
+      ],
+      [
+        "qa_nota_nerelda",
+        "La oficina tiene mesa y estantería.",
+        "oficina,nota"
+      ],
+      [
+        "qa_bitacora_0",
+        "Bitácora de cadena galvanizada.",
+        "bitácora,cadena,galvanizada"
+      ],
+      [
+        "qa_bitacora_1",
+        "Bitácora de freno magnético.",
+        "bitácora,freno,magnético"
+      ],
+      [
+        "qa_bitacora_2",
+        "Bitácora de gancho rotatorio.",
+        "bitácora,gancho,rotatorio"
+      ],
+      [
+        "qa_bitacora_3",
+        "Bitácora de cable trenzado.",
+        "bitácora,cable,trenzado"
+      ]
+    ],
+    "args": {
+      "query": "¿Qué se sabe de la bisagra de la grúa del muelle Nerelda?",
+      "sustantivos_clave": "muelle,nerelda,grúa"
+    },
+    "evidence": "La bisagra pesa cuatro kilos.",
+    "routes": [
+      "comunicaciones"
+    ],
+    "message": "grúa portuaria",
+    "competidores": [
+      [
+        "qa_nota_nerelda",
+        "co_semantica"
+      ]
+    ],
+    "nacimientos_extra": [
+      {
+        "destino": "qa_bitacora_0",
+        "message": "cadena galvanizada"
+      },
+      {
+        "destino": "qa_bitacora_1",
+        "message": "freno magnético"
+      },
+      {
+        "destino": "qa_bitacora_2",
+        "message": "gancho rotatorio"
+      },
+      {
+        "destino": "qa_bitacora_3",
+        "message": "cable trenzado"
+      }
+    ]
+  },
+  "indirecta": {
+    "natural": "referencia",
+    "nodes": [
+      [
+        "qa_muelle_belmora",
+        "Muelle Belmora: grúa portuaria y bisagra.",
+        "muelle,belmora,grúa"
+      ],
+      [
+        "qa_indice_belmora",
+        "La grúa portuaria se describe bajo el nombre obsidiana en el catálogo azul.",
+        "índice,grúa"
+      ],
+      [
+        "qa_fuente_belmora",
+        "Expediente obsidiana. La bisagra pesa cuatro kilos.",
+        "expediente,obsidiana,bisagra"
+      ],
+      [
+        "qa_nota_belmora",
+        "La oficina tiene mesa y estantería.",
+        "oficina,nota"
+      ]
+    ],
+    "args": {
+      "query": "¿Qué se sabe de la bisagra de la grúa del muelle Belmora?",
+      "sustantivos_clave": "muelle,belmora,grúa"
+    },
+    "evidence": "La bisagra pesa cuatro kilos.",
+    "routes": [
+      "comunicaciones"
+    ],
+    "message": "grúa portuaria",
+    "competidores": [
+      [
+        "qa_nota_belmora",
+        "co_semantica"
+      ]
+    ]
+  },
+  "ambigua": {
+    "natural": "referencia",
+    "nodes": [
+      [
+        "qa_muelle_eldavia",
+        "Muelle Eldavia: grúa portuaria y bisagra.",
+        "muelle,eldavia,grúa"
+      ],
+      [
+        "qa_indice_eldavia",
+        "La grúa portuaria remite al expediente provisional.",
+        "índice,grúa"
+      ],
+      [
+        "qa_fuente_eldavia",
+        "Expediente turmalina. La bisagra pesa cuatro kilos.",
+        "expediente,turmalina,bisagra"
+      ],
+      [
+        "qa_nota_eldavia",
+        "La oficina conserva el memorando turmalina.",
+        "oficina,nota"
+      ]
+    ],
+    "args": {
+      "query": "¿Qué se sabe de la bisagra de la grúa del muelle Eldavia?",
+      "sustantivos_clave": "muelle,eldavia,grúa"
+    },
+    "evidence": "La bisagra pesa cuatro kilos.",
+    "routes": [
+      "comunicaciones"
+    ],
+    "message": "grúa portuaria",
+    "competidores": [
+      [
+        "qa_nota_eldavia",
+        "co_semantica"
+      ]
+    ],
+    "gold": "qa_nota_eldavia"
+  }
+}
