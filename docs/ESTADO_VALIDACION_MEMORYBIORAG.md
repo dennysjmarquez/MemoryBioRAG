@@ -34,3 +34,12 @@ permite reproducir la comparación. Los pesos se fijan en la fixture y la
 pista se obtiene con un render local en sombra: no es una validación de
 nacimientos, ni una evaluación de falso soporte de un agente libre, ni una
 función activada en producción.
+
+**Control de dos saltos.** `python scripts/qa_pista_adicional_real.py
+--context-control` usa una variante sintética con una arista directa entre
+la pista y el documento, a dos saltos de la raíz. En esa variante el contexto
+normal de MCP (`context_window=2`) entrega el fragmento en una llamada sin usar
+el selector. El control sin fragmento sigue sin verificar. No contar este
+caso como ganancia de la pista opcional. La variante tiene una arista extra;
+no es una comparación causal aislada de `context_window` con la sonda base.
+[Traza del control](../scripts/fixtures/pista_adicional/resultado_contexto.json).
