@@ -360,3 +360,50 @@ Si se retoma, definir un contrato opcional de ingestión con identificador y
 alias atribuibles a la fuente, empezando con datos nuevos y sin backfill
 inferido. No introducir ni activar ese contrato en este cambio. La protección
 continúa como experimento reproducible; Fuerza y C3 siguen sin modificaciones.
+
+## Revisión del experimento externo de comunicaciones (v3)
+
+Se inspeccionaron como datos `riesgo_comunicaciones.py` y su JSON en el ZIP
+SHA‑256 `6d95bc1e47b6950537ab6bda530b8285241a65a3baffe866a59f4b5db93af883`;
+no se ejecutó código del ZIP. Hay 46 aristas nuevas por brazo en una copia del
+snapshot con 20 mensajes **fabricados** para provocar nacimientos. La tabla
+reportada cuenta pesos finales ≥ .50 (1 histórico, 46 neuronal, 15 p25,
+10 p50), **no** 46 vecinos efectivamente servidos. Todos los mensajes se
+procesan juntos; puede haber refuerzos posteriores dentro del lote, así que
+1/46 histórico no prueba un nacimiento inicial ≥ .50. Los conteos de top‑5
+(2/10/7/6) miran solo raíces con al menos seis aristas elegibles preexistentes
+y comparan cada brazo con la base previa, no directamente con el brazo
+histórico. No se verifica igualdad de identidades tipadas ni se etiqueta
+utilidad de los desplazados. Cero manuales desplazados no protege otras
+pistas útiles. El control de mensajes reales sin nacimientos, reportado en
+la conversación, no aparece en ese JSON ni en ese script.
+
+El riesgo existe por construcción: comunicaciones nace históricamente en
+.40 y la función neuronal válida mapea a [.50,.90] tras el tope. Esto prueba
+un cambio de elegibilidad por peso, no la frecuencia real de desplazamiento
+ni una pérdida de fuente particular. AUC .914 distingue aristas manuales de
+pares muestreados sin arista en la misma base; estos últimos no son negativos
+verificados. Percentiles en calibración no son prueba independiente ni
+preservan evidencia por consulta. No promover p25 por estos conteos.
+
+### Próximo contraste en sombra: capacidad frente a similitud
+
+Comparar histórico, actual, p25/p50 y una **puerta de capacidad** para
+comunicaciones: admitir el peso neuronal de un enlace solo si en cada
+extremo no consume una plaza que el histórico ya ocupa. Procesar decisiones
+secuencialmente y comparar también contra el histórico acumulado; dos vecinos
+que por separado caben pueden competir juntos. Mantener C3 y refuerzos
+congelados. La puerta de capacidad es la versión conservadora de un veto
+por expulsión, no garantiza que una pista quede dentro de los dos seguimientos.
+Control adicional de peso subumbral: SQLite confirma que .449 sigue por
+debajo de .50 tras un +.05, mientras que .450 ya cruza; ambos cruzan tras
+dos incrementos. Esto preserva el momento del cruce bajo **ese refuerzo
+aislado** frente a .40, no con otros refuerzos o decaimiento. Tampoco puede
+recuperar una pista en el primer nacimiento. No proponerlo como parche validado.
+
+Congelar primero casos con fuentes verificables y controles protegidos,
+mensajes naturales y de estrés por separado. Registrar identidades tipadas,
+refuerzos, elegibilidad y selección C3 por ambos extremos, y seguir las pistas
+por MCP hasta fragmento. Exigir **cero pérdidas de fuente protegida** y al
+menos un rescate nuevo con el presupuesto fijo. No integrar parches, no
+reescribir pesos existentes y no alterar el valor por defecto en esta revisión.
