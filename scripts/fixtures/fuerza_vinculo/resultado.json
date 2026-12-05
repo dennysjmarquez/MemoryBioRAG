@@ -1,0 +1,231 @@
+{
+  "sha256": "cdaa26d183df135a8ce3c473f9c326f9c1210829c743f176ed51c4c195f4fc00",
+  "casos": {
+    "senal_debil": {
+      "sesion": {
+        "historico": {
+          "nacimiento": {
+            "origen": "qa_recinto_liravia",
+            "destino": "qa_indice_válvula",
+            "tipo": "co_ocurrencia",
+            "peso": 0.5,
+            "agujas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "elegible": true,
+            "tope": false,
+            "visible": true
+          },
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 1,
+            "raiz": "qa_recinto_liravia",
+            "vecinos": [
+              "qa_indice_válvula",
+              "qa_nota_2",
+              "qa_nota_3",
+              "qa_nota_1",
+              "qa_nota_4"
+            ],
+            "consultas_extra": [
+              "espinela"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_indice_válvula",
+                "consulta": "espinela",
+                "devueltos": [
+                  "qa_registro_espinela",
+                  "qa_indice_válvula"
+                ],
+                "fuente_verificada": "qa_registro_espinela"
+              }
+            ]
+          }
+        },
+        "neuronal": {
+          "nacimiento": {
+            "origen": "qa_recinto_liravia",
+            "destino": "qa_indice_válvula",
+            "tipo": "co_ocurrencia",
+            "peso": 0.634,
+            "agujas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "elegible": true,
+            "tope": false,
+            "visible": true
+          },
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 1,
+            "raiz": "qa_recinto_liravia",
+            "vecinos": [
+              "qa_indice_válvula",
+              "qa_nota_2",
+              "qa_nota_3",
+              "qa_nota_1",
+              "qa_nota_4"
+            ],
+            "consultas_extra": [
+              "espinela"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_indice_válvula",
+                "consulta": "espinela",
+                "devueltos": [
+                  "qa_registro_espinela",
+                  "qa_indice_válvula"
+                ],
+                "fuente_verificada": "qa_registro_espinela"
+              }
+            ]
+          }
+        },
+        "fuente_esperada": "qa_registro_espinela",
+        "evidencia_esperada": "Para abrir la válvula se gira el mando azul.",
+        "pista_gold": "qa_indice_válvula",
+        "rank_gold": [
+          1,
+          1
+        ],
+        "entradas": [],
+        "salidas": [],
+        "perdida_top5_protegida": false,
+        "delta_llamadas": 0
+      }
+    },
+    "proteccion": {
+      "sesion": {
+        "historico": {
+          "nacimiento": {
+            "origen": "qa_recinto_ordelia",
+            "destino": "qa_indice_escotilla",
+            "tipo": "co_ocurrencia",
+            "peso": 0.5,
+            "agujas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "elegible": true,
+            "tope": false,
+            "visible": true
+          },
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 3,
+            "posicion_pista": null,
+            "raiz": "qa_recinto_ordelia",
+            "vecinos": [
+              "qa_nota_0",
+              "qa_nota_1",
+              "qa_nota_2",
+              "qa_nota_3",
+              "qa_indice_escotilla"
+            ],
+            "consultas_extra": [
+              "olivino",
+              "rutilo"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_nota_0",
+                "consulta": "olivino",
+                "devueltos": [
+                  "qa_nota_0"
+                ],
+                "fuente_verificada": null
+              },
+              {
+                "pista": "qa_nota_1",
+                "consulta": "rutilo",
+                "devueltos": [
+                  "qa_nota_1"
+                ],
+                "fuente_verificada": null
+              }
+            ]
+          }
+        },
+        "neuronal": {
+          "nacimiento": {
+            "origen": "qa_recinto_ordelia",
+            "destino": "qa_indice_escotilla",
+            "tipo": "co_ocurrencia",
+            "peso": 0.634,
+            "agujas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "elegible": true,
+            "tope": false,
+            "visible": true
+          },
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 3,
+            "posicion_pista": null,
+            "raiz": "qa_recinto_ordelia",
+            "vecinos": [
+              "qa_nota_0",
+              "qa_nota_1",
+              "qa_nota_2",
+              "qa_nota_3",
+              "qa_indice_escotilla"
+            ],
+            "consultas_extra": [
+              "olivino",
+              "rutilo"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_nota_0",
+                "consulta": "olivino",
+                "devueltos": [
+                  "qa_nota_0"
+                ],
+                "fuente_verificada": null
+              },
+              {
+                "pista": "qa_nota_1",
+                "consulta": "rutilo",
+                "devueltos": [
+                  "qa_nota_1"
+                ],
+                "fuente_verificada": null
+              }
+            ]
+          }
+        },
+        "fuente_esperada": "qa_registro_berilo",
+        "evidencia_esperada": "Para abrir la escotilla se gira el mando azul.",
+        "pista_gold": "qa_nota_4",
+        "rank_gold": [
+          null,
+          null
+        ],
+        "entradas": [],
+        "salidas": [],
+        "perdida_top5_protegida": false,
+        "delta_llamadas": 0
+      }
+    }
+  }
+}
