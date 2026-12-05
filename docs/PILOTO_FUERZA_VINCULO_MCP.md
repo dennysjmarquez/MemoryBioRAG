@@ -304,3 +304,34 @@ python3 scripts/qa_fuerza_vinculo_mcp.py --enlace-a-enlace \
   --fixture scripts/fixtures/fuerza_vinculo/validacion_documentos.json \
   --json /tmp/fuerza-validacion-documentos.json
 ```
+
+## Auditoría de cobertura en bases existentes
+
+Solo lectura, transacción de lectura consistente y salida agregada. Se compara
+el patrón original con un catálogo de columna dedicada (`titulo`/`title`/`título`)
+o un H1 Markdown, `<title>` o `<h1>` al inicio del contenido en los primeros
+512 caracteres. `concepto` no se hace pasar por título. Sin guardar títulos,
+contenido ni identificadores de la copia privada.
+
+| Base | Activos | Patrón original | Títulos explícitos únicos | Colisiones detectadas | Construcción mediana original / explícito |
+|---|---:|---:|---:|---:|---:|
+| Snapshot QA | 851 | 0 | 5 (0,59 %) | 0 | 2,58 / 2,86 ms |
+| Copia local de memoria previamente auditada | 1.357 | 0 | 5 (0,37 %) | 0 | 4,98 / 5,32 ms |
+
+Ninguna de las dos tiene columna reconocida de título. Nueve construcciones
+por catálogo; búsqueda exacta en memoria ~0,10–0,11 μs por operación, sin
+extracción de referencias ni consultas MCP. Las consultas del microbenchmark
+se generan a partir de claves conocidas y una ausente: **no estiman utilidad**.
+Cero colisiones en cinco claves no implica ausencia de ambigüedad. Tampoco se
+midieron otros formatos, títulos no marcados o costes de consolidación.
+
+**No integrar este catálogo como requisito general.** El problema observado
+es la cobertura, no el coste del diccionario. Antes de una comparación de
+fuentes en corpus real, verificar si hay metadatos explícitos de ingestión o
+aliases de documentos con procedencia que se puedan evaluar sin inventarlos.
+No usar la cobertura como prueba de eficacia ni cambiar producción.
+
+```sh
+python3 scripts/auditar_catalogo_pistas.py snapshots/qa_escape_qcr_20260811.db
+python3 scripts/auditar_catalogo_pistas.py /ruta/a/una/copia-local.db
+```
