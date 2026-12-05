@@ -1,0 +1,361 @@
+{
+  "sha256": "0456fec8f579738d25beab399af6f6de967296688ead18937618ed5e03efed31",
+  "casos": {
+    "control": {
+      "comunicaciones": {
+        "historico": {
+          "nacimiento": {
+            "origen": "qa_deposito_ildavia",
+            "destino": "qa_bitacora_ildavia",
+            "tipo": "co_ocurrencia",
+            "peso": 0.4,
+            "ms_nacimiento": 3.411152,
+            "agujas": [
+              0.8660254037844386,
+              0.8660254076703447,
+              0.5,
+              0.0,
+              0.0
+            ],
+            "elegible": false,
+            "tope": false,
+            "visible": false
+          },
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 1,
+            "raiz": "qa_deposito_ildavia",
+            "vecinos": [
+              "qa_nota_ildavia"
+            ],
+            "consultas_extra": [
+              "dolerita"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_nota_ildavia",
+                "consulta": "dolerita",
+                "devueltos": [
+                  "qa_archivo_ildavia",
+                  "qa_nota_ildavia",
+                  "qa_bitacora_ildavia"
+                ],
+                "fuente_verificada": "qa_archivo_ildavia"
+              }
+            ]
+          }
+        },
+        "neuronal": {
+          "nacimiento": {
+            "origen": "qa_deposito_ildavia",
+            "destino": "qa_bitacora_ildavia",
+            "tipo": "co_ocurrencia",
+            "peso": 0.9,
+            "ms_nacimiento": 2.768333,
+            "agujas": [
+              0.8660254037844386,
+              0.8660254076703447,
+              0.5,
+              0.0,
+              0.0
+            ],
+            "elegible": true,
+            "tope": true,
+            "visible": true
+          },
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 1,
+            "raiz": "qa_deposito_ildavia",
+            "vecinos": [
+              "qa_nota_ildavia",
+              "qa_bitacora_ildavia"
+            ],
+            "consultas_extra": [
+              "dolerita"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_nota_ildavia",
+                "consulta": "dolerita",
+                "devueltos": [
+                  "qa_archivo_ildavia",
+                  "qa_nota_ildavia",
+                  "qa_bitacora_ildavia"
+                ],
+                "fuente_verificada": "qa_archivo_ildavia"
+              }
+            ]
+          }
+        },
+        "fuente_esperada": "qa_archivo_ildavia",
+        "evidencia_esperada": "El seguro se abre con una llave triangular.",
+        "pista_gold": "qa_nota_ildavia",
+        "rank_gold": [
+          1,
+          1
+        ],
+        "entradas": [
+          "qa_bitacora_ildavia"
+        ],
+        "salidas": [],
+        "perdida_top5_protegida": false,
+        "delta_llamadas": 0,
+        "enlace_a_enlace": {
+          "pasos": [
+            {
+              "brazo": "neuronal",
+              "peso": 0.9,
+              "propuestas": {
+                "historico": {
+                  "origen": "qa_deposito_ildavia",
+                  "destino": "qa_bitacora_ildavia",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.4,
+                  "ms_nacimiento": 2.095525,
+                  "agujas": [
+                    0.8660254037844386,
+                    0.8660254076703447,
+                    0.5,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": false,
+                  "tope": false
+                },
+                "neuronal": {
+                  "origen": "qa_deposito_ildavia",
+                  "destino": "qa_bitacora_ildavia",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.9,
+                  "ms_nacimiento": 2.60732,
+                  "agujas": [
+                    0.8660254037844386,
+                    0.8660254076703447,
+                    0.5,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": true,
+                  "tope": true
+                }
+              },
+              "salidas_evitadas": {
+                "qa_deposito_ildavia": [],
+                "qa_bitacora_ildavia": []
+              },
+              "seguimientos_fuera_de_presupuesto": {
+                "qa_deposito_ildavia": [],
+                "qa_bitacora_ildavia": []
+              },
+              "ms_simulacion_copias": 90.342815
+            }
+          ],
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 1,
+            "raiz": "qa_deposito_ildavia",
+            "vecinos": [
+              "qa_nota_ildavia",
+              "qa_bitacora_ildavia"
+            ],
+            "consultas_extra": [
+              "dolerita"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_nota_ildavia",
+                "consulta": "dolerita",
+                "devueltos": [
+                  "qa_archivo_ildavia",
+                  "qa_nota_ildavia",
+                  "qa_bitacora_ildavia"
+                ],
+                "fuente_verificada": "qa_archivo_ildavia"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "exploracion": {
+      "comunicaciones": {
+        "historico": {
+          "nacimiento": {
+            "origen": "qa_deposito_tersuna",
+            "destino": "qa_bitacora_tersuna",
+            "tipo": "co_ocurrencia",
+            "peso": 0.4,
+            "ms_nacimiento": 2.164417,
+            "agujas": [
+              0.7745966692414833,
+              0.7745966539103551,
+              0.5,
+              0.0,
+              0.0
+            ],
+            "elegible": false,
+            "tope": false,
+            "visible": false
+          },
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 2,
+            "posicion_pista": null,
+            "raiz": "qa_deposito_tersuna",
+            "vecinos": [
+              "qa_nota_tersuna"
+            ],
+            "consultas_extra": [
+              "serpentina"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_nota_tersuna",
+                "consulta": "serpentina",
+                "devueltos": [
+                  "qa_nota_tersuna"
+                ],
+                "fuente_verificada": null
+              }
+            ]
+          }
+        },
+        "neuronal": {
+          "nacimiento": {
+            "origen": "qa_deposito_tersuna",
+            "destino": "qa_bitacora_tersuna",
+            "tipo": "co_ocurrencia",
+            "peso": 0.9,
+            "ms_nacimiento": 2.547631,
+            "agujas": [
+              0.7745966692414833,
+              0.7745966539103551,
+              0.5,
+              0.0,
+              0.0
+            ],
+            "elegible": true,
+            "tope": true,
+            "visible": true
+          },
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 1,
+            "raiz": "qa_deposito_tersuna",
+            "vecinos": [
+              "qa_bitacora_tersuna",
+              "qa_nota_tersuna"
+            ],
+            "consultas_extra": [
+              "dolerita"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_bitacora_tersuna",
+                "consulta": "dolerita",
+                "devueltos": [
+                  "qa_archivo_tersuna",
+                  "qa_bitacora_tersuna"
+                ],
+                "fuente_verificada": "qa_archivo_tersuna"
+              }
+            ]
+          }
+        },
+        "fuente_esperada": "qa_archivo_tersuna",
+        "evidencia_esperada": "La junta se fabrica con caucho vulcanizado.",
+        "pista_gold": "qa_bitacora_tersuna",
+        "rank_gold": [
+          null,
+          1
+        ],
+        "entradas": [
+          "qa_bitacora_tersuna"
+        ],
+        "salidas": [],
+        "perdida_top5_protegida": false,
+        "delta_llamadas": 0,
+        "enlace_a_enlace": {
+          "pasos": [
+            {
+              "brazo": "neuronal",
+              "peso": 0.9,
+              "propuestas": {
+                "historico": {
+                  "origen": "qa_deposito_tersuna",
+                  "destino": "qa_bitacora_tersuna",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.4,
+                  "ms_nacimiento": 2.117683,
+                  "agujas": [
+                    0.7745966692414833,
+                    0.7745966539103551,
+                    0.5,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": false,
+                  "tope": false
+                },
+                "neuronal": {
+                  "origen": "qa_deposito_tersuna",
+                  "destino": "qa_bitacora_tersuna",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.9,
+                  "ms_nacimiento": 2.262831,
+                  "agujas": [
+                    0.7745966692414833,
+                    0.7745966539103551,
+                    0.5,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": true,
+                  "tope": true
+                }
+              },
+              "salidas_evitadas": {
+                "qa_deposito_tersuna": [],
+                "qa_bitacora_tersuna": []
+              },
+              "seguimientos_fuera_de_presupuesto": {
+                "qa_deposito_tersuna": [],
+                "qa_bitacora_tersuna": []
+              },
+              "ms_simulacion_copias": 18.78425
+            }
+          ],
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 1,
+            "raiz": "qa_deposito_tersuna",
+            "vecinos": [
+              "qa_bitacora_tersuna",
+              "qa_nota_tersuna"
+            ],
+            "consultas_extra": [
+              "dolerita"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_bitacora_tersuna",
+                "consulta": "dolerita",
+                "devueltos": [
+                  "qa_archivo_tersuna",
+                  "qa_bitacora_tersuna"
+                ],
+                "fuente_verificada": "qa_archivo_tersuna"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

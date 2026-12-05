@@ -165,3 +165,13 @@ python3 scripts/qa_fuerza_vinculo_mcp.py --enlace-a-enlace \
   --fixture scripts/fixtures/fuerza_vinculo/sombra_presupuesto.json \
   --json /tmp/fuerza-incremental.json
 ```
+
+## Primer lote nuevo sin marcador explícito
+
+Fixture y política congeladas en `738f330`. [Traza por caso](../scripts/fixtures/fuerza_vinculo/resultado_sombra_natural.json).
+La política toma la última palabra de al menos cinco letras del resumen; no
+conoce el gold. Ildavia conservó su fuente (2 → 2 llamadas). Tersuna recuperó
+una fuente nueva (2 → 2; serpentina falló, dolerita devolvió el fragmento).
+La protección eligió el peso neuronal en ambos casos, así que este lote no
+prueba un veto con pistas naturales ni efectos acumulados. No es autorización
+para integrar ni evidencia sobre el ranking principal de `recordar`.
