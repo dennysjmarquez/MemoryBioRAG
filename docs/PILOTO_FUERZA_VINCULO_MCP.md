@@ -477,3 +477,48 @@ contiene las aristas objetivo. No tratar estos resultados como confirmación.
 Pasar esta prueba justificaría una validación en un segundo snapshot, no
 activación automática. La lista de 100 raíces no está etiquetada en esta
 revisión; el ZIP trae el generador, no las etiquetas de utilidad adjudicadas.
+
+### Corrida independiente en Arena
+
+El runner `scripts/qa_comunicaciones_200.py` adapta el piloto v4: una copia
+por brazo y episodio, consolidación real y top‑5 C3 final **pareado** por
+identidad (concepto, tipo). No usa el código ni los resultados de la fase de
+confirmación que quedaron en la sesión externa. El control `.449` y p50
+son exploratorios; no pueden ser elegidos en esta corrida. El filtro de
+selección observado aquí usa ausencia de pérdida manual adicional y no
+incremento del conteo de señuelos, **proxy conservador, no falso soporte
+verificado**. Confirmación se abre solo si hay candidata. Los recortes no
+son tráfico real. Faltan etiquetas independientes y validación MCP.
+
+```bash
+python -m pip install -r requirements.txt networkx==3.6.1
+python scripts/qa_comunicaciones_200.py --snapshot snapshots/qa_escape_qcr_20260811.db \
+    --out /tmp/com-200 --freeze-only
+python scripts/qa_comunicaciones_200.py --snapshot snapshots/qa_escape_qcr_20260811.db \
+    --out /tmp/com-80 --n 40 --freeze-only
+python scripts/qa_comunicaciones_200.py --snapshot snapshots/qa_escape_qcr_20260811.db \
+    --out /tmp/com-80 --n 40
+```
+
+El intento de congelar 100+100 encontró **81 pares disjuntos** bajo este
+selector y exclusiones v4, no 200. Eso no es un límite universal del corpus
+ni equivale al número de aristas manuales. Se reservan 40+40 y se reporta la
+menor precisión: aun con 0/40, el límite binomial unilateral sería 7,22 %
+bajo independencia, insuficiente para el gate de 3 %. El manifiesto local
+conserva identidades y su SHA‑256 es
+`586671eabe40efba4f3f7b76661a31a0774ecfceef083d6132e1703d58b66a09`.
+Para 100+100 con el mismo aislamiento hace falta ampliar el conjunto de
+snapshots o justificar otro diseño antes de abrir resultados, no reciclar
+raíces y contar los pares como independientes.
+
+**Escala:** un eventual algoritmo de capacidad debe consultar los vecinos
+locales de ambos extremos, no examinar todo el corpus por nacimiento. Dos
+raíces de grado muy alto todavía pueden encarecer el ranking C3; cuatro
+consultas no significan tiempo constante. El runner usa copias SQLite y
+emparejamiento global solo para QA, no en la ruta en producción. El `LIMIT
+200` es una limitación preexistente en comunicaciones, no un parámetro de
+la puerta. Reordenar `rowid` aísla la decisión de peso una vez elegibles los
+nodos, pero no valida la cobertura natural. El control sin moverlos mide
+esa diferencia. Antes de producción, medir misma carga y grado local a
+1×/10×/100× con índices, hubs y distractores; no ajustar la política al
+tamaño del snapshot.
