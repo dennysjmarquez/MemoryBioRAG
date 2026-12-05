@@ -36,7 +36,7 @@ def por_intencion(query, neighbors, *, variantes=False):
         rf'\b{scope}\b', n.get('resumen', '').lower()))
 
 
-async def trial(mcp, args=ARGS, target=TARGET, evidence=EVIDENCE, *, elegir=False, pista_oraculo=None, variantes=False, raiz=ROOT):
+async def trial(mcp, args=ARGS, target=TARGET, evidence=EVIDENCE, *, elegir=False, pista_oraculo=None, variantes=False, raiz=ROOT, traza_detallada=False):
     _, first = await mcp.call('recordar', dict(args, asociados=True))
     hits = first.get('resultados', [])
     if len(hits) != 1 or hits[0]['concepto'] != raiz or evidence in hits[0].get('contenido', ''):
@@ -44,6 +44,8 @@ async def trial(mcp, args=ARGS, target=TARGET, evidence=EVIDENCE, *, elegir=Fals
     calls = 1
     neighbors = hits[0].get('asociaciones_enriquecidas', [])
     recorrido = dict(raiz=hits[0]['concepto'], vecinos=[n['concepto'] for n in neighbors], consultas_extra=[])
+    if traza_detallada:
+        recorrido["seguimientos"] = []
     if elegir:
         neighbors = por_intencion(args['query'], neighbors, variantes=variantes)
     if pista_oraculo is not None:
@@ -58,8 +60,12 @@ async def trial(mcp, args=ARGS, target=TARGET, evidence=EVIDENCE, *, elegir=Fals
         _, result = await mcp.call('recordar', dict(query=keyword, sustantivos_clave=keyword,
                                                     completo=True, asociados=False, limite=3, context_window=0))
         calls += 1
-        if any(n['concepto'] == target and evidence in n.get('contenido', '')
-               for n in result.get('resultados', [])):
+        returned = result.get('resultados', [])
+        verified = any(n['concepto'] == target and evidence in n.get('contenido', '') for n in returned)
+        if traza_detallada:
+            recorrido['seguimientos'].append(dict(pista=neighbor['concepto'], consulta=keyword,
+                devueltos=[n['concepto'] for n in returned], fuente_verificada=target if verified else None))
+        if verified:
             return dict(verificado=True, llamadas=calls, posicion_pista=pos, **recorrido)
     return dict(verificado=False, llamadas=calls, posicion_pista=None, **recorrido)
 
