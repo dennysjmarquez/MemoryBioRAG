@@ -174,3 +174,59 @@ python scripts/qa_pertinencia_ciega.py score /tmp/predicciones.json "$D/gold.jso
 [predicciones](../scripts/fixtures/pertinencia_ciega/predicciones.json) y
 [resultado por caso](../scripts/fixtures/pertinencia_ciega/resultado.json).
 El gate de 921 y la configuración de producción no se modificaron.
+
+## Corroboración con señales del motor (sombra)
+
+**No se activa.** Se volvió a usar el conjunto congelado de 16 entradas y
+las mismas etiquetas, sin entrenar ni seleccionar umbrales con ellas. La
+política no inspecciona palabras: si el borrador tiene una cita, envía la
+pregunta original en modo estricto con sus sustantivos originales (MCP los
+exige). No usa el nombre descubierto para esa comprobación. Exige que el
+recuerdo citado sea el primer resultado y que el motor le asigne su nivel
+existente `evidencia_directa`. Registra score base, score servido, nivel y
+convergencia cuando están disponibles. No interpreta un score de recuperación
+como una probabilidad de que la cita responda la pregunta.
+
+| Brazo | Respaldos / 8 positivas | Falsos respaldos / 8 negativas | Abstenciones / 16 | Llamadas |
+|---|---:|---:|---:|---:|
+| Borrador base | 4 | 2 | 9 | 17 |
+| Corroboración con motor | 0 | 0 | 16 | 24 |
+
+En seis citas el líder coincidió, pero todas quedaron en certeza media;
+el caso lateral `logging` no obtuvo corroboración estricta. Las citas en preguntas
+negativas de `queue` (la misma pregunta repetida) y un respaldo válido de
+`sqlite3` comparten score base **0.5055**. Reducir un umbral global sobre
+ese score no los distingue. Los tres respaldos directos válidos no se
+conservaron. Esto rechaza **esta política**, no todas las señales estructurales
+ni un clasificador neuronal de pertinencia entrenado para otra tarea.
+
+La neurona de ranking existente, cuando tiene campeón válido, reordena una
+página y conserva los valores de score como conjunto; el score servido puede
+cambiar de fila. Por eso se registra también el score base por identidad.
+No se entrenó un campeón de pertinencia, ni se usó la asociación como
+etiqueta de soporte. La evaluación canónica sobre el snapshot oficial es
+el control de regresión de la configuración sin cambios, no una prueba del
+filtro bajo activación. No se tocaron pesos, C3, criterios del gate ni API.
+
+```sh
+D=scripts/fixtures/pertinencia_ciega
+python scripts/qa_pertinencia_ciega.py predict "$D/entradas.json" --motor > /tmp/motor.json
+python scripts/qa_pertinencia_ciega.py score /tmp/motor.json "$D/gold.json"
+```
+
+[Predicciones y señales](../scripts/fixtures/pertinencia_ciega/predicciones_motor.json)
+y [puntuación por caso](../scripts/fixtures/pertinencia_ciega/resultado_motor.json).
+
+**Gate canónico reejecutado:** salida 0, `[GATE] OK`, 921 cargados, 875
+consultas de recuperación, R@5 100 %, R@1 93.03 %, MRR .9566, 0 fallos de
+recuperación y 0/40 falsos positivos canónicos; dos casos ambiguos fallidos
+fuera del gate. C3 y Fuerza activos, snapshot oficial inalterado y sin
+campeón de ranking entrenado. Tiempo: 1088.11 s. Las 26 pruebas dirigidas
+pasaron y la puntuación de ambos brazos es reproducible desde sus trazas.
+[Métricas canónicas](../scripts/fixtures/pertinencia_ciega/gate_921_motor.json).
+
+```sh
+env -u BIORAG_PATH BIORAG_QA_GATE=1 BIORAG_CANAL2_MODO=ancla_c3 \
+  BIORAG_NEURONA_ASOCIATIVA=1 BIORAG_QA_METRICS=/tmp/pertinencia-921.json \
+  bash scripts/run_qa_suite.sh --qa-only
+```
