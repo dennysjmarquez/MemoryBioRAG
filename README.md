@@ -12,6 +12,8 @@
 > **Versión de trabajo en esta rama:** v36.2 — correcciones MCP estructuradas, prototipo MCP opt-in de seis perspectivas y actualización con preparación modular y recuperación asistida. Candidata hasta completar los gates de integración; sin tag ni publicación.
 > **Paradigma:** Motor Python + SQLite FTS5. **Sin embeddings densos, GPU ni llamadas a APIs externas** en el path de búsqueda.
 > **Motor:** Arquitectura modularizada (18 submódulos `core/memory/` + 15 submódulos `core/mcp_server/` + fachada delgada) + SQLite FTS5 WAL + PPMI-SVD (100 dimensiones) + espacio semántico de 13 ejes + grafo sináptico Hebbiano + SDM (2048 bits) + calibración conforme + activación ACT-R + Concept Hubs + validación simétrica fail-fast de sustantivos clave + **neurona de reordenamiento que aprende sola** (29 señales → 6 ocultas → 1 corrección, con piso en la fórmula a mano) + **neurona asociativa cerrada de fábrica** (5 agujas → fuerza 0–1: ¿dos recuerdos tienen que ver?; examinada, aún no decide en el motor) + enlaces del agente intocables + **destino canónico del córtex en `~/.biorag/`** + **instalador de configuración MCP para clientes compatibles**.
+
+**Canal 2:** [Neurona Sináptica Estrella C3 — anatomía, entrenamiento y operación](docs/Mi%20neurona%20en%20el%20sistema/neurona_sinaptica_estrella/README.md).
 > **Idiomas:** Español e inglés (stemming bilingüe, expansión simbólica con WordNet, Concept Hubs de 5 ángulos y Domain Dict).
 >
 > **Perspectiva temporal MCP (experimental):** desactivada por defecto; `recordar` y `buscar` conservan el contrato previo y no exigen `contexto_vigencia`. Para probar el prototipo de seis modos, configura `BIORAG_TEMPORAL_PROTOTYPE=1` en el entorno del servidor MCP y reinícialo. Al activarlo, ambas herramientas requieren un `contexto_vigencia.mode` explícito; no infieren intención. Consulta el [contrato y sus límites](docs/PROTOTIPO_PERSPECTIVA_TEMPORAL.md).
@@ -499,6 +501,14 @@ La diferencia es 1 caso de 875, el ruido normal entre dos entrenamientos. Ningun
 Todo el detalle, con las salidas textuales: [Experimento 09 — Que aprenda sola de verdad](docs/Mi%20neurona%20en%20el%20sistema/experimento_09_aprende_sola_de_verdad/). Pruebas nuevas en `tests/test_neurona.py`: preferencia por el grupo que falta, recién consolidados primero y nunca dormidos, costo fijo al elegir (DB de 50 o 50 000 recuerdos) y preguntas a lo ancho.
 
 ---
+
+## Neurona Sináptica Estrella — canal 2: ordenar pistas, no resultados principales
+
+La [neurona C3](docs/Mi%20neurona%20en%20el%20sistema/neurona_sinaptica_estrella/README.md) ordena los vecinos de cada recuerdo en `asociaciones_enriquecidas`. BioRAG ya recorría su grafo sin ella; C3 existe para evitar que un vínculo fuerte pero poco útil desplace la pista con la que el agente podría reformular y verificar su respuesta. Sus **17 entradas y pesos congelados** son distintos de la neurona de 29 entradas y seis unidades ocultas del canal 1, descrita abajo.
+
+![Anatomía de C3](docs/Mi%20neurona%20en%20el%20sistema/imagenes/anatomia_c3_canal2.svg)
+
+**Comparación por MCP, con y sin C3:** `./scripts/run_qa_suite.sh --canal2` usa copias equivalentes de un episodio sintético. Emite JSON con las pistas que vio cada brazo, las consultas adicionales y si verificó la respuesta. En el episodio del telescopio, el histórico verificó **1/2 con 6 llamadas** y C3 **2/2 con 5**; la variante con selector no mejoró ese resultado. El comando no sustituye el gate canónico de 921 casos ni prueba superioridad general. El histórico sigue disponible con `BIORAG_CANAL2_MODO=historico`; C3 está activa por defecto en esta rama.
 
 ## 🧠 Novedades de la Versión v34.0 — La Neurona de BioRAG
 

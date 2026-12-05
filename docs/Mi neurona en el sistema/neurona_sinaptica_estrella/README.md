@@ -1,0 +1,51 @@
+# Neurona Sináptica Estrella — canal 2 de BioRAG
+
+![Anatomía de C3: 17 entradas, puntaje lineal y corte a cinco vecinos](../imagenes/anatomia_c3_canal2.svg)
+
+## Por qué se creó
+
+El grafo de BioRAG ya permite saltar entre recuerdos sin C3. El problema es que el agente solo ve unos pocos vecinos: un vínculo fuerte puede no aportar nada nuevo y una pista discreta puede quedar fuera. C3 aprende a combinar señales para hacer visible esa pista **antes de cortar la lista**. No crea aristas, no sustituye la búsqueda principal ni decide qué respuesta es verdadera. El agente toma la pista, reformula y verifica contra la fuente.
+
+### No confundir con la neurona del canal 1
+
+Esta es la ilustración original del **reordenador de resultados principales**. Sus 29 entradas, seis ocultas y corrección residual no describen C3. La imagen adjunta coincide byte por byte con el archivo existente del repositorio.
+
+![Anatomía original: 29 señales, seis ocultas y una corrección del canal 1](../imagenes/anatomia_neurona.png)
+
+## Anatomía exacta de C3
+
+- **9 entradas one-hot de tipo:** `sinonimo_explicito`, `co_semantica`, `latente_confirmada`, `co_ocurrencia`, `co_nombre`, `legacy_csv`, `test`, `pmi_hebbiano` y `_otro`.
+- **1 entrada de fuerza:** peso crudo de la arista, sin el redondeo de presentación.
+- **7 agujas congeladas:**
+
+| Aguja | Qué mide entre la raíz y el vecino |
+|---|---|
+| `C_tfidf` | Coseno de concepto y contenido, ponderado por rareza congelada. |
+| `R_max` | Rareza de la unidad compartida más distintiva. |
+| `R_pistas` | Señal saturada de las otras unidades compartidas, excluyendo la más rara. |
+| `X_r0_max` | Mayor cobertura direccional de sustantivos clave en el texto del otro recuerdo. |
+| `X_r0_min` | Menor cobertura direccional: exige señal en ambos sentidos. |
+| `S_tem_idf` | Solapamiento temático ponderado por rareza de las dimensiones. |
+| `B_r0` | Mejor cobertura direccional de puentes del otro recuerdo. |
+
+Las 17 entradas se normalizan con `mu` y `sd` congeladas. La puntuación es `w · ((x − mu) / sd)`: **sin capa oculta y con ε = 0**. `Syn_cruzado` no es una columna del modelo congelado. Los sinónimos sí participan en otras agujas. El modelo no recibe la pregunta original.
+
+La integración toma vecinos activos, con peso mínimo `0.50`, deduplica por raíz y aplica el orden aprendido antes del corte. `manual` y `manual_v7` conservan prioridad; se muestran hasta cinco vecinos y hasta dos `sinonimo_explicito`. Si no puede hidratar o puntuar los rasgos, el canal 2 completo de esa respuesta vuelve al orden histórico. `asociados:false` omite este orden.
+
+## Cómo se entrenó
+
+El [artefacto congelado](paso3_agujas/ciclo_3/pesos_congelados_ciclo3.json) registra **1.507 raíces de entrenamiento** de Estudio ∪ Validación en bases de control: 375 en español (`es`), 240 en inglés (`en`), 585 en japonés (`ja`) y 307 en chino (`zh`). Configuración: semilla 2711, 300 pasos, tasa 0,03, L2 0,001, cinco pliegues agrupados por idioma/documento y hasta 100 candidatos por raíz en el entrenamiento. En servicio no se vuelve a estimar la rareza, la normalización ni los pesos. No se usó la base privada para entrenar. Véanse [resultados de Ciclo 3](paso3_agujas/ciclo_3/RESULTADOS_CICLO_3.md) y [auditoría de 4A.3](paso4_neurona/NOTA_AUDITORIA_4A3.md) para los experimentos posteriores, distintos de esta integración.
+
+## Operación y evidencia
+
+`BIORAG_CANAL2_MODO=ancla_c3` es el predeterminado en esta rama. `historico` desactiva C3 y `manual_estable` es un control sin inferencia. Reiniciar el MCP tras configurar el modo en su entorno; véase [`.env.example`](../../../.env.example).
+
+```sh
+python -m pytest -q tests/test_anchor_c2.py tests/test_mcp_canal_stdio.py tests/test_qa_intuicion_asociaciones_e1.py
+python scripts/qa_pista_reformulacion_c2.py --competencia
+./scripts/run_qa_suite.sh --canal2
+```
+
+En el episodio sintético con competidores, C3 verificó en dos llamadas donde histórico y manual estable no verificaron dentro de tres. En un nuevo episodio sintético, C3 verificó 2/2 en cinco llamadas totales frente a 1/2 en seis del histórico. También existe un caso en el que C3 gana una pregunta y pierde otra sobre la misma raíz. Estos son resultados de laboratorio, **no equivalen a una certificación de producción, generalización lingüística o superioridad externa**. La QA canónica y la evaluación confirmatoria del canal 2 son controles separados.
+
+El rescate histórico cuando una pista no verifica la respuesta, y la selección guiada por la pregunta, siguen como experimentos separados. Una variante no puede perder aciertos del top-5 de C3 en los casos pareados de protección. Véase el [protocolo de comparación](../../PROTOCOLO_COMPARACION_MEMORIA_ASOCIATIVA.md).

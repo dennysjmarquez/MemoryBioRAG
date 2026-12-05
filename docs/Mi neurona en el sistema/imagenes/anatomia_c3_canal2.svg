@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" role="img" aria-labelledby="title">
+<title id="title">Neurona Sináptica Estrella C3: anatomía del canal 2</title>
+<rect width="1100" height="470" rx="16" fill="#10182b"/>
+<g font-family="sans-serif" fill="#eef2ff">
+<text x="45" y="56" font-size="30" font-weight="bold">NEURONA SINÁPTICA ESTRELLA · C3</text>
+<text x="45" y="90" font-size="18" fill="#b0c2e5">Ordena los vecinos del recuerdo, no los resultados principales.</text>
+<g fill="#192845" stroke="#4c648d"><rect x="45" y="124" width="350" height="249" rx="12"/><rect x="435" y="124" width="270" height="249" rx="12"/><rect x="745" y="124" width="310" height="249" rx="12"/></g>
+<g font-size="20" font-weight="bold"><text x="65" y="162" fill="#f9cc70">17 entradas por arista</text><text x="455" y="162" fill="#c6a4ff">Puntaje lineal congelado</text><text x="765" y="162" fill="#7be5b3">Hasta 5 vecinos</text></g>
+<g font-size="17"><text x="65" y="202">9 indicadores del tipo de vínculo</text><text x="65" y="230">1 peso crudo de la arista</text><text x="65" y="258">7 agujas de contenido y pistas:</text><text x="65" y="286">C_tfidf · R_max · R_pistas</text><text x="65" y="314">X_r0_max · X_r0_min</text><text x="65" y="342">S_tem_idf · B_r0</text>
+<text x="455" y="202">z = (x − μ) / σ</text><text x="455" y="230">puntaje = w · z</text><text x="455" y="258">Sin capa oculta</text><text x="455" y="286">Sin reentrenar en servicio</text><text x="455" y="314">No recibe la pregunta</text>
+<text x="765" y="202">Prioridad manual / manual_v7</text><text x="765" y="230">Máx. 2 sinónimos explícitos</text><text x="765" y="258">Solo candidatos del grafo</text><text x="765" y="286">Fallback: orden histórico</text><text x="765" y="314">El agente decide qué seguir</text></g>
+<g fill="#7be5b3" font-size="24"><text x="405" y="240">→</text><text x="715" y="240">→</text></g>
+<text x="45" y="422" font-size="17" fill="#b0c2e5">C3 aporta una pista antes; el agente reformula y abre la fuente para verificar.</text>
+</g></svg>

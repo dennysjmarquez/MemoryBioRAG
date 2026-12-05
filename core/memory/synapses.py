@@ -459,7 +459,7 @@ def _expandir_contexto_bfs(self, pagina_resultados, depth, profundidad="activos"
     return primarios_actualizados, contextos
 
 
-def obtener_asociaciones_enriquecidas(self, conceptos_top, top_vecinos=5, peso_min=0.50):
+def obtener_asociaciones_enriquecidas(self, conceptos_top, top_vecinos=5, peso_min=0.50, *, estable_por_raiz=False, ordenar_candidatos=None, _ordenar=None):
     """Canal 2 — Asociaciones enriquecidas desde el grafo sináptico real.
 
     POR QUÉ existe: el canal 1 (ranking top-5 por score_hibrido) es un juego de
@@ -480,11 +480,35 @@ def obtener_asociaciones_enriquecidas(self, conceptos_top, top_vecinos=5, peso_m
 
     Retorna dict {concepto_raiz: [ {concepto, fuerza_arista, tipo_sinapsis, peso_vecino}, ... ]}
     """
+    if ordenar_candidatos is not None:
+        # El adaptador experimental recibe el pool antes del corte. Si falla
+        # cualquier raíz, no mezclar resultados experimentales con históricos.
+        raices = list(conceptos_top or ())
+        try:
+            return obtener_asociaciones_enriquecidas(
+                self, raices, top_vecinos, peso_min, estable_por_raiz=True,
+                _ordenar=ordenar_candidatos,
+            )
+        except Exception:
+            logger.warning("Orden experimental de canal 2 falló; se usa el orden histórico")
+            return obtener_asociaciones_enriquecidas(self, raices, top_vecinos, peso_min)
+
     if not conceptos_top:
         return {}
     conceptos_top = [c for c in conceptos_top if c]
     if not conceptos_top:
         return {}
+
+    # Laboratorio: una raíz por consulta, como en Ciclo 3. Este modo
+    # todavía no aplica ningún modelo; la ruta predeterminada es histórica.
+    if estable_por_raiz and len(conceptos_top) > 1:
+        return {
+            raiz: obtener_asociaciones_enriquecidas(
+                self, [raiz], top_vecinos, peso_min, estable_por_raiz=True, _ordenar=_ordenar
+            ).get(raiz, [])
+            for raiz in dict.fromkeys(conceptos_top)
+        }
+    desempate = ", s.tipo ASC, s.origen ASC, s.destino ASC" if estable_por_raiz else ""
 
     placeholders = ",".join("?" * len(conceptos_top))
     # Prioridad de tipo para el orden final (más semántico primero).
@@ -535,12 +559,14 @@ def obtener_asociaciones_enriquecidas(self, conceptos_top, top_vecinos=5, peso_m
             WHERE (s.origen IN ({placeholders}) OR s.destino IN ({placeholders}))
               AND s.peso >= ?
               AND l.estado = 'activo'
-            ORDER BY prioridad_tipo ASC, s.peso DESC
+            ORDER BY prioridad_tipo ASC, s.peso DESC{desempate}
             """,
             list(conceptos_top) * 3 + [peso_min],
         )
         filas = self.cursor.fetchall()
     except Exception as exc:
+        if _ordenar is not None:
+            raise
         logger.warning("obtener_asociaciones_enriquecidas falló: %s", exc)
         return {}
 
@@ -550,6 +576,7 @@ def obtener_asociaciones_enriquecidas(self, conceptos_top, top_vecinos=5, peso_m
     # por prioridad de tipo + peso, el primer borde que llega por cada (raiz,vecino)
     # es el MEJOR (tipo explícito > pmi_hebbiano; y dentro del mismo tipo, mayor peso).
     vistos_por_raiz = {c: set() for c in conceptos_top}
+    pesos_crudos = {}
     for origen, destino, peso, tipo, peso_vecino, resumen_vecino, p_tipo_col in filas:
         raiz = origen if origen in asoc_map else destino
         vecino = destino if raiz == origen else origen
@@ -558,6 +585,8 @@ def obtener_asociaciones_enriquecidas(self, conceptos_top, top_vecinos=5, peso_m
         if vecino in vistos_por_raiz[raiz]:
             continue
         vistos_por_raiz[raiz].add(vecino)
+        if estable_por_raiz:
+            pesos_crudos[raiz, vecino] = float(peso)
         asoc_map[raiz].append({
             "concepto": vecino,
             "fuerza_arista": round(float(peso or 0.5), 3),
@@ -568,7 +597,17 @@ def obtener_asociaciones_enriquecidas(self, conceptos_top, top_vecinos=5, peso_m
 
     resultado = {}
     for raiz, aristas in asoc_map.items():
-        aristas.sort(key=lambda a: (prioridad_tipo.get(a["tipo_sinapsis"], 50), -a["fuerza_arista"]))
+        if estable_por_raiz:
+            aristas.sort(key=lambda a: (prioridad_tipo.get(a["tipo_sinapsis"], 50),
+                                       -pesos_crudos[raiz, a["concepto"]], a["concepto"]))
+        else:
+            aristas.sort(key=lambda a: (prioridad_tipo.get(a["tipo_sinapsis"], 50), -a["fuerza_arista"]))
+        if _ordenar is not None and aristas:
+            indices = list(_ordenar(raiz, tuple(dict(a, peso_crudo=pesos_crudos[raiz, a["concepto"]])
+                                               for a in aristas)))
+            if any(type(i) is not int for i in indices) or sorted(indices) != list(range(len(aristas))):
+                raise ValueError("El ordenador debe devolver una permutación completa")
+            aristas = [aristas[i] for i in indices]
         sinonimo_cont = 0
         filtradas = []
         for a in aristas:

@@ -14,6 +14,17 @@ if [ -f "$PARENT_DIR/.env.local" ]; then
     set +a
 fi
 
+# QA exploratoria de canal 2: usa una fixture sintética temporal, no el snapshot
+# canónico ni BIORAG_PATH. No altera los criterios de la suite de 921 casos.
+if [ "${1:-}" = "--canal2" ]; then
+    shift
+    if [ "$#" -ne 0 ]; then
+        echo "Uso: ./scripts/run_qa_suite.sh --canal2" >&2
+        exit 2
+    fi
+    exec python3 "$PARENT_DIR/scripts/qa_transferencia_pistas_c2.py"
+fi
+
 # 2. Resolver DB origen: BIORAG_PATH explícito > Snapshot oficial > DB viva del repo
 DEFAULT_SNAPSHOT="$PARENT_DIR/snapshots/qa_escape_qcr_20260811.db"
 if [ -n "$BIORAG_PATH" ]; then
