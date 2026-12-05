@@ -536,3 +536,21 @@ canónica se inició aparte, con métricas fuera del repositorio; no mezclar su
 veredicto con los resultados exploratorios. La comparación oficial de escala
 con todas las neuronas requiere una máquina con los dos motores y los
 backends de HippoRAG; no sustituirlos ni extrapolar el lote pequeño.
+
+### Revalidación canónica de 921 casos
+
+`run_qa_suite.sh --qa-only` terminó con código 0 y **`[GATE] OK`** sobre el
+snapshot canónico, SHA-256
+`104dd2902aaf24c3ce93624492ea95a719acbdcca50f4f6bc123ac8317749796`.
+Tiempo 645,64 s. Global (875 consultas de recuperación): R@5 100,00 %, R@1
+93,03 %, MRR 0,9566, cero fallos; 0/40 falsos positivos. Dos fallos ambiguos
+se informaron aparte. Dependencias directas de `requirements.txt`; C3 y peso
+neuronal de nacimiento habilitados en el entorno, sin cambiar reglas. El
+snapshot no tiene neurona de ranking entrenada: el gate mide su fórmula base,
+**no** equivale a la prueba externa con las tres neuronas actuando.
+
+```sh
+env -u BIORAG_PATH BIORAG_QA_GATE=1 BIORAG_CANAL2_MODO=ancla_c3 \
+  BIORAG_NEURONA_ASOCIATIVA=1 BIORAG_QA_METRICS=/tmp/biorag-cierre-921.json \
+  ./scripts/run_qa_suite.sh --qa-only
+```
