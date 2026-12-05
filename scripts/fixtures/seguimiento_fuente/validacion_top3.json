@@ -1,0 +1,83 @@
+{
+  "documentos": [
+    [
+      "qa_taller_bravena",
+      "Taller Bravena. El expediente Andalucita es la referencia del pestillo y la apertura de la máquina. La nota no contiene el procedimiento.",
+      "taller,bravena,apertura,andalucita,pestillo"
+    ],
+    [
+      "qa_fuente_andalucita",
+      "Expediente Andalucita. Se libera el pestillo girando el pomo de cerámica.",
+      "expediente,andalucita,pestillo"
+    ],
+    [
+      "qa_deposito_talmoria",
+      "Depósito Talmoria. La ficha local menciona el expediente Crisocola para el mantenimiento.",
+      "depósito,talmoria,mantenimiento,crisocola"
+    ],
+    [
+      "qa_fuente_crisocola",
+      "Expediente Crisocola. El filtro debe cambiarse cada doce semanas.",
+      "expediente,crisocola,filtro"
+    ],
+    [
+      "qa_fuente_crisocola_verde",
+      "Expediente Crisocola Verde. La junta exterior se cambia cada veinte semanas.",
+      "expediente,crisocola,junta"
+    ],
+    [
+      "qa_muelle_veldora",
+      "Muelle Veldora. La bitácora de cierre menciona el expediente Aventurina, ausente del archivo.",
+      "muelle,veldora,cierre,aventurina"
+    ],
+    [
+      "qa_anden_floravia",
+      "Andén Floravia. El registro de revisión remite al expediente Espodumena.",
+      "andén,floravia,revisión,espodumena"
+    ],
+    [
+      "qa_espodumena_a",
+      "Expediente Espodumena. La revisión de marzo usó una junta de cobre.",
+      "expediente,espodumena,junta"
+    ],
+    [
+      "qa_espodumena_b",
+      "Expediente Espodumena. La revisión de abril usó una junta de estaño.",
+      "expediente,espodumena,junta"
+    ]
+  ],
+  "casos": [
+    {
+      "id": "mencion",
+      "query": "¿Cómo se retira el pestillo en el taller Bravena?",
+      "keywords": "taller,bravena,apertura",
+      "raiz": "qa_taller_bravena",
+      "fuente": "qa_fuente_andalucita",
+      "fragmento": "girando el pomo de cerámica"
+    },
+    {
+      "id": "prefijo",
+      "query": "¿Cada cuánto se cambia el filtro en el depósito Talmoria?",
+      "keywords": "depósito,talmoria,mantenimiento",
+      "raiz": "qa_deposito_talmoria",
+      "fuente": "qa_fuente_crisocola",
+      "fragmento": "cada doce semanas"
+    },
+    {
+      "id": "ausente",
+      "query": "¿Cómo se cierra el muelle Veldora?",
+      "keywords": "muelle,veldora,cierre",
+      "raiz": "qa_muelle_veldora",
+      "fuente": null,
+      "fragmento": null
+    },
+    {
+      "id": "duplicado",
+      "query": "¿Cuál es el material de la junta del andén Floravia?",
+      "keywords": "andén,floravia,revisión",
+      "raiz": "qa_anden_floravia",
+      "fuente": null,
+      "fragmento": null
+    }
+  ]
+}

@@ -24,3 +24,12 @@ la prosa posterior al nombre y enviar una clave inválida a MCP. Corrección
 común a todos los brazos: extraer una palabra tras «expediente», que es el
 formato de alias de esta fixture; el encabezado se compara completo. No se
 modificaron las preguntas, documentos ni criterios.
+
+## Segundo lote congelado: `validacion_top3.json`
+
+Documentos sintéticos con alias nuevos, derivados de las mismas categorías;
+no es una confirmación independiente. Bravena aumenta la coincidencia de la
+mención con la pregunta para buscar una fuente fuera del puesto 1. Mantener la
+política anterior, el mismo presupuesto y el pool top‑3 pareado. Criterios:
+una ganancia contra ambos controles, cero pérdidas de fuentes y no aumentar
+falsos respaldos. No cambiar C3, Fuerza, el ranking ni el gate.
