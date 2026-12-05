@@ -1,4 +1,5 @@
 """New synthetic episode; run the unchanged development selector over real MCP."""
+import argparse
 import asyncio
 import json
 import os
@@ -24,7 +25,7 @@ CASES = {
 }
 
 
-async def main():
+async def main(*, resumen=False):
     previous = os.environ.pop('BIORAG_CANAL2_MODO', None)
     try:
         with tempfile.TemporaryDirectory(prefix='qa-transfer-c2-') as directory:
@@ -49,7 +50,15 @@ async def main():
             for case in CASES:
                 if report['ancla'][case]['vecinos'] != report['selector'][case]['vecinos']:
                     raise RuntimeError('Los brazos C3 no recibieron idénticos vecinos')
-            print(json.dumps(report, ensure_ascii=False, indent=2))
+            if resumen:
+                print(f'{"Modo":<23} {"Fuentes verificadas":<24} Llamadas totales')
+                for name, rows in report.items():
+                    ok = sum(r['verificado'] for r in rows.values())
+                    calls = sum(r['llamadas'] for r in rows.values())
+                    print(f'{name:<23} {f"{ok}/{len(rows)}":<24} {calls}')
+                print('Piloto sintético por MCP, no es el gate canónico.')
+            else:
+                print(json.dumps(report, ensure_ascii=False, indent=2))
     finally:
         if previous is None:
             os.environ.pop('BIORAG_CANAL2_MODO', None)
@@ -58,4 +67,6 @@ async def main():
 
 
 if __name__ == '__main__':
-    asyncio.run(main())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--resumen", action="store_true")
+    asyncio.run(main(resumen=parser.parse_args().resumen))

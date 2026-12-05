@@ -8,22 +8,28 @@ import sys
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from core.memory.anchor_c2 import rank
+from core.memory.synapses import obtener_asociaciones_enriquecidas
 from core.memory.consolidation import _auto_generar_co_ocurrencia
 from core.neurona_asociativa import Juez, construir, peso_desde_fuerza
 
 
-def ejecutar(*, activo=False, falla=False):
+def ejecutar(*, activo=False, falla=False, medir_c3=False):
     with sqlite3.connect(':memory:') as db:
         db.executescript('''
-            CREATE TABLE largo_plazo(concepto TEXT PRIMARY KEY, contenido TEXT, estado TEXT, creado_en REAL);
+            CREATE TABLE largo_plazo(concepto TEXT PRIMARY KEY, contenido TEXT, estado TEXT, creado_en REAL,
+                peso_sinaptico REAL DEFAULT 1, sinonimos TEXT, sustantivos_clave_exactos TEXT, sustantivos_clave TEXT);
             CREATE TABLE sinapsis(origen TEXT, destino TEXT, peso REAL, tipo TEXT,
                                  creado_en REAL, ultimo_uso REAL, PRIMARY KEY(origen,destino));
             CREATE TABLE comunicaciones(contenido TEXT, timestamp REAL);
             CREATE TABLE largo_plazo_dimensiones(concepto TEXT, dimension_id INT);
+            CREATE TABLE dimensiones_semanticas(id INT, name TEXT, tipo_id INT, auto_generada INT);
+            CREATE TABLE tipos_dimension(id INT, nombre TEXT);
+            CREATE TABLE concept_hub_bridges(hub_id TEXT, bridge_text TEXT);
         ''')
         nodos = [('optica', 'telescopio espejo lente'), ('instrumento', 'telescopio espejo observación'),
                  ('huerta', 'jardín semillas riego'), ('vivero', 'jardín semillas macetas')]
-        db.executemany("INSERT INTO largo_plazo VALUES (?, ?, 'activo', ?)",
+        db.executemany("INSERT INTO largo_plazo(concepto,contenido,estado,creado_en) VALUES (?, ?, 'activo', ?)",
                        [(k, v, i + 1) for i, (k,v) in enumerate(nodos)])
         db.execute("INSERT INTO comunicaciones VALUES ('jardín semillas macetas riego', 1)")
         cursor = db.cursor()
@@ -61,6 +67,18 @@ def ejecutar(*, activo=False, falla=False):
             report.append(dict(origen=a, destino=b, tipo=tipo, historico=base, propuesta=proposed,
                                pasa_peso_min_historico=base >= .5,
                                pasa_peso_min_propuesta=proposed >= .5 if proposed is not None else None))
+        if medir_c3:
+            for row in report:
+                pool = []
+                def scorer(root, candidates):
+                    order = rank(cursor, root, candidates)
+                    pool.extend(c['concepto'] for c in candidates)
+                    return order
+                root = row['origen']
+                visible = obtener_asociaciones_enriquecidas(store, [root], ordenar_candidatos=scorer)[root]
+                row['visible_c3'] = any(n['concepto'] == row['destino'] for n in visible)
+                if (row['destino'] in pool) != row['pasa_peso_min_historico']:
+                    raise RuntimeError('No se pudo comprobar la elegibilidad e inferencia de C3')
         assert cursor.execute(query).fetchall() == guardadas and db.total_changes == changes
         return dict(aristas=report, propuestas_persistidas=len(guardadas) if activo and not falla else 0)
 

@@ -25,6 +25,15 @@ if [ "${1:-}" = "--canal2" ]; then
     exec python3 "$PARENT_DIR/scripts/qa_transferencia_pistas_c2.py"
 fi
 
+if [ "${1:-}" = "--fuerza-vinculo" ]; then
+    shift
+    if [ "$#" -ne 0 ]; then
+        echo "Uso: ./scripts/run_qa_suite.sh --fuerza-vinculo" >&2
+        exit 2
+    fi
+    exec python3 "$PARENT_DIR/scripts/qa_fuerza_vinculo.py"
+fi
+
 # 2. Resolver DB origen: BIORAG_PATH explícito > Snapshot oficial > DB viva del repo
 DEFAULT_SNAPSHOT="$PARENT_DIR/snapshots/qa_escape_qcr_20260811.db"
 if [ -n "$BIORAG_PATH" ]; then
@@ -150,6 +159,19 @@ if [ "$RUN_UNIT" = true ]; then
     copia_fresca  # R3: clon nuevo para esta fase
     echo "─── [4/5] SUITE ABISMO LÉXICO (EXP-Q Rescate por Grafo Sináptico) ──────────────"
     python3 "$PARENT_DIR/scripts/test_abismo_lexico.py"
+fi
+
+if [ "$RUN_UNIT" = true ]; then
+    echo ""
+    echo "─── PILOTO ADICIONAL: ESTRELLA C3 POR MCP ──────────────────────────────────"
+    if ! python3 "$PARENT_DIR/scripts/qa_transferencia_pistas_c2.py" --resumen; then
+        echo "Piloto C3 sin resultado; el gate canónico se ejecutará por separado." >&2
+    fi
+    echo ""
+    echo "─── SONDA ADICIONAL: FUERZA DE VÍNCULO → ESTRELLA C3 ──────────────────────"
+    if ! python3 "$PARENT_DIR/scripts/qa_fuerza_vinculo.py"; then
+        echo "Sonda Fuerza sin resultado; el gate canónico se ejecutará por separado." >&2
+    fi
 fi
 
 if [ "$RUN_QA_921" = true ]; then
