@@ -279,3 +279,28 @@ confirma generalización: los casos son conocidos, el catálogo es sintético y
 esta comparación no incluye títulos duplicados o referencias reales que no
 siguen el formato reconocido. Probar esos casos antes de considerar una
 integración; no introducir este escaneo en consolidación de producción.
+
+## Catálogo: títulos duplicados y formatos nuevos
+
+Casos congelados en `f90ebe3`. [Traza](../scripts/fixtures/fuerza_vinculo/resultado_validacion_documentos.json).
+
+| Caso | Histórico | Incremental |
+|---|---|---|
+| Nocedra, dos informes Almandino | sin fuente / 1 | pista visible, no la sigue por título duplicado / 1 |
+| Lusmera, Ficha Selenita | sin fuente / 1 | recupera la fuente / 2 |
+| Mavenda, Cuaderno Rodonita | sin fuente / 1 | pista visible, formato no reconocido / 1 |
+
+Se observó un rescate y ninguna pérdida de fuente frente al histórico. Este
+lote no tiene aciertos históricos protegidos; no demuestra protección. El
+resultado de Nocedra es abstención de seguimiento, no una evaluación de
+abstención de respuesta. En Mavenda el resolver no cubre un título válido para
+la fixture. Construcción de catálogo en fixtures de 4–5 recuerdos activos:
+0,78–1,76 ms (una medición por caso); no se extrapola a producción. Antes de
+integrar, evaluar un catálogo reutilizable sobre corpus representativo, con
+latencia, colisiones y cobertura, sin ampliar la lista por cada caso fallido.
+
+```sh
+python3 scripts/qa_fuerza_vinculo_mcp.py --enlace-a-enlace \
+  --fixture scripts/fixtures/fuerza_vinculo/validacion_documentos.json \
+  --json /tmp/fuerza-validacion-documentos.json
+```
