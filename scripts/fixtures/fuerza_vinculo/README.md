@@ -71,3 +71,13 @@ cambia solo la política, igual en los tres brazos: seguir referencias nombradas
 a documentos. Exigir conservar Valdoria e Ildavia y permitir al menos un
 rescate que el histórico no consiga. El resultado no es confirmatorio ni
 cubre referencias indirectas, otros idiomas o falsos patrones documentales.
+
+## Validación nueva de referencias
+
+`validacion_referencias.json`: episodios inéditos directos (cinco nacimientos),
+indirectos y ambiguos. No cambiar la política congelada. Comparar contra la
+secuencia histórica completa, con máximo tres llamadas por caso. Exigir cero
+pérdidas de fuentes históricas y al menos un rescate nuevo. Registrar aparte
+si se alcanza la referencia indirecta, si el patrón ambiguo consume una llamada
+irrelevante y si hay divergencia con varios pesos aceptados. Pasar el conteo de
+fuentes no exonera esos límites ni autoriza integración.
