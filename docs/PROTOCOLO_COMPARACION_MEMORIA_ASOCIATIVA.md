@@ -210,3 +210,51 @@ completó `evaluar_qa.py`: `[GATE] OK`, R@5 100 %, R@1 93,03 %, MRR 0,9566,
 El envoltorio shell emitió un error después de la exportación; `bash -n` del
 archivo actual pasa. No confundir el gate del evaluador con un exit exitoso
 del envoltorio, ni con la evaluación del enriquecimiento MCP.
+
+## Torneo: baselines y controles antes de congelar
+
+| Brazo | Pregunta que responde |
+|---|---|
+| FTS5/BM25 sin grafo | ¿Qué aporta la búsqueda léxica sola? |
+| Recuperador denso sin grafo | ¿Qué aporta la similitud semántica sin pistas explícitas? |
+| BioRAG con canal 2 oculto | ¿Qué recupera BioRAG sin mostrar pistas, con el mismo canal 1? |
+| BioRAG con canal 2 aleatorio | ¿Qué aporta el orden frente al azar dentro del mismo pool elegible de C3? |
+| BioRAG con C3 congelada | ¿Cuánto cambia la recuperación de fuentes al mostrar sus pistas ordenadas? |
+| Un externo asociativo, candidato HippoRAG | ¿Cómo se compara con otra arquitectura completa? |
+
+El brazo aleatorio permuta antes del corte, con semillas registradas; conserva
+el pool, la prioridad manual, el cupo de sinónimos y el límite de cinco. No
+baraja solo los cinco que C3 ya eligió. Verificar misma recuperación primaria
+en los brazos internos. Este control atribuye el contraste al **orden de C3**,
+no al peso de nacimiento de Fuerza de vínculo. Medir este último por separado.
+
+Primera ronda: comparadores locales y denso con versión, modelo y segmentación
+fijados. Segunda ronda: **un** externo reproducible, con código y configuración
+verificados y requisitos de ejecución disponibles. HippoRAG, HeLa-Mem, Synapse y
+EngramRAG son candidatos, no participantes confirmados; no sustituir un motor
+indisponible por una reimplementación aproximada. Registrar coste de ingestión
+por separado, incluso si un externo requiere llamadas de modelo para indexar.
+
+- Elaborar el conjunto nuevo desde los documentos, sin mirar el grafo ni
+  rankings; revisión independiente de preguntas y fragmentos aceptables antes
+  de congelar. Separar desarrollo de evaluación por episodio y documento;
+  no usar recuerdos privados ni exámenes sellados.
+- Estratificar directas, de seguimiento y sin evidencia en el corpus. Misma
+  consulta inicial, hasta dos seguimientos y mismo generador/verificador en
+  los brazos que produzcan respuestas. El brazo sin pistas puede reformular:
+  no se le niegan las dos llamadas adicionales. Registrar llamadas de búsqueda,
+  llamadas a modelos, tokens y latencia con y sin arranque, no equipararlas.
+- Primaria del torneo: fracción de preguntas contestables que recuperan un
+  fragmento de una fuente aceptable **dentro del presupuesto**. Secundarias:
+  evidencia inicial vs posterior, respaldo falso y abstención correcta en
+  negativos, respuesta final respaldada si se mide con juicio separado.
+  Un candidato débil en un negativo no es por sí solo un falso respaldo.
+- Publicar diferencias pareadas y casos ganados/perdidos. Repetir brazos
+  estocásticos con semillas fijadas y separar su variación del tamaño del
+  conjunto: remuestrear episodios completos para intervalos pareados, no
+  tratar semillas o paráfrasis como casos independientes. Para el piloto,
+  presentar conteos e incertidumbre, no una proclamación de superioridad.
+
+Siguiente entregable antes de correr: manifiesto versionado con corpus, gold,
+particiones, modelos, semillas, política de seguimiento y hashes. Este diseño
+no modifica el motor ni el gate; aún no hay resultados comparativos externos.
