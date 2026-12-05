@@ -1,4 +1,5 @@
 """Single orchestrated run of the frozen mixed-source retrieval benchmark."""
+import argparse
 import asyncio
 from collections import Counter
 import hashlib
@@ -127,7 +128,7 @@ def intervals(runs, cases, config):
     return result
 
 
-async def main():
+async def main(*, auditar_gzip=False):
     raw = FIXTURE.read_bytes()
     conf = json.loads(raw)
     docs, cases = conf['documentos'], conf['casos']
@@ -152,6 +153,34 @@ async def main():
             if actual != len(docs):
                 raise RuntimeError('El corpus activo no coincide con el manifiesto')
             db.executemany('INSERT INTO sinapsis(origen,destino,peso,tipo) VALUES (?,?,?,?)',conf['aristas'])
+        if auditar_gzip:
+            case = next(c for c in cases if c['id'] == 'gzip')
+            arms = {}
+            for limit in (1, 3, 5, 10):
+                path = root / f'gzip-{limit}.db'
+                copy_sqlite(base, path)
+                async with MCPProcess(path, root) as mcp:
+                    _, first = await mcp.call('recordar', dict(query=case['query'],
+                        sustantivos_clave=case['keywords'], limite=1, completo=True,
+                        context_window=0, asociados=True))
+                    primary, = first['resultados']
+                    if primary['concepto'] != case['raiz']:
+                        raise RuntimeError('No se reprodujo la raíz de gzip')
+                    clue, = [n for n in primary['asociaciones_enriquecidas']
+                             if n['concepto'] == case['pista']]
+                    term = REF.search(clue['resumen'])[1].casefold()
+                    _, follow = await mcp.call('recordar', dict(query=term,
+                        sustantivos_clave=term, limite=limit, completo=True,
+                        context_window=0, asociados=True))
+                    rows = follow['resultados']
+                    arms[limit] = dict(raiz=primary['concepto'], pista=clue['concepto'], consulta=term,
+                        total=follow.get('total'), trazabilidad=follow.get('trazabilidad'),
+                        candidatos=[dict(concepto=r['concepto'], score=r['score_hibrido'],
+                            fragmento_verificado=r['concepto'] == case['fuente'] and
+                                case['fragmento'] in r['contenido']) for r in rows])
+            print(json.dumps(dict(sha256=hashlib.sha256(raw).hexdigest(), brazos=arms),
+                ensure_ascii=False, indent=2))
+            return
         build = dict(biorag=(perf_counter_ns()-started)/1e6)
         with sqlite3.connect(':memory:') as fts, sqlite3.connect(base.as_uri()+'?mode=ro',uri=True) as view:
             store = SimpleNamespace(cursor=view.cursor(),conn=view)
@@ -206,4 +235,6 @@ async def main():
 
 
 if __name__=='__main__':
-    asyncio.run(main())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--auditar-gzip", action="store_true")
+    asyncio.run(main(auditar_gzip=parser.parse_args().auditar_gzip))

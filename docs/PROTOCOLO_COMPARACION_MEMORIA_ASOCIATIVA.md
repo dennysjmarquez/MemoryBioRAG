@@ -465,3 +465,27 @@ ni cambia Estrella C3 o Fuerza. El barrido de escala está pendiente.
 ```sh
 python3 scripts/qa_seguimiento_fuente.py > seguimiento.json
 ```
+
+### Diagnóstico de `gzip`: la fuente sí era candidata
+
+Repetición por MCP sobre el mismo manifiesto (`c8778e9d…`), con copias idénticas
+por brazo y la consulta de seguimiento `calcedonia` tomada de la pista visible.
+Solo cambia `limite` del seguimiento (1, 3, 5 o 10). La traza indica dos
+candidatos en los cuatro brazos: primero el índice (0,2444) y, cuando se pide
+más de uno, **la fuente en segundo lugar (0,0992), con el fragmento esperado**.
+No apareció un tercero. No era una pista ausente ni un fallo de C3: el top‑1
+del seguimiento ocultó una fuente recuperable. Este diagnóstico no promueve
+la fuente con gold ni demuestra que una regla general pueda seleccionarla.
+Tampoco atribuye causalidad a un componente del score híbrido.
+
+[Traza](../scripts/fixtures/torneo_ampliado/diagnostico_gzip.json).
+
+```sh
+OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0 python3 scripts/qa_torneo_ampliado.py \
+  --auditar-gzip > gzip-diagnostico.json
+```
+
+Implicación: evaluar selección de fuente en un top‑3 de seguimiento, no un
+umbral global de score. El caso conocido demuestra disponibilidad, no una
+mejora independiente. Siguen pendientes la prueba confirmatoria sin pérdidas
+protegidas, la comparación de escala en la misma máquina y el gate de 921.

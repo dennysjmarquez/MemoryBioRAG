@@ -1,0 +1,104 @@
+{
+  "sha256": "c8778e9d1c38891736a2028952b82114d2256c35345eac809e7d1dcb73f3e5a3",
+  "brazos": {
+    "1": {
+      "raiz": "bench_root_gzip",
+      "pista": "bench_clue_gzip",
+      "consulta": "calcedonia",
+      "total": 2,
+      "trazabilidad": {
+        "capa_literal": 0.2437,
+        "capa_parafrasis": 0.0,
+        "capa_rafaga": 0,
+        "fallback_dimensional": 0,
+        "match_exacto": false,
+        "total_candidatos_todos": 2
+      },
+      "candidatos": [
+        {
+          "concepto": "bench_clue_gzip",
+          "score": 0.2444,
+          "fragmento_verificado": false
+        }
+      ]
+    },
+    "3": {
+      "raiz": "bench_root_gzip",
+      "pista": "bench_clue_gzip",
+      "consulta": "calcedonia",
+      "total": 2,
+      "trazabilidad": {
+        "capa_literal": 0.2437,
+        "capa_parafrasis": 0.0,
+        "capa_rafaga": 0,
+        "fallback_dimensional": 0,
+        "match_exacto": false,
+        "total_candidatos_todos": 2
+      },
+      "candidatos": [
+        {
+          "concepto": "bench_clue_gzip",
+          "score": 0.2444,
+          "fragmento_verificado": false
+        },
+        {
+          "concepto": "bench_source_gzip",
+          "score": 0.0992,
+          "fragmento_verificado": true
+        }
+      ]
+    },
+    "5": {
+      "raiz": "bench_root_gzip",
+      "pista": "bench_clue_gzip",
+      "consulta": "calcedonia",
+      "total": 2,
+      "trazabilidad": {
+        "capa_literal": 0.2437,
+        "capa_parafrasis": 0.0,
+        "capa_rafaga": 0,
+        "fallback_dimensional": 0,
+        "match_exacto": false,
+        "total_candidatos_todos": 2
+      },
+      "candidatos": [
+        {
+          "concepto": "bench_clue_gzip",
+          "score": 0.2444,
+          "fragmento_verificado": false
+        },
+        {
+          "concepto": "bench_source_gzip",
+          "score": 0.0992,
+          "fragmento_verificado": true
+        }
+      ]
+    },
+    "10": {
+      "raiz": "bench_root_gzip",
+      "pista": "bench_clue_gzip",
+      "consulta": "calcedonia",
+      "total": 2,
+      "trazabilidad": {
+        "capa_literal": 0.2437,
+        "capa_parafrasis": 0.0,
+        "capa_rafaga": 0,
+        "fallback_dimensional": 0,
+        "match_exacto": false,
+        "total_candidatos_todos": 2
+      },
+      "candidatos": [
+        {
+          "concepto": "bench_clue_gzip",
+          "score": 0.2444,
+          "fragmento_verificado": false
+        },
+        {
+          "concepto": "bench_source_gzip",
+          "score": 0.0992,
+          "fragmento_verificado": true
+        }
+      ]
+    }
+  }
+}
