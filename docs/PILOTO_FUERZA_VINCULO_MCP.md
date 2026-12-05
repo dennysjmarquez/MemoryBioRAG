@@ -587,3 +587,23 @@ nueva muestra ni una demostración en raíces saturadas. Con un único
 nacimiento, comparar el brazo tentativo con el histórico realiza el veto
 de plazas; no valida la equivalencia en tandas con refuerzos, despertares
 ni nacimientos simultáneos. No evalúa falsos soportes en negativos.
+
+#### Lectura parcial de desarrollo: grado elegible no equivale a top‑5 lleno
+
+En los primeros seis episodios completos, capacidad recuperó dos vecinos
+objetivo adicionales tanto con claves como con recortes; son los mismos
+dos episodios, no cuatro éxitos independientes. No hubo pérdidas pareadas
+observadas en esos seis. Sí hubo tres señuelos adicionales en claves
+(cero en recortes). Es una alerta de exposición, no un conteo de falso soporte.
+Los dos rescates tenían solo 3 y 2 vecinos servidos por el histórico,
+respectivamente, aunque pasaban el filtro SQL de grado ≥6 al seleccionar
+la muestra. No son evidencia de rescate con cinco plazas ocupadas.
+
+Con cinco vecinos distintos servidos y la obligación de conservar los cinco,
+es imposible añadir un sexto al mismo top‑5. Para ese estrato, la alternativa
+que merece prueba aparte es mantener el top‑5 intacto y ofrecer una pista
+separada para un seguimiento explícito, dentro de las tres llamadas y sin
+tratarla como evidencia. Otra opción es recuperar mejor desde los cinco ya
+servidos. Congelar esa política y negativos antes de probarla; exigir
+fragmento, cero pérdidas protegidas y no aumentar falso soporte. No usar
+casos vistos del desarrollo como confirmación.
