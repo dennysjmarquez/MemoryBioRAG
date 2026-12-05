@@ -607,3 +607,20 @@ tratarla como evidencia. Otra opción es recuperar mejor desde los cinco ya
 servidos. Congelar esa política y negativos antes de probarla; exigir
 fragmento, cero pérdidas protegidas y no aumentar falso soporte. No usar
 casos vistos del desarrollo como confirmación.
+
+#### Dos saltos de contexto no son dos consultas adicionales
+
+El contrato MCP de `recordar` admite `context_window=0..2`: los niveles
+cuentan aristas de expansión desde cada resultado dentro de **una llamada**.
+La evocación por cadena tiene un control separado (`BIORAG_MAX_SALTOS_CADENA`,
+3 por defecto); no interpretar el límite de la herramienta como un límite
+universal de grafo. El control Tevrana usó `context_window=0` y dos llamadas:
+una para la raíz, otra para el fragmento. No dependió de ampliar profundidad.
+
+Para la pista fuera de top‑5, comparar (A) histórico y (B) mismo top‑5 con
+una pista opcional que **compite por** los dos seguimientos permitidos, no
+que añade un tercero. En la prueba principal ambos usan `context_window=0`
+para atribuir el efecto. Hacer un contraste separado con `context_window=2`
+en ambos brazos y reportar contexto, llamadas y fragmento: si el histórico
+ya devuelve la fuente al ampliar contexto, no contarla como rescate de la
+pista en ese contraste. La pista adicional nunca es evidencia por sí misma.
