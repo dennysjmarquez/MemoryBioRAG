@@ -15,7 +15,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from qa_torneo_memoria import MCPProcess, build_fixture, copy_sqlite, lexical, REF
+from qa_torneo_memoria import MCPProcess, copy_sqlite, lexical, REF
 from core.memory.anchor_c2 import rank
 from core.memory.synapses import obtener_asociaciones_enriquecidas
 
@@ -136,10 +136,18 @@ async def main():
         root = Path(folder)
         base = root/'base.db'
         started = perf_counter_ns()
-        await build_fixture(base, root, [dict(episode_id=k, ruta_2_saltos=None, aristas_gold=[],
-            nodos=[dict(concepto=k, contenido=t, sustantivos_clave=s)]) for k,t,s in docs])
+        # Initialize a disposable real schema, then load the frozen corpus exactly.
+        # Using learn/consolidate refused some clustered distractors during setup.
+        async with MCPProcess(base, root) as mcp:
+            await mcp.call('recordar', dict(query='benchmark schema initialization', asociados=False, limite=1))
         with sqlite3.connect(base) as db:
-            db.execute('DELETE FROM sinapsis')
+            db.executemany("""INSERT INTO largo_plazo(concepto,categoria,contenido,peso_sinaptico,
+                estado,asociaciones,ultimo_acceso,sinonimos,creado_en,sustantivos_clave,sustantivos_clave_exactos)
+                VALUES (?,'General',?,1,'activo','',1793059200,'',1793059200,?,?)""",
+                [(key,text,kw,kw) for key,text,kw in docs])
+            actual = db.execute("SELECT count(*) FROM largo_plazo WHERE estado='activo'").fetchone()[0]
+            if actual != len(docs):
+                raise RuntimeError('El corpus activo no coincide con el manifiesto')
             db.executemany('INSERT INTO sinapsis(origen,destino,peso,tipo) VALUES (?,?,?,?)',conf['aristas'])
         build = dict(biorag=(perf_counter_ns()-started)/1e6)
         with sqlite3.connect(':memory:') as fts, sqlite3.connect(base.as_uri()+'?mode=ro',uri=True) as view:

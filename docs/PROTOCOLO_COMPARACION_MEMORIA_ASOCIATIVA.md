@@ -291,3 +291,9 @@ Corpus, gold, presupuesto, modelos y semillas: [manifiesto y contrato](../script
 El agente de este lote es extractivo y determinista; no se ha dispuesto de un
 backend generativo fijado para un LLM ni para HippoRAG. No se usa un sustituto
 del rival. Los conteos de falsos respaldos se limitan al gold congelado.
+
+Primer intento: el helper de ingestión no consolidó parte de los distractores;
+abortó **antes de ejecutar brazos**. Se corrigió solo la carga del corpus en la
+base temporal: inicialización de esquema con MCP e inserción exacta de los
+nodos congelados, con triggers FTS. No se cambian textos, gold, pesos, modelos,
+política ni semillas. Esto prueba recuperación, no ingestión natural.
