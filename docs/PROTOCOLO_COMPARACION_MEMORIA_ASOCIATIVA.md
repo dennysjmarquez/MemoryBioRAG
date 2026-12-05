@@ -98,3 +98,69 @@ fijar la regla de mezcla y ejecutar sobre los mismos candidatos y episodios;
 si falta el artefacto o la señal no es válida, conservar C3. No ajustar la
 mezcla sobre los episodios confirmatorios. No activar una variante que pierda
 un objetivo de protección que C3 ya muestra en su top-5.
+
+### Peso de nacimiento: prueba en sombra (desarrollo)
+
+`python scripts/qa_peso_nacimiento_sombra.py` ejecuta la rutina real de
+coocurrencia sobre una base sintética, y calcula la propuesta después de activar
+`PRAGMA query_only`. Las dos aristas de la sonda conservan sus pesos persistidos
+(0,400 y 0,500); ambas propuestas fueron 0,962. Una cruza el mínimo de 0,50.
+Esto demuestra un cambio contrafactual de elegibilidad por peso, no utilidad.
+
+Separar tres decisiones: qué pares merecen una arista, qué peso se les asigna al
+nacer y cómo cambia ese peso después. El primer ensayo solo toca, en sombra, la
+segunda decisión sobre aristas automáticas recién nacidas; no crea pares nuevos,
+no reescribe manuales ni aristas preexistentes (`test`, `legacy_csv` incluidos),
+y no modifica refuerzo, decaimiento ni C3. La conversión vigente de fuerza tiene
+piso 0,50 y por tanto una propuesta válida no baja de ese filtro. No adoptar el
+piso como política general sin medir el efecto sobre cobertura y ruido.
+
+Separar señal de exposición, seguimiento y verificación. No usar una pista no
+mostrada como ejemplo negativo; un seguimiento verificado tampoco atribuye por
+sí solo todo el éxito a una sola arista. Cualquier exploración para corregir ese
+sesgo debe tener presupuesto y realizarse primero en un brazo de laboratorio.
+
+### Antecedente histórico verificado — octubre de 2026
+
+- Experimento 11: evaluó la asociación entre pares, antes de cablear el motor.
+- El 24 de octubre a las 22:18 UTC, `dd85fcf` conectó el peso de nacimiento a
+  `auto_vincular` y `vincular_por_sinonimos`, no a la rutina de coocurrencia
+  de consolidación auditada en diciembre. No creaba ni cortaba enlaces.
+- En el experimento 12, las 921 consultas dieron los mismos resultados caso
+  por caso con y sin el cambio y con 13.114 sinapsis automáticas repesadas en
+  una copia. La evaluación local de los seis vecinos de mayor peso sí cambió:
+  pares marcados útiles 11 → 14 de 29, pares negativos 13 → 9 de 29 y AUC del
+  peso 0,628 → 0,738. Esto no midió verificación de respuestas por el agente.
+- `76fe11c` revirtió el cableado el 25 de octubre a las 00:15 UTC. El mensaje
+  del commit registra que el peso no movió la QA y que se rechazó dejar a
+  la neurona solo poniendo el peso. No fue una regresión en esa QA.
+
+Fuentes: `experimento_11_neurona_asociativa/README.md`,
+`experimento_12_neurona_en_el_motor/README.md` en `docs/Mi neurona en el sistema/`,
+y los commits de GitHub `dd85fcf7e77c2189a4909bb1147bf22650ea64bb` y
+`76fe11c13b70475c5772df4578af5bbdb627633b`.
+
+### Alcance del cableado de nacimiento en esta rama
+
+La delegación activa por defecto se limita a las dos inserciones de
+`_auto_generar_co_ocurrencia` en `core/memory/consolidation.py`: sesión y
+comunicaciones. Se consulta el juez solo si no existe la arista dirigida.
+No se aplica a los `UPSERT` de refuerzo. Ante fallo se conserva el piso exacto
+por ruta; el peso propuesto se limita a 0,90 para respetar el techo histórico.
+
+Inventario fuera del cableado: `core/sinapsis.py` (autovinculación y sinónimos),
+`core/memory/synapses.py` (manuales), `core/lexical_learning.py` (léxico),
+`core/memory/rafaga.py` (evocación), `core/dmn_engine.py` y
+`core/sueno_vacios.py` (sueño), `core/dmn_reflexion.py` (restauración), y las
+aristas latentes. No son una única política de peso: unas protegen decisiones
+explícitas o restauran un peso previo, y otras codifican resultados de su
+algoritmo. No extender el juez a ellas sin una evaluación aislada por ruta.
+
+`python scripts/medir_nacimientos_asociativos.py` amplía la sonda de sesión a
+12 pares sintéticos: seis del mismo tema y seis cruces con vocabulario genérico.
+Nacieron los mismos 12 pares y tipos con y sin la delegación. En esta construcción
+los pesos históricos fueron 0,60 y 0,50 por grupo, pero todas las propuestas se
+persistieron como 0,634: ninguna saturó el techo ni cruzó el umbral, y la señal
+no distinguió esos grupos. No usar esos tiempos aislados como estimación de
+latencia; el brazo activo preconstruye su artefacto, cuyo coste se reporta aparte.
+Esta sonda no valida la calidad de los vecinos ni la utilidad del agente.

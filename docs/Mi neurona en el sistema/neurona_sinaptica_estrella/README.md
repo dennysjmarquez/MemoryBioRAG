@@ -18,14 +18,14 @@ Esta es la ilustración original del **reordenador de resultados principales**. 
 |---|---|---|
 | Ranking (canal 1) | Reordena los resultados principales de búsqueda. | Integrada en el motor; su actuación depende de su configuración y campeón. |
 | Estrella C3 (canal 2) | Ordena los vecinos que ya existen para mostrar pistas al agente. | Activa por defecto en esta rama. |
-| Fuerza de vínculo | Puntúa qué relación tienen dos recuerdos (`core/neurona_asociativa.py`). | Sin llamada desde el flujo normal. No es C3. |
+| Fuerza de vínculo | Puntúa qué relación tienen dos recuerdos (`core/neurona_asociativa.py`). | Activa por defecto solo para el peso de nacimiento de coocurrencias nuevas al consolidar. No es C3. |
 
-Para incorporar Fuerza de vínculo, la primera prueba debe ser de solo lectura en
-inferencia y sobre una copia: comparar C3 sola con una variante que use esa señal
-sobre los mismos candidatos. No conectar su constructor al MCP: construye y
-persiste un artefacto ligado a un corpus. Tampoco cambiar pesos del grafo ni
-inventar una puntuación cuando falte el artefacto. El comparador debe reportar
-pérdidas top-5 frente a C3 y el coste adicional antes de considerar su activación.
+Al consolidar, se consulta a Fuerza de vínculo solo después de que la regla
+existente haya decidido crear una arista de coocurrencia. El peso propuesto se
+limita a 0,90, el techo que ya utiliza su refuerzo. Si no hay propuesta válida,
+se conserva el peso histórico de la ruta. `BIORAG_NEURONA_ASOCIATIVA=0` desactiva
+esta delegación para nacimientos futuros; no repesa enlaces existentes. No se
+consulta a Fuerza de vínculo desde `recordar`.
 
 ## Anatomía exacta de C3
 
