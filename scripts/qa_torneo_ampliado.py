@@ -68,7 +68,7 @@ def render(store, root, rng=None, *, audit=False):
     return rows, exposed
 
 
-def draft(case, retrieved):
+def draft(case, retrieved, *, gate=None):
     question = set(tokens(case['query']))
     candidates = []
     for step, q, row in retrieved:
@@ -76,7 +76,10 @@ def draft(case, retrieved):
         # Strip a synthetic heading when quoting the real document body.
         heading = re.match(r'^Expediente ([^\W\d_]{5,})\.\s*', text, flags=re.I)
         if step and heading and heading[1].casefold() == q.casefold():
-            candidates.append((100, row['concepto'], text[heading.end():]))
+            body = text[heading.end():]
+            quote = gate(case['query'], body) if gate else body
+            if quote:
+                candidates.append((100, row['concepto'], quote))
         elif not step:
             for sentence in re.split(r'(?<=[.!?])\s+', text):
                 overlap = len(question & set(tokens(sentence)))
@@ -88,7 +91,7 @@ def draft(case, retrieved):
     return dict(texto=f'Según {key}: «{quote}»', cita=key, fragmento=quote)
 
 
-async def route(search, case, budget, *, plan=None):
+async def route(search, case, budget, *, plan=None, gate=None):
     queue = [(case['query'], case['keywords'])]
     seen = {case['query'].casefold()}
     retrieved, steps = [], []
@@ -112,7 +115,7 @@ async def route(search, case, budget, *, plan=None):
                 if word not in seen:
                     seen.add(word)
                     queue.append((word,word))
-    answer = draft(case, retrieved)
+    answer = draft(case, retrieved, gate=gate)
     gold, fragment = case['fuente'], case['fragmento']
     success = any(r['concepto'] == gold and fragment in r.get('contenido','')
                   for _,_,r in retrieved) if gold else None
@@ -133,7 +136,7 @@ def intervals(runs, cases, config):
     return result
 
 
-async def main(*, auditar_gzip=False, pista_opcional=False):
+async def main(*, auditar_gzip=False, pista_opcional=False, pertinencia=False):
     raw = FIXTURE.read_bytes()
     conf = json.loads(raw)
     docs, cases = conf['documentos'], conf['casos']
@@ -164,6 +167,9 @@ async def main(*, auditar_gzip=False, pista_opcional=False):
             def resolve(node):
                 terms = {m[1].casefold() for m in REF.finditer(node['resumen'])}
                 return next(iter(terms)) if len(terms) == 1 else None
+
+            if pertinencia:
+                from qa_pertinencia import relevant_fragment
 
             results = {}
             for enabled in (False, True):
@@ -199,7 +205,8 @@ async def main(*, auditar_gzip=False, pista_opcional=False):
                                 visible = top + [dict(concepto=primary['concepto'], resumen=primary['contenido'])]
                                 return reserve_followups(query, visible, extra, resolve)
 
-                            results[label][case['id']] = await route(search, case, conf['presupuesto'], plan=plan)
+                            results[label][case['id']] = await route(search, case, conf['presupuesto'], plan=plan,
+                                    gate=relevant_fragment if pertinencia else None)
             for case in cases:
                 a, b = (results[k][case['id']]['pasos'][0] for k in ('control', 'opcional'))
                 if (a['nodos'], a['pistas']) != (b['nodos'], b['pistas']):
@@ -295,9 +302,12 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--auditar-gzip", action="store_true")
     parser.add_argument("--pista-opcional", action="store_true")
+    parser.add_argument("--pertinencia", action="store_true")
     args = parser.parse_args()
+    if args.pertinencia and not args.pista_opcional:
+        parser.error("--pertinencia requiere --pista-opcional")
     if args.auditar_gzip and args.pista_opcional:
         parser.error("Son dos contrastes separados")
-    result = asyncio.run(main(auditar_gzip=args.auditar_gzip, pista_opcional=args.pista_opcional))
+    result = asyncio.run(main(auditar_gzip=args.auditar_gzip, pista_opcional=args.pista_opcional, pertinencia=args.pertinencia))
     if args.pista_opcional:
         print(json.dumps(result, indent=2, ensure_ascii=False))

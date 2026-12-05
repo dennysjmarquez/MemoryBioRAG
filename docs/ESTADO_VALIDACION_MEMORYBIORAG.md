@@ -94,3 +94,37 @@ La coincidencia de título prueba identidad del documento, no que el texto
 responda a la pregunta. Un verificador de pertinencia deberá probarse en
 casos nuevos; no ajustar al caso de precio y volver a contar este corpus
 como confirmación. [Traza por caso](../scripts/fixtures/pista_adicional/resultado_corpus_mixto.json).
+
+## Control de pertinencia de citas de seguimiento (sombra)
+
+El selector no cambia. `qa_pertinencia.py` añade una comprobación después de
+identificar un documento por título: la consulta debe pedir una relación
+reconocida y debe encontrarse una única frase declarativa compatible. El
+control devuelve esa frase literal en vez del documento entero. Si no
+reconoce la relación, detecta ambigüedad o no hay afirmación, no cita ese
+resultado. No recibe la etiqueta gold ni tiene regla específica de precio.
+
+Se probaron 12 casos sintéticos nuevos: cinco citas válidas y siete controles
+negativos (otra relación con la misma duración, modalidad, negación,
+incertidumbre, intención desconocida, pregunta múltiple y conflicto). También
+se verificó la integración en el borrador sin etiquetas y con títulos que no
+coinciden. Esta es una política léxica conservadora en inglés, no inferencia
+semántica general. No garantiza vínculo de entidad dentro de un documento
+con varios sujetos, ni cubre todas las paráfrasis. Solo gobierna citas de
+seguimiento: no corrige las citas directas previas.
+
+```sh
+python -m pytest -q tests/test_qa_pertinencia.py tests/test_qa_pista_adicional.py tests/test_qa_pista_adicional_mcp.py tests/test_anchor_c2.py tests/test_peso_nacimiento_asociativo.py
+python scripts/qa_torneo_ampliado.py --pista-opcional --pertinencia
+```
+
+En el **replay de regresión conocido** con MCP real y el control aplicado a
+ambos brazos: 4/6 vs 5/6 fuentes con respaldo, 1/3 vs 1/3 falsos respaldos
+negativos, 11 vs 13 llamadas, top‑5 inicial idéntico. El rescate `tempfile`
+se conserva y `budget` vuelve a abstenerse; `inventor` sigue dando falso
+respaldo en ambos por otra ruta. La consulta extra de `budget` todavía se
+consume. [Traza reproducible](../scripts/fixtures/pertinencia/resultado_corpus_mixto.json).
+El replay no es confirmación externa ni autoriza subir el selector a
+producción. Se cierra la implementación y prueba del control en sombra;
+la promoción sigue bloqueada hasta una evaluación ciega de extremo a
+extremo en corpus real, incluidas citas directas y preguntas parafraseadas.
