@@ -1,5 +1,7 @@
 # BioRAG — Memoria Cognitiva Biomimética y Simbólica para Agentes de IA
 
+> **Versión de trabajo: v36.3 (`36.3.0`) — DEV.** Cierre del corte operativo Producción v1 sobre la base validada v36.2, con C3 y Fuerza de vínculo activos y experimentos de pertinencia fuera del motor. [Bitácora v36.3](#v363--corte-operativo-y-bitácora-de-validación) · [Informe completo](docs/CIERRE_VERSION_36_3.md). Este es el repositorio de desarrollo; el canal publicado es [MemoryBioRAG-Stable](https://github.com/dennysjmarquez/MemoryBioRAG-Stable). Sin tag ni publicación Stable para este corte.
+
 > **CLI help:** run `python3 biorag.py --help` or `biorag --help`. Help prose is
 > English; existing Spanish command/flag identifiers are unchanged. Runtime output
 > and MCP descriptions retain their existing language. Save with `guardar`, then
@@ -9,7 +11,6 @@
 > [language/compatibility review](docs/cli_help_audit/LANGUAGE_REVIEW.md).
 
 
-> **Versión de trabajo en esta rama:** v36.2 — correcciones MCP estructuradas, prototipo MCP opt-in de seis perspectivas y actualización con preparación modular y recuperación asistida. Candidata hasta completar los gates de integración; sin tag ni publicación.
 > **Paradigma:** Motor Python + SQLite FTS5. **Sin embeddings densos, GPU ni llamadas a APIs externas** en el path de búsqueda.
 > **Motor:** Arquitectura modularizada (18 submódulos `core/memory/` + 15 submódulos `core/mcp_server/` + fachada delgada) + SQLite FTS5 WAL + PPMI-SVD (100 dimensiones) + espacio semántico de 13 ejes + grafo sináptico Hebbiano + SDM (2048 bits) + calibración conforme + activación ACT-R + Concept Hubs + validación simétrica fail-fast de sustantivos clave + **neurona de reordenamiento que aprende sola** (29 señales → 6 ocultas → 1 corrección, con piso en la fórmula a mano) + **[Fuerza de vínculo](#fuerza-de-vínculo--estado-actual)** (neurona asociativa de cinco señales, activa solo para asignar el peso inicial de nuevas co-ocurrencias) + enlaces del agente intocables + **destino canónico del córtex en `~/.biorag/`** + **instalador de configuración MCP para clientes compatibles**.
 
@@ -65,6 +66,35 @@ Evaluación sobre el snapshot congelado oficial canónico (**921 casos totales e
 > - **Recall@1 (91.77%)** y **MRR (0.9497)** son métricas complementarias observadas en el benchmark sobre este corpus congelado, no umbrales que el gate imponga ni garantías universales para cualquier consulta arbitraria.
 > - **R@5 = 100.00% (875/875):** Demuestra empíricamente que el conjunto híbrido (FTS5 BM25 + Sustantivos Clave + Grafo Sináptico Hebbiano + PPMI-SVD + Concept Hubs + Reranker Multicampo) logra **cobertura completa (875/875) dentro de la ventana Top-5 de trabajo del agente en este corpus evaluado**.
 > - **R@1 = 91.77% (803/875):** Refleja la precisión exacta del primer candidato. En tareas con solapamiento léxico directo (`literal`, `pregunta_natural`), R@1 supera el 95%–99%. En tareas donde el vocabulario difiere radicalmente (`sinonimo` 56.36%, `por_tema` 63.08%), el sistema ubica el recuerdo dentro del Top-5 pero no siempre en Top-1. R@1 representa el área de optimización continua para el desempate fino sin embeddings densos.
+
+---
+
+## v36.3 — Corte operativo y bitácora de validación
+
+**Producción v1** congela la base `0e403a7` (v36.2) como referencia operativa;
+**v36.3** registra el cierre en DEV, no cambia la fórmula ni publica Stable.
+La [nota de producción](docs/releases/PRODUCCION-v1.md) fija
+`BIORAG_CANAL2_MODO=ancla_c3` y `BIORAG_NEURONA_ASOCIATIVA=1`. C3 ordena
+Canal 2 con sus siete señales congeladas; Fuerza solo decide el peso inicial
+cuando las reglas ya decidieron que nace una co-ocurrencia. No altera tipo,
+creación ni refuerzo. Los controles y reversión están en [`.env.example`](.env.example).
+
+| Frente | Resultado que queda en la bitácora |
+|---|---|
+| Gate canónico | En v36.2, 921 cargados, 875 de recuperación: R@5 100 %, R@1 93,03 %, MRR .9566, 0/40 falsos positivos canónicos; C3 y Fuerza activos, sin campeón de re-ranqueo entrenado. También pasaron 27 pruebas dirigidas del cierre. |
+| Comunicaciones y fuentes | En Tevrana la puerta de capacidad en sombra conservó las plazas y recuperó el fragmento en dos llamadas. La validación amplia de nacimientos, el seguimiento de fuentes etiquetadas y los efectos de refuerzos quedan separados. |
+| Dormidos | La búsqueda profunda despertó 11/15 dormidos en el control; 4 de 103 raíces mostraron un recién despertado en C3 y 1 perdió un vecino no manual. No equivale a pérdida de evidencia demostrada. |
+| Pista opcional y dos saltos | Una pista fuera de un top‑5 lleno llegó al fragmento por MCP sin desplazar vecinos en una sonda. Si el contexto de dos saltos ya devuelve el fragmento, no se cuenta como rescate adicional. Presupuesto de QA: hasta tres llamadas. |
+| Pertinencia | El piloto mixto ganó `tempfile` pero introdujo falso respaldo en `budget`. Ni el filtro léxico ni la corroboración por score superaron el criterio en el conjunto CPython nuevo. Se quedan en QA, igual que la pista opcional; no se entrenó una neurona para este fin. |
+| Comparación | Piloto con BM25, denso, grafo aleatorio e HippoRAG oficial, con victorias y derrotas por caso. La comparación completa misma máquina 1×/10×/100× y el tramo pendiente de comunicaciones se difieren a Producción v1.1. |
+
+[Informe integral, trazas, cifras y procedimiento para un futuro paquete Stable](docs/CIERRE_VERSION_36_3.md).
+`biorag update` actualiza una instalación desde su canal; **no construye ni
+publica** el paquete Stable. `stage_stable.py` aplica el manifiesto, no copia
+la memoria viva ni todo el checkout; `release_stable.py` empaqueta únicamente
+el árbol revisado. Antes de empaquetar C3, resolver y probar sus recursos de
+inferencia: hoy se cargan desde `docs/`, que Stable excluye. Este cambio no
+ejecutó esos pasos ni publicó Stable.
 
 ---
 
@@ -182,10 +212,11 @@ El README conserva más abajo el detalle histórico de cada etapa. Este resumen 
 | **v36.0** | Cierre técnico declarado: correcciones acotadas de escala en búsqueda y Concept Hubs, diagnósticos y QA, ruta de datos de usuario, instalador MCP, control explícito del daemon y compatibilidad Python `>=3.11`. La evidencia se separa por benchmark y se obtuvo en copias aisladas. | **Base previa a v37/v38.** E3 sigue abierta; E4 y modularización fase 2 no están verificadas. Estos pendientes no se presentan como completados. El usuario hará el match y gestionará el tag; no se hizo merge ni publicación en `master`. |
 | **v36.1** | Canal Stable y estabilización de empaquetado/instalación multiplataforma: pipeline de staging/release a `MemoryBioRAG-Stable`, wheel con paquetes de runtime, paridad `pyproject.toml`/`requirements.txt`, WordNet en `~/.biorag/nltk_data`, update checker MCP no bloqueante y CI en Linux/macOS/Windows. Sin cambios de ranking respecto a v36.0. | **Candidata en esta rama** (ver `CHANGELOG.md`); validación local aislada en verde, ejecución real en Windows/macOS pendiente de CI. E3, E4 y modularización fase 2 siguen pendientes para v37/v38. |
 | **v36.2** | Correcciones contextuales en core y MCP: propuesta, revisión, aprobación atómica y búsqueda con contexto explícito. | Candidata: herramientas protegidas por delegación local; validar integración en copias, sin DB viva ni publicación automática. |
+| **v36.3** | Cierre documental, switches de producción y evidencia reproducible de memoria asociativa. | DEV; corte operativo v1 sobre v36.2, sin publicación Stable. |
 | **v37 — plan** | Memoria episódica + recuperación por intención (el plan que antes llevaba el número v36). | Propuesta futura, no parte de v36 ni una capacidad ya implementada como episodios persistentes. BioRAG ya tiene señales y heurísticas temporales; la propuesta debe demostrar qué mejora adicional aporta y preservar el ranking en consultas sin intención temporal. |
 | **v38 — etapa posterior** | Trabajo neuronal que anteriormente se había rotulado v37. | Etapa posterior; no forma parte del cierre v36 ni se presenta aquí como implementada. |
 
-**En resumen:** la numeración vigente es **v36.0 (cierre) → v36.1 (canal Stable, candidata) → v36.2 (correcciones contextuales, candidata) → v37 (plan episódico/intencional) → v38 (trabajo neuronal posterior)**. Los números y planes no equivalen por sí solos a una publicación ni a implementación.
+**En resumen:** la numeración vigente es **v36.0 (cierre) → v36.1 (canal Stable, candidata) → v36.2 (correcciones contextuales, candidata) → v36.3 (bitácora y corte operativo DEV) → v37 (plan episódico/intencional) → v38 (trabajo neuronal posterior)**. Los números y planes no equivalen por sí solos a una publicación ni a implementación.
 
 ---
 
@@ -1633,7 +1664,7 @@ no las fuentes DEV. La publicación sigue requiriendo autorización separada.
 
 > **Flujo manual y con aprobación explícita.** `MemoryBioRAG` es el repositorio DEV; no se publica directamente como Stable. Los comandos `stage_stable.py` y `release_stable.py` solo preparan candidatos locales: no hacen `git push`, no crean tags y no suben archivos. Un agente puede ejecutar QA y preparar artefactos, pero debe detenerse antes de cualquier publicación remota hasta recibir autorización explícita del dueño del proyecto.
 >
-> **Estado del destino:** al verificarlo el 2026-10-21, `dennysjmarquez/MemoryBioRAG-Stable` era público pero estaba vacío, sin rama predeterminada ni releases. Comprueba el estado actual antes de cada publicación. La primera publicación requiere inicializar `main` con un candidato revisado.
+> **Estado del destino:** la última publicación verificada al cierre de este ciclo es `v1.2`. Comprueba el estado y la política vigentes antes de preparar una publicación futura; la versión DEV no elige el siguiente tag Stable.
 
 1. **Confirmar versión y QA.** Usa únicamente un tag Stable aprobado en formato `vX.Y`. Las fuentes DEV deben tener `VERSION` y `pyproject.toml` coherentes entre sí; la versión Stable elegida se escribe solo en el candidato. No elijas ni incrementes versiones sin autorización. Ejecuta las pruebas y la QA oficial en copias temporales del snapshot, nunca sobre la base viva. Si una prueba o gate falla, detén el proceso y corrige el código fuente; no cambies pruebas ni saltes verificaciones para obtener un resultado verde.
 

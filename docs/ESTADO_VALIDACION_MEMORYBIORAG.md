@@ -1,6 +1,7 @@
 # MemoryBioRAG: estado de validación técnica
 
 **Producción v1: corte cerrado sobre la base validada `0e403a7`.**
+La [bitácora integral v36.3](CIERRE_VERSION_36_3.md) enlaza la evidencia y el procedimiento futuro de Stable.
 La [nota del corte](releases/PRODUCCION-v1.md) fija C3 y Fuerza activos y deja
 los filtros de pertinencia y la pista opcional fuera de producción. Los seis
 casos restantes de comunicaciones y la comparativa completa con HippoRAG
