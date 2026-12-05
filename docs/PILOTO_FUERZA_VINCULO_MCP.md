@@ -547,3 +547,19 @@ fragmentos por MCP ni interacciones con refuerzos o nuevos nacimientos.
 Mantener este estrato separado de los casos activos. Al evaluar evidencia,
 comparar también en el siguiente recuerdo tras el despertar, no solo en
 la respuesta que lo provocó.
+
+### Paso de top‑5 a evidencia MCP
+
+Antes de ver los brazos, el adjudicador fija por pregunta: consulta inicial,
+identidad de fuente, fragmento literal, fuentes protegidas y si el caso
+requiere abstención. Un enlace manual borrado aporta una verdad de grafo,
+no una etiqueta de evidencia. Congelar también un selector de seguimiento
+común que solo vea pistas servidas y nunca el fragmento esperado. Límite:
+una llamada inicial y hasta dos seguimientos. Comparar los resultados por
+pregunta; no descontar una pérdida con un rescate en otra.
+
+Para dormidos, la llamada inicial comparte consulta y presupuesto entre
+control normal y profundo. El seguimiento vuelve a la ruta normal en
+cada copia, observando el estado dejado por la primera llamada. Registrar
+fragmento, falso soporte, abstención y pérdidas protegidas, además del
+cambio de estado y top‑5. La auditoría de un salto no sustituye esta prueba.
