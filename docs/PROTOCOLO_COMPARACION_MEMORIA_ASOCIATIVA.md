@@ -283,3 +283,11 @@ presupuesto. Motor y gate intactos.
 ```sh
 python3 scripts/qa_torneo_memoria.py > torneo.json
 ```
+
+### Congelación del lote mixto
+
+Corpus, gold, presupuesto, modelos y semillas: [manifiesto y contrato](../scripts/fixtures/torneo_ampliado/)
+(`a5fcf98`). Una invocación ejecuta todos los brazos locales y las tres semillas.
+El agente de este lote es extractivo y determinista; no se ha dispuesto de un
+backend generativo fijado para un LLM ni para HippoRAG. No se usa un sustituto
+del rival. Los conteos de falsos respaldos se limitan al gold congelado.
