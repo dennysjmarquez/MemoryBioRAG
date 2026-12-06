@@ -1,0 +1,71 @@
+{
+  "historica": {
+    "verificado": false,
+    "llamadas": 1,
+    "posicion_pista": null,
+    "raiz": "qa_torre_tevrana",
+    "vecinos": [
+      "qa_nota_0",
+      "qa_nota_1",
+      "qa_nota_2",
+      "qa_nota_3",
+      "qa_nota_4"
+    ],
+    "consultas_extra": [],
+    "seguimientos": []
+  },
+  "opcional": {
+    "verificado": true,
+    "llamadas": 2,
+    "posicion_pista": 1,
+    "raiz": "qa_torre_tevrana",
+    "vecinos": [
+      "qa_nota_0",
+      "qa_nota_1",
+      "qa_nota_2",
+      "qa_nota_3",
+      "qa_nota_4"
+    ],
+    "consultas_extra": [
+      "jadeíta"
+    ],
+    "seguimientos": [
+      {
+        "pista": "qa_indice_faro",
+        "consulta": "jadeíta",
+        "devueltos": [
+          "qa_registro_jadeita",
+          "qa_indice_faro"
+        ],
+        "fuente_verificada": "qa_registro_jadeita"
+      }
+    ]
+  },
+  "negativo": {
+    "verificado": false,
+    "llamadas": 2,
+    "posicion_pista": null,
+    "raiz": "qa_torre_tevrana",
+    "vecinos": [
+      "qa_nota_0",
+      "qa_nota_1",
+      "qa_nota_2",
+      "qa_nota_3",
+      "qa_nota_4"
+    ],
+    "consultas_extra": [
+      "jadeíta"
+    ],
+    "seguimientos": [
+      {
+        "pista": "qa_indice_faro",
+        "consulta": "jadeíta",
+        "devueltos": [
+          "qa_registro_jadeita",
+          "qa_indice_faro"
+        ],
+        "fuente_verificada": null
+      }
+    ]
+  }
+}

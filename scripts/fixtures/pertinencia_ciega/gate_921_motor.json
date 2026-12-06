@@ -1,0 +1,27 @@
+{
+  "version": "v36.2",
+  "elapsed_seconds": 1088.11,
+  "casos_total": 921,
+  "global": {
+    "queries": 875,
+    "recall_at_5": 100.0,
+    "recall_at_1": 93.03,
+    "mrr": 0.9566,
+    "fallos": 0,
+    "negativos_total": 40,
+    "negativos_fp": 0,
+    "negativos_fp_rate": 0.0,
+    "negativos_contaminados": 0,
+    "spreading_activation": 9,
+    "etiquetas_obsoletas_resueltas": 3,
+    "etiquetas_irreparables": 0,
+    "queries_ambiguas": 3,
+    "nodos_dormidos_iniciales": 15,
+    "nodos_restaurados_entre_casos": 64,
+    "orden_no_monotonico": 0
+  },
+  "snapshot_sha256": "104dd2902aaf24c3ce93624492ea95a719acbdcca50f4f6bc123ac8317749796",
+  "exit_code": 0,
+  "ranking_campeon": false,
+  "ambiguas_fuera_del_gate_fallidas": 2
+}

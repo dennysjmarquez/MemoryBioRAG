@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import sys
 from pathlib import Path
 
-from stable_packaging import PackagingError, REPOSITORY_ROOT, create_stage
+from stable_packaging import PackagingError, REPOSITORY_ROOT, create_stage, validate_stable_tag
+from stable_cut import baseline, committed_tree
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -24,12 +26,29 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--version",
         required=True,
-        help="Explicit Stable tag in vX.X form; it must match VERSION and pyproject.toml. No version is inferred or incremented.",
+        help="Explicit target Stable tag in vX.X form. DEV metadata must agree with itself; the target may differ.",
     )
+    parser.add_argument('--source-commit', help='DEV commit or ref resolved once to an immutable Git object')
+    parser.add_argument('--stable-repo', type=Path, help='Local trusted clone of the public Stable repository')
+    parser.add_argument('--base-tag', help='Published Stable tag to compare with the transformed candidate')
     args = parser.parse_args(argv)
+    fields = (args.source_commit, args.stable_repo, args.base_tag)
+    if any(fields) and not all(fields):
+        parser.error('--source-commit, --stable-repo and --base-tag are required together')
     try:
-        result = create_stage(REPOSITORY_ROOT, args.version)
-    except PackagingError as exc:
+        if all(fields):
+            tag = validate_stable_tag(args.base_tag)
+            target = validate_stable_tag(args.version)
+            if tuple(map(int, target[1:].split('.'))) <= tuple(map(int, tag[1:].split('.'))):
+                raise PackagingError('The target Stable version must be newer than the selected baseline.')
+            base = baseline(args.stable_repo, tag)
+            with committed_tree(REPOSITORY_ROOT, args.source_commit) as (source, commit, tracked):
+                policy = hashlib.sha256((source / 'release_manifest.toml').read_bytes()).hexdigest()
+                result = create_stage(REPOSITORY_ROOT, target, source=source, tracked=tracked,
+                    provenance=dict(commit=commit, policy_sha256=policy), base=base)
+        else:
+            result = create_stage(REPOSITORY_ROOT, args.version)
+    except (PackagingError, OSError) as exc:
         print(f"STAGE FAILED: {exc}", file=sys.stderr)
         return 2
     print(f"Stage status: {result['status'].upper()}")

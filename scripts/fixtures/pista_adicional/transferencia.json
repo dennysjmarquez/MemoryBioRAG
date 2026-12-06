@@ -1,0 +1,22 @@
+{
+  "muelle": {
+    "nodes": [
+      ["qa_bitacora_lumeral", "Bitácora Lumeral: turnos del muelle y calibración del sensor.", "lumeral,muelle,sensor"],
+      ["qa_indice_amaranto", "Calibración del sensor de nivel. Término de consulta: amaranto.", "calibración,índice"],
+      ["qa_ficha_amaranto", "Ficha amaranto. Ajustar el cero con el flotador a media altura.", "ficha,amaranto,flotador"]
+    ],
+    "fragment": "Ajustar el cero con el flotador a media altura.",
+    "negative": "Ficha amaranto. Contiene el inventario de repuestos.",
+    "args": {"query": "¿Cómo se calibra el sensor del muelle Lumeral?", "sustantivos_clave": "lumeral,muelle,sensor", "limite": 1, "context_window": 0}
+  },
+  "archivo_parafrasis": {
+    "nodes": [
+      ["qa_archivo_zunaria", "Archivo Zunaria: control de ingreso para visitantes.", "zunaria,archivo,ingreso"],
+      ["qa_indice_serpentina", "Credenciales temporales. Término de consulta: serpentina.", "credenciales,índice"],
+      ["qa_guia_serpentina", "Guía serpentina. El pase vence cuando termina el turno.", "guía,serpentina,pase"]
+    ],
+    "fragment": "El pase vence cuando termina el turno.",
+    "negative": "Guía serpentina. Describe la ubicación de los formularios.",
+    "args": {"query": "¿Hasta cuándo sirve el permiso en Zunaria?", "sustantivos_clave": "zunaria,archivo,ingreso", "limite": 1, "context_window": 0}
+  }
+}

@@ -360,3 +360,267 @@ Si se retoma, definir un contrato opcional de ingestión con identificador y
 alias atribuibles a la fuente, empezando con datos nuevos y sin backfill
 inferido. No introducir ni activar ese contrato en este cambio. La protección
 continúa como experimento reproducible; Fuerza y C3 siguen sin modificaciones.
+
+## Revisión del experimento externo de comunicaciones (v3)
+
+Se inspeccionaron como datos `riesgo_comunicaciones.py` y su JSON en el ZIP
+SHA‑256 `6d95bc1e47b6950537ab6bda530b8285241a65a3baffe866a59f4b5db93af883`;
+no se ejecutó código del ZIP. Hay 46 aristas nuevas por brazo en una copia del
+snapshot con 20 mensajes **fabricados** para provocar nacimientos. La tabla
+reportada cuenta pesos finales ≥ .50 (1 histórico, 46 neuronal, 15 p25,
+10 p50), **no** 46 vecinos efectivamente servidos. Todos los mensajes se
+procesan juntos; puede haber refuerzos posteriores dentro del lote, así que
+1/46 histórico no prueba un nacimiento inicial ≥ .50. Los conteos de top‑5
+(2/10/7/6) miran solo raíces con al menos seis aristas elegibles preexistentes
+y comparan cada brazo con la base previa, no directamente con el brazo
+histórico. No se verifica igualdad de identidades tipadas ni se etiqueta
+utilidad de los desplazados. Cero manuales desplazados no protege otras
+pistas útiles. El control de mensajes reales sin nacimientos, reportado en
+la conversación, no aparece en ese JSON ni en ese script.
+
+El riesgo existe por construcción: comunicaciones nace históricamente en
+.40 y la función neuronal válida mapea a [.50,.90] tras el tope. Esto prueba
+un cambio de elegibilidad por peso, no la frecuencia real de desplazamiento
+ni una pérdida de fuente particular. AUC .914 distingue aristas manuales de
+pares muestreados sin arista en la misma base; estos últimos no son negativos
+verificados. Percentiles en calibración no son prueba independiente ni
+preservan evidencia por consulta. No promover p25 por estos conteos.
+
+### Próximo contraste en sombra: capacidad frente a similitud
+
+Comparar histórico, actual, p25/p50 y una **puerta de capacidad** para
+comunicaciones: admitir el peso neuronal de un enlace solo si en cada
+extremo no consume una plaza que el histórico ya ocupa. Procesar decisiones
+secuencialmente y comparar también contra el histórico acumulado; dos vecinos
+que por separado caben pueden competir juntos. Mantener C3 y refuerzos
+congelados. La puerta de capacidad es la versión conservadora de un veto
+por expulsión, no garantiza que una pista quede dentro de los dos seguimientos.
+Control adicional de peso subumbral: SQLite confirma que .449 sigue por
+debajo de .50 tras un +.05, mientras que .450 ya cruza; ambos cruzan tras
+dos incrementos. Esto preserva el momento del cruce bajo **ese refuerzo
+aislado** frente a .40, no con otros refuerzos o decaimiento. Tampoco puede
+recuperar una pista en el primer nacimiento. No proponerlo como parche validado.
+
+Congelar primero casos con fuentes verificables y controles protegidos,
+mensajes naturales y de estrés por separado. Registrar identidades tipadas,
+refuerzos, elegibilidad y selección C3 por ambos extremos, y seguir las pistas
+por MCP hasta fragmento. Exigir **cero pérdidas de fuente protegida** y al
+menos un rescate nuevo con el presupuesto fijo. No integrar parches, no
+reescribir pesos existentes y no alterar el valor por defecto en esta revisión.
+
+## Piloto externo v4 y condiciones para ampliarlo
+
+[Paquete del autor](https://drive.google.com/file/d/1OEl8KfSDk9V9q5_h6PoSZhb67MN7OW2D/view),
+SHA‑256 `32bc7892464afe41aad379a8118d3a10d7b608b4556105c12c26bc2a5229f847`.
+Resultados externos, no reproducidos aquí. Se borraron enlaces manuales,
+se adelantaron recuerdos por `rowid` en copias y se llamó a la función real
+que consolida comunicaciones. «Rescate» aquí es recuperar el vecino conocido
+en top‑5 C3, no encontrar un fragmento por MCP.
+
+| Política | Vecinos objetivo (27) | Señuelos en top‑5 | Pérdidas frente al top‑5 inicial | Nacimientos con peso final ≥ .50 (73) |
+|---|---:|---:|---:|---:|
+| Histórica | 0 | 0 | 1 | 0 |
+| Neurona | 8 | 4 | 5 | 73 |
+| p25 | 6 | 2 | 5 | 36 |
+| p50 | 4 | 1 | 4 | 24 |
+| Capacidad | 5 | 4 | 1 | 56 |
+| Capacidad o p50 | 7 | 4 | 4 | 66 |
+| Capacidad y p25 | 3 | 2 | 1 | 23 |
+
+Capacidad obtuvo dos objetivos en 24 saturadas y tres en tres escasas;
+en las escasas también admitió tres señuelos, frente a cero con p25. En el
+brazo de textos «naturales» (recortes concatenados, no tráfico observado),
+la histórica acabó con 136/334 nacimientos ≥ .50; en saturadas todas las
+políticas empataron en los conteos informados. El coste de ~70 ms extra por
+nacimiento es una estimación externa, no una medición local.
+
+El código coteja cada brazo contra su top‑5 **previo**, no contra el top‑5
+**final histórico** por raíz. Dos conteos de una pérdida pueden corresponder
+a vecinos distintos: el empate no demuestra cero pérdidas adicionales
+pareadas. Además, la puerta comprueba una inserción provisional, no los
+refuerzos posteriores. Los percentiles se calibran sobre el snapshot que
+contiene las aristas objetivo. No tratar estos resultados como confirmación.
+
+### Diseño propuesto antes de la corrida de 200 casos
+
+1. Congelar hash de snapshot, código, semilla, mensajes, reloj, orden de
+   consolidación, política y presupuesto MCP (una llamada inicial y hasta
+   dos seguimientos). Separar 100 saturadas para desarrollo y 100 para
+   confirmación, sin reutilizar raíces ni enlaces del piloto en confirmación;
+   comprobar también solapamiento de extremos y tandas. Confirmar primero que
+   hay suficientes unidades independientes; 575 pares no son 575 raíces.
+   Excluir de la calibración las aristas de confirmación. Medir aparte con
+   orden original, sin mover `rowid`, y no mezclar escasas con saturadas.
+2. En desarrollo elegir entre capacidad, híbrida y p25: descartar pérdida
+   protegida o aumento de falso soporte en la submuestra verificada; entre
+   las restantes elegir más objetivos recuperados, desempatar por menos
+   pérdidas pareadas, menos señuelos y finalmente capacidad, p25, híbrida
+   en ese orden. Congelar una sola candidata antes de abrir confirmación.
+3. Guardar por caso los top‑5 ordenados e identidades tipadas, más fragmento
+   esperado, llamadas y veredicto donde se ejecute MCP. Pérdida adicional =
+   vecino servido al final por histórica y ausente en candidata; no compensar
+   con ganancias. Exigir cero pérdidas manuales y protegidas. Para la tasa
+   de raíces con cualquier pérdida adicional, exigir límite superior exacto
+   unilateral 95 % ≤ 3 %: 0/100 da 2.95 % **solo si las unidades son
+   independientes**. Si comparten tanda o nodos, diseñar episodios independientes
+   o analizar por bloques y declarar inconcluso si falta precisión.
+4. Exigir mejora en objetivos con McNemar exacto bilateral (`p < .05` sobre
+   victorias y derrotas discordantes), sin atribuir potencia fija solo al
+   8 % neto. Separar textos de estrés, recortes y mensajes reales. En el
+   estrato natural exigir ausencia de regresión observada en rescates,
+   retención y falso soporte; no llamar a eso no inferioridad estadística.
+   La submuestra MCP, fijada y etiquetada sin ver brazos, debe conservar las
+   fuentes protegidas, no aumentar falso soporte y recuperar al menos un
+   fragmento adicional. Un candidato top‑5 o un señuelo no equivale por sí
+   solo a soporte. Publicar todos los resultados, incluso si no hay ganador.
+
+Pasar esta prueba justificaría una validación en un segundo snapshot, no
+activación automática. La lista de 100 raíces no está etiquetada en esta
+revisión; el ZIP trae el generador, no las etiquetas de utilidad adjudicadas.
+
+### Corrida independiente en Arena
+
+El runner `scripts/qa_comunicaciones_200.py` adapta el piloto v4: una copia
+por brazo y episodio, consolidación real y top‑5 C3 final **pareado** por
+identidad (concepto, tipo). No usa el código ni los resultados de la fase de
+confirmación que quedaron en la sesión externa. El control `.449` y p50
+son exploratorios; no pueden ser elegidos en esta corrida. El filtro de
+selección observado aquí usa ausencia de pérdida manual adicional y no
+incremento del conteo de señuelos, **proxy conservador, no falso soporte
+verificado**. Confirmación se abre solo si hay candidata. Los recortes no
+son tráfico real. Faltan etiquetas independientes y validación MCP.
+
+```bash
+python -m pip install -r requirements.txt networkx==3.6.1
+python scripts/qa_comunicaciones_200.py --snapshot snapshots/qa_escape_qcr_20260811.db \
+    --out /tmp/com-200 --freeze-only
+python scripts/qa_comunicaciones_200.py --snapshot snapshots/qa_escape_qcr_20260811.db \
+    --out /tmp/com-80 --n 40 --freeze-only
+python scripts/qa_comunicaciones_200.py --snapshot snapshots/qa_escape_qcr_20260811.db \
+    --out /tmp/com-80 --n 40
+```
+
+El intento de congelar 100+100 encontró **81 pares disjuntos** bajo este
+selector y exclusiones v4, no 200. Eso no es un límite universal del corpus
+ni equivale al número de aristas manuales. Se reservan 40+40 y se reporta la
+menor precisión: aun con 0/40, el límite binomial unilateral sería 7,22 %
+bajo independencia, insuficiente para el gate de 3 %. El manifiesto local
+conserva identidades y su SHA‑256 es
+`586671eabe40efba4f3f7b76661a31a0774ecfceef083d6132e1703d58b66a09`.
+Para 100+100 con el mismo aislamiento hace falta ampliar el conjunto de
+snapshots o justificar otro diseño antes de abrir resultados, no reciclar
+raíces y contar los pares como independientes.
+
+**Escala:** un eventual algoritmo de capacidad debe consultar los vecinos
+locales de ambos extremos, no examinar todo el corpus por nacimiento. Dos
+raíces de grado muy alto todavía pueden encarecer el ranking C3; cuatro
+consultas no significan tiempo constante. El runner usa copias SQLite y
+emparejamiento global solo para QA, no en la ruta en producción. El `LIMIT
+200` es una limitación preexistente en comunicaciones, no un parámetro de
+la puerta. Reordenar `rowid` aísla la decisión de peso una vez elegibles los
+nodos, pero no valida la cobertura natural. El control sin moverlos mide
+esa diferencia. Antes de producción, medir misma carga y grado local a
+1×/10×/100× con índices, hubs y distractores; no ajustar la política al
+tamaño del snapshot.
+
+### Control separado: despertar y volver a leer C3
+
+`python scripts/qa_despertar_c3.py snapshots/qa_escape_qcr_20260811.db`
+recorre las 103 raíces activas adyacentes a algún dormido. Por raíz restaura
+la misma copia y ejecuta la expansión real de un salto (`activos` frente a
+`profundo`); luego consulta C3. No cambia producción ni el snapshot.
+
+| Resultado | Conteo |
+|---|---:|
+| Dormidos en snapshot | 15 |
+| Raíces con despertar profundo | 19/103 |
+| Dormidos distintos despertados | 11/15 |
+| Raíces con un recién despertado en top‑5 C3 | 4/103 |
+| Raíces con pérdida de un vecino del top‑5 normal | 1/103 |
+| Raíces con pérdida de vecino manual | 0/103 |
+
+El control normal no despertó nodos. El caso con pérdida demuestra que
+proteger plazas al nacimiento no protege frente a cambios posteriores de
+estado. No se sabe si el vecino perdido sustentaba una respuesta. La prueba
+fuerza una raíz conocida y no mide ranking inicial, recuperación de
+fragmentos por MCP ni interacciones con refuerzos o nuevos nacimientos.
+Mantener este estrato separado de los casos activos. Al evaluar evidencia,
+comparar también en el siguiente recuerdo tras el despertar, no solo en
+la respuesta que lo provocó.
+
+### Paso de top‑5 a evidencia MCP
+
+Antes de ver los brazos, el adjudicador fija por pregunta: consulta inicial,
+identidad de fuente, fragmento literal, fuentes protegidas y si el caso
+requiere abstención. Un enlace manual borrado aporta una verdad de grafo,
+no una etiqueta de evidencia. Congelar también un selector de seguimiento
+común que solo vea pistas servidas y nunca el fragmento esperado. Límite:
+una llamada inicial y hasta dos seguimientos. Comparar los resultados por
+pregunta; no descontar una pérdida con un rescate en otra.
+
+Para dormidos, la llamada inicial comparte consulta y presupuesto entre
+control normal y profundo. El seguimiento vuelve a la ruta normal en
+cada copia, observando el estado dejado por la primera llamada. Registrar
+fragmento, falso soporte, abstención y pérdidas protegidas, además del
+cambio de estado y top‑5. La auditoría de un salto no sustituye esta prueba.
+
+#### Reproducción MCP: capacidad con un único nacimiento y plazas libres
+
+```bash
+python scripts/qa_fuerza_vinculo_mcp.py --sombra \
+  --fixture scripts/fixtures/fuerza_vinculo/sombra_plazas_libres.json \
+  --json /tmp/capacidad-mcp.json
+```
+
+Fixture congelado SHA‑256
+`1b97340ea728ca64c24e0e6fdccf5aa9e57ffeb92cefe157c247633ada193189`.
+Corrida local exit 0: en Tevrana, comunicaciones creó el mismo enlace en
+ambos brazos. Histórica (.400) no llegó a la fuente en una llamada. La
+puerta en sombra eligió el peso neuronal (.634): el índice entró segundo,
+los tres vecinos históricos permanecieron en la raíz y no hubo salidas en
+el otro extremo. El recorrido MCP recuperó el fragmento literal **«Se libera
+girando el seguro rojo.»** en dos llamadas. La sonda verifica que el top‑5
+local coincide con el servido por MCP.
+
+Es una reproducción de un caso sintético congelado ya conocido, no una
+nueva muestra ni una demostración en raíces saturadas. Con un único
+nacimiento, comparar el brazo tentativo con el histórico realiza el veto
+de plazas; no valida la equivalencia en tandas con refuerzos, despertares
+ni nacimientos simultáneos. No evalúa falsos soportes en negativos.
+
+#### Lectura parcial de desarrollo: grado elegible no equivale a top‑5 lleno
+
+En los primeros seis episodios completos, capacidad recuperó dos vecinos
+objetivo adicionales tanto con claves como con recortes; son los mismos
+dos episodios, no cuatro éxitos independientes. No hubo pérdidas pareadas
+observadas en esos seis. Sí hubo tres señuelos adicionales en claves
+(cero en recortes). Es una alerta de exposición, no un conteo de falso soporte.
+Los dos rescates tenían solo 3 y 2 vecinos servidos por el histórico,
+respectivamente, aunque pasaban el filtro SQL de grado ≥6 al seleccionar
+la muestra. No son evidencia de rescate con cinco plazas ocupadas.
+
+Con cinco vecinos distintos servidos y la obligación de conservar los cinco,
+es imposible añadir un sexto al mismo top‑5. Para ese estrato, la alternativa
+que merece prueba aparte es mantener el top‑5 intacto y ofrecer una pista
+separada para un seguimiento explícito, dentro de las tres llamadas y sin
+tratarla como evidencia. Otra opción es recuperar mejor desde los cinco ya
+servidos. Congelar esa política y negativos antes de probarla; exigir
+fragmento, cero pérdidas protegidas y no aumentar falso soporte. No usar
+casos vistos del desarrollo como confirmación.
+
+#### Dos saltos de contexto no son dos consultas adicionales
+
+El contrato MCP de `recordar` admite `context_window=0..2`: los niveles
+cuentan aristas de expansión desde cada resultado dentro de **una llamada**.
+La evocación por cadena tiene un control separado (`BIORAG_MAX_SALTOS_CADENA`,
+3 por defecto); no interpretar el límite de la herramienta como un límite
+universal de grafo. El control Tevrana usó `context_window=0` y dos llamadas:
+una para la raíz, otra para el fragmento. No dependió de ampliar profundidad.
+
+Para la pista fuera de top‑5, comparar (A) histórico y (B) mismo top‑5 con
+una pista opcional que **compite por** los dos seguimientos permitidos, no
+que añade un tercero. En la prueba principal ambos usan `context_window=0`
+para atribuir el efecto. Hacer un contraste separado con `context_window=2`
+en ambos brazos y reportar contexto, llamadas y fragmento: si el histórico
+ya devuelve la fuente al ampliar contexto, no contarla como rescate de la
+pista en ese contraste. La pista adicional nunca es evidencia por sí misma.

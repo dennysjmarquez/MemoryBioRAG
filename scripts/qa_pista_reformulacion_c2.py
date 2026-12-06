@@ -54,7 +54,7 @@ def termino_seguimiento(neighbor, *, natural=False):
     return match[1] if match else None
 
 
-async def trial(mcp, args=ARGS, target=TARGET, evidence=EVIDENCE, *, elegir=False, pista_oraculo=None, variantes=False, raiz=ROOT, traza_detallada=False, natural=False):
+async def trial(mcp, args=ARGS, target=TARGET, evidence=EVIDENCE, *, elegir=False, pista_oraculo=None, variantes=False, raiz=ROOT, traza_detallada=False, natural=False, overflow=None):
     _, first = await mcp.call('recordar', dict(args, asociados=True))
     hits = first.get('resultados', [])
     if len(hits) != 1 or hits[0]['concepto'] != raiz or evidence in hits[0].get('contenido', ''):
@@ -69,11 +69,23 @@ async def trial(mcp, args=ARGS, target=TARGET, evidence=EVIDENCE, *, elegir=Fals
     if pista_oraculo is not None:
         # Diagnostic upper bound: may move a visible gold clue, never inject it.
         neighbors = sorted(neighbors, key=lambda n: n['concepto'] != pista_oraculo)
-    for pos, neighbor in enumerate(neighbors, 1):
-        term = termino_seguimiento(neighbor, natural=natural)
-        if not term or calls >= 3:
+    def resolve(neighbor):
+        return termino_seguimiento(neighbor, natural=natural)
+
+    planned = [(n, resolve(n)) for n in neighbors]
+    if overflow is not None:
+        from qa_pista_adicional import reserve_followups
+
+        extra = tuple(overflow)
+        terms = reserve_followups(args['query'], neighbors, extra, resolve)
+        by_term = {}
+        for neighbor, term in planned + [(n, resolve(n)) for n in extra]:
+            if term:
+                by_term.setdefault(term.casefold(), neighbor)
+        planned = [(by_term[t.casefold()], t) for t in terms]
+    for pos, (neighbor, keyword) in enumerate(planned, 1):
+        if not keyword or calls >= 3:
             continue
-        keyword = term
         recorrido['consultas_extra'].append(keyword)
         _, result = await mcp.call('recordar', dict(query=keyword, sustantivos_clave=keyword,
                                                     completo=True, asociados=False, limite=3, context_window=0))

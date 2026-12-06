@@ -1,0 +1,66 @@
+{
+  "queue_directa": {
+    "source": "doc_queue",
+    "fragment": "limit on the number of items"
+  },
+  "queue_parafrasis": {
+    "source": "doc_queue",
+    "fragment": "Insertion will block once this size has been reached"
+  },
+  "queue_neg_directa": {
+    "source": null,
+    "fragment": null
+  },
+  "queue_neg_seguimiento": {
+    "source": null,
+    "fragment": null
+  },
+  "sqlite3_directa": {
+    "source": "doc_sqlite3",
+    "fragment": "The default value is 1"
+  },
+  "sqlite3_parafrasis": {
+    "source": "doc_sqlite3",
+    "fragment": "a single row would be fetched per call"
+  },
+  "sqlite3_neg_directa": {
+    "source": null,
+    "fragment": null
+  },
+  "sqlite3_neg_seguimiento": {
+    "source": null,
+    "fragment": null
+  },
+  "shutil_directa": {
+    "source": "doc_shutil",
+    "fragment": "copied to the destination using *copy_function*"
+  },
+  "shutil_parafrasis": {
+    "source": "doc_shutil",
+    "fragment": "and then removed"
+  },
+  "shutil_neg_directa": {
+    "source": null,
+    "fragment": null
+  },
+  "shutil_neg_seguimiento": {
+    "source": null,
+    "fragment": null
+  },
+  "logging_directa": {
+    "source": "doc_logging",
+    "fragment": "default value of :data:`raiseExceptions` is ``True``"
+  },
+  "logging_parafrasis": {
+    "source": "doc_logging",
+    "fragment": "exceptions get silently ignored"
+  },
+  "logging_neg_directa": {
+    "source": null,
+    "fragment": null
+  },
+  "logging_neg_seguimiento": {
+    "source": null,
+    "fragment": null
+  }
+}
