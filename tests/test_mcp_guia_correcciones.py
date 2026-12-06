@@ -80,3 +80,15 @@ def test_catalogo_compacto_solo_retira_alias_legacy(monkeypatch):
         assert {'recordar', 'aprender'} <= compact.keys()
         assert legacy['guardar']['properties'].keys() == compact['aprender']['properties'].keys()
         assert legacy['buscar']['properties'].keys() <= compact['recordar']['properties'].keys()
+
+
+def test_guia_distingue_inspeccion_sesion_y_consulta_externa(monkeypatch):
+    from core.mcp_server.server import _build_server
+
+    monkeypatch.setenv('BIORAG_MCP_LEGACY_ALIASES', '0')
+    tools = {t.name: t.description for t in _build_server()._tool_manager.list_tools()}
+    assert 'incluso si no envías resumen' in tools['contexto_fin']
+    assert 'se envía a NotebookLM' in tools['oraculo_preguntar']
+    assert 'para ver solo totales, usa introspeccion' in tools['mapear']
+    assert 'no el contenido de los recuerdos' in tools['concept_hub_buscar']
+    assert all(text.strip() for text in tools.values())

@@ -13,6 +13,8 @@ Las herramientas de corrección y planificación de actualizaciones también apa
 
 Con `BIORAG_MCP_LEGACY_ALIASES=0` y un reinicio, el servidor publica **44 herramientas** en vez de 46. Los alias se incluyen por defecto para no romper clientes o automatizaciones existentes. El CLI tiene un contrato distinto; no se renombra ni se elimina ningún comando. No se retiran otras herramientas solo por parecer similares.
 
+Alias exactos adicionales: `estado` → `introspeccion`, `corteza` → `mapear`, `asociar` → `vincular`. Se conservan por compatibilidad; no se deduce su uso real de una inspección estática.
+
 ## Dónde debe ir cada instrucción
 
 - **Descripción de la herramienta, al principio:** decisión «úsala si… / si buscas otra cosa, usa…», y si consulta o cambia algo. Debe entenderse sin que el cliente muestre el prompt global.
@@ -63,19 +65,19 @@ Sin parámetros.
 
 ### `listar_dimensiones`
 
-[Registro y descripciones](../../core/mcp_server/catalog.py#L32).
+[Registro y descripciones](../../core/mcp_server/catalog.py#L34).
 
 Sin parámetros.
 
 ### `listar_tipos_dimension`
 
-[Registro y descripciones](../../core/mcp_server/catalog.py#L69).
+[Registro y descripciones](../../core/mcp_server/catalog.py#L73).
 
 Sin parámetros.
 
 ### `listar_dimensiones_por_tipo`
 
-[Registro y descripciones](../../core/mcp_server/catalog.py#L105).
+[Registro y descripciones](../../core/mcp_server/catalog.py#L110).
 
 - **`tipo`**: Nombre del tipo o tipos separados por coma: emocion, entidad, accion, cualidad, coordenada, intencion, dominio, cualia, epistemia, escala_abstraccion, centralidad_identitaria, textura_experiencial, modalidad. Ej: 'emo…
 
@@ -182,13 +184,13 @@ Sin parámetros.
 
 ### `corteza`
 
-[Registro y descripciones](../../core/mcp_server/introspection.py#L95).
+[Registro y descripciones](../../core/mcp_server/introspection.py#L97).
 
 Sin parámetros.
 
 ### `metricas_historial`
 
-[Registro y descripciones](../../core/mcp_server/introspection.py#L104).
+[Registro y descripciones](../../core/mcp_server/introspection.py#L106).
 
 - `n`; por defecto `10`: Número de ciclos de sueño a incluir en el análisis (más recientes primero). Default: 10. Aumentar para tendencias históricas más largas.
 
@@ -228,7 +230,7 @@ Sin parámetros.
 
 ### `estado_dmn`
 
-[Registro y descripciones](../../core/mcp_server/daemon.py#L98).
+[Registro y descripciones](../../core/mcp_server/daemon.py#L99).
 
 Sin parámetros.
 
@@ -245,10 +247,10 @@ Sin parámetros.
 
 ### `contexto_fin`
 
-[Registro y descripciones](../../core/mcp_server/session.py#L48).
+[Registro y descripciones](../../core/mcp_server/session.py#L50).
 
 - **`agente`**: Nombre del agente que cierra la sesión (ej: 'agente_1').
-- `resumen`; por defecto `''`: resumen: Qué hiciste en la sesión en una línea (ej: 'Corregimos el bug de autenticación y actualizamos los tests'). Es lo único que se autoguarda; si va vacío no se guarda nada.
+- `resumen`; por defecto `''`: resumen: Qué hiciste en la sesión en una línea (ej: 'Corregimos el bug de autenticación y actualizamos los tests'). Si está vacío no se guarda un resumen; aún se registra el cierre y puede consolidarse lo pendiente.
 
 ## `oracle`
 

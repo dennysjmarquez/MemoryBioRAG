@@ -98,7 +98,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="concept_hub_agregar_bridges",
         description=(
-            "Agrega o reemplaza los bridges de un Concept Hub existente bajo el estándar v29.1 (5 ángulos obligatorios).\n\n"
+            "Agrega o reemplaza frases de búsqueda de un hub existente (5 ángulos obligatorios). No registra un cambio de vigencia.\n\n"
             "Los 5 ángulos requeridos:\n"
             "1. 'sinonimo' (mismo concepto con otro vocabulario)\n"
             "2. 'problema' (falla o dolor resuelto)\n"
@@ -140,7 +140,7 @@ def register(mcp: Any) -> None:
 
     @mcp.tool(
         name="concept_hub_listar",
-        description="Lista todos los Concept Hub registrados con sus bridges y nodos.",
+        description="Inspecciona los puentes existentes antes de crear o modificar uno. Devuelve sus frases y recuerdos asociados.",
     )
     def concept_hub_listar_tool() -> str:
         from core.concept_hub import listar_hubs
@@ -153,7 +153,7 @@ def register(mcp: Any) -> None:
 
     @mcp.tool(
         name="concept_hub_buscar",
-        description="Busca qué Concept Hub matchea una query dada. Retorna el hub con mayor confianza.",
+        description="Busca un puente por frase, no el contenido de los recuerdos. Para recuperar contenido usa recordar.",
     )
     def concept_hub_buscar_tool(
         query: Annotated[str, Field(description="Query a evaluar contra los hubs")],
@@ -189,7 +189,7 @@ def register(mcp: Any) -> None:
             cerebro.cerrar_sistema()
 
     @mcp.tool(
-        description="Carga los 10 hubs predefinidos iniciales en la base de datos.",
+        description="Escribe los 10 hubs predefinidos. Úsalo solo para instalar ese conjunto inicial; para inspeccionar, usa concept_hub_listar.",
     )
     def concept_hub_cargar_iniciales_tool() -> str:
         from core.concept_hub import cargar_hubs_iniciales
