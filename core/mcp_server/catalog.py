@@ -17,6 +17,8 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="listar_categorias",
         description=(
+            "Consulta categorías de recuerdos antes de clasificar o filtrar. Para tipos de dimensiones, usa "
+            "listar_tipos_dimension.\n\n"
             "Mostrá las carpetas disponibles para clasificar nodos. Llamá a esto antes de aprender para saber qué categoría elegir. Sin parámetros."
         ),
     )
@@ -32,6 +34,8 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="listar_dimensiones",
         description=(
+            "Consulta el catálogo general de dimensiones. Si ya sabes el tipo que necesitas, usa "
+            "listar_dimensiones_por_tipo.\n\n"
             "Mostrá los ejes semánticos (emoción, entidad, acción, cualidad, coordenada, Etc...) y todos sus valores disponibles. Llamá a esto antes de aprender para saber qué nombres usar. Sin parámetros."
         ),
     )
@@ -69,6 +73,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="listar_tipos_dimension",
         description=(
+            "Consulta qué tipos de dimensiones existen antes de buscar sus valores.\n\n"
             "Mostrá los 13 tipos de dimensión semántica (emoción, entidad, acción, cualidad, coordenada, intención, dominio, "
             "cualia, epistemia, escala_abstraccion, centralidad_identitaria, textura_experiencial, modalidad) "
             "con sus descripciones. Llamá esto PRIMERO para ver qué categorías existen. "
@@ -105,6 +110,8 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="listar_dimensiones_por_tipo",
         description=(
+            "Consulta valores de uno o varios tipos conocidos. Si no sabes el tipo, empieza con "
+            "listar_tipos_dimension.\n\n"
             "Trae las dimensiones semánticas de UNO O MÁS tipos específicos (emoción, entidad, acción, cualidad, coordenada, intención, dominio, "
             "cualia, epistemia, escala_abstraccion, centralidad_identitaria, textura_experiencial, modalidad). "
             "Llamá esto después de listar_tipos_dimension para ver los valores disponibles. "

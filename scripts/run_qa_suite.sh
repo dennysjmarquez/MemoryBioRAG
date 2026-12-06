@@ -96,18 +96,9 @@ on_error() {
     echo "================================================================================" >&2
     echo "          LA SUITE TERMINÓ EN ROJO (código $codigo)" >&2
     echo "================================================================================" >&2
-    echo "Causa más probable: el GATE DE REGRESIÓN de evaluar_qa.py detectó métricas por" >&2
-    echo "debajo de la baseline oficial (Recall@5 >= 97.0%, <= 24 fallos, <= 15% FP)." >&2
-    echo "" >&2
-    echo "El detalle está arriba en el informe y en:" >&2
-    echo "  scripts/qa_metrics.json     métricas de esta corrida (machine-readable)" >&2
-    echo "  scripts/casos_fallidos.jsonl  caso por caso" >&2
-    echo "" >&2
-    echo "Si es una corrida exploratoria (ablación, experimento) y esperabas este resultado:" >&2
-    echo "  BIORAG_QA_GATE=0 ./scripts/run_qa_suite.sh" >&2
-    echo "" >&2
-    echo "Otras causas posibles: un test de pytest fallido o un error en los pasos [2/5]," >&2
-    echo "[3/5] o [4/5]. Revisa la salida anterior a este mensaje." >&2
+    echo "Falló un paso de la suite. Revisa el primer error y el encabezado del paso arriba." >&2
+    echo "Si falló pytest, el gate de recall no es la causa de ese fallo." >&2
+    echo "Consulta los artefactos de métricas solo si evaluar_qa.py se ejecutó en esta corrida." >&2
     echo "================================================================================" >&2
 }
 trap on_error ERR

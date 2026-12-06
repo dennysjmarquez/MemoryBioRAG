@@ -64,10 +64,16 @@ _GUIA_LECTURA_ASOCIACIONES = (
 )
 
 _PERSPECTIVE_DISABLED_DESCRIPTION = (
-    "Prototipo temporal desactivado por defecto. contexto_vigencia se ignora mientras "
-    "BIORAG_TEMPORAL_PROTOTYPE=0. Para activarlo, define BIORAG_TEMPORAL_PROTOTYPE=1 "
-    "y reinicia "
-    "el servidor; entonces recordar y buscar exigirán contexto_vigencia.mode explícito."
+    "Opcional con el prototipo temporal apagado: para consultar un dato actual con "
+    "evidencia de correcciones confirmadas, enviar {entity, attribute, scope, at, intent}. "
+    "Ejemplo: entity='servicio atlas', attribute='puerto', scope='produccion', "
+    "at=fecha consultada en segundos UNIX, intent='current'. Usar las mismas claves que "
+    "en la corrección. No deduce intención del texto ni recupera candidatos ausentes. "
+    "Solo si competencia_contextual.status='resolved', usar su winner como vigente para "
+    "ese contexto. Con conflict, unknown o retrieval_gap no asumir que el primero es vigente. "
+    "Sin contexto_vigencia, se mantiene la búsqueda normal. El prototipo experimental de "
+    "seis modos es distinto, está desactivado por defecto y se habilita con "
+    "BIORAG_TEMPORAL_PROTOTYPE=1."
 )
 
 
@@ -429,7 +435,7 @@ def _recordar_impl(
             if fechas_error:
                 return fechas_error
 
-            sql = "SELECT concepto, contenido, peso_sinaptico, estado, asociaciones FROM largo_plazo WHERE creado_en >= ? AND creado_en <= ?"
+            sql = "SELECT concepto, contenido, peso_sinaptico, estado, asociaciones, creado_en FROM largo_plazo WHERE creado_en >= ? AND creado_en <= ?"
             params = [desde_ts, hasta_ts]
             if cat:
                 cat_id = cerebro._resolver_categoria_id(cat)
@@ -442,15 +448,17 @@ def _recordar_impl(
             sql += " ORDER BY creado_en DESC LIMIT ?"
             params.append(limite)
             cerebro.cursor.execute(sql, tuple(params))
-            resultados = [(r[0], r[1], r[2], r[3], r[2], r[4]) for r in cerebro.cursor.fetchall()]
-            total = len(resultados)
+            filas = cerebro.cursor.fetchall()
+            total = len(filas)
             items = [
                 {"concepto": r[0], "contenido": r[1], "peso_sinaptico": r[2],
                  "estado": r[3], "score_hibrido": min(1.0, r[2]),
+                 "timestamp_creado": r[5],
+                 "fecha_legible": datetime.fromtimestamp(r[5]).strftime("%Y-%m-%d %H:%M") if r[5] else None,
                  "asociaciones": _serializar_asociaciones(
-                     r[5], asociados, asociaciones_max
+                     r[4], asociados, asociaciones_max
                  )}
-                for r in resultados
+                for r in filas
             ]
             return json.dumps({
                 "total": total,
@@ -1066,6 +1074,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="recordar",
         description=(
+            "Consulta recuerdos y compara su contenido; no uses un resultado parecido como prueba de vigencia. Para un hecho vigente, añade contexto_vigencia. La búsqueda puede crear enlaces automáticos; no la trates como una operación garantizada de solo lectura.\n\n"
             "Evocá recuerdos de la memoria. Busca por texto, conexiones, relevancia y asociaciones.\n\n"
             "═══════════════════════════════════════════════════════\n"
             "MENTALIDAD FUNDAMENTAL — leer antes de usar este tool\n"
@@ -1245,7 +1254,7 @@ def register(mcp: Any) -> None:
             "MAPA de vecindad, no como ranking. Para el ranking usá asociaciones_enriquecidas.\n\n"
             "CUÁNDO PEDIR LA LISTA COMPLETA: si asociaciones.truncada=True y necesitás ver todo\n"
             "el grafo de UN nodo, hacé consulta dirigida con asociaciones_max=0:\n"
-            "  ✅ recordar(query='kilo_vscode_extension_principal', asociaciones_max=0)\n"
+            "  ✅ recordar(query='procedimiento restaurar respaldo', sustantivos_clave='respaldo', asociados=True, asociaciones_max=0)\n"
             "NO dejes asociaciones_max alto en búsquedas generales: hubs con 130-167 conexiones\n"
             "inflarían el JSON y el cliente MCP trunca el output (leer el archivo consume tokens).\n\n"
             + _GUIA_LECTURA_ASOCIACIONES
@@ -1375,7 +1384,7 @@ def register(mcp: Any) -> None:
                 "items es la lista acotada a este valor; truncada indica si hay más. "
                 "Default: 12 (configurable via BIORAG_MAX_ASOCIACIONES_FLAT). "
                 "Usá 0 para traer la lista completa del nodo que te interesa — consulta dirigida, "
-                "ej: recordar(query='kilo_vscode_extension_principal', asociaciones_max=0). "
+                "ej: recordar(query='procedimiento restaurar respaldo', sustantivos_clave='respaldo', asociados=True, asociaciones_max=0). "
                 "Un default alto infla el JSON (hubs con 130-167 conexiones) y el cliente MCP trunca el output."
             ),
             ge=0,
@@ -1529,8 +1538,8 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="buscar",
         description=(
-            "(legado) Alias de 'recordar' — preferir 'recordar' para identificar la operación cognitiva real. "
-            "Misma funcionalidad y parámetros completos. Requiere sustantivos_clave obligatorios en búsquedas textuales.\n\n"
+            "Compatibilidad: usa recordar para búsquedas nuevas. Comparte el motor, no toda la interfaz. "
+            "Para filtrar por fecha o autor u ordenar resultados, usa recordar. En búsqueda textual, aporta sustantivos_clave. La búsqueda puede crear enlaces automáticos.\n\n"
             "Parámetros: query (str), sustantivos_clave (str), dimensiones (str JSON), deep (bool), cat (str), completo (bool), asociados (bool), "
             "limite (int), preview_chars (int), context_window (int 0-2), "
             "forzar_rafaga (bool), rafaga_palabras (str), pagina (int), parafrasis (str).\n\n"

@@ -18,6 +18,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="feedback",
         description=(
+            "Registra si un recuerdo fue útil. No confirma hechos ni reemplaza una corrección.\n\n"
             "Refuerzo Dopaminérgico por Error de Predicción de Recompensa (RPE v20.0 - Schultz 1997).\n"
             "HÁBITO OBLIGATORIO (no excepción): usá esta tool cada vez que un recuerdo recuperado con recordar() INFLUYA en tu respuesta — marcá util=True si sirvió, util=False si fue ruido.\n"
             "Casos activables: 1) confirmación explícita del usuario, 2) verificación por test/build, 3) tras usar un recuerdo en la respuesta (caso más común), 4) al cierre de sesión, 5) excepción única: duda real sin evidencia → no disparar.\n"
@@ -42,6 +43,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="vincular",
         description=(
+            "Crea un vínculo explícito entre recuerdos. No declara que uno sustituye al otro.\n\n"
             "Conectá dos nodos entre sí. Si A se conecta con B, B también se conecta con A. Ambos nodos deben existir ya en la memoria (guardados con aprender o consolidados). Cuando buscás uno, el otro aparece como resultado relacionado."
         ),
     )
@@ -92,6 +94,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="desvincular",
         description=(
+            "Quita la conexión entre dos recuerdos. No lo uses solo para cambiar cuál aparece primero.\n\n"
             "Borrá la conexión entre dos nodos. Si al buscar A aparece B pero no tiene relación, llamá\n\n"
             "desvincular(a='A', b='B'). Cada conexión incorrecta que borrás mejora las búsquedas futuras."
         ),

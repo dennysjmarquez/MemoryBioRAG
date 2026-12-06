@@ -20,6 +20,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="consolidar",
         description=(
+            "Fija recuerdos nuevos. Ejecuta un ciclo que también puede cambiar conexiones; no es una consulta.\n\n"
             "Fijá los recuerdos nuevos permanentemente. Llamá a consolidar después de aprender. Si no lo hacés, los nodos nuevos se borran en el siguiente ciclo.\n\n"
             "El ciclo de sueño hace: fortalece nodos nuevos, debilita los viejos, borra conexiones débiles, evita saturación, y mueve todo de memoria temporal a permanente.\n\n"
             "La energía se calcula automáticamente (nodos activos × 1.6, mínimo 10). No requiere parámetros."
@@ -63,6 +64,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="sueno",
         description=(
+            "Ejecuta mantenimiento de la memoria; no lo uses para responder una consulta ni para mejorar un solo resultado.\n\n"
             "Alias viejo de consolidar. Usá consolidar en vez de esta. Misma funcionalidad, sin parámetros."
         ),
     )

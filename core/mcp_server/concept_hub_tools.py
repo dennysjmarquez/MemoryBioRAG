@@ -22,6 +22,14 @@ def register(mcp: Any) -> None:
         description=(
             "Crea un Concept Hub — puente cognitivo canónico para resolver el abismo léxico "
             "(cuando una query y un nodo no comparten palabras pero comparten significado exacto).\n\n"
+            "CUÁNDO USARLO: ya existe un recuerdo de referencia y necesitás encontrarlo "
+            "por otras formas de preguntar. Canónico significa destino del hub, no dato vigente "
+            "ni primer puesto garantizado. Un hub no sustituye recuerdos ni corrige hechos.\n"
+            "Si un valor anterior fue reemplazado por otro para la misma entidad, atributo y "
+            "alcance (por ejemplo, cambió el puerto de un servicio en producción), usá registrar_correccion, "
+            "revisar_correccion y confirmar_correccion. Si solo buscás cuál de dos recuerdos "
+            "responde mejor, usá recordar con términos concretos y compará su contenido: "
+            "no crees hubs ni correcciones solo para forzar el orden.\n\n"
             "PRINCIPIO FUNDAMENTAL (leer antes de escribir cualquier bridge):\n"
             "Los bridges deben estar escritos con el vocabulario de QUIEN DESCRIBE EL PROBLEMA "
             "sin saber la solución — no con el vocabulario de quien implementó la solución.\n"
@@ -90,7 +98,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="concept_hub_agregar_bridges",
         description=(
-            "Agrega o reemplaza los bridges de un Concept Hub existente bajo el estándar v29.1 (5 ángulos obligatorios).\n\n"
+            "Agrega o reemplaza frases de búsqueda de un hub existente (5 ángulos obligatorios). No registra un cambio de vigencia.\n\n"
             "Los 5 ángulos requeridos:\n"
             "1. 'sinonimo' (mismo concepto con otro vocabulario)\n"
             "2. 'problema' (falla o dolor resuelto)\n"
@@ -132,7 +140,7 @@ def register(mcp: Any) -> None:
 
     @mcp.tool(
         name="concept_hub_listar",
-        description="Lista todos los Concept Hub registrados con sus bridges y nodos.",
+        description="Inspecciona los puentes existentes antes de crear o modificar uno. Devuelve sus frases y recuerdos asociados.",
     )
     def concept_hub_listar_tool() -> str:
         from core.concept_hub import listar_hubs
@@ -145,7 +153,7 @@ def register(mcp: Any) -> None:
 
     @mcp.tool(
         name="concept_hub_buscar",
-        description="Busca qué Concept Hub matchea una query dada. Retorna el hub con mayor confianza.",
+        description="Busca un puente por frase, no el contenido de los recuerdos. Para recuperar contenido usa recordar.",
     )
     def concept_hub_buscar_tool(
         query: Annotated[str, Field(description="Query a evaluar contra los hubs")],
@@ -164,6 +172,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="concept_hub_eliminar",
         description=(
+            "Elimina un hub de búsqueda. No lo uses para corregir la vigencia de un recuerdo.\n\n"
             "Elimina un hub y todos sus bridges/nodos asociados. "
             "Reversible: las filas se borran limpiamente de concept_hubs, concept_hub_bridges y concept_hub_nodes."
         ),
@@ -180,7 +189,7 @@ def register(mcp: Any) -> None:
             cerebro.cerrar_sistema()
 
     @mcp.tool(
-        description="Carga los 10 hubs predefinidos iniciales en la base de datos.",
+        description="Escribe los 10 hubs predefinidos. Úsalo solo para instalar ese conjunto inicial; para inspeccionar, usa concept_hub_listar.",
     )
     def concept_hub_cargar_iniciales_tool() -> str:
         from core.concept_hub import cargar_hubs_iniciales

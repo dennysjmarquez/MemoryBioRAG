@@ -176,3 +176,18 @@ def test_ejemplo_de_dimensiones_del_aviso_es_valido(cerebro_mcp):
             assert ids, ejemplo
     finally:
         cerebro.cerrar_sistema()
+
+
+def test_modo_cronologico_devuelve_fecha_del_recuerdo(cerebro_mcp):
+    conn, mcp_search = cerebro_mcp
+    concepto, ts = conn.execute(
+        'SELECT concepto, creado_en FROM largo_plazo WHERE creado_en > 0 '
+        'AND creado_en <= ? ORDER BY creado_en DESC LIMIT 1', (time.time(),)
+    ).fetchone()
+    payload = _payload(mcp_search._recordar_impl(
+        query='', desde='1970-01-02', limite=5, asociados=False,
+    ))
+    assert payload['modo'] == 'cronologico'
+    item = next(row for row in payload['resultados'] if row['concepto'] == concepto)
+    assert item['timestamp_creado'] == ts
+    assert item['fecha_legible'] == datetime.fromtimestamp(ts).strftime('%Y-%m-%d %H:%M')

@@ -492,7 +492,7 @@ SUSTANTIVOS_CLAVE_ESCRITURA_DESCRIPTION = (
     "formen parte de su nombre cuando representen genuinamente el núcleo temático "
     "(ej: en 'obsidian_fuse', 'obsidian' y 'fuse' son válidos si son el tema central).\n\n"
     "EJEMPLO:\n"
-    "Contenido: 'Ayer Dennys condujo por una carretera de montaña, vio "
+    "Contenido: 'Durante un viaje por una carretera de montaña, una persona vio "
     "un paisaje espectacular y se detuvo junto a su motocicleta para tomar unas fotografías.'\n"
     "sustantivos_clave='motocicleta,montana,paisaje,fotografia'\n\n"
     "FORMATO: de 2 a 10 términos únicos, minúsculas, sin tildes, separados por coma (2-15 caracteres, alfanuméricos y guion bajo)."
@@ -503,6 +503,10 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="aprender",
         description=(
+            "USAR para guardar información nueva. Antes, consultá recordar para detectar duplicados "
+            "o antecedentes. Si el dato reemplaza otro en el mismo contexto, guardá el sucesor y "
+            "usá registrar_correccion, revisar_correccion y confirmar_correccion. Guardar el sucesor "
+            "no retira por sí solo el dato anterior.\n\n"
             "GUARDAR EN BIORAG NO ES COPIAR TEXTO. ES PENSAR CÓMO SE RECUPERA.\n"
             "Si no pensás en recuperabilidad, el nodo se pierde. Esto es MALO para la memoria y MALO para los agentes.\n\n"
             "Guarda algo nuevo en la memoria temporal de BioRAG. El nombre se convierte en clave limpia automáticamente (snake_case). El sistema conecta el nodo con otros relacionados solo.\n\n"
@@ -869,6 +873,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="agregar_sustantivos",
         description=(
+            "Añade etiquetas de búsqueda a un recuerdo; para consultar las existentes usa sustantivos.\n\n"
             "Actualiza o agrega sustantivos_clave a un nodo existente en largo_plazo (o corto_plazo).\n"
             "Permite enriquecer nodos legacy creados antes de la introducción de sustantivos_clave "
             "o corregir/refinar el centro de gravedad semántico de un nodo.\n\n"
@@ -1001,6 +1006,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="actualizar",
         description=(
+            "Modifica un recuerdo existente. Para registrar que un hecho sustituyó a otro sin borrar el historial, usa el flujo de correcciones, no sobrescribir.\n\n"
             "Actualiza o sobrescribe campos de un nodo existente en largo_plazo sin restricción temporal.\n\n"
             "Parámetros:\n"
             "- concepto (str): Nombre del nodo a actualizar (snake_case).\n"
