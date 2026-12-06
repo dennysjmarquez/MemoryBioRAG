@@ -16,6 +16,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="calibrar",
         description=(
+            "Ejecuta una calibración del sistema. No lo uses para arreglar un resultado de búsqueda aislado.\n\n"
             "Calibra (o recalibra) la garantía de falso positivo del motor contra el corpus ACTUAL y la persiste. "
             "El umbral conforme fija FP <= alpha (distribution-free, Vovk 2005) usando los 40 negativos del QA baseline. "
             "Se recalibra automáticamente cuando el corpus cambia de tamaño >20%; esta tool fuerza la recalibración "

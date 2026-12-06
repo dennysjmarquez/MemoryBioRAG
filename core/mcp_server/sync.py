@@ -45,6 +45,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="export_sync",
         description=(
+            "Genera archivos locales de las categorías pendientes. Para inspeccionar sin exportar, usa sync_status.\n\n"
             "Exportá solo lo nuevo — las categorías con cambios pendientes se guardan como archivos .jsonl.txt en db/, listos para subir a NotebookLM. Para exportar todo, usá export_full. Sin parámetros."
         ),
     )
@@ -77,6 +78,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="export_full",
         description=(
+            "Genera archivos locales de todas las categorías. Úsalo solo si necesitas una exportación completa; no es una consulta ni una autorización para compartir datos.\n\n"
             "Exportá todo — todas las categorías a archivos .jsonl.txt en db/. Para la primera sincronización completa o como fallback. Si querés solo lo nuevo, usá export_sync. Sin parámetros."
         ),
     )

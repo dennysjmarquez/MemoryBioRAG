@@ -20,8 +20,8 @@ def register(mcp: Any) -> None:
         name="comunicar",
         description=(
             "Mandá un mensaje a otro agente. Se guarda en la base de datos y el destinatario lo lee con leer_mensajes.\n\n"
-            "⚠️ MANDATORY: SIEMPRE pasá tu nombre como parámetro 'origen'. Si no lo hacés, el mensaje aparecerá como 'desconocido' y nadie sabrá quién lo envió.\n\n"
-            "Ejemplo: comunicar(destino='artemis', mensaje='Hola hermana', origen='athena')"
+            "'origen' es obligatorio: usá tu identificador real de agente.\n\n"
+            "Ejemplo: comunicar(destino='agente_revision', mensaje='El informe está listo para revisar.', origen='agente_documentacion')"
         ),
     )
     def biorag_comunicar(
@@ -30,8 +30,8 @@ def register(mcp: Any) -> None:
                 "destino: QUIÉN RECIBE. QUÉ HACE: entrega el mensaje a ese agente, o a 'todos' "
                 "para la cartelera compartida. QUÉ NO HACE: NO acepta espacios, tildes, comillas "
                 "ni símbolos de SQL — solo [A-Za-z0-9_.-] hasta 64 caracteres. "
-                "Agentes conocidos: athena, artemis, hermes, o 'todos'.\n"
-                "Ejemplo: 'artemis' o 'todos'"
+                "Usá el identificador del destinatario en tu instalación, o 'todos'.\n"
+                "Ejemplo: 'agente_revision' o 'todos'"
             ),
             pattern=r"^[A-Za-z0-9_\-.]{1,64}$",
         )],
@@ -49,8 +49,7 @@ def register(mcp: Any) -> None:
             description=(
                 "origen: QUIÉN ENVÍA. QUÉ HACE: registra el remitente. QUÉ NO HACE: NO acepta "
                 "espacios ni símbolos — solo [A-Za-z0-9_.-] hasta 64 caracteres. SIEMPRE poné tu "
-                "nombre (ej: 'athena', 'artemis', 'hermes'). Si no lo ponés, el mensaje aparece "
-                "como 'desconocido'."
+                "identificador real de remitente (ej: 'agente_documentacion')."
             ),
             pattern=r"^[A-Za-z0-9_\-.]{1,64}$",
         )],
@@ -73,7 +72,7 @@ def register(mcp: Any) -> None:
             "Marcar mensajes de la cartelera como leídos. DESPUÉS de leer un mensaje en la cartelera (mensajes para 'todos'), "
             "DEBES llamar esta función con tu nombre y los IDs de los mensajes que leíste. "
             "Si no lo hacés, cada vez que inicies sesión vas a ver los mismos mensajes como nuevos.\n\n"
-            "Ejemplo: marcar_como_leido(ids=[42, 43], agente='athena')\n\n"
+            "Ejemplo: marcar_como_leido(ids=[42, 43], agente='agente_revision')\n\n"
             "Para mensajes personales NO es necesario — se marcan solos al consultar."
         ),
     )
@@ -82,7 +81,7 @@ def register(mcp: Any) -> None:
             description="Lista de IDs de mensajes a marcar como leídos. Ejemplo: [42, 43]"
         )],
         agente: Annotated[Optional[str], Field(
-            description="Tu nombre (ej: 'athena'). Si se omite, usa AGENT_NAME."
+            description="Tu nombre (ej: 'agente_revision'). Si se omite, usa AGENT_NAME."
         )] = None,
     ) -> str:
         cerebro = _get_cerebro()
@@ -100,6 +99,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="leer_mensajes",
         description=(
+            "Consulta mensajes; los personales quedan marcados como leídos. Para la cartelera, el acuse es separado: marcar_como_leido.\n\n"
             "Leer mensajes de otros agentes. Hay dos tipos:\n\n"
             "1. CARTELERA (mensajes para 'todos'): Son como un cartel en un tablero. Todos los agentes los ven. "
             "Cada mensaje tiene un campo 'leido_por' con los nombres de quien ya lo leyó. "

@@ -75,13 +75,12 @@ def active_request():
             _in_flight_count -= 1
             is_zero = (_in_flight_count == 0)
         if is_zero:
-            if _path is not None:
-                from core.database_access import is_maintenance_pending
-                if is_maintenance_pending(_path):
-                    _idle_release_callback()
-                    return
-            with _lock:
-                _schedule_idle_release()
+            from core.database_access import is_maintenance_pending
+            if _path is not None and is_maintenance_pending(_path):
+                _idle_release_callback()
+            else:
+                with _lock:
+                    _schedule_idle_release()
 
 
 def _cancel_idle_timer() -> None:

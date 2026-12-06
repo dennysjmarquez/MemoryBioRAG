@@ -606,3 +606,22 @@ class IdleLeaseReleaseTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_mantenimiento_al_salir_no_suprime_retry(monkeypatch):
+    import pytest
+    from core import database_access, memory_service
+
+    pending = iter((False, True))
+    released = []
+    monkeypatch.setattr(memory_service, '_path', 'synthetic.db')
+    monkeypatch.setattr(memory_service, '_in_flight_count', 0)
+    monkeypatch.setattr(database_access, 'is_maintenance_pending', lambda _: next(pending))
+    monkeypatch.setattr(memory_service, '_idle_release_callback', lambda: released.append(True))
+
+    with pytest.raises(memory_service.BioragBusy, match='retry'):
+        with memory_service.active_request():
+            raise memory_service.BioragBusy('retry during maintenance', status='retry')
+
+    assert released == [True]
+    assert memory_service._in_flight_count == 0

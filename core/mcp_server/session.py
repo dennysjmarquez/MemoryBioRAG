@@ -20,6 +20,8 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="contexto_inicio",
         description=(
+            "Registra el inicio de una sesión de trabajo. Para consultar información sobre la tarea, usa "
+            "recordar.\n\n"
             "Avisá que empezó una sesión importante. Registra el inicio de la sesión del agente. No guarda nada automáticamente: lo valioso guardalo con aprender. Llamá al inicio de cada sesión de trabajo importante."
         ),
     )
@@ -48,6 +50,8 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="contexto_fin",
         description=(
+            "Cierra la sesión y puede guardar el resumen y ejecutar consolidación, incluso si no envías "
+            "resumen. No lo uses para consultar memoria.\n\n"
             "Avisá que terminó la sesión. Guarda tu `resumen` como nodo de sesión (sesion_<agente>_<AAAAMMDD>) y consolida lo pendiente en corto plazo. No extrae nada de tus búsquedas ni de otras herramientas: las lecciones, errores y patrones guardalos con aprender antes de cerrar. Llamá al final de cada sesión importante."
         ),
     )
@@ -57,7 +61,7 @@ def register(mcp: Any) -> None:
         )],
         resumen: Annotated[str, Field(
             description=(
-                "resumen: Qué hiciste en la sesión en una línea (ej: 'Corregimos el bug de autenticación y actualizamos los tests'). Es lo único que se autoguarda; si va vacío no se guarda nada."
+                "resumen: Qué hiciste en la sesión en una línea (ej: 'Corregimos el bug de autenticación y actualizamos los tests'). Si está vacío no se guarda un resumen; aún se registra el cierre y puede consolidarse lo pendiente."
             )
         )] = "",
     ) -> str:
