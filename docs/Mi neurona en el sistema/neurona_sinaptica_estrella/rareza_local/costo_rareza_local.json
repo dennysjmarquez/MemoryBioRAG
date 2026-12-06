@@ -1,0 +1,57 @@
+{
+ "base": "qa_escape_qcr_20260811.db",
+ "n_activos": 851,
+ "raices": 200,
+ "protocolo": "bc61893",
+ "fria": {
+  "primera_llamada_ms": 292.19,
+  "reconstruccion_tabla_ms": 280.53,
+  "reconstruccion_repetida_ms": [
+   272.82,
+   275.9,
+   273.04,
+   274.08,
+   274.18
+  ]
+ },
+ "por_raiz_ms": {
+  "A0": {
+   "mediana": 24.95,
+   "p95": 89.36,
+   "max": 173.36
+  },
+  "A1_clave_caliente": {
+   "mediana": 27.89,
+   "p95": 96.72,
+   "max": 192.4
+  },
+  "A1_firma_caliente": {
+   "mediana": 41.77,
+   "p95": 111.81,
+   "max": 206.94
+  }
+ },
+ "eventos_cache": {
+  "reconstruccion": 1,
+  "acierto_clave": 200,
+  "acierto_firma": 200
+ },
+ "tiempos_cache_ms": {
+  "acierto_clave": {
+   "mediana": 0.014,
+   "max": 0.05
+  },
+  "acierto_firma": {
+   "mediana": 14.502,
+   "max": 16.169
+  },
+  "reconstruccion": {
+   "mediana": 280.534,
+   "max": 280.534
+  }
+ },
+ "criterios": {
+  "P7_clave": false,
+  "P7_firma": false
+ }
+}

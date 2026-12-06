@@ -51,6 +51,8 @@ La integración toma vecinos activos, con peso mínimo `0.50`, deduplica por ra�
 
 El [artefacto congelado](paso3_agujas/ciclo_3/pesos_congelados_ciclo3.json) registra **1.507 raíces de entrenamiento** de Estudio ∪ Validación en bases de control: 375 en español (`es`), 240 en inglés (`en`), 585 en japonés (`ja`) y 307 en chino (`zh`). Configuración: semilla 2711, 300 pasos, tasa 0,03, L2 0,001, cinco pliegues agrupados por idioma/documento y hasta 100 candidatos por raíz en el entrenamiento. En servicio no se vuelve a estimar la rareza, la normalización ni los pesos. No se usó la base privada para entrenar. Véanse [resultados de Ciclo 3](paso3_agujas/ciclo_3/RESULTADOS_CICLO_3.md) y [auditoría de 4A.3](paso4_neurona/NOTA_AUDITORIA_4A3.md) para los experimentos posteriores, distintos de esta integración. El Paso 4 (retador residual sobre el ancla) [se cerró como R2](paso4_neurona/CIERRE_PASO4.md): ningún retador pasó la selección, así que se sirve el ancla congelada sola.
 
+Rareza local (DEV, en sombra, sin activar): un experimento probó a sustituir la tabla congelada `rareza_EV.json` por una rareza calculada sobre la propia base. Confirmó que los términos frecuentes de la base que no están en la tabla congelada entierran pistas raras. Aun así, falló el criterio de costo fijado de antemano, así que C3 sigue sin cambios. Ver [resultados](rareza_local/RESULTADOS_RAREZA_LOCAL.md).
+
 ## Operación y evidencia
 
 `BIORAG_CANAL2_MODO=ancla_c3` es el predeterminado en esta rama. `historico` desactiva C3 y `manual_estable` es un control sin inferencia. Reiniciar el MCP tras configurar el modo en su entorno; véase [`.env.example`](../../../.env.example).

@@ -1,0 +1,6090 @@
+{
+ "conjunto": "reservado",
+ "por_celda": 8,
+ "protocolo": "bc61893",
+ "segundos": 1099.8,
+ "resumen": {
+  "todos": {
+   "n": 128,
+   "raiz_recuperada": {
+    "A0": 128,
+    "A1": 128
+   },
+   "oro_en_entrega": {
+    "A0": 80,
+    "A1": 107
+   },
+   "verificada": {
+    "A0": 65,
+    "A1": 98
+   },
+   "verificadas_ganadas": 33,
+   "verificadas_perdidas": 0,
+   "llamadas": {
+    "A0": 324,
+    "A1": 295
+   }
+  },
+  "S1": {
+   "n": 32,
+   "raiz_recuperada": {
+    "A0": 32,
+    "A1": 32
+   },
+   "oro_en_entrega": {
+    "A0": 26,
+    "A1": 32
+   },
+   "verificada": {
+    "A0": 18,
+    "A1": 30
+   },
+   "verificadas_ganadas": 12,
+   "verificadas_perdidas": 0,
+   "llamadas": {
+    "A0": 81,
+    "A1": 67
+   }
+  },
+  "S2": {
+   "n": 32,
+   "raiz_recuperada": {
+    "A0": 32,
+    "A1": 32
+   },
+   "oro_en_entrega": {
+    "A0": 1,
+    "A1": 21
+   },
+   "verificada": {
+    "A0": 0,
+    "A1": 17
+   },
+   "verificadas_ganadas": 17,
+   "verificadas_perdidas": 0,
+   "llamadas": {
+    "A0": 96,
+    "A1": 81
+   }
+  },
+  "S3": {
+   "n": 32,
+   "raiz_recuperada": {
+    "A0": 32,
+    "A1": 32
+   },
+   "oro_en_entrega": {
+    "A0": 32,
+    "A1": 32
+   },
+   "verificada": {
+    "A0": 30,
+    "A1": 31
+   },
+   "verificadas_ganadas": 1,
+   "verificadas_perdidas": 0,
+   "llamadas": {
+    "A0": 67,
+    "A1": 67
+   }
+  },
+  "S4": {
+   "n": 32,
+   "raiz_recuperada": {
+    "A0": 32,
+    "A1": 32
+   },
+   "oro_en_entrega": {
+    "A0": 21,
+    "A1": 22
+   },
+   "verificada": {
+    "A0": 17,
+    "A1": 20
+   },
+   "verificadas_ganadas": 3,
+   "verificadas_perdidas": 0,
+   "llamadas": {
+    "A0": 80,
+    "A1": 80
+   }
+  },
+  "S1/es": {
+   "n": 8,
+   "raiz_recuperada": {
+    "A0": 8,
+    "A1": 8
+   },
+   "oro_en_entrega": {
+    "A0": 7,
+    "A1": 8
+   },
+   "verificada": {
+    "A0": 4,
+    "A1": 7
+   },
+   "verificadas_ganadas": 3,
+   "verificadas_perdidas": 0,
+   "llamadas": {
+    "A0": 21,
+    "A1": 17
+   }
+  },
+  "S1/en": {
+   "n": 8,
+   "raiz_recuperada": {
+    "A0": 8,
+    "A1": 8
+   },
+   "oro_en_entrega": {
+    "A0": 7,
+    "A1": 8
+   },
+   "verificada": {
+    "A0": 6,
+    "A1": 8
+   },
+   "verificadas_ganadas": 2,
+   "verificadas_perdidas": 0,
+   "llamadas": {
+    "A0": 20,
+    "A1": 16
+   }
+  },
+  "S1/zh": {
+   "n": 8,
+   "raiz_recuperada": {
+    "A0": 8,
+    "A1": 8
+   },
+   "oro_en_entrega": {
+    "A0": 6,
+    "A1": 8
+   },
+   "verificada": {
+    "A0": 3,
+    "A1": 7
+   },
+   "verificadas_ganadas": 4,
+   "verificadas_perdidas": 0,
+   "llamadas": {
+    "A0": 21,
+    "A1": 18
+   }
+  },
+  "S1/ja": {
+   "n": 8,
+   "raiz_recuperada": {
+    "A0": 8,
+    "A1": 8
+   },
+   "oro_en_entrega": {
+    "A0": 6,
+    "A1": 8
+   },
+   "verificada": {
+    "A0": 5,
+    "A1": 8
+   },
+   "verificadas_ganadas": 3,
+   "verificadas_perdidas": 0,
+   "llamadas": {
+    "A0": 19,
+    "A1": 16
+   }
+  },
+  "S2/es": {
+   "n": 8,
+   "raiz_recuperada": {
+    "A0": 8,
+    "A1": 8
+   },
+   "oro_en_entrega": {
+    "A0": 1,
+    "A1": 5
+   },
+   "verificada": {
+    "A0": 0,
+    "A1": 4
+   },
+   "verificadas_ganadas": 4,
+   "verificadas_perdidas": 0,
+   "llamadas": {
+    "A0": 24,
+    "A1": 21
+   }
+  },
+  "S2/en": {
+   "n": 8,
+   "raiz_recuperada": {
+    "A0": 8,
+    "A1": 8
+   },
+   "oro_en_entrega": {
+    "A0": 0,
+    "A1": 4
+   },
+   "verificada": {
+    "A0": 0,
+    "A1": 2
+   },
+   "verificadas_ganadas": 2,
+   "verificadas_perdidas": 0,
+   "llamadas": {
+    "A0": 24,
+    "A1": 22
+   }
+  },
+  "S2/zh": {
+   "n": 8,
+   "raiz_recuperada": {
+    "A0": 8,
+    "A1": 8
+   },
+   "oro_en_entrega": {
+    "A0": 0,
+    "A1": 4
+   },
+   "verificada": {
+    "A0": 0,
+    "A1": 3
+   },
+   "verificadas_ganadas": 3,
+   "verificadas_perdidas": 0,
+   "llamadas": {
+    "A0": 24,
+    "A1": 22
+   }
+  },
+  "S2/ja": {
+   "n": 8,
+   "raiz_recuperada": {
+    "A0": 8,
+    "A1": 8
+   },
+   "oro_en_entrega": {
+    "A0": 0,
+    "A1": 8
+   },
+   "verificada": {
+    "A0": 0,
+    "A1": 8
+   },
+   "verificadas_ganadas": 8,
+   "verificadas_perdidas": 0,
+   "llamadas": {
+    "A0": 24,
+    "A1": 16
+   }
+  },
+  "S3/es": {
+   "n": 8,
+   "raiz_recuperada": {
+    "A0": 8,
+    "A1": 8
+   },
+   "oro_en_entrega": {
+    "A0": 8,
+    "A1": 8
+   },
+   "verificada": {
+    "A0": 7,
+    "A1": 8
+   },
+   "verificadas_ganadas": 1,
+   "verificadas_perdidas": 0,
+   "llamadas": {
+    "A0": 18,
+    "A1": 18
+   }
+  },
+  "S3/en": {
+   "n": 8,
+   "raiz_recuperada": {
+    "A0": 8,
+    "A1": 8
+   },
+   "oro_en_entrega": {
+    "A0": 8,
+    "A1": 8
+   },
+   "verificada": {
+    "A0": 8,
+    "A1": 8
+   },
+   "verificadas_ganadas": 0,
+   "verificadas_perdidas": 0,
+   "llamadas": {
+    "A0": 16,
+    "A1": 16
+   }
+  },
+  "S3/zh": {
+   "n": 8,
+   "raiz_recuperada": {
+    "A0": 8,
+    "A1": 8
+   },
+   "oro_en_entrega": {
+    "A0": 8,
+    "A1": 8
+   },
+   "verificada": {
+    "A0": 8,
+    "A1": 8
+   },
+   "verificadas_ganadas": 0,
+   "verificadas_perdidas": 0,
+   "llamadas": {
+    "A0": 16,
+    "A1": 16
+   }
+  },
+  "S3/ja": {
+   "n": 8,
+   "raiz_recuperada": {
+    "A0": 8,
+    "A1": 8
+   },
+   "oro_en_entrega": {
+    "A0": 8,
+    "A1": 8
+   },
+   "verificada": {
+    "A0": 7,
+    "A1": 7
+   },
+   "verificadas_ganadas": 0,
+   "verificadas_perdidas": 0,
+   "llamadas": {
+    "A0": 17,
+    "A1": 17
+   }
+  },
+  "S4/es": {
+   "n": 8,
+   "raiz_recuperada": {
+    "A0": 8,
+    "A1": 8
+   },
+   "oro_en_entrega": {
+    "A0": 6,
+    "A1": 6
+   },
+   "verificada": {
+    "A0": 4,
+    "A1": 5
+   },
+   "verificadas_ganadas": 1,
+   "verificadas_perdidas": 0,
+   "llamadas": {
+    "A0": 20,
+    "A1": 20
+   }
+  },
+  "S4/en": {
+   "n": 8,
+   "raiz_recuperada": {
+    "A0": 8,
+    "A1": 8
+   },
+   "oro_en_entrega": {
+    "A0": 4,
+    "A1": 4
+   },
+   "verificada": {
+    "A0": 3,
+    "A1": 4
+   },
+   "verificadas_ganadas": 1,
+   "verificadas_perdidas": 0,
+   "llamadas": {
+    "A0": 21,
+    "A1": 21
+   }
+  },
+  "S4/zh": {
+   "n": 8,
+   "raiz_recuperada": {
+    "A0": 8,
+    "A1": 8
+   },
+   "oro_en_entrega": {
+    "A0": 6,
+    "A1": 6
+   },
+   "verificada": {
+    "A0": 5,
+    "A1": 5
+   },
+   "verificadas_ganadas": 0,
+   "verificadas_perdidas": 0,
+   "llamadas": {
+    "A0": 20,
+    "A1": 20
+   }
+  },
+  "S4/ja": {
+   "n": 8,
+   "raiz_recuperada": {
+    "A0": 8,
+    "A1": 8
+   },
+   "oro_en_entrega": {
+    "A0": 5,
+    "A1": 6
+   },
+   "verificada": {
+    "A0": 5,
+    "A1": 6
+   },
+   "verificadas_ganadas": 1,
+   "verificadas_perdidas": 0,
+   "llamadas": {
+    "A0": 19,
+    "A1": 19
+   }
+  }
+ },
+ "casos": [
+  {
+   "A0": {
+    "id": "reservado:S1:es:0",
+    "escenario": "S1",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka5eda55_esf4f890a9",
+     "k207377d_es7727b81b",
+     "kdb22b42_esa432b6b4",
+     "k1f4d283_es04a7fbdb",
+     "k9a9042a_es6f801976"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:es:0",
+    "escenario": "S1",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka5eda55_esf4f890a9",
+     "k207377d_es7727b81b",
+     "kdb22b42_esa432b6b4",
+     "k1f4d283_es04a7fbdb",
+     "k9a9042a_es6f801976"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:es:1",
+    "escenario": "S1",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k8a01ffc_esb4d639b2",
+     "k7e0d399_esa40025e7",
+     "ka22e3d5_esd67e209e",
+     "kd2d4687_es99fb916d",
+     "ke7e83d9_es6092de32"
+    ],
+    "puesto_oro": 2,
+    "verificada": true,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:es:1",
+    "escenario": "S1",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k7e0d399_esa40025e7",
+     "k8a01ffc_esb4d639b2",
+     "ka22e3d5_esd67e209e",
+     "ke7e83d9_es6092de32",
+     "kd2d4687_es99fb916d"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:es:2",
+    "escenario": "S1",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kb639fe4_es951128e3",
+     "k1f5f7a4_es2fa22b1d",
+     "k657f6ba_es9b3f80b2",
+     "k374e206_esb48ef7b7",
+     "k9bcc0bc_esb75fef78"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:es:2",
+    "escenario": "S1",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kb639fe4_es951128e3",
+     "k1f5f7a4_es2fa22b1d",
+     "k657f6ba_es9b3f80b2",
+     "k374e206_esb48ef7b7",
+     "k9bcc0bc_esb75fef78"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:es:3",
+    "escenario": "S1",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kb649bd8_esada9a9e7",
+     "kf30d77f_esd0f98265",
+     "ke29c0be_es5de54ec4",
+     "kcaf3033_es7d8f8cdd",
+     "k04467bf_es2c903965"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:es:3",
+    "escenario": "S1",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kb649bd8_esada9a9e7",
+     "kf30d77f_esd0f98265",
+     "ke29c0be_es5de54ec4",
+     "k7097d44_esabe7caf3",
+     "kcaf3033_es7d8f8cdd"
+    ],
+    "puesto_oro": 4,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:es:4",
+    "escenario": "S1",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k333f3f5_esac66241c",
+     "k7e06ad9_esa3e51801",
+     "k48a9e34_ese8f0ac68",
+     "k7b668d4_es600c9797",
+     "kaf4a294_es93142286"
+    ],
+    "puesto_oro": 5,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:es:4",
+    "escenario": "S1",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kaf4a294_es93142286",
+     "k48a9e34_ese8f0ac68",
+     "k333f3f5_esac66241c",
+     "k7e06ad9_esa3e51801",
+     "k7b668d4_es600c9797"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:es:5",
+    "escenario": "S1",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k9572c64_es1bbe6a47",
+     "k16cf6f8_es9c173c28",
+     "k0c78d05_es695d6b1f",
+     "k1411262_esd2f6102e",
+     "k12f0548_es8c6283eb"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:es:5",
+    "escenario": "S1",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k9572c64_es1bbe6a47",
+     "k16cf6f8_es9c173c28",
+     "k0c78d05_es695d6b1f",
+     "k1411262_esd2f6102e",
+     "k12f0548_es8c6283eb"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:es:6",
+    "escenario": "S1",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kae7f484_esa44621a5",
+     "k10bfdcd_esf9a819c9",
+     "kbbf9309_es8a8dc5fd",
+     "ke09ef0d_esba00ff26",
+     "kdbbe0a0_esc9830912"
+    ],
+    "puesto_oro": 5,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:es:6",
+    "escenario": "S1",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kdbbe0a0_esc9830912",
+     "kae7f484_esa44621a5",
+     "k10bfdcd_esf9a819c9",
+     "kbbf9309_es8a8dc5fd",
+     "ke09ef0d_esba00ff26"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:es:7",
+    "escenario": "S1",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k867df03_es276edd23",
+     "k79d0f54_esedb42697",
+     "k0953985_es84b3bdd7",
+     "ka16a700_es7c51810a",
+     "k60e5960_esaeec1cec"
+    ],
+    "puesto_oro": 4,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:es:7",
+    "escenario": "S1",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka16a700_es7c51810a",
+     "k867df03_es276edd23",
+     "k79d0f54_esedb42697",
+     "k0953985_es84b3bdd7",
+     "k60e5960_esaeec1cec"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:en:0",
+    "escenario": "S1",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k06093a5_en2e32307a",
+     "k8d8ab39_enafa89707",
+     "kc3a1f12_enc1dd69e6",
+     "k3a9d7ee_encfc2e5c2",
+     "k8504609_enda5d9c84"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:en:0",
+    "escenario": "S1",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k06093a5_en2e32307a",
+     "k8d8ab39_enafa89707",
+     "kc3a1f12_enc1dd69e6",
+     "k3a9d7ee_encfc2e5c2",
+     "k8504609_enda5d9c84"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:en:1",
+    "escenario": "S1",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k8e1d63a_en71937def",
+     "k61f2700_en14189b51",
+     "k5ade0dc_end3207626",
+     "kb1ad1d4_en7da4e356",
+     "ka5f5469_en292fa296"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:en:1",
+    "escenario": "S1",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k8e1d63a_en71937def",
+     "k61f2700_en14189b51",
+     "k5ade0dc_end3207626",
+     "kb1ad1d4_en7da4e356",
+     "ka5f5469_en292fa296"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:en:2",
+    "escenario": "S1",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k5b8acbf_enbe42898e",
+     "k3d4a9c5_ena55f32e7",
+     "k29f5cbb_en397a573b",
+     "kc568107_enf761beef",
+     "k8603265_en1a60b43a"
+    ],
+    "puesto_oro": 4,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 4,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:en:2",
+    "escenario": "S1",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kc568107_enf761beef",
+     "k5b8acbf_enbe42898e",
+     "k3d4a9c5_ena55f32e7",
+     "k29f5cbb_en397a573b",
+     "k8603265_en1a60b43a"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 4,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:en:3",
+    "escenario": "S1",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k8c66de4_en9b942b76",
+     "k1061013_enef9e7510",
+     "k3be9edd_enb04fa543",
+     "kf71ca37_enad98c77f",
+     "k9ded412_enea2ae1dc"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:en:3",
+    "escenario": "S1",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k8c66de4_en9b942b76",
+     "k1061013_enef9e7510",
+     "k3be9edd_enb04fa543",
+     "kf71ca37_enad98c77f",
+     "k9ded412_enea2ae1dc"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:en:4",
+    "escenario": "S1",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka11fe78_en6410c2b2",
+     "k6c27446_end498accb",
+     "k41afc5c_enc06508ea",
+     "k14efd1d_ena4ff543c",
+     "k36d0afb_en3ed9bf53"
+    ],
+    "puesto_oro": 2,
+    "verificada": true,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:en:4",
+    "escenario": "S1",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k6c27446_end498accb",
+     "ka11fe78_en6410c2b2",
+     "k41afc5c_enc06508ea",
+     "k14efd1d_ena4ff543c",
+     "k36d0afb_en3ed9bf53"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:en:5",
+    "escenario": "S1",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k6a163d7_enaba32acd",
+     "kf5b4aff_en8793cc56",
+     "ka4f9278_en8c7a2345",
+     "k4c9cb8a_enf321c009",
+     "k0da5a45_encb1d7d24"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:en:5",
+    "escenario": "S1",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k90b9819_en8469e5c3",
+     "k6a163d7_enaba32acd",
+     "kf5b4aff_en8793cc56",
+     "ka4f9278_en8c7a2345",
+     "k0da5a45_encb1d7d24"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:en:6",
+    "escenario": "S1",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kacea98d_ene6ada54e",
+     "kec58797_en5e1ddf14",
+     "k97c1c0e_en603d552a",
+     "k60521c1_enb3e49716",
+     "k7c4e56f_en486d33f6"
+    ],
+    "puesto_oro": 2,
+    "verificada": true,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:en:6",
+    "escenario": "S1",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kec58797_en5e1ddf14",
+     "kacea98d_ene6ada54e",
+     "k97c1c0e_en603d552a",
+     "k60521c1_enb3e49716",
+     "k65a7210_en5d6ac96d"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:en:7",
+    "escenario": "S1",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kbcbf787_en59c93550",
+     "kdb4b79d_en4faf0556",
+     "k4a94a43_en4633a845",
+     "kdac7dc9_enf1233dc5",
+     "k2a9d99e_encc7d26ac"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:en:7",
+    "escenario": "S1",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kbcbf787_en59c93550",
+     "kdb4b79d_en4faf0556",
+     "k4a94a43_en4633a845",
+     "kdac7dc9_enf1233dc5",
+     "k2a9d99e_encc7d26ac"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:zh:0",
+    "escenario": "S1",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k516a352_zhb6547d86",
+     "kf92a8f5_zh89b85607",
+     "kfbffe1b_zh47023b4a",
+     "k79f92af_zh1f2b1973",
+     "k302bf26_zhb31dd87b"
+    ],
+    "puesto_oro": 5,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:zh:0",
+    "escenario": "S1",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k302bf26_zhb31dd87b",
+     "k516a352_zhb6547d86",
+     "kf92a8f5_zh89b85607",
+     "kfbffe1b_zh47023b4a",
+     "k79f92af_zh1f2b1973"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:zh:1",
+    "escenario": "S1",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kf602572_zhe9a5ac91",
+     "k637bbce_zh90a8c4e6",
+     "k09d2d38_zhc536bee7",
+     "k9009dd3_zha714f2b4",
+     "kbc632b7_zh8285c6c4"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:zh:1",
+    "escenario": "S1",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kf602572_zhe9a5ac91",
+     "k637bbce_zh90a8c4e6",
+     "k09d2d38_zhc536bee7",
+     "kbc632b7_zh8285c6c4",
+     "k9009dd3_zha714f2b4"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:zh:2",
+    "escenario": "S1",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k5927b65_zh1aa98a7a",
+     "k6324905_zhd7f11f0b",
+     "k43c1f88_zh5081f67a",
+     "k76e046b_zh93a8804a",
+     "kfa5ed5e_zhf8fc6b45"
+    ],
+    "puesto_oro": 5,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:zh:2",
+    "escenario": "S1",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kfa5ed5e_zhf8fc6b45",
+     "k5927b65_zh1aa98a7a",
+     "k6324905_zhd7f11f0b",
+     "k43c1f88_zh5081f67a",
+     "k76e046b_zh93a8804a"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:zh:3",
+    "escenario": "S1",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k174db29_zhc6b8aed1",
+     "k94ffc6b_zh56ec8db5",
+     "k10506a0_zhc8aa51ed",
+     "k0ab9d76_zh3fa3c000",
+     "k7cab13e_zhf338d636"
+    ],
+    "puesto_oro": 3,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:zh:3",
+    "escenario": "S1",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k10506a0_zhc8aa51ed",
+     "k174db29_zhc6b8aed1",
+     "k94ffc6b_zh56ec8db5",
+     "k0ab9d76_zh3fa3c000",
+     "k7cab13e_zhf338d636"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:zh:4",
+    "escenario": "S1",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kc01380f_zhd90c0090",
+     "ka0037f2_zh9c257e0a",
+     "k08c27a9_zhf1f2989e",
+     "k9a62f0a_zh7278f846",
+     "k3c38ec7_zh7ebfd1d4"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:zh:4",
+    "escenario": "S1",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kc01380f_zhd90c0090",
+     "ka0037f2_zh9c257e0a",
+     "k08c27a9_zhf1f2989e",
+     "ka8f27ed_zh10a64b1e",
+     "k9a62f0a_zh7278f846"
+    ],
+    "puesto_oro": 4,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:zh:5",
+    "escenario": "S1",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k2b91a9c_zh69b6c4fa",
+     "k7fc8f22_zh288e9ea5",
+     "kea9744d_zh1c29883c",
+     "k6df2615_zh103cb0a0",
+     "k6fc3e01_zhd1211875"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:zh:5",
+    "escenario": "S1",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k2b91a9c_zh69b6c4fa",
+     "k7fc8f22_zh288e9ea5",
+     "kea9744d_zh1c29883c",
+     "k6df2615_zh103cb0a0",
+     "k6fc3e01_zhd1211875"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:zh:6",
+    "escenario": "S1",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k724a2f3_zhca10c4d1",
+     "k11daef4_zh54ae2dbf",
+     "k4543c7e_zhcfbf544e",
+     "k398fe80_zhcd59dfec",
+     "k6cabb8e_zhf7ff6a79"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:zh:6",
+    "escenario": "S1",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k724a2f3_zhca10c4d1",
+     "k4b373cd_zh414bdc2b",
+     "k11daef4_zh54ae2dbf",
+     "k4543c7e_zhcfbf544e",
+     "k398fe80_zhcd59dfec"
+    ],
+    "puesto_oro": 2,
+    "verificada": true,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:zh:7",
+    "escenario": "S1",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kd9c4e81_zhfd6895d8",
+     "k3d84dd1_zhd3a49e6e",
+     "kc6c6424_zhd50d703f",
+     "ka8d763f_zh1d46134f",
+     "k82c429e_zhbfc4518b"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:zh:7",
+    "escenario": "S1",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kd9c4e81_zhfd6895d8",
+     "k3d84dd1_zhd3a49e6e",
+     "kc6c6424_zhd50d703f",
+     "ka8d763f_zh1d46134f",
+     "k82c429e_zhbfc4518b"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:ja:0",
+    "escenario": "S1",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k26b45a6_jabf00e021",
+     "kd48d4d9_jadcbcebef",
+     "k40a9179_ja19afd3be",
+     "kfef4f07_jaea90577b",
+     "k015061d_ja55638620"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:ja:0",
+    "escenario": "S1",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k63486fd_ja589c1696",
+     "k26b45a6_jabf00e021",
+     "kd48d4d9_jadcbcebef",
+     "kfef4f07_jaea90577b",
+     "k40a9179_ja19afd3be"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:ja:1",
+    "escenario": "S1",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k875384e_jaeef0d130",
+     "k608d23a_jad537dce3",
+     "k1017298_ja80536395",
+     "k0269305_ja799fa1f2",
+     "k41be1e8_ja2b34aa48"
+    ],
+    "puesto_oro": 3,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:ja:1",
+    "escenario": "S1",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k1017298_ja80536395",
+     "k875384e_jaeef0d130",
+     "k608d23a_jad537dce3",
+     "k0269305_ja799fa1f2",
+     "k41be1e8_ja2b34aa48"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:ja:2",
+    "escenario": "S1",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kd1f5bf5_ja17fd3490",
+     "k13bb75e_jaf0a96089",
+     "k318c674_jaa55b683c",
+     "kf095ca6_jae1c5e5db",
+     "ka42e6f2_ja08d6d72b"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:ja:2",
+    "escenario": "S1",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kd1f5bf5_ja17fd3490",
+     "k13bb75e_jaf0a96089",
+     "k318c674_jaa55b683c",
+     "kf095ca6_jae1c5e5db",
+     "ka42e6f2_ja08d6d72b"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:ja:3",
+    "escenario": "S1",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kb5b82d3_jac0efa923",
+     "k5e84035_ja3ee46542",
+     "k1908321_jadc630da1",
+     "k4bf434a_jab9ea7e6c",
+     "kc01db6a_ja4dbefff8"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:ja:3",
+    "escenario": "S1",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k415439c_ja648d7bc0",
+     "kb5b82d3_jac0efa923",
+     "k5e84035_ja3ee46542",
+     "k1908321_jadc630da1",
+     "k4bf434a_jab9ea7e6c"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:ja:4",
+    "escenario": "S1",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka38f643_ja41f782f9",
+     "kee23c4c_jac6eb1b96",
+     "k320f569_ja69cf9036",
+     "kdc3d4c9_ja3bb08a17",
+     "kbff9e22_ja4b895d59"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:ja:4",
+    "escenario": "S1",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka38f643_ja41f782f9",
+     "kee23c4c_jac6eb1b96",
+     "k320f569_ja69cf9036",
+     "kbff9e22_ja4b895d59",
+     "kdc3d4c9_ja3bb08a17"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:ja:5",
+    "escenario": "S1",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k365636b_jaa19ca5c1",
+     "k2cddc9c_ja3586fe8c",
+     "kfc0329e_ja290d241f",
+     "k0c1bf06_ja22823153",
+     "kc1467f3_ja41ab6322"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:ja:5",
+    "escenario": "S1",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k365636b_jaa19ca5c1",
+     "k2cddc9c_ja3586fe8c",
+     "kfc0329e_ja290d241f",
+     "k0c1bf06_ja22823153",
+     "kc1467f3_ja41ab6322"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:ja:6",
+    "escenario": "S1",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k3f20172_jab1dbf8a6",
+     "k9e387d5_ja4fc877a0",
+     "ka7ad712_jaee283ed8",
+     "kb060c2c_jac93cb1b6",
+     "kebd84cf_ja49b7a7ba"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:ja:6",
+    "escenario": "S1",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k3f20172_jab1dbf8a6",
+     "ka7ad712_jaee283ed8",
+     "k9e387d5_ja4fc877a0",
+     "kb060c2c_jac93cb1b6",
+     "kebd84cf_ja49b7a7ba"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S1:ja:7",
+    "escenario": "S1",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k6222e0a_ja29917dbd",
+     "k6285d03_ja5f57a32c",
+     "kb396dc7_jaa4545835",
+     "k4603bf1_ja9b4b6608",
+     "k6b96095_ja4413b580"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S1:ja:7",
+    "escenario": "S1",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k6222e0a_ja29917dbd",
+     "k6285d03_ja5f57a32c",
+     "kb396dc7_jaa4545835",
+     "k6b96095_ja4413b580",
+     "k972bdf2_ja49016616"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:es:0",
+    "escenario": "S2",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kd682482_esa63f0e1a",
+     "k8051b8f_es8c15817b",
+     "keb659b9_es578b55f0",
+     "k4d0c4b1_es3b09d1d4",
+     "k9aaa212_esd000e035"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:es:0",
+    "escenario": "S2",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kd682482_esa63f0e1a",
+     "k4d0c4b1_es3b09d1d4",
+     "k8051b8f_es8c15817b",
+     "keb659b9_es578b55f0",
+     "k9aaa212_esd000e035"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:es:1",
+    "escenario": "S2",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k93f9fe1_esfba806bd",
+     "k2f56363_esf430e2d9",
+     "k8aa223c_es4d545c9f",
+     "kf1eae13_es8fb59b39",
+     "k564f637_es8d8ef508"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:es:1",
+    "escenario": "S2",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ke7b67c3_es40b9af88",
+     "k93f9fe1_esfba806bd",
+     "k8aa223c_es4d545c9f",
+     "k2f56363_esf430e2d9",
+     "kf1eae13_es8fb59b39"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:es:2",
+    "escenario": "S2",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka75cb59_esda477ee0",
+     "k7491e86_es4614d451",
+     "k72d0e36_esa2af4d4c",
+     "k719f7bd_es1e9be8cb",
+     "k6de0c15_es7f2f70a7"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:es:2",
+    "escenario": "S2",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka75cb59_esda477ee0",
+     "k7491e86_es4614d451",
+     "k72d0e36_esa2af4d4c",
+     "k719f7bd_es1e9be8cb",
+     "k55bb914_es3fa16960"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:es:3",
+    "escenario": "S2",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k5f3caa1_es5d157d63",
+     "kf54d49e_esbf254662",
+     "k2587dd6_es3f190787",
+     "k599073e_esda10f9c8",
+     "k1124e2e_es6b505022"
+    ],
+    "puesto_oro": 3,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:es:3",
+    "escenario": "S2",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k2587dd6_es3f190787",
+     "k5f3caa1_es5d157d63",
+     "kf54d49e_esbf254662",
+     "k599073e_esda10f9c8",
+     "k1124e2e_es6b505022"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:es:4",
+    "escenario": "S2",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k48755d6_esa64bd1f4",
+     "keb1d2af_es8e609b0d",
+     "kd2c8c8b_esa8024877",
+     "kc80e08c_es5f754509",
+     "k278ab1c_es92151dbe"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:es:4",
+    "escenario": "S2",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k48755d6_esa64bd1f4",
+     "ka95929d_es78db0834",
+     "keb1d2af_es8e609b0d",
+     "kd2c8c8b_esa8024877",
+     "kc80e08c_es5f754509"
+    ],
+    "puesto_oro": 2,
+    "verificada": true,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:es:5",
+    "escenario": "S2",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k29bf1fc_esca77901d",
+     "k7608c90_es7e74ec07",
+     "k930a70b_esaa965cd6",
+     "k0b1b4f6_ese1647e9e",
+     "k4795e78_es27636ef9"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:es:5",
+    "escenario": "S2",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k29bf1fc_esca77901d",
+     "k7608c90_es7e74ec07",
+     "k0b1b4f6_ese1647e9e",
+     "k4795e78_es27636ef9",
+     "k49b5572_es2fccc517"
+    ],
+    "puesto_oro": 5,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:es:6",
+    "escenario": "S2",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k31859ba_es1a4f208d",
+     "kf96b482_esed46fd46",
+     "k881fa24_es22c55a8f",
+     "ka365ce0_es1f636246",
+     "k78b27f5_es9db583df"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:es:6",
+    "escenario": "S2",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kf96b482_esed46fd46",
+     "k31859ba_es1a4f208d",
+     "ka365ce0_es1f636246",
+     "k78b27f5_es9db583df",
+     "k881fa24_es22c55a8f"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:es:7",
+    "escenario": "S2",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k4e84fe6_es303ef7fa",
+     "k86f1320_esf1b35eba",
+     "k2365876_es975fa28e",
+     "k80bc962_es9ab167e7",
+     "kfd08d76_es8572ece4"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:es:7",
+    "escenario": "S2",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k487de68_es85f8f7ae",
+     "k4e84fe6_es303ef7fa",
+     "k86f1320_esf1b35eba",
+     "k80bc962_es9ab167e7",
+     "k2365876_es975fa28e"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:en:0",
+    "escenario": "S2",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kab1292f_ena97dc41b",
+     "kde2d4fb_ened089aef",
+     "k728fab8_end7126000",
+     "kf2c9be2_enf4bee959",
+     "k7520060_en0f75cef2"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:en:0",
+    "escenario": "S2",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kab1292f_ena97dc41b",
+     "kde2d4fb_ened089aef",
+     "k728fab8_end7126000",
+     "kf2c9be2_enf4bee959",
+     "k7520060_en0f75cef2"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:en:1",
+    "escenario": "S2",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k75d44fd_en06e1314a",
+     "kb706734_enc1141fd5",
+     "k302f543_en08e77a57",
+     "k70f55b7_enb4260cc6",
+     "kae9fcb2_en438fc6d0"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:en:1",
+    "escenario": "S2",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kdd21afe_en89243ab3",
+     "kb706734_enc1141fd5",
+     "k70f55b7_enb4260cc6",
+     "k75d44fd_en06e1314a",
+     "k302f543_en08e77a57"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:en:2",
+    "escenario": "S2",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ke7c44ac_end1a27baa",
+     "k9780f66_eneac9fd02",
+     "kbc7a807_end9e45843",
+     "kc2b12be_en828ffe40",
+     "ka43f507_enefc3ff87"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:en:2",
+    "escenario": "S2",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kbc7a807_end9e45843",
+     "ke7c44ac_end1a27baa",
+     "k9780f66_eneac9fd02",
+     "kc2b12be_en828ffe40",
+     "ka43f507_enefc3ff87"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:en:3",
+    "escenario": "S2",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k452a2e1_enb216fffb",
+     "k51b48f0_en7baafa40",
+     "ke2654b2_en124e97f1",
+     "k1e3cc48_en6e1c5dd7",
+     "k5428561_endfa3719a"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:en:3",
+    "escenario": "S2",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k452a2e1_enb216fffb",
+     "k51b48f0_en7baafa40",
+     "ke2654b2_en124e97f1",
+     "k1e3cc48_en6e1c5dd7",
+     "k20fc10b_en797c1f01"
+    ],
+    "puesto_oro": 5,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:en:4",
+    "escenario": "S2",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k804886c_en3b3d85ce",
+     "kfa1b55f_en5ec4417d",
+     "k03f1f3d_en3dc5e460",
+     "k6cfa281_en75e3b4c9",
+     "kbaf63ee_en5abe0a1b"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:en:4",
+    "escenario": "S2",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k0eabe23_en8dfd7a7b",
+     "k804886c_en3b3d85ce",
+     "kfa1b55f_en5ec4417d",
+     "kbaf63ee_en5abe0a1b",
+     "k03f1f3d_en3dc5e460"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:en:5",
+    "escenario": "S2",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k55ea311_en42294bc5",
+     "k3832156_en3af02b45",
+     "ka96eace_en1b27ecd3",
+     "k44e3cb0_en3f2f7a85",
+     "ka20aa95_en20eeb36b"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:en:5",
+    "escenario": "S2",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k55ea311_en42294bc5",
+     "k3832156_en3af02b45",
+     "ka96eace_en1b27ecd3",
+     "k44e3cb0_en3f2f7a85",
+     "ka20aa95_en20eeb36b"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:en:6",
+    "escenario": "S2",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka2b5a3a_en63ba2a35",
+     "k68b5997_en0e8f4db0",
+     "k8fa3a78_en28e5d161",
+     "k2ca975f_en1bf10c45",
+     "k0e535b7_en398bec09"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:en:6",
+    "escenario": "S2",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka2b5a3a_en63ba2a35",
+     "k68b5997_en0e8f4db0",
+     "k698b9ee_en8dc2a5e5",
+     "k8fa3a78_en28e5d161",
+     "k2ca975f_en1bf10c45"
+    ],
+    "puesto_oro": 3,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:en:7",
+    "escenario": "S2",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k415aa3f_enf80b9cfb",
+     "k73d8207_en643a53a9",
+     "k69830e4_enfbf8b291",
+     "k8fa7c45_en41f4d75b",
+     "kfd6b92c_en6620e798"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:en:7",
+    "escenario": "S2",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k415aa3f_enf80b9cfb",
+     "k73d8207_en643a53a9",
+     "k69830e4_enfbf8b291",
+     "k8fa7c45_en41f4d75b",
+     "kfd6b92c_en6620e798"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:zh:0",
+    "escenario": "S2",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k5349d30_zh70746ffc",
+     "k2c6048e_zh4d82bf44",
+     "k37f0397_zhd16356fd",
+     "k7e08ac7_zh0d2ddb12",
+     "k39c7a56_zh471914fb"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:zh:0",
+    "escenario": "S2",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kd3a972c_zha436db6e",
+     "k5349d30_zh70746ffc",
+     "k2c6048e_zh4d82bf44",
+     "k37f0397_zhd16356fd",
+     "k7e08ac7_zh0d2ddb12"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:zh:1",
+    "escenario": "S2",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k9a68221_zh9bacfd68",
+     "k423183d_zhaf875308",
+     "k9bf8c0f_zh366563c1",
+     "k2f5a3fd_zh8ee98ee9",
+     "k1a19bf3_zh57854dd1"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:zh:1",
+    "escenario": "S2",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k3ff85a3_zh5b7f7f50",
+     "k9a68221_zh9bacfd68",
+     "k9bf8c0f_zh366563c1",
+     "k423183d_zhaf875308",
+     "k2f5a3fd_zh8ee98ee9"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:zh:2",
+    "escenario": "S2",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k0bfda87_zh29304a45",
+     "k7374d1c_zh52e390f5",
+     "k502b0c1_zh98f9a060",
+     "kb4677ca_zh3560b42b",
+     "kfa62450_zh0f5081c0"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:zh:2",
+    "escenario": "S2",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k0bfda87_zh29304a45",
+     "k7374d1c_zh52e390f5",
+     "k502b0c1_zh98f9a060",
+     "kb4677ca_zh3560b42b",
+     "kfa62450_zh0f5081c0"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:zh:3",
+    "escenario": "S2",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k979f43e_zh7c635b2f",
+     "kb9ddd87_zh8c391046",
+     "k890a6c7_zhd1b882a6",
+     "k1581c5c_zh8e4e6445",
+     "ke71744d_zh027b88e0"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:zh:3",
+    "escenario": "S2",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k979f43e_zh7c635b2f",
+     "kb9ddd87_zh8c391046",
+     "k1581c5c_zh8e4e6445",
+     "k890a6c7_zhd1b882a6",
+     "ke71744d_zh027b88e0"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:zh:4",
+    "escenario": "S2",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k9692016_zhee6eade3",
+     "k08fb880_zhb28d7b75",
+     "k3c6a5ce_zh3bbd5eff",
+     "kea200ee_zhc78f5c79",
+     "k3a7d8d2_zh4c116e8d"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:zh:4",
+    "escenario": "S2",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k9692016_zhee6eade3",
+     "k8abb510_zhc7e2bb3a",
+     "k08fb880_zhb28d7b75",
+     "k3c6a5ce_zh3bbd5eff",
+     "kea200ee_zhc78f5c79"
+    ],
+    "puesto_oro": 2,
+    "verificada": true,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:zh:5",
+    "escenario": "S2",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kefcca9c_zh433a9d83",
+     "k34d8dff_zh8a0e3da7",
+     "k8ab66ea_zh87f4487a",
+     "k1c8b104_zh242acd2c",
+     "kd915fa0_zhcc8569b5"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:zh:5",
+    "escenario": "S2",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kefcca9c_zh433a9d83",
+     "k34d8dff_zh8a0e3da7",
+     "k8ab66ea_zh87f4487a",
+     "kfb2047e_zh9e69a29a",
+     "kd915fa0_zhcc8569b5"
+    ],
+    "puesto_oro": 4,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:zh:6",
+    "escenario": "S2",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k39af09a_zh214d9323",
+     "k2860e3c_zheaa71a19",
+     "k366c40d_zh75e73133",
+     "k1fccf78_zh2f9041af",
+     "k8533a22_zh9b1db37d"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:zh:6",
+    "escenario": "S2",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k39af09a_zh214d9323",
+     "k2860e3c_zheaa71a19",
+     "k8533a22_zh9b1db37d",
+     "k1fccf78_zh2f9041af",
+     "k366c40d_zh75e73133"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:zh:7",
+    "escenario": "S2",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k29baa9e_zh83f61865",
+     "kad14d68_zh7a233da0",
+     "k3cc390f_zh4973965b",
+     "k2c14d23_zh8727c454",
+     "k481abff_zh0a8ddead"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:zh:7",
+    "escenario": "S2",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k29baa9e_zh83f61865",
+     "kad14d68_zh7a233da0",
+     "k3cc390f_zh4973965b",
+     "k2c14d23_zh8727c454",
+     "k481abff_zh0a8ddead"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:ja:0",
+    "escenario": "S2",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k012e11f_ja5dee4664",
+     "kb3e37c6_ja5c0323ad",
+     "k2d0e257_ja5ba8a384",
+     "kc762c88_jac3c148f7",
+     "kdf27abc_jaeab539b1"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:ja:0",
+    "escenario": "S2",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k85019b6_ja94c52479",
+     "k012e11f_ja5dee4664",
+     "k2d0e257_ja5ba8a384",
+     "kc762c88_jac3c148f7",
+     "kdf27abc_jaeab539b1"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:ja:1",
+    "escenario": "S2",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k4f2f9b0_ja1b9693d0",
+     "kc7ef1a8_jab7575fa9",
+     "ke09fb5e_ja5b437ea3",
+     "k6800611_ja515b9fcc",
+     "kbc90da3_jadadf89b9"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:ja:1",
+    "escenario": "S2",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k7ec6e96_ja551b028c",
+     "k4f2f9b0_ja1b9693d0",
+     "kc7ef1a8_jab7575fa9",
+     "ke09fb5e_ja5b437ea3",
+     "k6800611_ja515b9fcc"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:ja:2",
+    "escenario": "S2",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kc820ba3_jaca5e6b5c",
+     "kcb2a309_ja6b4e2fbd",
+     "k39df515_ja1423506e",
+     "k78f9124_ja60357048",
+     "k693f449_jaf480b8ff"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:ja:2",
+    "escenario": "S2",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k11d9eef_ja8de1c635",
+     "kc820ba3_jaca5e6b5c",
+     "kcb2a309_ja6b4e2fbd",
+     "k78f9124_ja60357048",
+     "k693f449_jaf480b8ff"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:ja:3",
+    "escenario": "S2",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k5b94062_jac7f82863",
+     "k12d0d25_ja773f93d9",
+     "ka4c22cc_ja02a881d4",
+     "k78bc863_ja1c666077",
+     "kf07eef0_ja12824959"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:ja:3",
+    "escenario": "S2",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k49e879e_ja7e41c5b7",
+     "k5b94062_jac7f82863",
+     "ka4c22cc_ja02a881d4",
+     "k12d0d25_ja773f93d9",
+     "k78bc863_ja1c666077"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:ja:4",
+    "escenario": "S2",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k2ab3852_ja49fda77e",
+     "k407fb6e_ja46dddeec",
+     "k9e2a448_ja42f5bf36",
+     "k45f8472_ja0bfcfcc8",
+     "k0beea0c_jae954f659"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:ja:4",
+    "escenario": "S2",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k1aa0262_ja4d756178",
+     "k407fb6e_ja46dddeec",
+     "k2ab3852_ja49fda77e",
+     "k9e2a448_ja42f5bf36",
+     "k45f8472_ja0bfcfcc8"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:ja:5",
+    "escenario": "S2",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k41b12e0_ja219864bc",
+     "k703b57e_ja762ecbad",
+     "k3a7f726_ja115ffbc9",
+     "k123e92c_jae4bbb58a",
+     "k6c5caac_jac54f4f5a"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:ja:5",
+    "escenario": "S2",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k1066af1_jac83acff5",
+     "k703b57e_ja762ecbad",
+     "k3a7f726_ja115ffbc9",
+     "k123e92c_jae4bbb58a",
+     "k6c5caac_jac54f4f5a"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:ja:6",
+    "escenario": "S2",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kf40e197_ja3cda9824",
+     "k7136728_jab9fed619",
+     "k089d517_ja8538d046",
+     "k6c2b33e_ja959ef924",
+     "kbe23467_jad18a77ee"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:ja:6",
+    "escenario": "S2",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k59c2b8b_ja59a67287",
+     "kf40e197_ja3cda9824",
+     "k7136728_jab9fed619",
+     "k6c2b33e_ja959ef924",
+     "k089d517_ja8538d046"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S2:ja:7",
+    "escenario": "S2",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k790299c_jabfe82a80",
+     "k4902b3e_ja0e158959",
+     "k6feeb7a_ja2281814d",
+     "k657f07d_ja54cc0a03",
+     "k730b921_jad79e0644"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S2:ja:7",
+    "escenario": "S2",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k3adfff0_jacb0c15b7",
+     "k790299c_jabfe82a80",
+     "k4902b3e_ja0e158959",
+     "k657f07d_ja54cc0a03",
+     "k6feeb7a_ja2281814d"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:es:0",
+    "escenario": "S3",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k5c035b5_esccf20841",
+     "k1fc8deb_es45e05be2",
+     "k2e72345_es32738038",
+     "ke0e1aa5_ese2782466",
+     "kd6ea317_es2e50d9ea"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:es:0",
+    "escenario": "S3",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k5c035b5_esccf20841",
+     "k1fc8deb_es45e05be2",
+     "k2e72345_es32738038",
+     "ke0e1aa5_ese2782466",
+     "kd6ea317_es2e50d9ea"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:es:1",
+    "escenario": "S3",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k2ff20be_esafdcc839",
+     "k79870f9_es79484531",
+     "kc987db4_es7c770305",
+     "ke42eb75_es6a1758aa",
+     "kf94643e_esb4d338b3"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:es:1",
+    "escenario": "S3",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k2ff20be_esafdcc839",
+     "k79870f9_es79484531",
+     "ke42eb75_es6a1758aa",
+     "kc987db4_es7c770305",
+     "kec6d7d7_es02e52a81"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:es:2",
+    "escenario": "S3",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k040b378_esc795e7e6",
+     "k403b0a9_es0fb2cbb8",
+     "k94c41a6_es53d82abf",
+     "k63db355_esf1bf4de3",
+     "k39deb64_es7c736524"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:es:2",
+    "escenario": "S3",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k040b378_esc795e7e6",
+     "k403b0a9_es0fb2cbb8",
+     "k94c41a6_es53d82abf",
+     "k63db355_esf1bf4de3",
+     "k39deb64_es7c736524"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:es:3",
+    "escenario": "S3",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k02ab669_esa3ba3d63",
+     "kb90d358_esd11c4035",
+     "k489cc57_es650a23c8",
+     "k87f1621_es9dc58b73",
+     "k7578c15_esa58a1f10"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:es:3",
+    "escenario": "S3",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k02ab669_esa3ba3d63",
+     "kb90d358_esd11c4035",
+     "k489cc57_es650a23c8",
+     "k87f1621_es9dc58b73",
+     "k7578c15_esa58a1f10"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:es:4",
+    "escenario": "S3",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k9a72ede_es5f7b3b9f",
+     "kfad4d4e_es16d367e3",
+     "k5ae1071_es92a7a851",
+     "k587be07_esa2e8c8b6",
+     "k7336b22_es225c9b52"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:es:4",
+    "escenario": "S3",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k9a72ede_es5f7b3b9f",
+     "kfad4d4e_es16d367e3",
+     "k5ae1071_es92a7a851",
+     "k587be07_esa2e8c8b6",
+     "k7336b22_es225c9b52"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:es:5",
+    "escenario": "S3",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k379f465_esdf83576a",
+     "k6f369c0_esfc65fa21",
+     "k3eacc93_esb23705d0",
+     "kcd45365_es2f3f8404",
+     "kb84d617_es1a42e9c5"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:es:5",
+    "escenario": "S3",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k379f465_esdf83576a",
+     "k6f369c0_esfc65fa21",
+     "k3eacc93_esb23705d0",
+     "kcd45365_es2f3f8404",
+     "kb84d617_es1a42e9c5"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:es:6",
+    "escenario": "S3",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k6862741_es9c9de33a",
+     "kd9027af_es8444c4a3",
+     "kd2ea42e_ese414be11",
+     "k5e22e85_es58f11a6d",
+     "kb529b85_es0b4015aa"
+    ],
+    "puesto_oro": 2,
+    "verificada": true,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:es:6",
+    "escenario": "S3",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k6862741_es9c9de33a",
+     "kd9027af_es8444c4a3",
+     "kd2ea42e_ese414be11",
+     "k5e22e85_es58f11a6d",
+     "k75b3303_es67870a54"
+    ],
+    "puesto_oro": 2,
+    "verificada": true,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:es:7",
+    "escenario": "S3",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka119840_es49fc6086",
+     "kc7c39b9_es4f95d31f",
+     "k671f1b2_es930a90aa",
+     "k0283066_es003d54a0",
+     "k8cf46ca_es72724086"
+    ],
+    "puesto_oro": 3,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:es:7",
+    "escenario": "S3",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka119840_es49fc6086",
+     "k671f1b2_es930a90aa",
+     "kc7c39b9_es4f95d31f",
+     "k8cf46ca_es72724086",
+     "k0283066_es003d54a0"
+    ],
+    "puesto_oro": 2,
+    "verificada": true,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:en:0",
+    "escenario": "S3",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kd388472_en99846992",
+     "k396927f_en60d39f0f",
+     "kb16a07d_en89058e3d",
+     "kd450c05_en6fdb66f0",
+     "kcf269a6_en5cc11528"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:en:0",
+    "escenario": "S3",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kd388472_en99846992",
+     "k396927f_en60d39f0f",
+     "kb16a07d_en89058e3d",
+     "kcf269a6_en5cc11528",
+     "kd450c05_en6fdb66f0"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:en:1",
+    "escenario": "S3",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ke0d783b_enf70d194c",
+     "k360b0b9_enc5d00c13",
+     "k49e02e4_en79cb8212",
+     "k8618a3b_en5d25cd1a",
+     "kaabb558_en00c7d4f7"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:en:1",
+    "escenario": "S3",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ke0d783b_enf70d194c",
+     "k360b0b9_enc5d00c13",
+     "k49e02e4_en79cb8212",
+     "k8618a3b_en5d25cd1a",
+     "kaabb558_en00c7d4f7"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:en:2",
+    "escenario": "S3",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k34f123f_en90532108",
+     "k15763d7_en206af7f9",
+     "kcec5e0d_enea16f52b",
+     "k0d38ccb_en91585f45",
+     "kefbceeb_en70238928"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:en:2",
+    "escenario": "S3",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k34f123f_en90532108",
+     "k15763d7_en206af7f9",
+     "kcec5e0d_enea16f52b",
+     "k0d38ccb_en91585f45",
+     "k00c4ac2_enb69b5643"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:en:3",
+    "escenario": "S3",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kc24dbb6_en3894e239",
+     "k898e7b2_en5a2ea564",
+     "k5f2bef9_en645d16a4",
+     "kc13a7a1_en7c0d060f",
+     "k336d5b0_en29cad31b"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:en:3",
+    "escenario": "S3",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kc24dbb6_en3894e239",
+     "k898e7b2_en5a2ea564",
+     "k5f2bef9_en645d16a4",
+     "kc13a7a1_en7c0d060f",
+     "k336d5b0_en29cad31b"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:en:4",
+    "escenario": "S3",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k66a4277_en3c87080c",
+     "ka6c8a93_en243b256c",
+     "kd84d076_end826a433",
+     "k05b98e2_enec702587",
+     "ka3ea4f9_en2e41f3be"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:en:4",
+    "escenario": "S3",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k66a4277_en3c87080c",
+     "ka6c8a93_en243b256c",
+     "k05b98e2_enec702587",
+     "kd84d076_end826a433",
+     "ka3ea4f9_en2e41f3be"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:en:5",
+    "escenario": "S3",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k9ce155c_end6a64fe2",
+     "kf9544cc_en9603e06a",
+     "kbd7c3be_en35568544",
+     "k0e05d11_en3d884e5e",
+     "k19bf506_en5d3a8461"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:en:5",
+    "escenario": "S3",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k9ce155c_end6a64fe2",
+     "kbd7c3be_en35568544",
+     "kf9544cc_en9603e06a",
+     "k19bf506_en5d3a8461",
+     "k0e05d11_en3d884e5e"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:en:6",
+    "escenario": "S3",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k04188f3_end0f90707",
+     "k4e81539_en1a1e7c50",
+     "k0527a01_en3ab84ff8",
+     "keb9798a_en5e1d6f44",
+     "kd24167a_ene8f581bb"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:en:6",
+    "escenario": "S3",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k04188f3_end0f90707",
+     "k0527a01_en3ab84ff8",
+     "k4e81539_en1a1e7c50",
+     "keb9798a_en5e1d6f44",
+     "kd24167a_ene8f581bb"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:en:7",
+    "escenario": "S3",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kc59e0de_enfda1c182",
+     "kc63d5c4_en8e9d2590",
+     "k2f85331_en337d2fb1",
+     "k62b91f3_en53e7aa11",
+     "k1c7aa18_en711e1b2a"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:en:7",
+    "escenario": "S3",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kc59e0de_enfda1c182",
+     "kc63d5c4_en8e9d2590",
+     "k2f85331_en337d2fb1",
+     "k62b91f3_en53e7aa11",
+     "k1c7aa18_en711e1b2a"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:zh:0",
+    "escenario": "S3",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k6bc9de0_zhc067d491",
+     "kcda8165_zh8ebf07c3",
+     "k5f8e4ee_zha86c97da",
+     "k0bbe7f8_zh48bccbf5",
+     "k629e23c_zhb87c9656"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:zh:0",
+    "escenario": "S3",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k6bc9de0_zhc067d491",
+     "kcda8165_zh8ebf07c3",
+     "k5f8e4ee_zha86c97da",
+     "k0bbe7f8_zh48bccbf5",
+     "k468af25_zhaf1e4d4c"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:zh:1",
+    "escenario": "S3",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k9a9fc8d_zh4915808d",
+     "kb8d3793_zh8b0f8aa0",
+     "k434103b_zh629e6e92",
+     "k73d3608_zh97938f6c",
+     "k1c8c34b_zhb25f1be5"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:zh:1",
+    "escenario": "S3",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k9a9fc8d_zh4915808d",
+     "kb8d3793_zh8b0f8aa0",
+     "k434103b_zh629e6e92",
+     "k73d3608_zh97938f6c",
+     "k1c8c34b_zhb25f1be5"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:zh:2",
+    "escenario": "S3",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k2b8a2f6_zh41586f97",
+     "k46279d8_zh4745c4bf",
+     "k4b4eaac_zhd5e24e4c",
+     "kbc792f7_zh967ab8a3",
+     "k2c8a768_zh8f6d4dce"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:zh:2",
+    "escenario": "S3",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k2b8a2f6_zh41586f97",
+     "k46279d8_zh4745c4bf",
+     "k4b4eaac_zhd5e24e4c",
+     "kbc792f7_zh967ab8a3",
+     "k2c8a768_zh8f6d4dce"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:zh:3",
+    "escenario": "S3",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kfba83c2_zha9d3c822",
+     "kea9c6e7_zhe19b50d5",
+     "k2905b5e_zha2ca661d",
+     "ka5a56ed_zh2c9d1a6a",
+     "k794cc82_zha2392b49"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:zh:3",
+    "escenario": "S3",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kfba83c2_zha9d3c822",
+     "kea9c6e7_zhe19b50d5",
+     "k2905b5e_zha2ca661d",
+     "k794cc82_zha2392b49",
+     "ka5a56ed_zh2c9d1a6a"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:zh:4",
+    "escenario": "S3",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k4c8b267_zhcaa31f0b",
+     "kb0b88e6_zh1b04c75e",
+     "k70582cf_zh24741f27",
+     "k7350b17_zhc676d3b5",
+     "k135c8a8_zh2a876453"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:zh:4",
+    "escenario": "S3",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k4c8b267_zhcaa31f0b",
+     "kb0b88e6_zh1b04c75e",
+     "k70582cf_zh24741f27",
+     "k7350b17_zhc676d3b5",
+     "k135c8a8_zh2a876453"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:zh:5",
+    "escenario": "S3",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ke34cb34_zh28549229",
+     "k9e5d366_zhe8321e47",
+     "k15ea89b_zh278141c8",
+     "k9f21604_zhe210a577",
+     "k6ae5f18_zhe00ea6da"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:zh:5",
+    "escenario": "S3",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ke34cb34_zh28549229",
+     "k9e5d366_zhe8321e47",
+     "k15ea89b_zh278141c8",
+     "k9f21604_zhe210a577",
+     "k6ae5f18_zhe00ea6da"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:zh:6",
+    "escenario": "S3",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ke7e71ba_zhcc5d9e13",
+     "kfc68c7f_zhddcc4672",
+     "ka895a09_zhba926e81",
+     "k5dc2eb3_zh40a57d92",
+     "k340914a_zhc859349b"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:zh:6",
+    "escenario": "S3",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ke7e71ba_zhcc5d9e13",
+     "kfc68c7f_zhddcc4672",
+     "ka895a09_zhba926e81",
+     "k340914a_zhc859349b",
+     "k3a0c40f_zh0d44e171"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:zh:7",
+    "escenario": "S3",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ke9dc6bc_zh3d0dffe6",
+     "kcee671c_zha790778e",
+     "k30725fa_zh62268042",
+     "k86d578c_zh77bafa4d",
+     "k7f1a7ef_zhbf9ba85d"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:zh:7",
+    "escenario": "S3",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ke9dc6bc_zh3d0dffe6",
+     "kcee671c_zha790778e",
+     "k30725fa_zh62268042",
+     "k7f1a7ef_zhbf9ba85d",
+     "k86d578c_zh77bafa4d"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:ja:0",
+    "escenario": "S3",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "keec6611_jac57c77c7",
+     "k8b3ca35_ja2c676110",
+     "k1a15881_ja99629a44",
+     "k016c78f_jad26984cd",
+     "k39c785e_ja668743e3"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:ja:0",
+    "escenario": "S3",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "keec6611_jac57c77c7",
+     "k8b3ca35_ja2c676110",
+     "k1a15881_ja99629a44",
+     "k016c78f_jad26984cd",
+     "k39c785e_ja668743e3"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:ja:1",
+    "escenario": "S3",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k11d2091_jaa0bf51ec",
+     "k5125c95_jad6ec9865",
+     "k61f57d7_ja3688513e",
+     "k2927163_jae68ede25",
+     "kb76b4ce_ja6eb8afad"
+    ],
+    "puesto_oro": 1,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:ja:1",
+    "escenario": "S3",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k11d2091_jaa0bf51ec",
+     "k5125c95_jad6ec9865",
+     "k61f57d7_ja3688513e",
+     "k2927163_jae68ede25",
+     "k410065b_ja2d66e9be"
+    ],
+    "puesto_oro": 1,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:ja:2",
+    "escenario": "S3",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kfff55e0_ja33566a26",
+     "k59bad32_jaab4de7e8",
+     "k713e8b4_jac698a367",
+     "k8a88d39_ja31b11602",
+     "k1eecbea_ja32a27db0"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:ja:2",
+    "escenario": "S3",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kfff55e0_ja33566a26",
+     "k59bad32_jaab4de7e8",
+     "k713e8b4_jac698a367",
+     "k8a88d39_ja31b11602",
+     "k1eecbea_ja32a27db0"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:ja:3",
+    "escenario": "S3",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kdba1c90_jac2ba1ec8",
+     "k2990a39_jaf29839b8",
+     "ka836b64_jaaeb2c112",
+     "k7b54ba9_jac557113d",
+     "ka2b6421_jafe269a06"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:ja:3",
+    "escenario": "S3",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kdba1c90_jac2ba1ec8",
+     "k2990a39_jaf29839b8",
+     "ka836b64_jaaeb2c112",
+     "ka2b6421_jafe269a06",
+     "k8dad609_ja59dc475f"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:ja:4",
+    "escenario": "S3",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k19e14b7_jac0ee6825",
+     "k8424e73_ja4fd64737",
+     "ka687673_ja6846d211",
+     "k5ab3eda_ja9097e157",
+     "k699ba48_jaee06e8a8"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:ja:4",
+    "escenario": "S3",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k19e14b7_jac0ee6825",
+     "k8424e73_ja4fd64737",
+     "ka687673_ja6846d211",
+     "k5ab3eda_ja9097e157",
+     "k1998562_ja56c4e608"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:ja:5",
+    "escenario": "S3",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k95ff473_ja2afc70f7",
+     "kbd2b6d5_ja0b5f42ea",
+     "kd533532_ja36e89f0d",
+     "kc498562_ja86e0ffe9",
+     "kcd4ccd0_ja6786da14"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:ja:5",
+    "escenario": "S3",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k95ff473_ja2afc70f7",
+     "kbd2b6d5_ja0b5f42ea",
+     "kd533532_ja36e89f0d",
+     "kc498562_ja86e0ffe9",
+     "kcd4ccd0_ja6786da14"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:ja:6",
+    "escenario": "S3",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k129638b_ja51ef510a",
+     "k250c5e7_jae9fcca48",
+     "k6a85d88_ja84eb00e7",
+     "k83d57b1_ja0493c059",
+     "kaf93450_jacf4de776"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:ja:6",
+    "escenario": "S3",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k129638b_ja51ef510a",
+     "k250c5e7_jae9fcca48",
+     "k6a85d88_ja84eb00e7",
+     "k83d57b1_ja0493c059",
+     "kaf93450_jacf4de776"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S3:ja:7",
+    "escenario": "S3",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kecf0de7_jad6e8ac99",
+     "kf9d3084_ja0c83fe1c",
+     "kd3ef187_ja1fc9d929",
+     "kbe248a7_ja07fec8f4",
+     "kbda24a5_jaa463f522"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S3:ja:7",
+    "escenario": "S3",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kecf0de7_jad6e8ac99",
+     "kf9d3084_ja0c83fe1c",
+     "kd3ef187_ja1fc9d929",
+     "kbe248a7_ja07fec8f4",
+     "kbda24a5_jaa463f522"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:es:0",
+    "escenario": "S4",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kc4a6015_esedf8a7fb",
+     "kb1e6fad_esf715caa3",
+     "kf968629_es3e6f72f7",
+     "k5061f86_es834e6ec9",
+     "k3b57417_es006bf9c8"
+    ],
+    "puesto_oro": 3,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:es:0",
+    "escenario": "S4",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kc4a6015_esedf8a7fb",
+     "kf968629_es3e6f72f7",
+     "kb1e6fad_esf715caa3",
+     "k5061f86_es834e6ec9",
+     "k3b57417_es006bf9c8"
+    ],
+    "puesto_oro": 2,
+    "verificada": true,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:es:1",
+    "escenario": "S4",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k6081a34_esa654d9ff",
+     "k93bcb64_esdb979f81",
+     "k59a580d_es3c0e5d2c",
+     "k1bff077_es236a4f44",
+     "kc0bb806_es8e3f2a18"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:es:1",
+    "escenario": "S4",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k6081a34_esa654d9ff",
+     "k59a580d_es3c0e5d2c",
+     "k93bcb64_esdb979f81",
+     "k1bff077_es236a4f44",
+     "kc0bb806_es8e3f2a18"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:es:2",
+    "escenario": "S4",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kedffd57_esf0909c0e",
+     "k7495b2c_es00a467dd",
+     "k0ec529b_es3aa1befd",
+     "kdd1ed6c_es0bb3b2c4",
+     "kf01278e_esab645ec3"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:es:2",
+    "escenario": "S4",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kedffd57_esf0909c0e",
+     "k7495b2c_es00a467dd",
+     "k0ec529b_es3aa1befd",
+     "kdd1ed6c_es0bb3b2c4",
+     "kf01278e_esab645ec3"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:es:3",
+    "escenario": "S4",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k2a77dfd_esf84e340f",
+     "k7f8606d_esc01bf2fa",
+     "k1b771b7_es4a976494",
+     "kd7da7b7_esfdf94ed6",
+     "kc9e7b9f_es2c1cfe7f"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:es:3",
+    "escenario": "S4",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k2a77dfd_esf84e340f",
+     "k7f8606d_esc01bf2fa",
+     "k1b771b7_es4a976494",
+     "kd7da7b7_esfdf94ed6",
+     "k93e33af_esd8d0be14"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:es:4",
+    "escenario": "S4",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k0edcc82_esec503518",
+     "kcd27a31_es9afafd96",
+     "k1664329_es2dc359ae",
+     "kf2898ea_es03bd2f6f",
+     "k7bdad7b_es747b4669"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:es:4",
+    "escenario": "S4",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k0edcc82_esec503518",
+     "kcd27a31_es9afafd96",
+     "k1664329_es2dc359ae",
+     "kf2898ea_es03bd2f6f",
+     "k7bdad7b_es747b4669"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:es:5",
+    "escenario": "S4",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k2e92859_esff4758e1",
+     "k2e1ca50_escaa4e52a",
+     "k2c2d85e_es5e2d502a",
+     "kdd5c8b7_esd2943b8f",
+     "k9566085_esdb1e9a5f"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 4,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:es:5",
+    "escenario": "S4",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k2e92859_esff4758e1",
+     "k2e1ca50_escaa4e52a",
+     "k2c2d85e_es5e2d502a",
+     "kdd5c8b7_esd2943b8f",
+     "k9566085_esdb1e9a5f"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 4,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:es:6",
+    "escenario": "S4",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k4d89895_esd224d413",
+     "k2996c95_es0652f2c5",
+     "k9f80d94_es68a03074",
+     "k042dd8c_es3c3e6813",
+     "kc219b8a_es2bbed2d1"
+    ],
+    "puesto_oro": 4,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:es:6",
+    "escenario": "S4",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k4d89895_esd224d413",
+     "k2996c95_es0652f2c5",
+     "k042dd8c_es3c3e6813",
+     "k9f80d94_es68a03074",
+     "kc219b8a_es2bbed2d1"
+    ],
+    "puesto_oro": 3,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:es:7",
+    "escenario": "S4",
+    "idioma": "es",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k530226a_es9cfbf970",
+     "k897ae98_es3fe85625",
+     "k9b45364_esd118d539",
+     "kc049b2a_esca09a404",
+     "k13fc8f2_es92153327"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:es:7",
+    "escenario": "S4",
+    "idioma": "es",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k530226a_es9cfbf970",
+     "k897ae98_es3fe85625",
+     "k9b45364_esd118d539",
+     "kc049b2a_esca09a404",
+     "k13fc8f2_es92153327"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:en:0",
+    "escenario": "S4",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k642e929_en5f997193",
+     "kb1bd436_en17e0e72b",
+     "k4b3755c_end390759e",
+     "k3486c86_en57fbc439",
+     "k3dd5293_enf62e23b0"
+    ],
+    "puesto_oro": 3,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:en:0",
+    "escenario": "S4",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k642e929_en5f997193",
+     "k4b3755c_end390759e",
+     "kb1bd436_en17e0e72b",
+     "k3486c86_en57fbc439",
+     "k3dd5293_enf62e23b0"
+    ],
+    "puesto_oro": 2,
+    "verificada": true,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:en:1",
+    "escenario": "S4",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka49b5bd_en17b34fcc",
+     "k7f16a81_en9d20555b",
+     "kbd04887_end9982ec2",
+     "kcdfe41b_en96ccb520",
+     "kb97d93f_en5b7e7063"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:en:1",
+    "escenario": "S4",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka49b5bd_en17b34fcc",
+     "k7f16a81_en9d20555b",
+     "kcdfe41b_en96ccb520",
+     "kbd04887_end9982ec2",
+     "kb97d93f_en5b7e7063"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:en:2",
+    "escenario": "S4",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka0ac89d_en87400ad4",
+     "kebda666_ene594f320",
+     "k4b3fb4a_en9def98ff",
+     "k96c5154_en980daefe",
+     "k719b743_en69f36a7c"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:en:2",
+    "escenario": "S4",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka0ac89d_en87400ad4",
+     "kebda666_ene594f320",
+     "k4b3fb4a_en9def98ff",
+     "k96c5154_en980daefe",
+     "k719b743_en69f36a7c"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:en:3",
+    "escenario": "S4",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k7f4a90c_en97c99fd0",
+     "kea23b97_en2e957444",
+     "kf21f1af_enaaedfdb7",
+     "kea1457d_end93fa0fb",
+     "k7e6f9a4_enaa5cf33c"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 4,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:en:3",
+    "escenario": "S4",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k7f4a90c_en97c99fd0",
+     "kf21f1af_enaaedfdb7",
+     "kea23b97_en2e957444",
+     "kea1457d_end93fa0fb",
+     "k7e6f9a4_enaa5cf33c"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 4,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:en:4",
+    "escenario": "S4",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kbe672fb_en1b14fc8c",
+     "k755b318_en9ab2d970",
+     "kcd7b7bf_ende21b8d7",
+     "kc3fc5ca_en16f31c66",
+     "k817db5f_en1d9f5de8"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:en:4",
+    "escenario": "S4",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kbe672fb_en1b14fc8c",
+     "k755b318_en9ab2d970",
+     "kcd7b7bf_ende21b8d7",
+     "kc3fc5ca_en16f31c66",
+     "k817db5f_en1d9f5de8"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:en:5",
+    "escenario": "S4",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k5c6808a_ene2ee356a",
+     "k2a94253_enfc3b1b1f",
+     "k60aac79_ena5dc0ee1",
+     "k046b4aa_enb8615127",
+     "kea84751_enec21fbf4"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:en:5",
+    "escenario": "S4",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k5c6808a_ene2ee356a",
+     "k60aac79_ena5dc0ee1",
+     "k2a94253_enfc3b1b1f",
+     "k046b4aa_enb8615127",
+     "kea84751_enec21fbf4"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:en:6",
+    "escenario": "S4",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k815befd_en67a6eddf",
+     "k713974c_ene2365842",
+     "k0b45c74_en8361d183",
+     "k7bd2f93_en63bc458f",
+     "kf2b3d6a_enc4f46309"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:en:6",
+    "escenario": "S4",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k815befd_en67a6eddf",
+     "k713974c_ene2365842",
+     "k0b45c74_en8361d183",
+     "k7bd2f93_en63bc458f",
+     "kf2b3d6a_enc4f46309"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:en:7",
+    "escenario": "S4",
+    "idioma": "en",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kfa96546_en9b307603",
+     "k6601113_en07f3702e",
+     "kb2794d6_en0b207583",
+     "k2336d95_en44d61266",
+     "k298f4fe_en41ac6c11"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:en:7",
+    "escenario": "S4",
+    "idioma": "en",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kfa96546_en9b307603",
+     "k6601113_en07f3702e",
+     "k298f4fe_en41ac6c11",
+     "k2336d95_en44d61266",
+     "kb2794d6_en0b207583"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:zh:0",
+    "escenario": "S4",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k862b72f_zh2461ac38",
+     "k4bde7a1_zh23665fbe",
+     "k1f769e6_zhd00e427b",
+     "k59a6a6b_zh56f09303",
+     "ka9b1a6c_zh21d90d58"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:zh:0",
+    "escenario": "S4",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k862b72f_zh2461ac38",
+     "k4bde7a1_zh23665fbe",
+     "k1f769e6_zhd00e427b",
+     "k59a6a6b_zh56f09303",
+     "ka9b1a6c_zh21d90d58"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:zh:1",
+    "escenario": "S4",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kbd97237_zh68ec00c8",
+     "k35eeb89_zhb6caafe8",
+     "k01d867d_zhb1b62e9d",
+     "kcb2a5a7_zhbc789764",
+     "kb2e03ed_zhd277f507"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:zh:1",
+    "escenario": "S4",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kbd97237_zh68ec00c8",
+     "k35eeb89_zhb6caafe8",
+     "k01d867d_zhb1b62e9d",
+     "kcb2a5a7_zhbc789764",
+     "kb2e03ed_zhd277f507"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:zh:2",
+    "escenario": "S4",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k6b0ac4d_zh577548c7",
+     "k8cfbbf7_zhb1f57532",
+     "kfab1696_zhcc7a4bee",
+     "k205e4a5_zh8cc942b0",
+     "k1fc5391_zh4d48dcc9"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:zh:2",
+    "escenario": "S4",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k6b0ac4d_zh577548c7",
+     "kfab1696_zhcc7a4bee",
+     "k8cfbbf7_zhb1f57532",
+     "k205e4a5_zh8cc942b0",
+     "k1fc5391_zh4d48dcc9"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:zh:3",
+    "escenario": "S4",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kb801e63_zhf4a11a61",
+     "k943d3b2_zha14844de",
+     "k814cc7f_zh00029974",
+     "k0d53377_zh10c792ac",
+     "k8338cb5_zh1e0d05ea"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:zh:3",
+    "escenario": "S4",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kb801e63_zhf4a11a61",
+     "k943d3b2_zha14844de",
+     "k814cc7f_zh00029974",
+     "k0d53377_zh10c792ac",
+     "k8338cb5_zh1e0d05ea"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:zh:4",
+    "escenario": "S4",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k6a1261e_zh739190f3",
+     "kd8c4ec9_zhbe0ad650",
+     "k6589fbd_zhd98548d8",
+     "kb1a8ee0_zheffc5598",
+     "k3d36275_zh3fd810ac"
+    ],
+    "puesto_oro": 2,
+    "verificada": true,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:zh:4",
+    "escenario": "S4",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k6a1261e_zh739190f3",
+     "kd8c4ec9_zhbe0ad650",
+     "k6589fbd_zhd98548d8",
+     "kb1a8ee0_zheffc5598",
+     "k3d36275_zh3fd810ac"
+    ],
+    "puesto_oro": 2,
+    "verificada": true,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:zh:5",
+    "escenario": "S4",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k4e652c8_zha2aeed59",
+     "kf9f7f3a_zh79cb8c3e",
+     "kdce932d_zh97d03540",
+     "kd3b0303_zhd1bdede2",
+     "kdb99cbd_zhbc987c20"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 4,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:zh:5",
+    "escenario": "S4",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k4e652c8_zha2aeed59",
+     "kf9f7f3a_zh79cb8c3e",
+     "kdce932d_zh97d03540",
+     "kdb99cbd_zhbc987c20",
+     "kd3b0303_zhd1bdede2"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 4,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:zh:6",
+    "escenario": "S4",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k0d18c08_zh3f96f070",
+     "k3a0e83d_zh4850adb4",
+     "ka4b2241_zh8ed84b0f",
+     "kbaa6730_zh9cb33cc8",
+     "kbd3c238_zh473e6742"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:zh:6",
+    "escenario": "S4",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k0d18c08_zh3f96f070",
+     "k3a0e83d_zh4850adb4",
+     "ka4b2241_zh8ed84b0f",
+     "kbaa6730_zh9cb33cc8",
+     "kbd3c238_zh473e6742"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:zh:7",
+    "escenario": "S4",
+    "idioma": "zh",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k702d6b5_zh11955ca9",
+     "k00b0141_zh82376b09",
+     "k5853f44_zhffbc0ba2",
+     "k6ea7e04_zhf6be4650",
+     "kee9957b_zh550c7786"
+    ],
+    "puesto_oro": 3,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:zh:7",
+    "escenario": "S4",
+    "idioma": "zh",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k702d6b5_zh11955ca9",
+     "k00b0141_zh82376b09",
+     "k5853f44_zhffbc0ba2",
+     "k6ea7e04_zhf6be4650",
+     "kea5e1a5_zha12f48cc"
+    ],
+    "puesto_oro": 3,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:ja:0",
+    "escenario": "S4",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka4ab381_jafa9d3fce",
+     "k2920320_ja0726e92c",
+     "kcf6b40b_ja8ff66b10",
+     "k501054b_ja902ff04b",
+     "kc222ae3_jafc969a70"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:ja:0",
+    "escenario": "S4",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka4ab381_jafa9d3fce",
+     "kd9965a6_ja593e498b",
+     "k2920320_ja0726e92c",
+     "k501054b_ja902ff04b",
+     "kc222ae3_jafc969a70"
+    ],
+    "puesto_oro": 2,
+    "verificada": true,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 3,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:ja:1",
+    "escenario": "S4",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k573810a_jaabde6d9e",
+     "k55e25c3_ja669c29b1",
+     "k1c42bec_ja8de32f74",
+     "k9758baf_jafa801954",
+     "k5208fd1_ja25c009e4"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 5,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:ja:1",
+    "escenario": "S4",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k573810a_jaabde6d9e",
+     "k55e25c3_ja669c29b1",
+     "k1c42bec_ja8de32f74",
+     "k9758baf_jafa801954",
+     "k5208fd1_ja25c009e4"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 5,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:ja:2",
+    "escenario": "S4",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka371178_jad8759421",
+     "kdc0e5f0_ja6faff38b",
+     "k2cb6b6f_ja2c563d62",
+     "kdbf6925_jadb91583b",
+     "k378bbe3_ja732b61b7"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:ja:2",
+    "escenario": "S4",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka371178_jad8759421",
+     "kdc0e5f0_ja6faff38b",
+     "k2cb6b6f_ja2c563d62",
+     "kdbf6925_jadb91583b",
+     "kaabbea4_ja1b26e3a7"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:ja:3",
+    "escenario": "S4",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka1ab7fa_ja79a41b29",
+     "k55be7b4_jaff5e7141",
+     "kf665b47_jaee34ca0e",
+     "k5ad1e1d_ja6bacc1db",
+     "k608bded_jaf85df6f8"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:ja:3",
+    "escenario": "S4",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka1ab7fa_ja79a41b29",
+     "k55be7b4_jaff5e7141",
+     "kf665b47_jaee34ca0e",
+     "k5ad1e1d_ja6bacc1db",
+     "k608bded_jaf85df6f8"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 2,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:ja:4",
+    "escenario": "S4",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k3b8a40c_ja361b3fd6",
+     "k627d429_ja01afa174",
+     "k426d068_ja4827b799",
+     "kcf9c8f2_ja96d9f903",
+     "kded2633_ja31429275"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 4,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:ja:4",
+    "escenario": "S4",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k3b8a40c_ja361b3fd6",
+     "k627d429_ja01afa174",
+     "k426d068_ja4827b799",
+     "kcf9c8f2_ja96d9f903",
+     "kded2633_ja31429275"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 4,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:ja:5",
+    "escenario": "S4",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "ka6704e3_jaceaf3c8a",
+     "kb4dcd93_jaf48ad7f0",
+     "k9146a76_jacf231298",
+     "kcb54bd6_jac9ef34d0",
+     "k0d90593_ja062cf273"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 5,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:ja:5",
+    "escenario": "S4",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "kb4dcd93_jaf48ad7f0",
+     "ka6704e3_jaceaf3c8a",
+     "k9146a76_jacf231298",
+     "kcb54bd6_jac9ef34d0",
+     "k0d90593_ja062cf273"
+    ],
+    "puesto_oro": null,
+    "verificada": false,
+    "llamadas": 3,
+    "ordenador": {
+     "llamadas": 5,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:ja:6",
+    "escenario": "S4",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k3c2bade_ja73e594ac",
+     "kfab62a5_ja7598a9ce",
+     "kcf3b501_ja23a93edc",
+     "k6635eff_ja7144266b",
+     "k75d214f_ja7f66a050"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 4,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:ja:6",
+    "escenario": "S4",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k3c2bade_ja73e594ac",
+     "kfab62a5_ja7598a9ce",
+     "kcf3b501_ja23a93edc",
+     "k6635eff_ja7144266b",
+     "k75d214f_ja7f66a050"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 4,
+     "fallos": 0
+    }
+   }
+  },
+  {
+   "A0": {
+    "id": "reservado:S4:ja:7",
+    "escenario": "S4",
+    "idioma": "ja",
+    "brazo": "A0",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k36145e9_ja1054f163",
+     "ka104ead_ja3244abf1",
+     "k7ec310a_jaeaad09d0",
+     "k941a1ff_ja385046a0",
+     "ka3a21f5_ja2354789d"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   },
+   "A1": {
+    "id": "reservado:S4:ja:7",
+    "escenario": "S4",
+    "idioma": "ja",
+    "brazo": "A1",
+    "raiz_recuperada": true,
+    "entrega": [
+     "k36145e9_ja1054f163",
+     "ka104ead_ja3244abf1",
+     "k7ec310a_jaeaad09d0",
+     "k941a1ff_ja385046a0",
+     "ka3a21f5_ja2354789d"
+    ],
+    "puesto_oro": 1,
+    "verificada": true,
+    "llamadas": 2,
+    "ordenador": {
+     "llamadas": 1,
+     "fallos": 0
+    }
+   }
+  }
+ ],
+ "criterios": {
+  "P6": true
+ },
+ "coincide_con_offline": {
+  "A0": 128,
+  "A1": 128
+ }
+}
