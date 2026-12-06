@@ -29,3 +29,32 @@
 - Suite, gate canónico e invariancia de corpus según `AGENTS.md`, más instalación y actualización desde artefactos sin depender del checkout DEV. Registrar plataforma y límites; no afirmar cobertura no ejecutada.
 
 Punto de partida: [cierre v36.3 y bloqueo de C3](CIERRE_VERSION_36_3.md#hallazgo-de-empaquetado-que-debe-resolverse-antes-de-stable), [operación y ciclo de vida](ACTUALIZACIONES_Y_CICLO_DE_VIDA.md) y protocolo de publicación de `AGENTS.md` §11. No se implementó ni se publicó el flujo en este cambio documental.
+
+## Primera implementación: corte inmutable y diff local
+
+`stage_stable.py` ofrece el modo de corte con los cuatro argumentos siguientes:
+
+```sh
+python scripts/stage_stable.py --source-commit "$DEV_SHA" \
+  --stable-repo "$CLON_STABLE" --base-tag "$BASE_STABLE" --version "$CANDIDATO"
+```
+
+Usar un clon local cuyo origen y tag se hayan verificado; el script no
+consulta la red ni autentica el origen por su cuenta. Resuelve refs a commits
+completos y comprueba cada blob del archivo Git. Ignora cambios locales al
+construir desde el commit, conserva el checkout y no cambia refs. El informe
+registra SHA DEV, SHA de política, tag y SHA de base y diferencias del árbol
+transformado por ruta y contenido. El modo anterior de vista previa de
+trabajo sigue disponible, no es el flujo recomendado para un corte formal.
+
+Con C3 presente, el staging comprueba que el cargador funciona en el árbol
+aislado, sin depender de recursos DEV; si falla, bloquea. Esto no es aún la
+prueba de instalación de cada formato ni el smoke que distingue su orden del
+histórico. El empaquetado sigue siendo el paso local posterior con el hash
+revisado. Faltan el ensayo automático por formato y la actualización
+completa desde una instalación Stable de referencia. No se cambió el
+lifecycle: prepara `database-schema`, verifica esquema, integridad y FK,
+y solo después registra y relee el identificador exacto de actualización.
+`PRAGMA user_version` controla compatibilidad de esquema; no es el tag de
+producto ni el marcador de actualización. No se implementaron migraciones
+nuevas ni se ejecutó el actualizador sobre una base viva.

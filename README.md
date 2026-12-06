@@ -1675,6 +1675,12 @@ no las fuentes DEV. La publicación sigue requiriendo autorización separada.
    python scripts/stage_stable.py --version v36.1
    ```
 
+   **Corte formal:** para fijar los archivos en Git y compararlos con Stable, usa
+   `--source-commit <SHA-DEV> --stable-repo <clon-local-Stable> --base-tag <tag-publicado>`
+   junto a `--version`. No requiere limpiar ni cambiar el checkout, porque lee el
+   commit. El diff compara árboles de producto, no listas escritas por el agente.
+   [Contrato y límites](docs/REQUISITOS_CORTES_STABLE.md#primera-implementación-corte-inmutable-y-diff-local).
+
    Para consultar las opciones sin iniciar una ejecución, usa `python scripts/stage_stable.py --help` o `python scripts/release_stable.py --help`.
 
    `--version` es obligatorio: el script no elige el tag; la versión solicitada se aplica al candidato Stable, no a las fuentes DEV. La vista previa se genera desde el árbol de trabajo actual, aplicando la allowlist y las transformaciones Stable; no es una copia de todo el repositorio DEV. No modifica las fuentes, el índice de Git ni la base de datos, y no publica nada. El resumen imprime el estado, la ruta, el SHA-256, los conteos y los bloqueos/avisos. `READY` termina con código 0; `BLOCKED` o un error, con código 2. No continúes si hay bloqueos y revisa también todos los avisos: `READY` no equivale a aprobación para publicar.

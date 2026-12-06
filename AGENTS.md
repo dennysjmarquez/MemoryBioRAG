@@ -668,3 +668,18 @@ allowlist; review captures too because markers are not a language proof.
 Expected-output claims need synthetic execution evidence; label unexecuted paths
 not verified. Keep runtime/MCP translations and new aliases approval-gated.
 Never change hardcoded recipient routing as a documentation cleanup.
+
+### Corte de versión para Stable: instrucción operativa
+
+Cuando el dueño diga «haz un corte» o «prepara para Stable», preparar **sin
+publicar**. Si no está fijado un destino público, registrar el SHA DEV y la
+versión interna, sin inventar tag. Para un candidato Stable con versiones
+explícitas, usar `scripts/stage_stable.py --source-commit <SHA-DEV>
+--stable-repo <clon-local-Stable> --base-tag <tag-publicado> --version <tag-candidato>`.
+El corte usa blobs Git verificados, no el checkout cambiante. Revisar el
+inventario y las altas, cambios y bajas del árbol de producto frente al tag
+Stable. Si está `BLOCKED`, no empaquetar; si está `READY`, aplicar los gates
+completos de §11 antes de preparar el artefacto con el SHA revisado. El
+comando no sustituye la prueba de instalación y actualización sobre copias
+ni autoriza publicar. No incluir la memoria del usuario ni crear ramas o
+tags públicos como efecto de preparar. Ver [requisitos y estado](docs/REQUISITOS_CORTES_STABLE.md).
