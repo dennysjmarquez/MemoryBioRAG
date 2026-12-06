@@ -152,6 +152,20 @@ def _parsear_fechas(dias, desde, hasta):
     return desde_ts, hasta_ts, None
 
 
+def _aviso_brecha(detalle: str, *, rafaga_ejecutada: bool) -> str:
+    paso = (
+        "La ráfaga ya se ejecutó. No repitas la misma búsqueda."
+        if rafaga_ejecutada else
+        "Si tienes una pista nueva, reformula la búsqueda antes de ampliar con una ráfaga."
+    )
+    return (
+        f"🍽️ BRECHA DE CONOCIMIENTO ({detalle}): "
+        "esta búsqueda no aporta evidencia suficiente; no demuestra ausencia en la memoria. "
+        f"{paso} Si buscas un episodio y conoces el período, usa desde y hasta. "
+        "Separa lo recuperado de lo inferido. No guardes ni modifiques recuerdos solo por este aviso."
+    )
+
+
 def _leer_antiguedad_y_categoria(cursor, conceptos) -> tuple:
     """Fecha de creación y nombre de categoría de cada concepto.
 
@@ -630,13 +644,14 @@ def _recordar_impl(
                     score_parafrasis_best = score_traza
 
         sinapsis_creadas = []
-        if forzar_rafaga:
+        rafaga_ejecutada = bool(rafaga_list and (
+            forzar_rafaga or not resultados or score_top < THRESHOLD_RAFTAGA_MCP
+        ))
+        if rafaga_ejecutada:
             _warnings.append(
-                "ℹ️ MODO RÁFAGA ACTIVADO (PASO 2 - RESCATE AMMPLIO): Búsqueda multitérmino de contingencia. "
-                "El motor amplía la cobertura sobre los 15 términos para rescatar recuerdos con vocabulario distinto. "
-                "Los scores son más planos para priorizar cobertura sobre precisión fina. Evaluá los resultados en la síntesis."
+                "ℹ️ MODO RÁFAGA ACTIVADO: búsqueda multitérmino de contingencia. "
+                f"Entraron {len(rafaga_list)} términos iniciales; más cobertura no implica más precisión."
             )
-        if rafaga_list and (forzar_rafaga or not resultados or score_top < THRESHOLD_RAFTAGA_MCP):
             # Ampliar ráfaga con palabras clave de la paráfrasis si existen
             if parafrasis:
                 parafrasis_words = set()
@@ -733,18 +748,8 @@ def _recordar_impl(
 
         if not resultados:
             cerebro.cerrar_sistema()
-            # Señal de contingencia: la agente debe buscar en su contexto
-            # + WARNER DE BRECHA: 0 resultados = la memoria carece de info
-            # sobre lo consultado → impulso de nutrirse (fuente externa y
-            # guardar lo aprendido). Mismo trigger documentado al final del
-            # path principal (score_top < THRESHOLD_RAFTAGA_MCP).
             if query and str(query).strip():
-                _warnings.append(
-                    f"🍽️ BRECHA DE CONOCIMIENTO (0 resultados): BioRAG no encontró nada sobre '{query}'. "
-                    "No respondas con hueco ni inventes. Impulso de nutrirte: investigá el tema en fuente "
-                    "externa (web, documentación) y GUARDÁ lo aprendido en BioRAG con biorag_aprender "
-                    "ANTES de responder. Cerrá la brecha — el aprendizaje queda tuyo."
-                )
+                _warnings.append(_aviso_brecha("0 resultados", rafaga_ejecutada=rafaga_ejecutada))
             resultado = json.dumps({
                 "total": 0,
                 "resultados": [],
@@ -999,29 +1004,9 @@ def _recordar_impl(
                 "El orden cronológico NO implica que un resultado sea más importante que otro. "
                 "Usá 'relevancia' (default) para recuperación estándar."
             )
-        # ── WARNER DE BRECHA DE CONOCIMIENTO (gap → nutrición externa) ──
-        # Trigger: la consulta devolvió cero resultados, o solo coincidencias
-        # débiles (score_top < THRESHOLD_RAFTAGA_MCP = 0.5, el mismo umbral
-        # que el motor usa para auto-disparar ráfaga). Señala al agente que su
-        # memoria carece de información sobre lo consultado y le da el impulso
-        # de nutrirse: investigar en fuente externa y GUARDAR lo aprendido.
-        # Inspirado en la curiosidad humana: brecha percibida → investigación →
-        # cierre con memoria persistente (Loewenstein 1994 / learning progress).
-        if query and str(query).strip():
-            if not items:
-                _warnings.append(
-                    f"🍽️ BRECHA DE CONOCIMIENTO (0 resultados): BioRAG no encontró nada sobre '{query}'. "
-                    "No respondas con hueco ni inventes. Impulso de nutrirte: investigá el tema en fuente "
-                    "externa (web, documentación) y GUARDÁ lo aprendido en BioRAG con biorag_aprender "
-                    "ANTES de responder. Cerrá la brecha — el aprendizaje queda tuyo."
-                )
-            elif score_top < THRESHOLD_RAFTAGA_MCP:
-                _warnings.append(
-                    f"🍽️ BRECHA DE CONOCIMIENTO (score_top={score_top:.2f} < {THRESHOLD_RAFTAGA_MCP}): "
-                    f"los resultados sobre '{query}' casi no cubren lo consultado. Primero probá PASO 2 "
-                    "(ráfaga con rafaga_palabras); si aún no cubre, investigá en fuente externa y GUARDÁ "
-                    "lo aprendido en BioRAG con biorag_aprender ANTES de responder."
-                )
+        if query and str(query).strip() and (not items or score_top < THRESHOLD_RAFTAGA_MCP):
+            detalle = "0 resultados" if not items else f"score_top={score_top:.2f} < {THRESHOLD_RAFTAGA_MCP}"
+            _warnings.append(_aviso_brecha(detalle, rafaga_ejecutada=rafaga_ejecutada))
         # Prepend warnings como texto plano ANTES del JSON
         if _warnings:
             return "\n".join(_warnings) + "\n\n" + resultado
