@@ -21,6 +21,17 @@ def _git(cwd: Path, *args: str) -> str:
     return res.stdout.strip()
 
 
+_TEST_REF = "refs/heads/updater-e2e"
+
+
+def _create_test_origin(repo_root: Path, origin: Path) -> None:
+    _git(repo_root, "clone", "--bare", str(repo_root), str(origin))
+    # Actions checks out a detached PR merge commit. Give only the temporary
+    # origin a real default branch, pinned to exactly the commit under test.
+    _git(origin, "update-ref", _TEST_REF, _git(repo_root, "rev-parse", "HEAD"))
+    _git(origin, "symbolic-ref", "HEAD", _TEST_REF)
+
+
 class UpdateConsecutiveE2ETests(unittest.TestCase):
     def test_two_consecutive_updates_leave_git_status_clean(self):
         """Two consecutive apply() runs with real pip build in checkout must both succeed and leave git status clean."""
@@ -35,7 +46,7 @@ class UpdateConsecutiveE2ETests(unittest.TestCase):
             pip_prefix = tmp_path / "pip_prefix"
 
             # Clone current repo HEAD into a local bare origin + work checkout
-            subprocess.run(["git", "clone", "--bare", str(repo_root), str(origin)], check=True, capture_output=True)
+            _create_test_origin(repo_root, origin)
             subprocess.run(["git", "clone", str(origin), str(work)], check=True, capture_output=True)
             _git(work, "config", "user.email", "test@example.com")
             _git(work, "config", "user.name", "Test")
@@ -49,7 +60,7 @@ class UpdateConsecutiveE2ETests(unittest.TestCase):
                 (seed / filename).write_text(content, encoding="utf-8")
                 _git(seed, "add", filename)
                 _git(seed, "commit", "-m", msg)
-                _git(seed, "push", "origin", "HEAD")
+                _git(seed, "push", "origin", f"HEAD:{_TEST_REF}")
 
             # Runner that executes real setuptools/pip build inside `work` (into isolated prefix)
             # while delegating lifecycle to the real python subprocess.
@@ -122,7 +133,7 @@ class UpdateConsecutiveE2ETests(unittest.TestCase):
                 db = tmp_path / "outside.db"
                 pip_prefix = tmp_path / "pip_prefix"
 
-                subprocess.run(["git", "clone", "--bare", str(repo_root), str(origin)], check=True, capture_output=True)
+                _create_test_origin(repo_root, origin)
                 subprocess.run(["git", "clone", str(origin), str(work)], check=True, capture_output=True)
                 _git(work, "config", "user.email", "test@example.com")
                 _git(work, "config", "user.name", "Test")
@@ -133,7 +144,7 @@ class UpdateConsecutiveE2ETests(unittest.TestCase):
                 (seed / "CHANGELOG_ACTIVE_MCP.txt").write_text("active mcp\n", encoding="utf-8")
                 _git(seed, "add", "CHANGELOG_ACTIVE_MCP.txt")
                 _git(seed, "commit", "-m", "chore: active mcp update")
-                _git(seed, "push", "origin", "HEAD")
+                _git(seed, "push", "origin", f"HEAD:{_TEST_REF}")
 
                 def isolated_runner(cmd, **kwargs):
                     if len(cmd) >= 4 and cmd[1:4] == ["-m", "pip", "install"]:
