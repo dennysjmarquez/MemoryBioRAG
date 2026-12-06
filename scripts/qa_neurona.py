@@ -313,7 +313,7 @@ def lineas_aviso(ctx):
     base_dir = ctx.get("base_dir", ".")
     origen = mostrar_ruta(ctx["origen"], base_dir)
     tipo = "snapshot oficial" if ctx.get("origen_es_snapshot") else "NO es el snapshot oficial"
-    L.append("🧠 NEURONA DE RANKING")
+    L.append("🧠 NEURONA DE RANKING — estado del modelo que reordena resultados")
     L.append(f"   Base medida:  {origen}  ({tipo}; se mide una copia temporal)")
     medida = ctx.get("medida") or {}
     if not ctx.get("activa", True):
@@ -345,6 +345,8 @@ def lineas_aviso(ctx):
 
     # Activa pero sin campeón en la base medida
     L.append("   Neurona:      ⏳ esta base no tiene una neurona entrenada")
+    L.append("                 No se está entrenando: la evaluación usa el orden base.")
+    L.append("                 Esto no indica si C3 está activo: C3 ordena conexiones entre recuerdos.")
     g = ctx.get("guardada_origen") or {}
     if g.get("campeon"):
         L.append("                 (tenía una, pero de otra versión del motor: no se usa y se vuelve")

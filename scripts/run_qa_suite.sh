@@ -163,7 +163,8 @@ fi
 
 if [ "$RUN_UNIT" = true ]; then
     echo ""
-    echo "─── PILOTO ADICIONAL: ESTRELLA C3 POR MCP ──────────────────────────────────"
+    echo "─── PRUEBA EXTRA: ¿C3 AYUDA A ENCONTRAR LA FUENTE? ──────────────────────────────────"
+    echo "Ejecutando búsquedas de prueba por MCP; el resumen aparece al terminar."
     # El resumen no necesita trazas rutinarias de las bases temporales.
     # Capturar ambos flujos y mostrar todo si falla el piloto.
     if piloto_log=$(mktemp); then
@@ -178,7 +179,7 @@ if [ "$RUN_UNIT" = true ]; then
         echo "Piloto C3 sin resultado: no se pudo crear el log temporal." >&2
     fi
     echo ""
-    echo "─── SONDA ADICIONAL: FUERZA DE VÍNCULO → ESTRELLA C3 ──────────────────────"
+    echo "─── PRUEBA EXTRA: ¿DAR MÁS PESO A UN ENLACE AYUDA A MOSTRARLO? ──────────────────────"
     if ! python3 "$PARENT_DIR/scripts/qa_fuerza_vinculo.py"; then
         echo "Sonda Fuerza sin resultado; el gate canónico se ejecutará por separado." >&2
     fi
