@@ -14,7 +14,7 @@ import shutil
 import sqlite3
 import sys
 import tempfile
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, closing
 from importlib.metadata import version as installed_distribution_version
 from pathlib import Path
 from sysconfig import get_path
@@ -226,7 +226,8 @@ async def _smoke(executable: str, db_path: Path) -> None:
             raise RuntimeError("El contenido no sobrevivió al reinicio del servidor MCP.")
 
     # Verificar en la DB temporal la categoría y la sinapsis, no solo la respuesta del proceso.
-    with sqlite3.connect(str(db_path)) as conn:
+    # sqlite3.Connection manages transactions, but does not close the file.
+    with closing(sqlite3.connect(str(db_path))) as conn:
         from core.contextual.schema import COLUMNS
         for table, expected in COLUMNS.items():
             actual = tuple(row[1] for row in conn.execute('PRAGMA table_info('+table+')'))
