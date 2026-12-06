@@ -49,6 +49,20 @@ def _opciones_canal2(modo: str) -> dict[str, bool]:
     return {}
 
 
+_GUIA_LECTURA_ASOCIACIONES = (
+    "CÓMO INTERPRETAR LA RESPUESTA\n"
+    "Separá lo que dice el recuerdo de las asociaciones que ofrece para seguir buscando. "
+    "Los vecinos son pistas, no evidencia: verificá su contenido antes de citarlo. "
+    "La cantidad de resultados o enlaces no prueba relevancia. "
+    "Si no encontrás lo esperado, decí «no lo recuperé con esta búsqueda», "
+    "no «ese recuerdo nunca existió». Si `sinapsis_creadas: []`, decí "
+    "«esta llamada no reportó enlaces nuevos», no «buscar nunca modifica la base».\n"
+    "Para evaluar Estrella C3, compará el mismo recuerdo raíz en dos copias idénticas: "
+    "orden histórico frente a C3. Mostrá cuáles de los hasta cinco vecinos de cada modo "
+    "ayudan a encontrar la fuente esperada. No cambies la configuración de producción "
+    "ni hagas el ensayo sobre la base viva.\n\n"
+)
+
 _PERSPECTIVE_DISABLED_DESCRIPTION = (
     "Prototipo temporal desactivado por defecto. contexto_vigencia se ignora mientras "
     "BIORAG_TEMPORAL_PROTOTYPE=0. Para activarlo, define BIORAG_TEMPORAL_PROTOTYPE=1 "
@@ -1234,7 +1248,8 @@ def register(mcp: Any) -> None:
             "  ✅ recordar(query='kilo_vscode_extension_principal', asociaciones_max=0)\n"
             "NO dejes asociaciones_max alto en búsquedas generales: hubs con 130-167 conexiones\n"
             "inflarían el JSON y el cliente MCP trunca el output (leer el archivo consume tokens).\n\n"
-            "═══════════════════════════════════════════════════════\n"
+            + _GUIA_LECTURA_ASOCIACIONES
+            + "═══════════════════════════════════════════════════════\n"
             "ORDENAR POR FECHA — ordenar_por\n"
             "═══════════════════════════════════════════════════════\n"
             "ordenar_por controla el ORDEN de los resultados post-scoring.\n"
@@ -1520,6 +1535,7 @@ def register(mcp: Any) -> None:
             "limite (int), preview_chars (int), context_window (int 0-2), "
             "forzar_rafaga (bool), rafaga_palabras (str), pagina (int), parafrasis (str).\n\n"
             "Retorna: {total, pagina_actual, paginas_totales, resultados[], sinapsis_creadas[], profundidad}"
+            "\n\n" + _GUIA_LECTURA_ASOCIACIONES
         ),
     )
     def biorag_buscar(
