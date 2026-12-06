@@ -8,13 +8,13 @@ def main():
     key = lambda x: (x['origen'], x['destino'], x['tipo'])
     if list(map(key, old)) != list(map(key, new)):
         raise RuntimeError('Cambió qué enlaces nacieron')
-    print('Natalidad: mismos 2 enlaces y tipos en ambos brazos. Estrella C3 fija.')
-    print(f'{"Ruta":<16} {"Peso histórico → neuronal":<29} {"Visible en C3"}')
+    print('Se crearon los mismos dos enlaces. Solo cambia cómo se calcula su peso; C3 no cambia.')
+    print(f'{"Ruta":<16} {"Peso anterior → nuevo":<29} {"¿C3 muestra el enlace?"}')
     routes = {'huerta': 'comunicaciones', 'optica': 'sesión'}
     for a,b in zip(old,new):
         vis = lambda r: 'sí' if r['visible_c3'] else 'no'
         print(f'{routes[a["origen"]]:<16} {a["historico"]:.2f} → {b["historico"]:.2f}                  {vis(a)} → {vis(b)}')
-    print('Sonda sintética del motor: no mide respuestas verificadas por MCP ni modifica el gate canónico.')
+    print('Ejemplo del motor con datos inventados. No comprueba respuestas por MCP ni cuenta para la evaluación principal.')
 
 
 if __name__ == '__main__':

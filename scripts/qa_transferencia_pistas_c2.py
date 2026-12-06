@@ -51,12 +51,15 @@ async def main(*, resumen=False):
                 if report['ancla'][case]['vecinos'] != report['selector'][case]['vecinos']:
                     raise RuntimeError('Los brazos C3 no recibieron idénticos vecinos')
             if resumen:
+                print('C3 (Estrella) ordena conexiones entre recuerdos; no es la neurona que reordena los resultados finales.')
+                print('Histórico = orden anterior; ancla = C3; selector = C3 con elección de pistas en este piloto.')
+                print('Fuentes verificadas = casos donde se encontró la fuente esperada. Llamadas = peticiones al servidor MCP.')
                 print(f'{"Modo":<23} {"Fuentes verificadas":<24} Llamadas totales')
                 for name, rows in report.items():
                     ok = sum(r['verificado'] for r in rows.values())
                     calls = sum(r['llamadas'] for r in rows.values())
                     print(f'{name:<23} {f"{ok}/{len(rows)}":<24} {calls}')
-                print('Piloto sintético por MCP, no es el gate canónico.')
+                print('Prueba pequeña con casos inventados; no cuenta para la evaluación principal.')
             else:
                 print(json.dumps(report, ensure_ascii=False, indent=2))
     finally:
