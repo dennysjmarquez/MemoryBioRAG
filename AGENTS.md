@@ -532,6 +532,8 @@ keywords: el agente elige contexto_vigencia.mode; default del contrato nuevo es 
 > **El agente SOLO ejecuta en consola los Pasos 1, 2 y 3 (`test`, `stage_stable` y `release_stable`).**
 > Los Pasos 4 y 5 (`git push` al repo público `MemoryBioRAG-Stable`, creación de tags remotos, GitHub Releases oficiales o publicaciones a registros) tocan repositorios y canales públicos oficiales. **El agente los redacta, los prepara, calcula sus hashes de verificación y los deja en bandeja de plata, pero JAMÁS los dispara por terminal sin autorización explícita.** El lanzamiento físico lo realiza única y exclusivamente el dueño del proyecto.
 
+Recomienda el tag Stable y justifícalo contra la última versión pública. Prepara la candidata desde el commit DEV que pasó QA, completa el ensayo de actualización y restauración en copias aisladas y déjame las notas y el comando exacto. Detente antes de publicar. Muéstrame el commit de origen, el hash del árbol que se publicará, los hashes de los artefactos probados y cualquier bloqueo. No uses la base viva ni crees tags.
+
 ```
 [EJECUTA EL AGENTE]
 Paso 1: pytest tests/ -v && BIORAG_PATH=snapshots/qa_escape_qcr_20260811.db python scripts/evaluar_qa.py
