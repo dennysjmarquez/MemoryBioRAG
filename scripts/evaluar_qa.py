@@ -839,8 +839,6 @@ def run_evaluation(argv=None):
     print("="*80)
     print(f"Total time elapsed: {elapsed_time:.2f} seconds")
     print("-"*80)
-    print("\n".join(aviso_neurona))
-    print("-"*80)
     print(f"{'Category':<22} | {'Total':<6} | {'Recall@5':<9} | {'Recall@1':<9} | {'MRR':<8} | {'Errors/FPs':<10}")
     print("-"*80)
     
