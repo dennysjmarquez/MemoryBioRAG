@@ -163,7 +163,7 @@ fi
 
 if [ "$RUN_UNIT" = true ]; then
     echo ""
-    echo "─── PRUEBA EXTRA: ¿C3 AYUDA A ENCONTRAR LA FUENTE? ──────────────────────────────────"
+    echo "─── 🧠 ESTRELLA C3 — NEURONA DE ORDENAMIENTO DE ASOCIACIONES ──────────────────────────────────"
     echo "Ejecutando búsquedas de prueba por MCP; el resumen aparece al terminar."
     # El resumen no necesita trazas rutinarias de las bases temporales.
     # Capturar ambos flujos y mostrar todo si falla el piloto.
