@@ -72,7 +72,8 @@ _PERSPECTIVE_DISABLED_DESCRIPTION = (
     "Solo si competencia_contextual.status='resolved', usar su winner como vigente para "
     "ese contexto. Con conflict, unknown o retrieval_gap no asumir que el primero es vigente. "
     "Sin contexto_vigencia, se mantiene la búsqueda normal. El prototipo experimental de "
-    "seis modos es distinto y está desactivado por defecto."
+    "seis modos es distinto, está desactivado por defecto y se habilita con "
+    "BIORAG_TEMPORAL_PROTOTYPE=1."
 )
 
 

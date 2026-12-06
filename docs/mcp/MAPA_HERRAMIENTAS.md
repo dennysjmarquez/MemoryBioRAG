@@ -374,7 +374,7 @@ Sin parámetros.
 
 ### `recordar`
 
-[Registro y descripciones](../../core/mcp_server/search.py#L1071).
+[Registro y descripciones](../../core/mcp_server/search.py#L1072).
 
 - `query`; por defecto `None`: Texto o frase a evocar de la memoria. Usar sustantivos concretos del dominio (ej: 'error http timeout', 'patron singleton').
 - `dimensiones`; por defecto `None`: Dimensiones Semánticas-> Pregunta que responde -> ¿QUÉ NATURALEZA tiene este recuerdo? -> Metáfora -> El sentimiento o la categoría ontológica (un momento de tensión, una regla que aprendí, una herramienta).
