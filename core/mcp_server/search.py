@@ -64,10 +64,15 @@ _GUIA_LECTURA_ASOCIACIONES = (
 )
 
 _PERSPECTIVE_DISABLED_DESCRIPTION = (
-    "Prototipo temporal desactivado por defecto. contexto_vigencia se ignora mientras "
-    "BIORAG_TEMPORAL_PROTOTYPE=0. Para activarlo, define BIORAG_TEMPORAL_PROTOTYPE=1 "
-    "y reinicia "
-    "el servidor; entonces recordar y buscar exigirán contexto_vigencia.mode explícito."
+    "Opcional con el prototipo temporal apagado: para consultar un dato actual con "
+    "evidencia de correcciones confirmadas, enviar {entity, attribute, scope, at, intent}. "
+    "Ejemplo: entity='MemoryBioRAG', attribute='version', scope='DEV', "
+    "at=fecha consultada en segundos UNIX, intent='current'. Usar las mismas claves que "
+    "en la corrección. No deduce intención del texto ni recupera candidatos ausentes. "
+    "Solo si competencia_contextual.status='resolved', usar su winner como vigente para "
+    "ese contexto. Con conflict, unknown o retrieval_gap no asumir que el primero es vigente. "
+    "Sin contexto_vigencia, se mantiene la búsqueda normal. El prototipo experimental de "
+    "seis modos es distinto y está desactivado por defecto."
 )
 
 
