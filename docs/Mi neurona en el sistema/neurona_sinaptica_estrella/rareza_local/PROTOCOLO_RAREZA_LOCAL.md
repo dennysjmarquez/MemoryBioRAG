@@ -165,3 +165,22 @@ por qué.
 - Los escenarios sintéticos los escribe quien conoce la hipótesis: pueden medir la forma de escribirlos. Por eso se
   añaden la base real enmascarada (§4.2) y el MCP (§4.3).
 - El snapshot es una sola base, de un solo usuario.
+
+## Enmiendas (antes de abrir el reservado)
+
+**E1, arnés MCP:** `recordar` exige `sustantivos_clave`. El agente fijo pasa el token único del nombre del concepto
+que ve: el de la raíz en la llamada 1 y el de cada vecino en las siguientes. Es igual en ambos brazos. Es un
+requisito de la herramienta, no un cambio de fórmula ni de criterios.
+
+**E2, orden de los pasos:** el conjunto de desarrollo (80 casos offline y 16 por MCP) se ejecutó antes del commit
+del código, no después como pedía §7. Solo se usó para comprobar el arnés:
+- 80 casos sin errores y con el pool completo;
+- el puesto del oro por MCP coincide 16/16 con el cálculo offline en ambos brazos;
+- el ordenador registra 0 fallos.
+
+En desarrollo, P2 ya salió en falso: un caso S3 baja del puesto 1 al 2. **No se cambió nada por ello.** La fórmula
+(§2), los escenarios (§4) y los criterios (§6) son los de `bc61893`.
+
+**E3, prueba de caché:** una aserción de `tests/test_rareza_local_c3.py` esperaba que «zorvak» bajara de 0,7 en una
+base de 40 recuerdos. Con λ = 40/240, el valor correcto según la fórmula fijada es 0,83. Se corrigió la
+**expectativa** de la prueba, no la fórmula.
