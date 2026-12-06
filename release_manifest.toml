@@ -78,6 +78,8 @@ reason = "Required Stable CLI, MCP server, installer, and maintenance entry poin
 id = "python-runtime-packages"
 patterns = [
   "core/**/*.py",
+  "core/memory/c3_data/*.json",
+  "core/memory/anchor_c2.py",
   "config/**/*.py",
   "middleware/**/*.py",
 ]

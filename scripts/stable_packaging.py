@@ -1667,6 +1667,11 @@ def _verify_wheel(
                 "core/memory_store.py", "core/mcp_server/update_checker.py",
                 "db/__init__.py", "db/hebbian_clusters.json",
             }
+            if (tree / "core/memory/anchor_c2.py").is_file():
+                required_entries.update({
+                    "core/memory/anchor_c2.py", "core/memory/c3_inference.py", "core/memory/c3_units.py",
+                    "core/memory/c3_data/pesos_congelados_ciclo3.json", "core/memory/c3_data/rareza_EV.json",
+                })
             missing = sorted(required_entries - names)
             if missing:
                 raise PackagingError("Wheel is missing required modules/resources: " + ", ".join(missing))
@@ -1721,6 +1726,10 @@ def _verify_wheel(
             "assert not checker._is_stable_tag('v36.1.0')\n"
             "assert not checker._is_stable_tag('v36.1-rc1')\n"
         )
+        if (tree / "core/memory/anchor_c2.py").is_file():
+            smoke += ("from core.memory.anchor_c2 import _load\n"
+                      "module, _, _ = _load()\n"
+                      "assert Path(module.__file__).resolve().is_relative_to(Path(__import__('sys').argv[1]))\n")
         env = os.environ.copy()
         env.pop("PYTHONPATH", None)
         env["PYTHONPATH"] = str(install_dir)
@@ -1728,7 +1737,7 @@ def _verify_wheel(
         empty_cwd = temp / "empty-cwd"
         empty_cwd.mkdir()
         smoke_result = subprocess.run(
-            [sys.executable, "-c", smoke], cwd=empty_cwd, env=env,
+            [sys.executable, "-c", smoke, str(install_dir)], cwd=empty_cwd, env=env,
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
             check=False, timeout=60,
         )
