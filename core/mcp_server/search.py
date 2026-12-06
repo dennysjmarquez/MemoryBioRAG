@@ -6,6 +6,7 @@ Expone tools de búsqueda y recuperación en BioRAG:
 """
 
 from datetime import datetime
+from functools import lru_cache
 import json
 import logging
 import math
@@ -33,6 +34,20 @@ from core.mcp_server._shared import (
 from core.sinapsis import _tokenizar
 
 logger = logging.getLogger("mcp_server")
+
+@lru_cache(maxsize=16)
+def _opciones_canal2(modo: str) -> dict[str, bool]:
+    if modo == "ancla_c3":
+        return {"ancla_c3": True}
+    if modo == "manual_estable":
+        return {"estable_por_raiz": True}
+    if modo != "historico":
+        logger.warning(
+            "BIORAG_CANAL2_MODO inválido: %.120r. Valores admitidos: ancla_c3, "
+            "manual_estable, historico. Se usará el orden histórico.", modo,
+        )
+    return {}
+
 
 _PERSPECTIVE_DISABLED_DESCRIPTION = (
     "Prototipo temporal desactivado por defecto. contexto_vigencia se ignora mientras "
@@ -787,8 +802,7 @@ def _recordar_impl(
             try:
                 _asoc_enriquecidas = cerebro.obtener_asociaciones_enriquecidas(
                     [r[0] for r in resultados],
-                    **({"manual_estable": {"estable_por_raiz": True},
-                        "ancla_c3": {"ancla_c3": True}}.get(os.environ.get("BIORAG_CANAL2_MODO", "ancla_c3"), {})),
+                    **_opciones_canal2(os.environ.get("BIORAG_CANAL2_MODO", "ancla_c3")),
                 )
             except Exception as _exc_asoc:
                 logger.warning("No se pudieron enriquecer asociaciones: %s", _exc_asoc)
