@@ -65,7 +65,7 @@ from core.mcp_server import update_checker as _mcp_updates
 from core.mcp_server import prompt as _mcp_prompt
 from core.mcp_server import write as _mcp_write
 from core.mcp_server import search as _mcp_search
-from core.mcp_server.prompt import ORACLE_PROMPT
+from core.mcp_server.prompt import MEMORY_BRIEF, ORACLE_PROMPT
 
 
 # Editorial order for an agent's daily work, not measured call frequency.
@@ -108,9 +108,10 @@ def _build_server(*, corrections_stdio=False):
     )
 
     # ORACLE_PROMPT va aquí como `instructions`: es el contexto base del agente.
-    # FastMCP lo inyecta como system-level context — NO usar como descripción de tool.
+    # MCP lo devuelve en initialize; el cliente decide si lo presenta al modelo.
     update_instructions = (
-        "📢 UPDATE PROTOCOL:\n"
+        MEMORY_BRIEF + "\n\n"
+        + "📢 UPDATE PROTOCOL:\n"
         "If a tool response contains '[BIORAG UPDATE AVAILABLE]', "
         "it is MANDATORY to relay that notice to the user in your reply so they know they must run 'biorag update'. "
         "Notify the user, then handle their request as usual. "
