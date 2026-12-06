@@ -62,6 +62,10 @@ py-modules = ["biorag", "mcp_server", "install"]
 where = ["."]
 include = ["core*", "config*", "middleware*"]
 
+[tool.setuptools.package-data]
+"core.memory" = ["c3_data/*.json"]
+db = ["hebbian_clusters.json"]
+
 [tool.pytest.ini_options]
 # pythonpath agrega la raíz del proyecto a sys.path automáticamente.
 # Esto permite que `import core` funcione sin exportar PYTHONPATH manualmente.

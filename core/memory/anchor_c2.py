@@ -1,13 +1,10 @@
 """Opt-in inference with the frozen C3 feature implementation."""
 import hashlib
-import importlib
 import json
-import sys
 from functools import lru_cache
 from pathlib import Path
 
-_CICLO = (Path(__file__).resolve().parents[2] / 'docs' / 'Mi neurona en el sistema'
-          / 'neurona_sinaptica_estrella' / 'paso3_agujas' / 'ciclo_3')
+_CICLO = Path(__file__).resolve().with_name('c3_data')
 _HASHES = {
     'pesos_congelados_ciclo3.json': '92a5caf9b4f35bd27dfa888f04c9661f7a743533d827176f6ee5a12a61dcaf3a',
     'rareza_EV.json': 'd903258848822eb195374b8c111850ce0a3a803c6470cc9adc4a6bd67ca5de0c',
@@ -23,12 +20,8 @@ def _load():
         if hashlib.sha256(data).hexdigest() != expected:
             raise ValueError('Invalid C3 artifact checksum')
         artifacts[name] = json.loads(data)
-    original = sys.path[:]
-    try:
-        sys.path.insert(0, str(_CICLO))
-        c = importlib.import_module('ciclo3')
-    finally:
-        sys.path[:] = original
+    from . import c3_inference as c
+
     m = artifacts['pesos_congelados_ciclo3.json']['modelo']
     if (m['columnas'] != ['onehot:' + t for t in c.TIPOS_AUTO] + ['peso'] + _FEATURES
             or m['tipo'] != 'lineal' or m['eps'] != 0):
