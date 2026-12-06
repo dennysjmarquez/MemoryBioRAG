@@ -51,14 +51,16 @@ async def main(*, resumen=False):
                 if report['ancla'][case]['vecinos'] != report['selector'][case]['vecinos']:
                     raise RuntimeError('Los brazos C3 no recibieron idénticos vecinos')
             if resumen:
-                print('C3 (Estrella) ordena conexiones entre recuerdos; no es la neurona que reordena los resultados finales.')
-                print('Histórico = orden anterior; ancla = C3; selector = C3 con elección de pistas en este piloto.')
+                print('Prueba extra: ¿Estrella C3 ayuda a encontrar la fuente al ordenar las conexiones entre recuerdos?')
+                print('Estrella C3 trabaja en el Canal 2; no reordena los resultados finales de búsqueda.')
                 print('Fuentes verificadas = casos donde se encontró la fuente esperada. Llamadas = peticiones al servidor MCP.')
-                print(f'{"Modo":<23} {"Fuentes verificadas":<24} Llamadas totales')
+                print(f'{"Modo":<38} {"Fuentes verificadas":<24} Llamadas totales')
                 for name, rows in report.items():
                     ok = sum(r['verificado'] for r in rows.values())
                     calls = sum(r['llamadas'] for r in rows.values())
-                    print(f'{name:<23} {f"{ok}/{len(rows)}":<24} {calls}')
+                    label = {'historico': 'Histórico (sin C3)', 'ancla': '🧠 Estrella C3 (ancla)',
+                             'selector': '🧠 Estrella C3 + selector de pistas'}[name]
+                    print(f'{label:<38} {f"{ok}/{len(rows)}":<24} {calls}')
                 print('Prueba pequeña con casos inventados; no cuenta para la evaluación principal.')
             else:
                 print(json.dumps(report, ensure_ascii=False, indent=2))
