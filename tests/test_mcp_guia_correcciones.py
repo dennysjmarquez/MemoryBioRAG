@@ -15,7 +15,7 @@ def test_descripciones_mcp_distinguen_puente_relevancia_y_vigencia(monkeypatch):
     assert 'registrar_correccion' in hub
     assert 'EXACTAMENTE 5 bridges' in hub
     proposal = tools['registrar_correccion'].description
-    assert 'DEV y Stable no son' in proposal
+    assert 'Producción y pruebas son' in proposal
     assert 'NO usar como ajuste de ranking' in proposal
     assert 'incluso con el prototipo temporal apagado' in proposal
     confirm = tools['confirmar_correccion'].description
@@ -24,3 +24,21 @@ def test_descripciones_mcp_distinguen_puente_relevancia_y_vigencia(monkeypatch):
         schema = tools[name].parameters['properties']['contexto_vigencia']
         assert 'Opcional con el prototipo temporal apagado' in schema['description']
         assert 'retrieval_gap' in schema['description']
+
+
+def test_guias_de_escritura_y_comunicacion_no_dependen_de_un_corpus():
+    from core.mcp_server import communication, write
+
+    mcp = FastMCP('guia general')
+    communication.register(mcp)
+    write.register(mcp)
+    tools = {tool.name: tool for tool in mcp._tool_manager.list_tools()}
+    learn = tools['aprender']
+    assert 'no retira por sí solo el dato anterior' in learn.description
+    msg = tools['comunicar']
+    assert 'origen' in msg.parameters['required']
+    assert 'identificador del destinatario en tu instalación' in msg.parameters['properties']['destino']['description']
+    for name in ('aprender', 'comunicar', 'leer_mensajes', 'marcar_como_leido'):
+        tool = tools[name]
+        text = (tool.description + str(tool.parameters)).casefold()
+        assert not any(term in text for term in ('dennys', 'athena', 'artemis', 'hermes'))

@@ -55,7 +55,7 @@ def register(mcp: Any) -> None:
         uri="biorag://mensajes",
         name="Mensajes no leidos",
         description=(
-            "Mensajes pendientes (no leídos) en el canal compartido OEC. "
+            "Mensajes pendientes (no leídos) en el canal compartido. "
             "Devuelve hasta 20 mensajes no leídos. "
             "Retorna: {total (int), mensajes: [{id, origen, destino, contenido, timestamp}]}"
         ),

@@ -23,8 +23,8 @@ def register(mcp, *, stdio=False):
         """Proponer qué dato sustituyó a otro, sin borrar el historial.
 
         USAR cuando cambia un valor exclusivo en la misma entidad, atributo y alcance:
-        por ejemplo, «última versión» de un mismo producto y canal. DEV y Stable no son
-        el mismo alcance. Nombres parecidos, mayor similitud o un Top 1 equivocado no
+        por ejemplo, el puerto de un servicio pasó de 8080 a 8443 en producción.
+        Producción y pruebas son alcances distintos. Nombres parecidos, mayor similitud o un Top 1 equivocado no
         demuestran sustitución. NO usar como ajuste de ranking. Para recuperar un nodo
         por vocabulario distinto, ver concept_hub_crear; para comparar relevancia, recordar.
         Disponible en MCP stdio local habilitado, incluso con el prototipo temporal apagado.

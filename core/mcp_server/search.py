@@ -66,7 +66,7 @@ _GUIA_LECTURA_ASOCIACIONES = (
 _PERSPECTIVE_DISABLED_DESCRIPTION = (
     "Opcional con el prototipo temporal apagado: para consultar un dato actual con "
     "evidencia de correcciones confirmadas, enviar {entity, attribute, scope, at, intent}. "
-    "Ejemplo: entity='MemoryBioRAG', attribute='version', scope='DEV', "
+    "Ejemplo: entity='servicio atlas', attribute='puerto', scope='produccion', "
     "at=fecha consultada en segundos UNIX, intent='current'. Usar las mismas claves que "
     "en la corrección. No deduce intención del texto ni recupera candidatos ausentes. "
     "Solo si competencia_contextual.status='resolved', usar su winner como vigente para "
@@ -1250,7 +1250,7 @@ def register(mcp: Any) -> None:
             "MAPA de vecindad, no como ranking. Para el ranking usá asociaciones_enriquecidas.\n\n"
             "CUÁNDO PEDIR LA LISTA COMPLETA: si asociaciones.truncada=True y necesitás ver todo\n"
             "el grafo de UN nodo, hacé consulta dirigida con asociaciones_max=0:\n"
-            "  ✅ recordar(query='kilo_vscode_extension_principal', asociaciones_max=0)\n"
+            "  ✅ recordar(query='procedimiento restaurar respaldo', sustantivos_clave='respaldo', asociados=True, asociaciones_max=0)\n"
             "NO dejes asociaciones_max alto en búsquedas generales: hubs con 130-167 conexiones\n"
             "inflarían el JSON y el cliente MCP trunca el output (leer el archivo consume tokens).\n\n"
             + _GUIA_LECTURA_ASOCIACIONES
@@ -1380,7 +1380,7 @@ def register(mcp: Any) -> None:
                 "items es la lista acotada a este valor; truncada indica si hay más. "
                 "Default: 12 (configurable via BIORAG_MAX_ASOCIACIONES_FLAT). "
                 "Usá 0 para traer la lista completa del nodo que te interesa — consulta dirigida, "
-                "ej: recordar(query='kilo_vscode_extension_principal', asociaciones_max=0). "
+                "ej: recordar(query='procedimiento restaurar respaldo', sustantivos_clave='respaldo', asociados=True, asociaciones_max=0). "
                 "Un default alto infla el JSON (hubs con 130-167 conexiones) y el cliente MCP trunca el output."
             ),
             ge=0,

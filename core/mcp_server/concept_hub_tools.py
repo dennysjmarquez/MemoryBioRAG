@@ -26,7 +26,7 @@ def register(mcp: Any) -> None:
             "por otras formas de preguntar. Canónico significa destino del hub, no dato vigente "
             "ni primer puesto garantizado. Un hub no sustituye recuerdos ni corrige hechos.\n"
             "Si un valor anterior fue reemplazado por otro para la misma entidad, atributo y "
-            "alcance (por ejemplo, la última versión de un mismo canal), usá registrar_correccion, "
+            "alcance (por ejemplo, cambió el puerto de un servicio en producción), usá registrar_correccion, "
             "revisar_correccion y confirmar_correccion. Si solo buscás cuál de dos recuerdos "
             "responde mejor, usá recordar con términos concretos y compará su contenido: "
             "no crees hubs ni correcciones solo para forzar el orden.\n\n"
