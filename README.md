@@ -1,27 +1,22 @@
 # BioRAG — Memoria Cognitiva Biomimética y Simbólica para Agentes de IA
 
-> **Versión de trabajo: v36.3 (`36.3.0`) — DEV.** Cierre del corte operativo Producción v1 sobre la base validada v36.2, con C3 y Fuerza de vínculo activos y experimentos de pertinencia fuera del motor. [Bitácora v36.3](#v363--corte-operativo-y-bitácora-de-validación) · [Informe completo](docs/CIERRE_VERSION_36_3.md). Este es el repositorio de desarrollo; el canal publicado es [MemoryBioRAG-Stable](https://github.com/dennysjmarquez/MemoryBioRAG-Stable). Sin tag ni publicación Stable para este corte.
+**MemoryBioRAG es una memoria persistente local para agentes de IA.** Guarda recuerdos en SQLite y permite recuperarlos por texto, señales semánticas y conexiones del grafo, desde la CLI o un cliente MCP. «Biomimética» describe la inspiración del diseño, no una simulación de un cerebro humano.
 
-> **CLI help:** run `python3 biorag.py --help` or `biorag --help`. Help prose is
-> English; existing Spanish command/flag identifiers are unchanged. Runtime output
-> and MCP descriptions retain their existing language. Save with `guardar`, then
-> consolidate with `sueno` before retrieving through CLI `buscar`. For safe testing,
-> select a disposable database copy with `BIORAG_PATH`. See the
-> [CLI help audit](docs/cli_help_audit/COMPLETION.md) and
-> [language/compatibility review](docs/cli_help_audit/LANGUAGE_REVIEW.md).
+**Versión de trabajo: v36.3 (`36.3.0`), integrada en `master`.** Este es el repositorio de desarrollo. Si buscas una distribución publicada, consulta [MemoryBioRAG-Stable](https://github.com/dennysjmarquez/MemoryBioRAG-Stable). El merge de v36.3 no publicó una versión en ese canal.
 
+[Instalar en Windows, macOS o Linux](#instalación-recomendada-windows-macos-y-linux) · [Usar el MCP](#servidor-mcp-model-context-protocol) · [Validación v36.3](#v363--corte-operativo-y-bitácora-de-validación) · [Historial](#historial-de-versiones)
 
-> **Paradigma:** Motor Python + SQLite FTS5. **Sin embeddings densos, GPU ni llamadas a APIs externas** en el path de búsqueda.
-> **Motor:** Arquitectura modularizada (18 submódulos `core/memory/` + 15 submódulos `core/mcp_server/` + fachada delgada) + SQLite FTS5 WAL + PPMI-SVD (100 dimensiones) + espacio semántico de 13 ejes + grafo sináptico Hebbiano + SDM (2048 bits) + calibración conforme + activación ACT-R + Concept Hubs + validación simétrica fail-fast de sustantivos clave + **neurona de reordenamiento que aprende sola** (29 señales → 6 ocultas → 1 corrección, con piso en la fórmula a mano) + **[Fuerza de vínculo](#fuerza-de-vínculo--estado-actual)** (neurona asociativa de cinco señales, activa solo para asignar el peso inicial de nuevas co-ocurrencias) + enlaces del agente intocables + **destino canónico del córtex en `~/.biorag/`** + **instalador de configuración MCP para clientes compatibles**.
+### Tres piezas, tres momentos
 
-**Canal 2:** [Neurona Sináptica Estrella C3 — anatomía, entrenamiento y operación](docs/Mi%20neurona%20en%20el%20sistema/neurona_sinaptica_estrella/README.md).
-> **Idiomas:** Español e inglés (stemming bilingüe, expansión simbólica con WordNet, Concept Hubs de 5 ángulos y Domain Dict).
->
-> **Perspectiva temporal MCP (experimental):** desactivada por defecto; `recordar` y `buscar` conservan el contrato previo y no exigen `contexto_vigencia`. Para probar el prototipo de seis modos, configura `BIORAG_TEMPORAL_PROTOTYPE=1` en el entorno del servidor MCP y reinícialo. Al activarlo, ambas herramientas requieren un `contexto_vigencia.mode` explícito; no infieren intención. Consulta el [contrato y sus límites](docs/PROTOTIPO_PERSPECTIVA_TEMPORAL.md).
+| Pieza | Qué hace | Qué no hace |
+|---|---|---|
+| 🧠 **Neurona de ranking** | Reordena resultados de búsqueda cuando la memoria tiene un modelo entrenado compatible. | No ordena las asociaciones de cada resultado. |
+| 🧠 **[Estrella C3](#-estrella-c3--neurona-de-ordenamiento-de-asociaciones)** | Ordena los vecinos del Canal 2. En MCP es el modo predeterminado cuando se piden asociaciones. | No crea enlaces ni demuestra que un vecino responda a la consulta. |
+| **[Fuerza de vínculo](#fuerza-de-vínculo--estado-actual)** | Asigna el peso inicial de nuevas coocurrencias automáticas. | No decide qué pares se conectan ni reescribe los enlaces existentes. |
 
-**BioRAG** es una memoria simbólica persistente para agentes de IA que aborda la pérdida de contexto entre sesiones mediante recuperación híbrida. “Biomimética” describe una inspiración de diseño; no significa que el motor simule literalmente un cerebro humano. Los resultados de rendimiento se limitan a los benchmarks y snapshots indicados.
+**Resultado de referencia, no garantía general:** en el gate del corte operativo se cargaron 921 casos; los 875 de recuperación obtuvieron 100 % en Top 5 y 93,03 % en Top 1, con 0/40 falsos positivos en el conjunto de negativos. El gate no mide por sí solo la calidad de los vecinos de C3, las citas de un agente ni el rendimiento en otras memorias.
 
-> **Repositorio de desarrollo (DEV):** `MemoryBioRAG` es el repositorio principal de desarrollo. La versión de trabajo y sus características vigentes se resumen al inicio de este README; pueden incluir cambios aún en curso y no constituyen por sí solos una publicación estable. Para consultar o descargar la distribución estable, visita el [repositorio MemoryBioRAG-Stable](https://github.com/dennysjmarquez/MemoryBioRAG-Stable). El flujo de preparación y publicación está en [Publicar en MemoryBioRAG-Stable](#publicar-en-memorybiorag-stable).
+**Para orientarte:** usa `biorag --help` o `python3 biorag.py --help` para ver la CLI (ayuda en inglés, identificadores de comandos existentes sin cambio). Para ensayar sin tocar tus datos, usa `BIORAG_PATH` con una base desechable. La [perspectiva temporal experimental](docs/PROTOTIPO_PERSPECTIVA_TEMPORAL.md) está apagada por defecto. Las integraciones externas opcionales no son necesarias para consultar la memoria local.
 
 ---
 
@@ -97,7 +92,7 @@ el árbol revisado. Los recursos de inferencia de C3 ya viven en el producto:
 `core/memory/c3_data/*.json` (verificados por SHA-256 al cargarse), declarados en
 `pyproject.toml` (`package-data`) y en `release_manifest.toml`, junto con
 `core/memory/anchor_c2.py`, `c3_inference.py` y `c3_units.py`. Ya no dependen de
-`docs/` (`ebcfa31`). Este corte no publicó Stable ni ejecutó su ensayo de instalación.
+`docs/` (`ebcfa31`). Este corte no publicó Stable. El [ensayo local posterior](docs/releases/ENSAYO_STABLE_V12.md) comprobó C3 desde el wheel y el ZIP instalados, y restauración sobre una base sintética pequeña; no sustituye el ensayo representativo.
 
 ---
 
@@ -204,22 +199,20 @@ El MCP real incorpora `registrar_correccion`, `revisar_correccion` y `confirmar_
 
 Configuración, seguridad, bootstrap sin fixtures y límites: [Guía v36.2](docs/CORE_V36_2.md). No se infiere intención libre ni se aprueba por mera lectura. La QA del laboratorio es antecedente, no una certificación automática de esta integración.
 
-## 🧭 Recorrido de mejora y numeración vigente
+## 🧭 Recorrido de versiones: qué está integrado y qué queda abierto
 
-El README conserva más abajo el detalle histórico de cada etapa. Este resumen ubica la versión que se cierra y separa lo ya implementado de lo que sigue como plan:
+Este README es también una bitácora. Las cifras, diagramas y fragmentos de código de versiones anteriores describen su corte original; no son instrucciones de instalación ni prueba del estado actual.
 
-| Versión | Recorrido | Estado |
+| Versión | Qué incorporó | Cómo leerla hoy |
 |---|---|---|
-| **v34.0–v34.1** | Se incorporó la neurona que reordena resultados con un piso en la fórmula manual; después se aceleró su aprendizaje en memorias nuevas. | Implementado y descrito en la sección v34. |
-| **v35.0** | Se construyó y evaluó por separado la neurona asociativa; no se conectó al ranking. También se protegieron los enlaces hechos por el agente. | Cerrado con los límites y experimentos descritos en la sección v35. |
-| **v36.0** | Cierre técnico declarado: correcciones acotadas de escala en búsqueda y Concept Hubs, diagnósticos y QA, ruta de datos de usuario, instalador MCP, control explícito del daemon y compatibilidad Python `>=3.11`. La evidencia se separa por benchmark y se obtuvo en copias aisladas. | **Base previa a v37/v38.** E3 sigue abierta; E4 y modularización fase 2 no están verificadas. Estos pendientes no se presentan como completados. El usuario hará el match y gestionará el tag; no se hizo merge ni publicación en `master`. |
-| **v36.1** | Canal Stable y estabilización de empaquetado/instalación multiplataforma: pipeline de staging/release a `MemoryBioRAG-Stable`, wheel con paquetes de runtime, paridad `pyproject.toml`/`requirements.txt`, WordNet en `~/.biorag/nltk_data`, update checker MCP no bloqueante y CI en Linux/macOS/Windows. Sin cambios de ranking respecto a v36.0. | **Candidata en esta rama** (ver `CHANGELOG.md`); validación local aislada en verde, ejecución real en Windows/macOS pendiente de CI. E3, E4 y modularización fase 2 siguen pendientes para v37/v38. |
-| **v36.2** | Correcciones contextuales en core y MCP: propuesta, revisión, aprobación atómica y búsqueda con contexto explícito. | Candidata: herramientas protegidas por delegación local; validar integración en copias, sin DB viva ni publicación automática. |
-| **v36.3** | Cierre documental, switches de producción y evidencia reproducible de memoria asociativa. | DEV; corte operativo v1 sobre v36.2, sin publicación Stable. |
-| **v37 — plan** | Memoria episódica + recuperación por intención (el plan que antes llevaba el número v36). | Propuesta futura, no parte de v36 ni una capacidad ya implementada como episodios persistentes. BioRAG ya tiene señales y heurísticas temporales; la propuesta debe demostrar qué mejora adicional aporta y preservar el ranking en consultas sin intención temporal. |
-| **v38 — etapa posterior** | Trabajo neuronal que anteriormente se había rotulado v37. | Etapa posterior; no forma parte del cierre v36 ni se presenta aquí como implementada. |
+| **v34.0–v34.1** | Neurona de ranking final con la fórmula manual como referencia; mejoras en su aprendizaje local. | No es Estrella C3: reordena resultados de búsqueda cuando hay un modelo compatible entrenado. |
+| **v35.0** | Evaluación de la neurona asociativa y protección de enlaces manuales. | Antecedente experimental de Fuerza de vínculo. No describe el cableado actual del Canal 2. |
+| **v36.0** | Robustez de búsqueda y Concept Hubs, diagnósticos, aislamiento de datos y operación del MCP. | Cierre histórico; sus benchmarks no equivalen al gate de v36.3. |
+| **v36.1** | Infraestructura del canal Stable: staging, empaquetado, instalación y comprobación de actualizaciones. | Hito de infraestructura, no número de release del canal Stable. |
+| **v36.2** | Propuesta, revisión y aprobación de contexto explícito en core y MCP. | Base del corte operativo documentado en [Producción v1](docs/releases/PRODUCCION-v1.md). |
+| **v36.3** | C3 congelada, Fuerza de vínculo, evidencia de QA y preparación trazable de cortes Stable. | Integrada en `master` mediante el [PR #32](https://github.com/dennysjmarquez/MemoryBioRAG/pull/32), con suites Python 3.11/3.12 y smokes de instalación/MCP en Linux, macOS y Windows aprobados. No fue una publicación Stable. |
 
-**En resumen:** la numeración vigente es **v36.0 (cierre) → v36.1 (canal Stable, candidata) → v36.2 (correcciones contextuales, candidata) → v36.3 (bitácora y corte operativo DEV) → v37 (plan episódico/intencional) → v38 (trabajo neuronal posterior)**. Los números y planes no equivalen por sí solos a una publicación ni a implementación.
+**Planes, no versiones publicadas.** Memoria episódica persistente y recuperación por intención se documentaron como propuesta bajo v37; no deben confundirse con las señales temporales que ya existen. v38 fue una etiqueta tentativa para trabajo neuronal posterior, no un compromiso de entrega. En el Canal 2 se mantiene C3 congelada; 4A.4 sigue sellada y la rareza local no se activó. La revisión de enlaces después de nacer no forma parte del corte operativo.
 
 ---
 
@@ -252,7 +245,7 @@ El README conserva más abajo el detalle histórico de cada etapa. Este resumen 
 </p>
 <p align="center"><em>La neurona asociativa de BioRAG (ilustración). El cuerpo vive dentro de la silueta de un hipocampo, la parte del cerebro que decide qué se une con qué. Sus cinco dendritas representan señales de texto, tiempo y etiquetas. El puente de luz simboliza el enlace: la imagen no describe quién decide el nacimiento ni garantiza distinguir el ruido.</em></p>
 
-> **En una frase:** BioRAG ya tiene su **segunda neurona**. Mira dos recuerdos y responde una sola pregunta: **¿de verdad tienen que ver?** Nace calibrada de fábrica, no aprende de tu memoria, decide en tiempo constante y **ya está examinada**, también por una persona a mano.
+> **Contexto histórico (v35):** este bloque documenta el prototipo de la **neurona asociativa**, antes de su integración como Fuerza de vínculo. Mira dos recuerdos y responde una sola pregunta: **¿de verdad tienen que ver?** Nace calibrada de fábrica, no aprende de tu memoria, puntúa pares con señales acotadas y se examinó también mediante revisión humana.
 
 **Estado honesto al cerrar la v35.** La neurona está **construida, calibrada, examinada y cerrada**, pero **todavía no decide nada dentro del motor**:
 - Se probó que pusiera el peso de nacimiento de cada sinapsis (`dd85fcf`). La búsqueda dio exactamente igual, así que **se revirtió** (`76fe11c`).
@@ -290,7 +283,7 @@ Esas reglas unen por coincidencias. Ninguna se pregunta **si los dos recuerdos d
 
 1. **Examen a mano.** Dennys juzgó 99 pares de su memoria. Entre las sinapsis automáticas, cerca del **45 % son buenas** (margen 32–59 %). Más o menos la mitad es ruido.
 2. **El peso de hoy no separa nada.** Con el peso que reciben hoy, los 381 enlaces hechos por personas quedan **por debajo** del resto (AUC **0.271**, peor que tirar una moneda).
-3. **El único juez hoy es la hormiguita**, que le pregunta a Gemini. Es una API externa: cuesta dinero, necesita internet, puede responder distinto ante el mismo par y además se equivoca. De 15 pares que Gemini sacó, Dennys dijo que **6 sí tenían que ver**.
+3. **En el experimento de v35**, la Hormiguita usaba Gemini como juez de poda. Es una API externa: cuesta dinero, necesita internet, puede responder distinto ante el mismo par y además se equivoca. De 15 pares que Gemini sacó, Dennys dijo que **6 sí tenían que ver**.
 
 **En el cerebro**, quien decide qué se une con qué es el **hipocampo**. Funciona por partes:
 - la **corteza entorrinal** le trae las señales;
@@ -312,7 +305,7 @@ BioRAG ya tenía la entrada (las señales) y la red (el grafo y la SDM). **Le fa
 | **Qué aprende de tu memoria** | **Nada.** Es **cerrada**: nace calibrada, como las neuronas con las que nacemos. No memoriza tu memoria ni la de nadie. |
 | **Qué sí mide de cada memoria** | Solo lo necesario para leerla: la rareza de cada raíz, un espacio semántico de 100 dimensiones y **dos llaves**. Las llaves dicen si en *esa* memoria el tiempo y las etiquetas coinciden con el texto. Todo se mide solo, sin respuestas correctas. |
 | **Idiomas** | Cualquiera. Usa raíces de 7 letras y no tiene listas de palabras de ningún idioma. |
-| **Cuánto cuesta** | Cada decisión entre dos recuerdos es de **tiempo constante**: no depende del tamaño de la memoria. El estado se arma una vez sobre un máximo de **2,000 recuerdos** y se rehace cuando la memoria crece un 10 %. Solo usa numpy, sin GPU ni APIs. |
+| **Cuánto cuesta** | La fórmula puntúa un par con un número fijo de señales; preparar el estado o recorrer candidatos no tiene costo constante. El estado se arma una vez sobre un máximo de **2,000 recuerdos** y se rehace cuando la memoria crece un 10 %. Solo usa numpy, sin GPU ni APIs. |
 | **Dónde vive** | `core/neurona_asociativa.py` (versión `asoc-1`). El artefacto se guarda en dos tablas propias: `neurona_asociativa_estado` y `neurona_asociativa_raices`. |
 | **Interruptor** | `BIORAG_NEURONA_ASOCIATIVA=0` la apaga. Al cierre de v35 el motor no la llamaba. Para el efecto vigente, ver el estado actual arriba. |
 
@@ -414,7 +407,7 @@ Promedio **0.939**; el peor caso es **0.882**. En las 7 memorias, la neurona sup
 
 La neurona no es perfecta, pero **juzga como una persona mucho mejor que el peso de hoy**, y encuentra enlaces buenos que hoy no existen.
 
-### 5. Qué se probó dentro del motor, y por qué hoy no decide
+### 5. Qué se probó en el motor de v35 — evidencia histórica
 
 Todo se midió con la QA oficial (875 búsquedas), en **copias** del snapshot. Nunca se tocó la DB real.
 
@@ -448,21 +441,21 @@ Lo que enseñó:
 
 ![Lo que ve el agente](docs/Mi%20neurona%20en%20el%20sistema/experimento_13_enlaces_del_agente_y_ruido/figuras/04_lo_que_ve_el_agente.png)
 
-La muestra es chica (10 a 13 pares) y parte del examen se eligió con la fuerza de la neurona. Es una **señal**, no una prueba firme. Por eso queda como el **próximo paso**, con su propia medición.
+La muestra es chica (10 a 13 pares) y parte del examen se eligió con la fuerza de la neurona. Fue una **señal** del experimento v35, no una prueba firme ni una evaluación de Estrella C3.
 
-### 6. Por qué debe existir
+### 6. Mapa histórico de v35 y contraste con v36.3
 
 El mapa histórico muestra lo que funcionaba en v35 (línea llena) y los tres lugares donde la neurona puede entrar (línea punteada violeta). Eran propuestas de esa etapa, no funciones de la implementación actual.
 
-![Dónde va la neurona asociativa en el motor](docs/Mi%20neurona%20en%20el%20sistema/experimento_13_enlaces_del_agente_y_ruido/figuras/05_donde_va_en_el_motor.png)
+![Diagrama histórico de v35: propuestas de integración, no estado actual](docs/Mi%20neurona%20en%20el%20sistema/experimento_13_enlaces_del_agente_y_ruido/figuras/05_donde_va_en_el_motor.png)
 
-1. **Para quitar a Gemini del grafo.** Hoy la limpieza depende de una API externa que cuesta, necesita internet y no siempre responde lo mismo. La neurona es local, gratis, determinista y de tiempo constante. Además separa los enlaces humanos de lo que Gemini sacó con AUC **0.930**.
+1. **Propuesta histórica: reducir la dependencia de Gemini.** En ese diseño, la limpieza dependía de una API externa que cuesta, necesita internet y no siempre responde lo mismo. El cálculo del modelo era local y determinista; eso no establece un costo constante para recorrer un grafo. Además separa los enlaces humanos de lo que Gemini sacó con AUC **0.930**.
 2. **Para que el agente vea asociaciones buenas.** Hoy, de los pares del examen que el agente llega a ver, hay más malos que buenos (5 / 8). Con la neurona filtrando, 9 / 1.
 3. **Para proponer lo que falta.** El 31 % de los enlaces humanos nunca llega a ser candidato de ninguna regla automática. De los pares que la neurona propuso y no existían, Dennys aprobó el **80 %**.
 4. **Para arreglar `vincular_por_sinonimos`**, la regla que más sinapsis crea (42 %). Con sus 5 mejores por recuerdo, la neurona encuentra **148** de los 381 enlaces humanos (fuerza media 0.711). Un arreglo a mano encontraba 122 (0.536).
 5. **Porque cualquier memoria la puede usar desde el día uno.** Viene calibrada de fábrica y no necesita QA, ni respuestas correctas, ni entrenamiento. Sirve para una DB vacía de un tercero.
 
-Cada uno de estos pasos irá **por separado**: un cambio a la vez, con la QA antes y después, y la regla de que el recall nunca baja.
+Estas eran motivaciones del laboratorio de v35, no un plan de ejecución vigente. En v36.3, **Fuerza de vínculo** asigna el peso inicial de coocurrencias nuevas y **Estrella C3** ordena los vecinos del Canal 2. Ninguna de las dos reemplaza a la Hormiguita.
 
 ### Otros cambios de la v35.0
 
@@ -595,7 +588,7 @@ servidor MCP.
 - En el Paso 4 ningún retador con capa oculta superó a este modelo en Validación (4A.3); por eso se sirve el
   lineal congelado. La prueba final 4A.4 queda sellada y sin ejecutar.
 - La rareza es la del corpus de laboratorio: un término muy frecuente en tu base pero ausente de esa tabla
-  cuenta como raro. Su efecto real se está midiendo como experimento, sin activar nada.
+  cuenta como raro. El [experimento de rareza local](docs/Mi%20neurona%20en%20el%20sistema/neurona_sinaptica_estrella/rareza_local/RESULTADOS_RAREZA_LOCAL.md) terminó sin activación: hubo mejoras en el arnés, pero el costo superó el límite acordado y aparecieron pérdidas de posición en la base evaluada.
 - El gate canónico de 921 casos mide Canal 1; no valida por sí solo el orden de Canal 2.
 
 Detalle técnico, anatomía y evidencia: [Neurona Sináptica Estrella](docs/Mi%20neurona%20en%20el%20sistema/neurona_sinaptica_estrella/README.md).
@@ -1552,7 +1545,7 @@ El grafo de vectores PPMI se **auto-organiza en islas semánticas** — nadie la
 
 > **Números vigentes (v28.1, 921 casos, snapshot `qa_escape_qcr_20260811`):** R@5 **96.03%**, R@1 **88.76%**, MRR **0.917**, FP **17.5%** (33 errores). Los 3 gates de evaluación (pool 35 casos) pasados: por_tema 14/21 ✔, sinonimo 8/14 ✔, sinonimia limpia 2 ✔.
 > 
-> ⚠️ **Estado del FP en producción:** El **80% FP histórico** se midió con el umbral fijo legado **0.25** (pre-v28.1). v28.1 implementa **calibración conforme percentil** (Vovk 2005, α=0.10, umbral ~0.60) con guardas (α ≥ 1/(n+1), recalibración por drift, guarda degenerada). El umbral calibrado **está activo**. El FP real con el nuevo umbral **es desconocido** — requiere negativos reales de producción (señal B: aprendizaje-post-miss) que se acumulan con `BIORAG_NO_LOG=1`. Ver `docs/ANALISIS_40_NEGATIVOS_REALES.md` y `docs/DECISION_ALPHA.md`.
+> ⚠️ **Estado del FP en producción:** El **80% FP histórico** se midió con el umbral fijo legado **0.25** (pre-v28.1). v28.1 implementa **calibración conforme percentil** (Vovk 2005, α=0.10, umbral ~0.60) con guardas (α ≥ 1/(n+1), recalibración por drift, guarda degenerada). El umbral calibrado **está activo**. El FP real con el nuevo umbral **es desconocido** — requiere negativos reales de producción (señal B: aprendizaje-post-miss); `BIORAG_NO_LOG=1` desactiva el registro de búsquedas. Ver `docs/ANALISIS_40_NEGATIVOS_REALES.md` y `docs/DECISION_ALPHA.md`.
 
 > Metodología: **Peso excluido del scoring** (`ignore_peso_sinaptico=True`) — campo de juego nivelado sin artefactos de umbral de ruido. Determinismo verificado: 4 corridas idénticas. Tests pytest: 16/16 PASS (v28.0).
 
@@ -1655,8 +1648,7 @@ El Recall@1 revela la frontera real del sistema sin embeddings neuronales densos
 
 ## 🧪 Verificación y Reproducibilidad
 
-> Todo número que afirma este README fue producido por un script que puedes ejecutar tú mismo.
-> Esta sección es la garantía de veracidad del proyecto — sin argumentos, solo comandos y resultados esperados.
+Los resultados se deben leer con su versión, base de datos y configuración. No todos los experimentos históricos usan el mismo conjunto ni equivalen al gate actual.
 
 ### Instalación recomendada (Windows, macOS y Linux)
 
@@ -1691,13 +1683,13 @@ python3.11 -m venv .venv
 
 Si el comando `py -3.11` o `python3.11` no existe, usa el lanzador de Python 3.11/3.12 disponible en el sistema. `requirements.txt` fija el entorno probado y sus pins coinciden con los de `pyproject.toml`; `pip install .` comprueba también el empaquetado y sus metadatos. El instalador configura clientes MCP compatibles, pero la conexión debe verificarse en cada cliente. La base de datos y los datos de WordNet se guardan en el directorio del usuario (`~/.biorag`; en Windows, dentro del perfil del usuario); `BIORAG_PATH` y `BIORAG_NLTK_DATA` permiten indicar rutas alternativas.
 
-El workflow puede ejecutarse manualmente y está configurado para la suite en Linux con Python 3.11/3.12 y el smoke de instalación MCP con Python 3.11 en Windows, macOS y Linux. La ejecución real del smoke de Windows/macOS aún está pendiente; esto tampoco garantiza compatibilidad con todos los clientes MCP ni con versiones de Python no probadas.
+El workflow puede ejecutarse manualmente y está configurado para la suite en Linux con Python 3.11/3.12 y el smoke de instalación MCP con Python 3.11 en Windows, macOS y Linux. Los tres smokes y las dos suites pasaron en el [PR #32](https://github.com/dennysjmarquez/MemoryBioRAG/pull/32). Eso no certifica todos los clientes MCP ni otras versiones de Python.
 
 El daemon de mantenimiento sigue siendo opcional y se controla mediante `BIORAG_DAEMON_ENABLED`.
 
 #### Avisos de nuevas versiones en MCP
 
-El MCP consulta en segundo plano la política pública `update_policy.json` del repositorio `MemoryBioRAG-Stable` (rama `main`) y solo anuncia el tag indicado en `recommended_tag`, si es estable, existe en el repositorio de código `MemoryBioRAG` y no figura en `blocked_tags`. Así, publicar un tag por sí solo no lo promociona. `update_policy.example.json` es la plantilla para copiar al repositorio Stable con el nombre `update_policy.json`; cuando aún falta, `biorag://version` informa `sin_politica` en vez de filtrar un error 404. El chequeo se ejecuta en segundo plano al iniciar y cada 24 horas, no envía datos de memoria, no interrumpe su uso y nunca instala automáticamente. Usa `BIORAG_UPDATE_CHECK=0` para desactivarlo.
+En el canal Stable, el MCP consulta en segundo plano la política pública `update_policy.json` del repositorio `MemoryBioRAG-Stable` (rama `main`) y solo anuncia el tag indicado en `recommended_tag`, si es estable, existe como tag en `MemoryBioRAG-Stable` y no figura en `blocked_tags`. Así, publicar un tag por sí solo no lo promociona. `update_policy.example.json` es la plantilla para copiar al repositorio Stable con el nombre `update_policy.json`; cuando aún falta, `biorag://version` informa `sin_politica` en vez de filtrar un error 404. El chequeo se ejecuta en segundo plano al iniciar y cada 24 horas, no envía datos de memoria, no interrumpe su uso y nunca instala automáticamente. En un checkout DEV, el comprobador revisa el upstream de esa rama, no una promoción Stable. Usa `BIORAG_UPDATE_CHECK=0` para desactivarlo.
 
 ### Publicar en MemoryBioRAG-Stable
 
@@ -3022,12 +3014,6 @@ El Fallback 2.1 resuelve la brecha de sinonimia y variaciones morfológicas sin 
 * **WordNet Local:** Expansión semántica bilingüe (ES + EN) utilizando el tesauro de sinónimos de WordNet aislado localmente.
 * **Traducción Externa Opcional (Opt-In):** Integración con puente de traducción externa para consultas bilingües complejas, desactivada por defecto para preservar el principio de autonomía y privacidad del core.
 
-#### D. NLP Simbólico y Expansión Semántica (Symbolic NLP)
-El Fallback 2.1 resuelve la brecha de sinonimia y variaciones morfológicas sin embeddings:
-* **Distancia de Edición:** Normalización de Levenshtein para tolerancia a errores ortográficos y acentos.
-* **WordNet Local:** Expansión semántica bilingüe (ES + EN) utilizando el tesauro de sinónimos de WordNet aislado localmente.
-* **Traducción Externa Opcional (Opt-In):** Integración con puente de traducción externa para consultas bilingües complejas, desactivada por defecto para preservar el principio de autonomía y privacidad del core.
-
 ---
 
 ### 11. Comparativa Técnica de Paradigmas
@@ -3538,7 +3524,7 @@ BioRAG expone una corteza cerebral compartida via MCP para que cualquier IDE o a
 
 | Herramienta | Descripcion | Versión |
 |---|---|---|
-| `recordar` (legacy: `buscar`) | Búsqueda híbrida + ráfaga + contingencia. Params: `query`, `dimensiones`, `deep`, `cat`, `completo`, `asociados`, `limite`, `preview_chars`, `context_window`, `parafrasis`, `rafaga_palabras`, `forzar_rafaga`, `pagina`, `dias`, `desde`, `hasta`, `autor`, `modo_estricto`, `buscar_por_rol`, `usar_inferencia`, `ordenar_por` | core |
+| `recordar` (legacy: `buscar`) | Búsqueda híbrida + ráfaga + contingencia. Params: `query`, `sustantivos_clave`, `dimensiones`, `deep`, `cat`, `completo`, `asociados`, `limite`, `preview_chars`, `context_window`, `parafrasis`, `rafaga_palabras`, `forzar_rafaga`, `pagina`, `dias`, `desde`, `hasta`, `autor`, `modo_estricto`, `buscar_por_rol`, `usar_inferencia`, `ordenar_por` | core |
 | `aprender` (legacy: `guardar`) | Guardar recuerdo en corto plazo. Params: `concepto`, `contenido`, `syn`, `cat`, `dimensiones`, `predicados`, `valencia_somatica` | core |
 | `actualizar` | Actualizar campos de un nodo existente (`contenido`, `peso_sinaptico`, `estado`, `sinonimos`) dentro de la ventana de corrección | core |
 | `vincular` (legacy: `asociar`) | Sinapsis bidireccional entre conceptos | core |
@@ -3566,28 +3552,21 @@ BioRAG expone una corteza cerebral compartida via MCP para que cualquier IDE o a
 | `hormiguita` | Ejecutar ciclo de mantenimiento del grafo | v24.0 |
 | `hormiguita_estado` | Estado del ciclo de mantenimiento | v24.0 |
 
-### Protocolo de 2 pasos en `recordar`
+### Cómo interpretar `recordar`
 
+1. **Empieza con una búsqueda enfocada.** Para consultas textuales, proporciona `sustantivos_clave` concretos y, si hace falta, paráfrasis que expresen la misma intención. Pide `asociados: true` si vas a explorar el grafo. Usa filtros de fecha solo si la pregunta los necesita.
+2. **Lee el contenido antes de concluir.** `total` no mide relevancia; distingue coincidencia, aproximación y falta de evidencia. Los vecinos en `asociaciones_enriquecidas` son pistas: verifica el contenido del vecino antes de citarlo. Si no encontraste el recuerdo, di «no lo recuperé con esta búsqueda», no «nunca existió».
+3. **Si falta cobertura, reformula o prueba la ráfaga.** La ráfaga amplía candidatos, no certifica una respuesta. Si `sinapsis_creadas` es `[]`, esa llamada no reportó enlaces nuevos: eso no es una garantía de solo lectura.
+
+```javascript
+await tools.biorag.recordar({
+  query: "restauración de respaldo SQLite",
+  sustantivos_clave: "respaldo,sqlite",
+  parafrasis: "recuperar una copia de seguridad de SQLite",
+  asociados: true,
+  limite: 5
+});
 ```
-PASO 1: Búsqueda Semántica (recordar)
-        recordar(query="sustantivos_concretos_del_dominio",
-                 parafrasis="N1_sinonimo,N2_tecnico,N3_perspectiva_opuesta,N4_abstracto,N5_emocion",
-                 dimensiones='{"emocion":["..."],"dominio":["..."]}',  # si busca propiedades ontológicas
-                 asociados=true)
-        → Si total >= 1 → síntesis (listar TODOS los resultados)
-        → Si total == 0 O score_top < 0.70 → PASO 2
-
-PASO 2: Ráfaga Asociativa (fallback)
-        recordar(forzar_rafaga=true,
-                 rafaga_palabras="t1,t2,...t15",  # 15 términos en 5 niveles: literal,tecnico,contexto,problema,emocion
-                 asociados=true)
-        → Si total >= 1 → síntesis
-        → Si total == 0 → contingencia: buscar en historial del chat
-
-DESPUES DE CADA PASO: Leer resultados y explicar con propias palabras
-```
-
-> Reglas de oro: `parafrasis` SIEMPRE (sin ella, recall cae ~60%); `asociados=true` SIEMPRE; filtro temporal `dias=7` o `desde=YYYY-MM-DD` salvo búsqueda histórica explícita.
 
 ---
 
@@ -3984,7 +3963,7 @@ En v13.4 el catálogo tenía **7 ejes × 73 sub-valores**: emoción (qué se sie
 
 ### v32.0 — Consolidación Cognitiva ACT-R, Concept Hubs y Benchmark 100.00% (Septiembre 2026)
 
-**Objetivo:** Integrar la Ley de Potencia de la Práctica de ACT-R (Anderson & Lebiere, 1998) en el ciclo biológico de consolidación de sueño (LTD modulado por recencia y frecuencia de acceso $B_i$), desplegar el estándar canónico de Concept Hubs en producción (`hub_arquitectura_memoria` con 5 perspectivas cognitivas), e implementar el Efecto Fan de ACT-R en la activación propagada sobre el grafo sináptico, sincronizando las cuádruplas ortogonales de Sustantivos Clave para alcanzar un Recall@5 perfecto del 100.00% (cero fallos en 875 consultas evaluadas) con cero alucinación (0.00% FP) y 264/264 tests unitarios en verde.
+**Objetivo:** Integrar la Ley de Potencia de la Práctica de ACT-R (Anderson & Lebiere, 1998) en el ciclo biológico de consolidación de sueño (LTD modulado por recencia y frecuencia de acceso $B_i$), desplegar el estándar canónico de Concept Hubs en producción (`hub_arquitectura_memoria` con 5 perspectivas cognitivas), e implementar el Efecto Fan de ACT-R en la activación propagada sobre el grafo sináptico, sincronizando las cuádruplas ortogonales de Sustantivos Clave para alcanzar un Recall@5 perfecto del 100.00% (cero fallos en 875 consultas evaluadas) con 0/40 falsos positivos en ese conjunto de negativos y 264/264 tests unitarios en verde.
 
 **Cambios implementados:**
 - `core/memory_store.py`:
@@ -4002,7 +3981,7 @@ En v13.4 el catálogo tenía **7 ejes × 73 sub-valores**: emoción (qué se sie
   - **Recall@5 Global:** **100.00%** (875/875, récord histórico absoluto, cero fallos de recuperación).
   - **Recall@1 (Top-1):** **91.77%** (803/875).
   - **MRR Global:** **0.950** (0.9497).
-  - **Tasa de Falsos Positivos:** **0.00% (0 / 40)** (Invariante de cero alucinación).
+  - **Tasa de Falsos Positivos:** **0.00% (0 / 40)** (medición del conjunto de negativos, no de alucinaciones).
   - **Recall@5 Sinónimos:** **100.00% (55 / 55)** (0 errores).
   - **Recall@5 Por Tema:** **100.00% (65 / 65)** (0 errores).
   - **Recall@5 Cruce Idioma:** **100.00% (8 / 8)** (0 errores).
