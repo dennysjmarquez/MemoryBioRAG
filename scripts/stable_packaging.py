@@ -673,13 +673,10 @@ def _transform_hebbian_schema(tree: Path) -> list[str]:
 
 def _disable_dashboard_cli(text: str) -> str:
     """Hide the dashboard command while preserving its handler for later reuse."""
-    doc_start = "  python3 biorag.py dashboard\n"
-    doc_end = "PROTOCOLO PARA EL AGENTE"
-    if text.count(doc_start) != 1 or text.count(doc_end) != 1:
-        raise PackagingError("Could not identify the dashboard help section in biorag.py.")
-    start = text.index(doc_start)
-    end = text.index(doc_end, start)
-    text = text[:start] + text[end:]
+    # Remove only the command paragraph, not adjacent help sections.
+    text, count = re.subn(r'(?m)^  python3 biorag\.py dashboard\n(?:    [^\n]*\n)*\n', '', text)
+    if count != 1:
+        raise PackagingError("Could not identify exactly one dashboard help paragraph in biorag.py.")
     text = _replace_once(
         text,
         '        "dashboard": cmd_dashboard,\n',
@@ -985,7 +982,7 @@ def _non_english_findings(tree: Path, manifest: dict[str, Any]) -> list[dict[str
             normalized = segment.casefold()
             if path.name == 'ENVIRONMENT.example':
                 # Runtime identifiers are not prose; still check values and comments.
-                normalized = re.sub(r'^\s*biorag_[a-z0-9_]+\s*=', '', normalized)
+                normalized = re.sub(r'^\s*biorag_[a-z0-9_]+\s*=\s*', '', normalized)
             for exception in exceptions:
                 normalized = normalized.replace(exception, "")
             for marker in markers:
