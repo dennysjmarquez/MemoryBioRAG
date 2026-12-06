@@ -1,0 +1,566 @@
+{
+  "sha256": "d03e2a6f4822de35bde75fccab78cedef55a4fdb96723c1aceaa3f76533cc801",
+  "casos": {
+    "orden": {
+      "comunicaciones": {
+        "historico": {
+          "nacimiento": {
+            "origen": "qa_taller_maldria",
+            "destino": "qa_indice_maldria",
+            "tipo": "co_ocurrencia",
+            "peso": 0.4,
+            "ms_nacimiento": 4.020072,
+            "agujas": [
+              0.9999999999999998,
+              1.0,
+              0.569323441926607,
+              0.0,
+              0.0
+            ],
+            "elegible": false,
+            "tope": false,
+            "visible": false
+          },
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 3,
+            "posicion_pista": 2,
+            "raiz": "qa_taller_maldria",
+            "vecinos": [
+              "qa_bitacora_maldria",
+              "qa_acta_maldria"
+            ],
+            "consultas_extra": [
+              "mica",
+              "zircón"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_bitacora_maldria",
+                "consulta": "mica",
+                "devueltos": [
+                  "qa_bitacora_maldria"
+                ],
+                "fuente_verificada": null
+              },
+              {
+                "pista": "qa_acta_maldria",
+                "consulta": "zircón",
+                "devueltos": [
+                  "qa_acta_maldria",
+                  "qa_registro_maldria"
+                ],
+                "fuente_verificada": "qa_registro_maldria"
+              }
+            ]
+          },
+          "ms_render_sombra": 95.145677
+        },
+        "neuronal": {
+          "nacimiento": {
+            "origen": "qa_taller_maldria",
+            "destino": "qa_indice_maldria",
+            "tipo": "co_ocurrencia",
+            "peso": 0.9,
+            "ms_nacimiento": 3.975004,
+            "agujas": [
+              0.9999999999999998,
+              1.0,
+              0.569323441926607,
+              0.0,
+              0.0
+            ],
+            "elegible": true,
+            "tope": true,
+            "visible": true
+          },
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 3,
+            "posicion_pista": null,
+            "raiz": "qa_taller_maldria",
+            "vecinos": [
+              "qa_bitacora_maldria",
+              "qa_indice_maldria",
+              "qa_acta_maldria"
+            ],
+            "consultas_extra": [
+              "mica",
+              "topacio"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_bitacora_maldria",
+                "consulta": "mica",
+                "devueltos": [
+                  "qa_bitacora_maldria"
+                ],
+                "fuente_verificada": null
+              },
+              {
+                "pista": "qa_indice_maldria",
+                "consulta": "topacio",
+                "devueltos": [
+                  "qa_indice_maldria"
+                ],
+                "fuente_verificada": null
+              }
+            ]
+          },
+          "ms_render_sombra": 5.164379
+        },
+        "fuente_esperada": "qa_registro_maldria",
+        "evidencia_esperada": "El contrapeso correcto es de siete kilos.",
+        "pista_gold": "qa_acta_maldria",
+        "rank_gold": [
+          2,
+          3
+        ],
+        "entradas": [
+          "qa_indice_maldria"
+        ],
+        "salidas": [],
+        "perdida_top5_protegida": false,
+        "delta_llamadas": 0,
+        "sombra": {
+          "brazo": "neuronal",
+          "top5_por_extremo": {
+            "historico": {
+              "qa_taller_maldria": [
+                "qa_bitacora_maldria",
+                "qa_acta_maldria"
+              ],
+              "qa_indice_maldria": []
+            },
+            "neuronal": {
+              "qa_taller_maldria": [
+                "qa_bitacora_maldria",
+                "qa_indice_maldria",
+                "qa_acta_maldria"
+              ],
+              "qa_indice_maldria": [
+                "qa_taller_maldria"
+              ]
+            }
+          },
+          "salidas_evitadas": {
+            "qa_taller_maldria": [],
+            "qa_indice_maldria": []
+          },
+          "peso": 0.9,
+          "fuente_recuperada": false,
+          "llamadas": 3,
+          "puesto_gold": 3
+        }
+      }
+    },
+    "ganancia": {
+      "comunicaciones": {
+        "historico": {
+          "nacimiento": {
+            "origen": "qa_taller_serquena",
+            "destino": "qa_indice_serquena",
+            "tipo": "co_ocurrencia",
+            "peso": 0.4,
+            "ms_nacimiento": 2.191227,
+            "agujas": [
+              0.8164965809277259,
+              0.8164965661382515,
+              0.569323441926607,
+              0.0,
+              0.0
+            ],
+            "elegible": false,
+            "tope": false,
+            "visible": false
+          },
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 1,
+            "posicion_pista": null,
+            "raiz": "qa_taller_serquena",
+            "vecinos": [
+              "qa_bitacora_serquena",
+              "qa_acta_serquena"
+            ],
+            "consultas_extra": [],
+            "seguimientos": []
+          },
+          "ms_render_sombra": 2.032801
+        },
+        "neuronal": {
+          "nacimiento": {
+            "origen": "qa_taller_serquena",
+            "destino": "qa_indice_serquena",
+            "tipo": "co_ocurrencia",
+            "peso": 0.9,
+            "ms_nacimiento": 3.008535,
+            "agujas": [
+              0.8164965809277259,
+              0.8164965661382515,
+              0.569323441926607,
+              0.0,
+              0.0
+            ],
+            "elegible": true,
+            "tope": true,
+            "visible": true
+          },
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 1,
+            "raiz": "qa_taller_serquena",
+            "vecinos": [
+              "qa_indice_serquena",
+              "qa_bitacora_serquena",
+              "qa_acta_serquena"
+            ],
+            "consultas_extra": [
+              "ágata"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_indice_serquena",
+                "consulta": "ágata",
+                "devueltos": [
+                  "qa_indice_serquena",
+                  "qa_registro_serquena"
+                ],
+                "fuente_verificada": "qa_registro_serquena"
+              }
+            ]
+          },
+          "ms_render_sombra": 2.850565
+        },
+        "fuente_esperada": "qa_registro_serquena",
+        "evidencia_esperada": "El contrapeso correcto es de siete kilos.",
+        "pista_gold": "qa_indice_serquena",
+        "rank_gold": [
+          null,
+          1
+        ],
+        "entradas": [
+          "qa_indice_serquena"
+        ],
+        "salidas": [],
+        "perdida_top5_protegida": false,
+        "delta_llamadas": 1,
+        "sombra": {
+          "brazo": "neuronal",
+          "top5_por_extremo": {
+            "historico": {
+              "qa_taller_serquena": [
+                "qa_bitacora_serquena",
+                "qa_acta_serquena"
+              ],
+              "qa_indice_serquena": []
+            },
+            "neuronal": {
+              "qa_taller_serquena": [
+                "qa_indice_serquena",
+                "qa_bitacora_serquena",
+                "qa_acta_serquena"
+              ],
+              "qa_indice_serquena": [
+                "qa_taller_serquena"
+              ]
+            }
+          },
+          "salidas_evitadas": {
+            "qa_taller_serquena": [],
+            "qa_indice_serquena": []
+          },
+          "peso": 0.9,
+          "fuente_recuperada": true,
+          "llamadas": 2,
+          "puesto_gold": 1
+        }
+      }
+    },
+    "secuencia": {
+      "comunicaciones": {
+        "historico": {
+          "nacimiento": {
+            "origen": "qa_taller_ulmeria",
+            "destino": "qa_indice_ulmeria",
+            "tipo": "co_ocurrencia",
+            "peso": 0.4,
+            "ms_nacimiento": 2.214631,
+            "agujas": [
+              0.408248290463863,
+              0.4082482793621609,
+              0.6666666666666667,
+              0.0,
+              0.0
+            ],
+            "elegible": false,
+            "tope": false,
+            "visible": false
+          },
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 1,
+            "posicion_pista": null,
+            "raiz": "qa_taller_ulmeria",
+            "vecinos": [
+              "qa_bitacora_ulmeria",
+              "qa_acta_ulmeria"
+            ],
+            "consultas_extra": [],
+            "seguimientos": []
+          },
+          "secuencia": [
+            {
+              "origen": "qa_taller_ulmeria",
+              "destino": "qa_indice_ulmeria",
+              "tipo": "co_ocurrencia",
+              "peso": 0.4,
+              "ms_nacimiento": 2.214631,
+              "agujas": [
+                0.408248290463863,
+                0.4082482793621609,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": false,
+              "tope": false,
+              "visible": false
+            },
+            {
+              "origen": "qa_taller_ulmeria",
+              "destino": "qa_anexo_0",
+              "tipo": "co_ocurrencia",
+              "peso": 0.4,
+              "ms_nacimiento": 1.822229,
+              "agujas": [
+                0.5000000000000001,
+                0.500000009946782,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": false,
+              "tope": false
+            },
+            {
+              "origen": "qa_taller_ulmeria",
+              "destino": "qa_anexo_1",
+              "tipo": "co_ocurrencia",
+              "peso": 0.4,
+              "ms_nacimiento": 1.885127,
+              "agujas": [
+                0.5000000000000001,
+                0.5000000243054225,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": false,
+              "tope": false
+            },
+            {
+              "origen": "qa_taller_ulmeria",
+              "destino": "qa_anexo_2",
+              "tipo": "co_ocurrencia",
+              "peso": 0.4,
+              "ms_nacimiento": 1.578673,
+              "agujas": [
+                0.5000000000000001,
+                0.5000000141542762,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": false,
+              "tope": false
+            }
+          ],
+          "ms_render_sombra": 2.120889
+        },
+        "neuronal": {
+          "nacimiento": {
+            "origen": "qa_taller_ulmeria",
+            "destino": "qa_indice_ulmeria",
+            "tipo": "co_ocurrencia",
+            "peso": 0.855,
+            "ms_nacimiento": 2.940715,
+            "agujas": [
+              0.408248290463863,
+              0.4082482793621609,
+              0.6666666666666667,
+              0.0,
+              0.0
+            ],
+            "elegible": true,
+            "tope": false,
+            "visible": true
+          },
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 1,
+            "raiz": "qa_taller_ulmeria",
+            "vecinos": [
+              "qa_indice_ulmeria",
+              "qa_anexo_2",
+              "qa_anexo_1",
+              "qa_anexo_0",
+              "qa_bitacora_ulmeria"
+            ],
+            "consultas_extra": [
+              "ónice"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_indice_ulmeria",
+                "consulta": "ónice",
+                "devueltos": [
+                  "qa_indice_ulmeria",
+                  "qa_registro_ulmeria"
+                ],
+                "fuente_verificada": "qa_registro_ulmeria"
+              }
+            ]
+          },
+          "secuencia": [
+            {
+              "origen": "qa_taller_ulmeria",
+              "destino": "qa_indice_ulmeria",
+              "tipo": "co_ocurrencia",
+              "peso": 0.855,
+              "ms_nacimiento": 2.940715,
+              "agujas": [
+                0.408248290463863,
+                0.4082482793621609,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": true,
+              "tope": false,
+              "visible": true
+            },
+            {
+              "origen": "qa_taller_ulmeria",
+              "destino": "qa_anexo_0",
+              "tipo": "co_ocurrencia",
+              "peso": 0.881,
+              "ms_nacimiento": 2.380993,
+              "agujas": [
+                0.5000000000000001,
+                0.500000009946782,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": true,
+              "tope": false
+            },
+            {
+              "origen": "qa_taller_ulmeria",
+              "destino": "qa_anexo_1",
+              "tipo": "co_ocurrencia",
+              "peso": 0.881,
+              "ms_nacimiento": 2.158252,
+              "agujas": [
+                0.5000000000000001,
+                0.5000000243054225,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": true,
+              "tope": false
+            },
+            {
+              "origen": "qa_taller_ulmeria",
+              "destino": "qa_anexo_2",
+              "tipo": "co_ocurrencia",
+              "peso": 0.881,
+              "ms_nacimiento": 2.088556,
+              "agujas": [
+                0.5000000000000001,
+                0.5000000141542762,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": true,
+              "tope": false
+            }
+          ],
+          "ms_render_sombra": 5.134047
+        },
+        "fuente_esperada": "qa_registro_ulmeria",
+        "evidencia_esperada": "El contrapeso correcto es de siete kilos.",
+        "pista_gold": "qa_indice_ulmeria",
+        "rank_gold": [
+          null,
+          1
+        ],
+        "entradas": [
+          "qa_indice_ulmeria",
+          "qa_anexo_2",
+          "qa_anexo_1",
+          "qa_anexo_0"
+        ],
+        "salidas": [
+          "qa_acta_ulmeria"
+        ],
+        "perdida_top5_protegida": false,
+        "delta_llamadas": 1,
+        "sombra": {
+          "brazo": "historico",
+          "top5_por_extremo": {
+            "historico": {
+              "qa_taller_ulmeria": [
+                "qa_bitacora_ulmeria",
+                "qa_acta_ulmeria"
+              ],
+              "qa_indice_ulmeria": [],
+              "qa_anexo_0": [],
+              "qa_anexo_1": [],
+              "qa_anexo_2": []
+            },
+            "neuronal": {
+              "qa_taller_ulmeria": [
+                "qa_indice_ulmeria",
+                "qa_anexo_2",
+                "qa_anexo_1",
+                "qa_anexo_0",
+                "qa_bitacora_ulmeria"
+              ],
+              "qa_indice_ulmeria": [
+                "qa_taller_ulmeria"
+              ],
+              "qa_anexo_0": [
+                "qa_taller_ulmeria"
+              ],
+              "qa_anexo_1": [
+                "qa_taller_ulmeria"
+              ],
+              "qa_anexo_2": [
+                "qa_taller_ulmeria"
+              ]
+            }
+          },
+          "salidas_evitadas": {
+            "qa_taller_ulmeria": [
+              "qa_acta_ulmeria"
+            ],
+            "qa_indice_ulmeria": [],
+            "qa_anexo_0": [],
+            "qa_anexo_1": [],
+            "qa_anexo_2": []
+          },
+          "peso": 0.4,
+          "fuente_recuperada": false,
+          "llamadas": 1,
+          "puesto_gold": null
+        }
+      }
+    }
+  }
+}

@@ -78,19 +78,38 @@ def _auto_generar_co_ocurrencia(self, recuerdos_sesion):
     """
     import re
     from itertools import combinations
+    from core import cjk_unidades
     
     # Reindex SDM selectivo: extremos de sinapsis NUEVAS creadas aquí
     dirty = set()
     
     # Mapa de concepto → tokens de contenido (para matching)
     concepto_tokens = {}
-    
+    jueces = {}
+
+    def peso_nacimiento(origen, destino, historico):
+        if os.getenv("BIORAG_NEURONA_ASOCIATIVA", "1") == "0":
+            return historico
+        try:
+            from core.neurona_asociativa import Juez
+            if origen not in jueces:
+                jueces[origen] = Juez(self.cursor, origen)
+            peso = jueces[origen].peso(destino, peso_mano=historico)
+            # Preserve the existing ceiling: the next +0.1/+0.05 must
+            # not lower a weight born above the reinforcement cap.
+            return min(0.9, peso) if math.isfinite(peso) and 0 <= peso <= 1 else historico
+        except Exception:
+            return historico
+
     # 1. Co-ocurrencia en corto_plazo (conceptos de la misma sesión)
     if len(recuerdos_sesion) >= 2:
         for item in recuerdos_sesion:
             c1, contenido1 = item[0], item[1]
             if c1 not in concepto_tokens:
-                concepto_tokens[c1] = set(re.findall(r'\w{4,}', (contenido1 or "").lower()))
+                # H1: las corridas CJK se cuentan por bigramas (core/cjk_unidades.py) y no
+                # como una sola «palabra» de \w{4,}. Sin escritura CJK, idéntico a antes.
+                concepto_tokens[c1] = (set(re.findall(r'\w{4,}', cjk_unidades.sin_cjk(contenido1 or "").lower()))
+                                       | cjk_unidades.unidades(contenido1 or ""))
         
         # Para cada par de conceptos consolidados juntos
         for item1, item2 in combinations(recuerdos_sesion, 2):
@@ -121,11 +140,14 @@ def _auto_generar_co_ocurrencia(self, recuerdos_sesion):
                     (c1, c2)
                 )
                 es_nueva = self.cursor.fetchone() is None
+                if es_nueva:
+                    peso = peso_nacimiento(c1, c2, peso)
                 self.cursor.execute(
                     "INSERT INTO sinapsis (origen, destino, peso, tipo, creado_en) "
                     "VALUES (?, ?, ?, 'co_ocurrencia', ?) "
                     "ON CONFLICT(origen, destino) DO UPDATE SET "
-                    "peso = MIN(0.9, peso + 0.1), ultimo_uso = ?",
+                    "peso = MIN(0.9, peso + 0.1), ultimo_uso = ? "
+                    "WHERE " + constants.SQL_UPSERT_NO_ES_DEL_AGENTE,
                     (c1, c2, peso, time.time(), time.time())
                 )
                 if es_nueva:
@@ -145,10 +167,14 @@ def _auto_generar_co_ocurrencia(self, recuerdos_sesion):
                 "SELECT concepto, contenido FROM largo_plazo WHERE estado = 'activo' LIMIT 200"
             )
             nodos_activos = self.cursor.fetchall()
-            nodo_tokens = {c: set(re.findall(r'\w{4,}', (cont or "").lower())) for c, cont in nodos_activos}
+            # H1: misma regla que arriba (bigramas CJK; idéntico sin escritura CJK)
+            def _tok_msg(t):
+                return (set(re.findall(r'\w{4,}', cjk_unidades.sin_cjk(t or "").lower()))
+                        | cjk_unidades.unidades(t or ""))
+            nodo_tokens = {c: _tok_msg(cont) for c, cont in nodos_activos}
             
             for (msg_contenido,) in mensajes:
-                msg_tokens = set(re.findall(r'\w{4,}', (msg_contenido or "").lower()))
+                msg_tokens = _tok_msg(msg_contenido)
                 
                 # Encontrar qué conceptos aparecen en este mensaje
                 conceptos_en_msg = []
@@ -178,12 +204,14 @@ def _auto_generar_co_ocurrencia(self, recuerdos_sesion):
                         (c1, c2)
                     )
                     es_nueva = self.cursor.fetchone() is None
+                    peso = peso_nacimiento(c1, c2, 0.4) if es_nueva else 0.4
                     self.cursor.execute(
                         "INSERT INTO sinapsis (origen, destino, peso, tipo, creado_en) "
-                        "VALUES (?, ?, 0.4, 'co_ocurrencia', ?) "
+                        "VALUES (?, ?, ?, 'co_ocurrencia', ?) "
                         "ON CONFLICT(origen, destino) DO UPDATE SET "
-                        "peso = MIN(0.9, peso + 0.05), ultimo_uso = ?",
-                        (c1, c2, time.time(), time.time())
+                        "peso = MIN(0.9, peso + 0.05), ultimo_uso = ? "
+                        "WHERE " + constants.SQL_UPSERT_NO_ES_DEL_AGENTE,
+                        (c1, c2, peso, time.time(), time.time())
                     )
                     if es_nueva:
                         dirty.add(c1)

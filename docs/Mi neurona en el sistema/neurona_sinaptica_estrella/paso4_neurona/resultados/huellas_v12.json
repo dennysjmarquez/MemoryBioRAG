@@ -1,0 +1,36 @@
+{
+ "bases": {
+  "W_es": true,
+  "W_en": true,
+  "W_zh": true,
+  "W_ja": true,
+  "D_es": true,
+  "D_en": true,
+  "D_zh": true,
+  "D_ja": true
+ },
+ "invariancia": {
+  "c31_c32_p4.json": {
+   "invariancia_p4.py": true,
+   "mundos.py": true,
+   "examen_j1.py_registrado_es_el_de_e603923": true
+  },
+  "c32_real_p4.json": {
+   "invariancia_p4.py": true,
+   "mundos.py": true,
+   "examen_j1.py_registrado_es_el_de_e603923": true
+  }
+ },
+ "examen_j1": {
+  "usadas_por_invariancia_identicas": {
+   "RasgosMascara": true,
+   "indicadores": true,
+   "indicadores_recuerdo": true
+  },
+  "piezas_que_cambian_en_v12": [
+   "cmd_examen",
+   "pistas_de"
+  ]
+ },
+ "ok": true
+}

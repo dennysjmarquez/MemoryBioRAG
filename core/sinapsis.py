@@ -2,6 +2,8 @@ import re
 import time
 import sqlite3
 from core.stopwords import STOPWORDS
+from core.memory.constants import SQL_UPSERT_NO_ES_DEL_AGENTE
+from core import cjk_unidades
 
 TOKENS_TECNICOS_CORTOS = {'dsl', 'api', 'mcp', 'rag', 'cpu', 'ram', 'gpu', 'cli', 'db', 'ui', 'ux', 'os', 'ai', 'vm'}
 
@@ -11,8 +13,14 @@ _CORTO_PATTERN = re.compile(r'\b[a-z]{2,3}\b')
 
 def _tokenizar(texto):
     texto = texto.replace('_', ' ')
-    tokens = set(_TOKEN_PATTERN.findall(texto.lower()))
-    tokens |= TOKENS_TECNICOS_CORTOS & set(_CORTO_PATTERN.findall(texto.lower()))
+    # H1 (ojos Unicode en el nacimiento): chino y japonés no tienen espacios ni letras
+    # latinas; sus unidades son bigramas de caracteres (core/cjk_unidades.py), y la parte
+    # latina se lee con lo CJK cambiado por espacios («Python中文» → «python»). Sin
+    # escritura CJK, `sin_cjk` devuelve el mismo texto y `unidades` vacío: nada cambia.
+    latino = cjk_unidades.sin_cjk(texto).lower()
+    tokens = set(_TOKEN_PATTERN.findall(latino))
+    tokens |= TOKENS_TECNICOS_CORTOS & set(_CORTO_PATTERN.findall(latino))
+    tokens |= cjk_unidades.unidades(texto)
     return tokens - STOPWORDS
 
 
@@ -113,6 +121,8 @@ def auto_vincular(cerebro, concepto, contenido, umbral=0.4):
     # Solo tokens de 3+ chars para FTS5 trigram; terminos tecnicos cortos
     # (dsl, api, etc.) caen al fallback scan si es necesario
     terminos_fts = [f'"{t}"' for t in tokens_nuevos if len(t) >= 3]
+    # H1: los bigramas CJK no caben en el trigram; se piden con subcadenas CJK de 3.
+    terminos_fts += [f'"{g}"' for g in cjk_unidades.trigramas_fts(concepto + " " + contenido)]
     existentes = None
     if terminos_fts:
         fts_query = " OR ".join(terminos_fts)
@@ -179,7 +189,8 @@ def auto_vincular(cerebro, concepto, contenido, umbral=0.4):
                 "ON CONFLICT(origen, destino) DO UPDATE SET "
                 "peso = MAX(sinapsis.peso, excluded.peso), "
                 "tipo = CASE WHEN sinapsis.tipo IN ('manual', 'manual_v7', 'sinonimo_explicito', 'test') THEN sinapsis.tipo ELSE excluded.tipo END, "
-                "ultimo_uso = COALESCE(sinapsis.ultimo_uso, excluded.creado_en)",
+                "ultimo_uso = COALESCE(sinapsis.ultimo_uso, excluded.creado_en) "
+                "WHERE " + SQL_UPSERT_NO_ES_DEL_AGENTE,
                 (concepto, conc_exist, peso, time.time())
             )
             if es_nueva:
@@ -231,7 +242,8 @@ def auto_vincular(cerebro, concepto, contenido, umbral=0.4):
                         "ON CONFLICT(origen, destino) DO UPDATE SET "
                         "peso = MAX(sinapsis.peso, excluded.peso), "
                         "tipo = CASE WHEN sinapsis.tipo IN ('manual', 'manual_v7', 'sinonimo_explicito', 'test') THEN sinapsis.tipo ELSE excluded.tipo END, "
-                        "ultimo_uso = COALESCE(sinapsis.ultimo_uso, excluded.creado_en)",
+                        "ultimo_uso = COALESCE(sinapsis.ultimo_uso, excluded.creado_en) "
+                        "WHERE " + SQL_UPSERT_NO_ES_DEL_AGENTE,
                         (concepto, conc_exist, peso_link, time.time())
                     )
                     if es_nueva:
@@ -292,7 +304,8 @@ def auto_vincular(cerebro, concepto, contenido, umbral=0.4):
                                 "ON CONFLICT(origen, destino) DO UPDATE SET "
                                 "peso = MAX(sinapsis.peso, excluded.peso), "
                                 "tipo = CASE WHEN sinapsis.tipo IN ('manual', 'manual_v7', 'sinonimo_explicito', 'test') THEN sinapsis.tipo ELSE excluded.tipo END, "
-                                "ultimo_uso = COALESCE(sinapsis.ultimo_uso, excluded.creado_en)",
+                                "ultimo_uso = COALESCE(sinapsis.ultimo_uso, excluded.creado_en) "
+                                "WHERE " + SQL_UPSERT_NO_ES_DEL_AGENTE,
                                 (concepto, conc_exist, peso_link, time.time())
                             )
                             if es_nueva:
@@ -356,7 +369,8 @@ def auto_vincular(cerebro, concepto, contenido, umbral=0.4):
                                 "ON CONFLICT(origen, destino) DO UPDATE SET "
                                 "peso = MAX(sinapsis.peso, excluded.peso), "
                                 "tipo = CASE WHEN sinapsis.tipo IN ('manual', 'manual_v7', 'sinonimo_explicito', 'test') THEN sinapsis.tipo ELSE excluded.tipo END, "
-                                "ultimo_uso = COALESCE(sinapsis.ultimo_uso, excluded.creado_en)",
+                                "ultimo_uso = COALESCE(sinapsis.ultimo_uso, excluded.creado_en) "
+                                "WHERE " + SQL_UPSERT_NO_ES_DEL_AGENTE,
                                 (concepto, conc_exist, peso_link, time.time())
                             )
                             if es_nueva:
@@ -437,23 +451,50 @@ def vincular_nuevo_si_existe(cerebro, concepto):
     return auto_vincular(cerebro, concepto, fila[0])
 
 
+def _norma_sinonimo(texto):
+    """Forma de comparación de un nombre o un sinónimo, igual para todos los idiomas.
+
+    POR QUÉ (auditoría 25-11, docs/ALGORITMO_NACIMIENTO_SINAPSIS.md P1/P2): B5 comparaba con
+    LIKE '%término%', así que «sal» enlazaba con «salsa» y «番茄» con «番茄酱». Ahora se compara
+    la forma completa. Sin listas ni reglas de ningún idioma: identidad Unicode del proyecto
+    (NFC + plegado de ancho), casefold, `_`/`-` como espacio (así se forman las claves) y
+    espacios colapsados.
+    """
+    from core.identidad_unicode import normalizar_identidad
+    t = normalizar_identidad(texto or "").casefold().replace("_", " ").replace("-", " ")
+    return " ".join(t.split())
+
+
 def vincular_por_sinonimos(cerebro, concepto, sinonimos, peso=0.9):
-    """Crea aristas en sinapsis para sinonimos explicitos declarados por el usuario."""
-    terminos = [s.strip().lower() for s in sinonimos.split(",") if s.strip()]
+    """Crea aristas en sinapsis para sinonimos explicitos declarados por el usuario.
+
+    Un sinónimo declarado enlaza con un recuerdo activo solo si es EXACTAMENTE su nombre o
+    EXACTAMENTE uno de sus sinónimos (lista separada por comas), comparando con
+    `_norma_sinonimo` (auditoría 25-11, cambio 2a). Si el par ya existe, se conserva la regla
+    de siempre (MAX y tipo protegido), salvo los enlaces del agente, que no se tocan (cambio 1).
+    """
+    terminos = list(dict.fromkeys(
+        n for n in (_norma_sinonimo(s) for s in (sinonimos or "").split(",")) if n
+    ))
     if not terminos:
         return []
 
     vinculados = []
     dirty = set()  # Reindex SDM selectivo: extremos de sinapsis NUEVAS
     for termino in terminos:
-        # ponytail: solo buscar en concepto y sinonimos, NO en contenido
-        # Evita falsos positivos cuando el término aparece de pasada en el contenido
+        # ponytail: solo buscar en concepto y sinonimos, NO en contenido.
+        # El LIKE es solo un prefiltro barato (espacio → '_', comodín de un carácter, para que
+        # «luz roja» también traiga «luz_roja»); la decisión es la comparación exacta de abajo.
+        patron = "%" + termino.replace(" ", "_") + "%"
         cerebro.cursor.execute(
-            "SELECT concepto FROM largo_plazo WHERE estado = 'activo' AND concepto != ? "
+            "SELECT concepto, sinonimos FROM largo_plazo WHERE estado = 'activo' AND concepto != ? "
             "AND (concepto LIKE ? OR sinonimos LIKE ?)",
-            (concepto, f"%{termino}%", f"%{termino}%")
+            (concepto, patron, patron)
         )
-        for (conc_exist,) in cerebro.cursor.fetchall():
+        for conc_exist, sin_exist in cerebro.cursor.fetchall():
+            items = {_norma_sinonimo(x) for x in (sin_exist or "").split(",")}
+            if termino != _norma_sinonimo(conc_exist) and termino not in items:
+                continue
             cerebro.cursor.execute(
                 "SELECT 1 FROM sinapsis WHERE origen = ? AND destino = ?",
                 (concepto, conc_exist)
@@ -465,7 +506,8 @@ def vincular_por_sinonimos(cerebro, concepto, sinonimos, peso=0.9):
                 "ON CONFLICT(origen, destino) DO UPDATE SET "
                 "peso = MAX(sinapsis.peso, excluded.peso), "
                 "tipo = CASE WHEN sinapsis.tipo IN ('manual', 'manual_v7', 'sinonimo_explicito', 'test') THEN sinapsis.tipo ELSE excluded.tipo END, "
-                "ultimo_uso = COALESCE(sinapsis.ultimo_uso, excluded.creado_en)",
+                "ultimo_uso = COALESCE(sinapsis.ultimo_uso, excluded.creado_en) "
+                "WHERE " + SQL_UPSERT_NO_ES_DEL_AGENTE,
                 (concepto, conc_exist, peso, time.time())
             )
             if es_nueva:

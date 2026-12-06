@@ -1,0 +1,515 @@
+{
+ "N": 350,
+ "por_doc": 8,
+ "semilla": 2711,
+ "min": {
+  "es": 250,
+  "en": 250,
+  "zh": 100,
+  "ja": 100
+ },
+ "max": {
+  "es": 900,
+  "en": 900,
+  "zh": 350,
+  "ja": 350
+ },
+ "fragmento_min": 12,
+ "particion": "GN (todo G_nueva)",
+ "sha_script": "6f186ffaafd205171fd7e981f9ef1fac0afb56df248e54115a279a8e668ec971",
+ "idiomas": {
+  "es": {
+   "fuentes": [
+    {
+     "url": "https://github.com/UniversalDependencies/UD_Spanish-AnCora.git",
+     "commit": "3ea1f747220979d91787a6d04b85734a42bf22a4",
+     "subconjunto": null,
+     "huella_fuente": "bebced6fb630867bc856286d3fd82e79a7ef8a56992885ce2ec1a4c9e3c0afcf",
+     "licencia": "CC BY 4.0",
+     "documentos_leidos": 1635
+    }
+   ],
+   "documentos_candidatos": 1261,
+   "excluidos": {
+    "solapa_corpus_paso3": 20,
+    "solapa_g_nueva": 2,
+    "sin_recuerdos": 6,
+    "ids_solapa_corpus_paso3": [
+     "CESS-CAST-P-20000903-71",
+     "CESS-CAST-P-19981201-67",
+     "CESS-CAST-AA-20000229-24052",
+     "CESS-CAST-A-20000321-16875",
+     "CESS-CAST-A-20000413-10409",
+     "CESS-CAST-AA-20000127-19771",
+     "CESS-CAST-AA-20000908-5405",
+     "CESS-CAST-P-20000801-73",
+     "3LB-CAST-a14-2",
+     "CESS-CAST-AA-20000405-3589",
+     "CESS-CAST-AA-20000427-20019",
+     "CESS-CAST-P-19981102-7",
+     "CESS-CAST-A-20001013-10591",
+     "CESS-CAST-AA-20000328-23019",
+     "CESS-CAST-A-20001019-14943",
+     "CESS-CAST-A-20001215-11981",
+     "CESS-CAST-AA-20001209-6315",
+     "3LB-CAST-dc3-13",
+     "3LB-CAST-a15-0",
+     "CESS-CAST-P-20000401-21"
+    ],
+    "ids_solapa_g_nueva": [
+     "3LB-CAST-dc1-11",
+     "CESS-CAST-P-19990701-130"
+    ]
+   },
+   "documentos_usados": 82,
+   "recuerdos": 350,
+   "docs_con_2_o_mas": 62,
+   "recuerdos_por_fuente": {
+    "https://github.com/UniversalDependencies/UD_Spanish-AnCora.git": 350
+   },
+   "largo_mediana": 331,
+   "controles": {
+    "doc_id_disjunto": true,
+    "rid_disjunto": true,
+    "solapamiento_paso3": 0,
+    "solapamiento_interno": 0,
+    "fragmentos_g_nueva": 2052,
+    "fragmentos_paso3": 9866
+   },
+   "huella": "70d3ce7ce66ae4a55b63811c06c13d38ca2f64d2bae3f6cce19308ebf1dd721a",
+   "sha_archivo_corpus": "45e0ee6fc9bdc47536877a5683f1e9570fc9e389c15dd0fa068b5548a07d6136",
+   "sha_paquete": "5ffda4712fc6204dbbd52aa365200138c4f210eb892915119c87e2ab3270bdba",
+   "sha_corpus_paso3": "1360a94af7d169e80dde6e9fec4735bdacbef3ef16927ac863ff861205bc8509"
+  },
+  "en": {
+   "fuentes": [
+    {
+     "url": "https://github.com/GITenberg/Tremendous-Trifles_8092",
+     "commit": "9fab6acf593d663b8a2b0f30c422305d0baef8db",
+     "archivo": "8092-0.txt",
+     "arbol_git": "7b62258281d5be56eeaa13267cb9886dd9d5d5bf",
+     "licencia": "dominio público (G. K. Chesterton, †1936; texto de Project Gutenberg sin la cabecera, el pie ni la marca)",
+     "documentos_leidos": 39
+    },
+    {
+     "url": "https://github.com/GITenberg/All-Things-Considered_11505",
+     "commit": "49e0084595b175623d2e612d0b0a03202531ae83",
+     "archivo": "11505.txt",
+     "arbol_git": "356980d7ab794347cb792246e70016ee453082ba",
+     "licencia": "dominio público (G. K. Chesterton, †1936; texto de Project Gutenberg sin la cabecera, el pie ni la marca)",
+     "documentos_leidos": 35
+    },
+    {
+     "url": "https://github.com/GITenberg/Alarms-and-Discursions_9656",
+     "commit": "479ec52a17eecc7f1c56f8b946205ee2f8676a93",
+     "archivo": "9656-0.txt",
+     "arbol_git": "6291cad224a7285af42a8d5be7df59b5e279e9e7",
+     "licencia": "dominio público (G. K. Chesterton, †1936; texto de Project Gutenberg sin la cabecera, el pie ni la marca)",
+     "documentos_leidos": 39
+    },
+    {
+     "url": "https://github.com/GITenberg/A-Miscellany-of-Men_2015",
+     "commit": "26bb94a2e17b738694591b388f0cc5b7f75591dc",
+     "archivo": "2015-0.txt",
+     "arbol_git": "4bde48eca5dc48bda94122b64a457b972f6df18e",
+     "licencia": "dominio público (G. K. Chesterton, †1936; texto de Project Gutenberg sin la cabecera, el pie ni la marca)",
+     "documentos_leidos": 38
+    },
+    {
+     "url": "https://github.com/GITenberg/The-Uses-of-Diversity-A-book-of-essays_60057",
+     "commit": "2dce811a4ada909a72bf58fc334a9858650d1752",
+     "archivo": "60057-0.txt",
+     "arbol_git": "5c6c1955e1ea53bb046050bba275bbe3eb717241",
+     "licencia": "dominio público (G. K. Chesterton, †1936; texto de Project Gutenberg sin la cabecera, el pie ni la marca)",
+     "documentos_leidos": 35
+    }
+   ],
+   "ensayos_por_libro": {
+    "Tremendous-Trifles_8092": {
+     "titulos_indice": 39,
+     "ensayos": 39,
+     "titulo_indice_distinto_del_cuerpo": [
+      [
+       "XXI  The Great Man",
+       "XXI. A Great Man"
+      ]
+     ],
+     "titulos": [
+      "I  Tremendous Trifles",
+      "II  A Piece of Chalk",
+      "III  The Secret of a Train",
+      "IV  The Perfect Game",
+      "V  The Extraordinary Cabman",
+      "VI  An Accident",
+      "VII  The Advantages of Having One Leg",
+      "VIII  The End of the World",
+      "IX  In the Place de la Bastille",
+      "X  On Lying in Bed",
+      "XI  The Twelve Men",
+      "XII  The Wind and the Trees",
+      "XIII  The Dickensian",
+      "XIV  In Topsy-Turvy Land",
+      "XV  What I Found in My Pocket",
+      "XVI  The Dragon's Grandmother",
+      "XVII  The Red Angel",
+      "XVIII  The Tower",
+      "XIX  How I Met the President",
+      "XX  The Giant",
+      "XXI  The Great Man",
+      "XXII  The Orthodox Barber",
+      "XXIII  The Toy Theatre",
+      "XXIV  A Tragedy of Twopence",
+      "XXV  A Cab Ride Across Country",
+      "XXVI  The Two Noises",
+      "XXVII  Some Policemen and a Moral",
+      "XXVIII  The Lion",
+      "XXIX  Humanity: An Interlude",
+      "XXX  The Little Birds Who Won't Sing",
+      "XXXI  The Riddle of the Ivy",
+      "XXXII  The Travellers in State",
+      "XXXIII  The Prehistoric Railway Station",
+      "XXXIV  The Diabolist",
+      "XXXV  A Glimpse of My Country",
+      "XXXVI  A Somewhat Improbable Story",
+      "XXXVII  The Shop of Ghosts",
+      "XXXVIII  The Ballade of a Strange Town",
+      "XXXIX  The Mystery of a Pageant"
+     ]
+    },
+    "All-Things-Considered_11505": {
+     "titulos_indice": 35,
+     "ensayos": 35,
+     "titulo_indice_distinto_del_cuerpo": [],
+     "titulos": [
+      "THE CASE FOR THE EPHEMERAL",
+      "COCKNEYS AND THEIR JOKES",
+      "THE FALLACY OF SUCCESS",
+      "ON RUNNING AFTER ONE'S HAT",
+      "THE VOTE AND THE HOUSE",
+      "CONCEIT AND CARICATURE",
+      "PATRIOTISM AND SPORT",
+      "AN ESSAY ON TWO CITIES",
+      "FRENCH AND ENGLISH",
+      "THE ZOLA CONTROVERSY",
+      "OXFORD FROM WITHOUT",
+      "WOMAN",
+      "THE MODERN MARTYR",
+      "ON POLITICAL SECRECY",
+      "EDWARD VII. AND SCOTLAND",
+      "THOUGHTS AROUND KOEPENICK",
+      "THE BOY",
+      "LIMERICKS AND COUNSELS OF PERFECTION",
+      "ANONYMITY AND FURTHER COUNSELS",
+      "ON THE CRYPTIC AND THE ELLIPTIC",
+      "THE WORSHIP OF THE WEALTHY",
+      "SCIENCE AND RELIGION",
+      "THE METHUSELAHITE",
+      "SPIRITUALISM",
+      "THE ERROR OF IMPARTIALITY",
+      "PHONETIC SPELLING",
+      "HUMANITARIANISM AND STRENGTH",
+      "WINE WHEN IT IS RED",
+      "DEMAGOGUES AND MYSTAGOGUES",
+      "THE \"EATANSWILL GAZETTE\"",
+      "FAIRY TALES",
+      "TOM JONES AND MORALITY",
+      "THE MAID OF ORLEANS",
+      "A DEAD POET",
+      "CHRISTMAS"
+     ]
+    },
+    "Alarms-and-Discursions_9656": {
+     "titulos_indice": 39,
+     "ensayos": 39,
+     "titulo_indice_distinto_del_cuerpo": [],
+     "titulos": [
+      "1: INTRODUCTORY:  ON GARGOYLES",
+      "2: THE SURRENDER OF A COCKNEY",
+      "3: THE NIGHTMARE",
+      "4: THE TELEGRAPH POLES",
+      "5: A DRAMA OF DOLLS",
+      "6: THE MAN AND HIS NEWSPAPER",
+      "7: THE APPETITE OF EARTH",
+      "8: SIMMONS AND THE SOCIAL TIE",
+      "9: CHEESE",
+      "10: THE RED TOWN",
+      "11: THE FURROWS",
+      "12: THE PHILOSOPHY OF SIGHT-SEEING",
+      "13: A CRIMINAL HEAD",
+      "14: THE WRATH OF THE ROSES",
+      "15: THE GOLD OF GLASTONBURY",
+      "16: THE FUTURISTS",
+      "17: DUKES",
+      "18: THE GLORY OF GREY",
+      "19: THE ANARCHIST",
+      "20: HOW I FOUND THE SUPERMAN",
+      "21: THE NEW HOUSE",
+      "22: THE WINGS OF STONE",
+      "23: THE THREE KINDS OF MEN",
+      "24: THE STEWARD OF THE CHILTERN HUNDREDS",
+      "25: THE FIELD OF BLOOD",
+      "26: THE STRANGENESS OF LUXURY",
+      "27: THE TRIUMPH OF THE DONKEY",
+      "28: THE WHEEL",
+      "29: FIVE HUNDRED AND FIFTY-FIVE",
+      "30: ETHANDUNE",
+      "31: THE FLAT FREAK",
+      "32: THE GARDEN OF THE SEA",
+      "33: THE SENTIMENTALIST",
+      "34: THE WHITE HORSES",
+      "35: THE LONG BOW",
+      "36: THE MODERN SCROOGE",
+      "37: THE HIGH PLAINS",
+      "38: THE CHORUS",
+      "39: A ROMANCE OF THE MARSHES"
+     ]
+    },
+    "A-Miscellany-of-Men_2015": {
+     "titulos_indice": 38,
+     "ensayos": 38,
+     "titulo_indice_distinto_del_cuerpo": [],
+     "titulos": [
+      "THE SUFFRAGIST",
+      "THE POET AND THE CHEESE",
+      "THE THING",
+      "THE MAN WHO THINKS BACKWARDS",
+      "THE NAMELESS MAN",
+      "THE GARDENER AND THE GUINEA",
+      "THE VOTER AND THE TWO VOICES",
+      "THE MAD OFFICIAL",
+      "THE ENCHANTED MAN",
+      "THE SUN WORSHIPPER",
+      "THE WRONG INCENDIARY",
+      "THE FREE MAN",
+      "THE HYPOTHETICAL HOUSEHOLDER",
+      "THE PRIEST OF SPRING",
+      "THE REAL JOURNALIST",
+      "THE SENTIMENTAL SCOT",
+      "THE SECTARIAN OF SOCIETY",
+      "THE FOOL",
+      "THE CONSCRIPT AND THE CRISIS",
+      "THE MISER AND HIS FRIENDS",
+      "THE MYSTAGOGUE",
+      "THE RED REACTIONARY",
+      "THE SEPARATIST AND SACRED THINGS",
+      "THE MUMMER",
+      "THE ARISTOCRATIC 'ARRY",
+      "THE NEW THEOLOGIAN",
+      "THE ROMANTIC IN THE RAIN",
+      "THE FALSE PHOTOGRAPHER",
+      "THE SULTAN",
+      "THE ARCHITECT OF SPEARS",
+      "THE MAN ON TOP",
+      "THE OTHER KIND OF MAN",
+      "THE MEDIAEVAL VILLAIN",
+      "THE DIVINE DETECTIVE",
+      "THE ELF OF JAPAN",
+      "THE CHARTERED LIBERTINE",
+      "THE CONTENTED MAN",
+      "THE ANGRY AUTHOR: HIS FAREWELL"
+     ]
+    },
+    "The-Uses-of-Diversity-A-book-of-essays_60057": {
+     "titulos_indice": 35,
+     "ensayos": 35,
+     "titulo_indice_distinto_del_cuerpo": [],
+     "titulos": [
+      "ON SERIOUSNESS                         1",
+      "LAMP-POSTS                             7",
+      "THE SPIRITS                           13",
+      "TENNYSON                              18",
+      "THE DOMESTICITY OF DETECTIVES         24",
+      "GEORGE MEREDITH                       30",
+      "THE IRISHMAN                          34",
+      "IRELAND AND THE DOMESTIC DRAMA        39",
+      "THE JAPANESE                          44",
+      "CHRISTIAN SCIENCE                     49",
+      "THE LAWLESSNESS OF LAWYERS            54",
+      "OUR LATIN RELATIONS                   61",
+      "ON PIGS AS PETS                       66",
+      "THE ROMANCE OF ROSTAND                71",
+      "WISHES                                75",
+      "THE FUTURISTS                         80",
+      "THE EVOLUTION OF EMMA                 85",
+      "THE PSEUDO-SCIENTIFIC BOOKS           91",
+      "THE HUMOUR OF KING HEROD              96",
+      "THE SILVER GOBLETS                   101",
+      "THE DUTY OF THE HISTORIAN            106",
+      "QUESTIONS OF DIVORCE                 112",
+      "MORMONISM                            121",
+      "PAGEANTS AND DRESS                   126",
+      "ON STAGE COSTUME                     132",
+      "THE YULE LOG AND THE DEMOCRAT        138",
+      "MORE THOUGHTS ON CHRISTMAS           144",
+      "DICKENS AGAIN                        149",
+      "TAFFY                                154",
+      "“EGO ET SHAVIUS MEUS”                159",
+      "THE PLAN FOR A NEW UNIVERSE          164",
+      "GEORGE WYNDHAM                       171",
+      "FOUR STUPIDITIES                     177",
+      "ON HISTORICAL NOVELS                 182",
+      "ON MONSTERS                          186"
+     ]
+    }
+   },
+   "documentos_candidatos": 186,
+   "excluidos": {
+    "solapa_corpus_paso3": 7,
+    "solapa_g_nueva": 14,
+    "sin_recuerdos": 0,
+    "ids_solapa_corpus_paso3": [
+     "chesterton/A-Miscellany-of-Men_2015/35",
+     "chesterton/A-Miscellany-of-Men_2015/12",
+     "chesterton/All-Things-Considered_11505/35",
+     "chesterton/Tremendous-Trifles_8092/25",
+     "chesterton/All-Things-Considered_11505/19",
+     "chesterton/Tremendous-Trifles_8092/36",
+     "chesterton/A-Miscellany-of-Men_2015/08"
+    ],
+    "ids_solapa_g_nueva": [
+     "chesterton/All-Things-Considered_11505/20",
+     "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/10",
+     "chesterton/A-Miscellany-of-Men_2015/17",
+     "chesterton/Alarms-and-Discursions_9656/30",
+     "chesterton/Tremendous-Trifles_8092/14",
+     "chesterton/The-Uses-of-Diversity-A-book-of-essays_60057/07",
+     "chesterton/Alarms-and-Discursions_9656/03",
+     "chesterton/Tremendous-Trifles_8092/06",
+     "chesterton/Tremendous-Trifles_8092/31",
+     "chesterton/Alarms-and-Discursions_9656/39",
+     "chesterton/Tremendous-Trifles_8092/24",
+     "chesterton/Tremendous-Trifles_8092/23",
+     "chesterton/All-Things-Considered_11505/29",
+     "chesterton/A-Miscellany-of-Men_2015/07"
+    ]
+   },
+   "documentos_usados": 44,
+   "recuerdos": 350,
+   "docs_con_2_o_mas": 44,
+   "recuerdos_por_fuente": {
+    "https://github.com/GITenberg/The-Uses-of-Diversity-A-book-of-essays_60057": 64,
+    "https://github.com/GITenberg/Alarms-and-Discursions_9656": 62,
+    "https://github.com/GITenberg/All-Things-Considered_11505": 56,
+    "https://github.com/GITenberg/A-Miscellany-of-Men_2015": 104,
+    "https://github.com/GITenberg/Tremendous-Trifles_8092": 64
+   },
+   "largo_mediana": 764,
+   "controles": {
+    "doc_id_disjunto": true,
+    "rid_disjunto": true,
+    "solapamiento_paso3": 0,
+    "solapamiento_interno": 0,
+    "fragmentos_g_nueva": 4247,
+    "fragmentos_paso3": 17589
+   },
+   "huella": "9884632f90abb7e4aa521170e03cf64ce7467edc1e72306ef92460a5893ea803",
+   "sha_archivo_corpus": "1b814841b08526682c2b6dd3bc9b6548b203a106206b350da2308a3fed0c6000",
+   "sha_paquete": "c7a740e660eea8ee1ecf1f1e3074a352286657577296f8914666ffdf6d579c18",
+   "sha_corpus_paso3": "64a96287b1934c2354e280c380725907a71bdaae1879bc552b9d36f87c5446a0"
+  },
+  "zh": {
+   "fuentes": [
+    {
+     "url": "https://github.com/Ac-heron/luxun.git",
+     "commit": "b859e5043211b9ead7417ba3f5776e81eaf9213c",
+     "subconjunto": null,
+     "huella_fuente": "01c688ea951f5899357c8df41cc897d7b2b47c64658cb6d2ef948a1684f6014e",
+     "licencia": "dominio público (Lu Xun, †1936); el repositorio no declara licencia",
+     "documentos_leidos": 308
+    },
+    {
+     "url": "https://github.com/BushJiang/LuXunWorks.git",
+     "commit": "e5670a2167f524639f8c572b9094bb2780fd3543",
+     "libros": [
+      "伪自由书",
+      "准风月谈",
+      "花边文学",
+      "南腔北调集",
+      "且介亭杂文",
+      "且介亭杂文二集",
+      "且介亭杂文末编"
+     ],
+     "arbol_git": "245bc6de542d7385fdbb4bc544d2369f6e00ae88",
+     "licencia": "MIT (repositorio); texto de Lu Xun (†1936), dominio público",
+     "documentos_leidos": 332
+    }
+   ],
+   "documentos_candidatos": 374,
+   "excluidos": {
+    "solapa_corpus_paso3": 0,
+    "solapa_g_nueva": 0,
+    "sin_recuerdos": 0,
+    "ids_solapa_corpus_paso3": [],
+    "ids_solapa_g_nueva": []
+   },
+   "documentos_usados": 57,
+   "recuerdos": 350,
+   "docs_con_2_o_mas": 55,
+   "recuerdos_por_fuente": {
+    "https://github.com/Ac-heron/luxun.git": 22,
+    "https://github.com/BushJiang/LuXunWorks.git": 328
+   },
+   "largo_mediana": 123,
+   "controles": {
+    "doc_id_disjunto": true,
+    "rid_disjunto": true,
+    "solapamiento_paso3": 0,
+    "solapamiento_interno": 0,
+    "fragmentos_g_nueva": 738,
+    "fragmentos_paso3": 5246
+   },
+   "huella": "cc4423e8380efab9071f90375170c303f3f8806e1face887e367add9c875231a",
+   "sha_archivo_corpus": "c8172a58f1a88f5e2d6319b84e50c289ade471562033bde45889979beb8d5e83",
+   "sha_paquete": "03a8591da02485bb8193a058e35868773d49d3d9e36a77652006483f9e4ab5da",
+   "sha_corpus_paso3": "2170aabaabdc42d549c91be5590e59a037f1d0261b269888d7fd9d74490d6e57"
+  },
+  "ja": {
+   "fuentes": [
+    {
+     "url": "https://github.com/aozorahack/aozorabunko_text.git",
+     "commit": "0984f7dc18a2270bdfd2ff99bf14fd1b3ebb4f65",
+     "subconjunto": [
+      "cards/000879",
+      "cards/000081",
+      "cards/000042"
+     ],
+     "huella_fuente": "c02c214358854a1597468307d4bd55e41f3eef6012d0ce7f214eb47f5d37079d",
+     "licencia": "dominio público (Aozora Bunko: obras con derechos vencidos); el espejo no declara licencia",
+     "documentos_leidos": 870
+    }
+   ],
+   "documentos_candidatos": 631,
+   "excluidos": {
+    "solapa_corpus_paso3": 2,
+    "solapa_g_nueva": 1,
+    "sin_recuerdos": 2,
+    "ids_solapa_corpus_paso3": [
+     "aozora/000081/files/4602_ruby_8285/4602_ruby_8285.txt",
+     "aozora/000042/files/4625_ruby_10234/4625_ruby_10234.txt"
+    ],
+    "ids_solapa_g_nueva": [
+     "aozora/000879/files/158_ruby_1243/158_ruby_1243.txt"
+    ]
+   },
+   "documentos_usados": 47,
+   "recuerdos": 350,
+   "docs_con_2_o_mas": 47,
+   "recuerdos_por_fuente": {
+    "https://github.com/aozorahack/aozorabunko_text.git": 350
+   },
+   "largo_mediana": 203,
+   "controles": {
+    "doc_id_disjunto": true,
+    "rid_disjunto": true,
+    "solapamiento_paso3": 0,
+    "solapamiento_interno": 0,
+    "fragmentos_g_nueva": 2772,
+    "fragmentos_paso3": 11422
+   },
+   "huella": "ece36be6f4f26779352e479162d14ff9b6c324a41b1a83e1c469a76df2b2eee1",
+   "sha_archivo_corpus": "0572395593d14182ae1051ab50ccc7233f23ab6497a661769a50e6e2ad626007",
+   "sha_paquete": "24892b695bb68b853bb5185c8b7cfec90353529488ba1bdffc48c63cf7135f4e",
+   "sha_corpus_paso3": "32231c5ea8fbcb6f03f14e0c5a0713590e91ade6a4295cb099678e1b98f4a5f3"
+  }
+ }
+}

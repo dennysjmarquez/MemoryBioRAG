@@ -1,0 +1,464 @@
+{
+ "idioma": "es",
+ "examen": "examen/examen_j1_es.json.gz",
+ "sha_examen": "3dc4adb78f0da870e32f5cd184c3f96fd5aa484a67977acd9abf74730bf26116",
+ "sha_base_W": "1a081949528655fc7914fe0c459ee6f07e4bbb1f490acfe4f0ba0430efff4bea",
+ "huellas_codigo": {
+  "examen_j1.py": "74d4673fa22929f51d1ab00b229262c00570277a4f073b1ace0f72debe1cb8f4",
+  "mundos.py": "4889e5c8d174b3e01fc7281724b88a30ceedc4eb94393173a68898a30fc4289f",
+  "examen_rescate_pud.py": "d0153fc36c5bb65e526bbff641941ac826bae900df9e8e7e8e1ee43c1734f7d5",
+  "pesos_congelados_ciclo3.json": "92a5caf9b4f35bd27dfa888f04c9661f7a743533d827176f6ee5a12a61dcaf3a"
+ },
+ "protocolo": "v1.2",
+ "recuerdos_W": 1751,
+ "B_activos": 482,
+ "pistas": 8205,
+ "pistas_por_nivel": {
+  "1": 2483,
+  "2": 2840,
+  "3": 2882
+ },
+ "unidades_especificas_por_B": {
+  "media": 17.8,
+  "cero": 0,
+  "menos_de_3": 0
+ },
+ "B_con_pistas": 482,
+ "repaso2_B": 150,
+ "conteos_preguntas": {
+  "generadas": 858,
+  "estudio_descartadas_A_fuera": 126,
+  "estudio_descartadas_LAE_menor_2": 3
+ },
+ "E1": {
+  "volumen": {
+   "estudio": {
+    "preguntas": 370,
+    "B": 198,
+    "A": 240,
+    "documentos": 125,
+    "rescate": 61,
+    "d": {
+     "1": 114,
+     "2": 195,
+     "3": 61
+    }
+   },
+   "validacion": {
+    "preguntas": 159,
+    "B": 69,
+    "A": 132,
+    "documentos": 40,
+    "rescate": 21,
+    "d": {
+     "1": 38,
+     "2": 100,
+     "3": 21
+    }
+   },
+   "guardia": {
+    "preguntas": 200,
+    "B": 79,
+    "A": 150,
+    "documentos": 36,
+    "rescate": 28,
+    "d": {
+     "1": 70,
+     "2": 102,
+     "3": 28
+    }
+   }
+  },
+  "umbrales": {
+   "estudio": {
+    "preguntas": 150,
+    "B": 60,
+    "A": 40,
+    "documentos": 20
+   },
+   "validacion": {
+    "preguntas": 50,
+    "documentos": 10
+   },
+   "guardia": {
+    "preguntas": 50,
+    "documentos": 10
+   }
+  },
+  "cumple": true
+ },
+ "E2": {
+  "share_A_max": 0.0135,
+  "share_top3_A": 0.0405,
+  "umbrales": {
+   "A_max": 0.1,
+   "top3": 0.25
+  },
+  "cumple": true
+ },
+ "E3": {
+  "ancla_B_primero": 0.2919,
+  "umbral": 0.8,
+  "cumple": true
+ },
+ "E4": {
+  "preguntas": 529,
+  "A": 343,
+  "diferencia_media": 0.3043,
+  "IC95": [
+   0.2646,
+   0.3425
+  ],
+  "frac_B_mismo_doc": 0.3951,
+  "cumple": true
+ },
+ "E5": {
+  "copia_ciega_fin": [
+   {
+    "sinapsis": 0,
+    "asociaciones": 0,
+    "emergentes": 0
+   },
+   {
+    "sinapsis": 0,
+    "asociaciones": 0,
+    "emergentes": 0
+   },
+   {
+    "sinapsis": 0,
+    "asociaciones": 0,
+    "emergentes": 0
+   }
+  ],
+  "sha_W_sin_cambio": true,
+  "sha_W_final": true,
+  "repaso2_iguales": "2572/2572",
+  "cumple": true
+ },
+ "E6": {
+  "documentos_en_dos_particiones": 0,
+  "estudio_A_fuera": 0,
+  "estudio_candidatos_fuera": 0,
+  "validacion_A_de_otra_particion": 90,
+  "guardia_A_de_otra_particion": 88,
+  "cumple": true
+ },
+ "puertas_cumplen": {
+  "E1": true,
+  "E2": true,
+  "E3": true,
+  "E4": true,
+  "E5": true,
+  "E6": true
+ },
+ "diagnosticos": {
+  "estudio_y_validacion": {
+   "total": {
+    "piso": {
+     "preguntas": 529,
+     "R@1": 0.1966,
+     "MRR@5": 0.3072,
+     "R@5": 0.4858,
+     "sumas_R1_RR5_R5": [
+      104.0,
+      162.5,
+      257.0
+     ]
+    },
+    "ancla_con_mascara": {
+     "preguntas": 529,
+     "R@1": 0.2722,
+     "MRR@5": 0.4022,
+     "R@5": 0.5841,
+     "sumas_R1_RR5_R5": [
+      144.0,
+      212.7667,
+      309.0
+     ]
+    },
+    "ancla_sin_mascara": {
+     "preguntas": 529,
+     "R@1": 0.414,
+     "MRR@5": 0.5532,
+     "R@5": 0.7618,
+     "sumas_R1_RR5_R5": [
+      219.0,
+      292.6333,
+      403.0
+     ]
+    }
+   },
+   "por_categoria": {
+    "co_ocurrencia|orden": {
+     "piso": {
+      "preguntas": 75,
+      "R@1": 0.0667,
+      "MRR@5": 0.3253,
+      "R@5": 0.88,
+      "sumas_R1_RR5_R5": [
+       5.0,
+       24.4,
+       66.0
+      ]
+     },
+     "ancla": {
+      "preguntas": 75,
+      "R@1": 0.1067,
+      "MRR@5": 0.2689,
+      "R@5": 0.5867,
+      "sumas_R1_RR5_R5": [
+       8.0,
+       20.1667,
+       44.0
+      ]
+     },
+     "ancla_bajo_el_piso_en": [
+      "MRR@5",
+      "R@5"
+     ]
+    },
+    "co_ocurrencia|rescate": {
+     "piso": {
+      "preguntas": 9,
+      "R@1": 0.0,
+      "MRR@5": 0.2722,
+      "R@5": 0.8889,
+      "sumas_R1_RR5_R5": [
+       0.0,
+       2.45,
+       8.0
+      ]
+     },
+     "ancla": {
+      "preguntas": 9,
+      "R@1": 0.0,
+      "MRR@5": 0.087,
+      "R@5": 0.3333,
+      "sumas_R1_RR5_R5": [
+       0.0,
+       0.7833,
+       3.0
+      ]
+     },
+     "ancla_bajo_el_piso_en": [
+      "MRR@5",
+      "R@5"
+     ]
+    },
+    "pmi_hebbiano|orden": {
+     "piso": {
+      "preguntas": 117,
+      "R@1": 0.0,
+      "MRR@5": 0.0279,
+      "R@5": 0.094,
+      "sumas_R1_RR5_R5": [
+       0.0,
+       3.2667,
+       11.0
+      ]
+     },
+     "ancla": {
+      "preguntas": 117,
+      "R@1": 0.0513,
+      "MRR@5": 0.1047,
+      "R@5": 0.2222,
+      "sumas_R1_RR5_R5": [
+       6.0,
+       12.25,
+       26.0
+      ]
+     },
+     "ancla_bajo_el_piso_en": []
+    },
+    "pmi_hebbiano|rescate": {
+     "piso": {
+      "preguntas": 43,
+      "R@1": 0.0,
+      "MRR@5": 0.0209,
+      "R@5": 0.093,
+      "sumas_R1_RR5_R5": [
+       0.0,
+       0.9,
+       4.0
+      ]
+     },
+     "ancla": {
+      "preguntas": 43,
+      "R@1": 0.0,
+      "MRR@5": 0.0616,
+      "R@5": 0.2093,
+      "sumas_R1_RR5_R5": [
+       0.0,
+       2.65,
+       9.0
+      ]
+     },
+     "ancla_bajo_el_piso_en": []
+    },
+    "resto|orden": {
+     "piso": {
+      "preguntas": 14,
+      "R@1": 0.0,
+      "MRR@5": 0.2131,
+      "R@5": 0.7143,
+      "sumas_R1_RR5_R5": [
+       0.0,
+       2.9833,
+       10.0
+      ]
+     },
+     "ancla": {
+      "preguntas": 14,
+      "R@1": 0.2143,
+      "MRR@5": 0.5119,
+      "R@5": 0.8571,
+      "sumas_R1_RR5_R5": [
+       3.0,
+       7.1667,
+       12.0
+      ]
+     },
+     "ancla_bajo_el_piso_en": []
+    },
+    "sinonimo_explicito|orden": {
+     "piso": {
+      "preguntas": 241,
+      "R@1": 0.3651,
+      "MRR@5": 0.4751,
+      "R@5": 0.5851,
+      "sumas_R1_RR5_R5": [
+       88.0,
+       114.5,
+       141.0
+      ]
+     },
+     "ancla": {
+      "preguntas": 241,
+      "R@1": 0.4938,
+      "MRR@5": 0.6407,
+      "R@5": 0.7967,
+      "sumas_R1_RR5_R5": [
+       119.0,
+       154.4167,
+       192.0
+      ]
+     },
+     "ancla_bajo_el_piso_en": []
+    },
+    "sinonimo_explicito|rescate": {
+     "piso": {
+      "preguntas": 30,
+      "R@1": 0.3667,
+      "MRR@5": 0.4667,
+      "R@5": 0.5667,
+      "sumas_R1_RR5_R5": [
+       11.0,
+       14.0,
+       17.0
+      ]
+     },
+     "ancla": {
+      "preguntas": 30,
+      "R@1": 0.2667,
+      "MRR@5": 0.5111,
+      "R@5": 0.7667,
+      "sumas_R1_RR5_R5": [
+       8.0,
+       15.3333,
+       23.0
+      ]
+     },
+     "ancla_bajo_el_piso_en": [
+      "R@1"
+     ]
+    }
+   }
+  },
+  "estudio": {
+   "ancla_con_mascara": {
+    "preguntas": 370,
+    "R@1": 0.2919,
+    "MRR@5": 0.4336,
+    "R@5": 0.6297,
+    "sumas_R1_RR5_R5": [
+     108.0,
+     160.45,
+     233.0
+    ]
+   },
+   "ancla_sin_mascara": {
+    "preguntas": 370,
+    "R@1": 0.4541,
+    "MRR@5": 0.5851,
+    "R@5": 0.7865,
+    "sumas_R1_RR5_R5": [
+     168.0,
+     216.4833,
+     291.0
+    ]
+   },
+   "piso": {
+    "preguntas": 370,
+    "R@1": 0.2081,
+    "MRR@5": 0.3329,
+    "R@5": 0.527,
+    "sumas_R1_RR5_R5": [
+     77.0,
+     123.1667,
+     195.0
+    ]
+   }
+  },
+  "validacion": {
+   "piso": {
+    "preguntas": 159,
+    "R@1": 0.1698,
+    "MRR@5": 0.2474,
+    "R@5": 0.3899,
+    "sumas_R1_RR5_R5": [
+     27.0,
+     39.3333,
+     62.0
+    ]
+   },
+   "ancla_con_mascara": {
+    "preguntas": 159,
+    "R@1": 0.2264,
+    "MRR@5": 0.329,
+    "R@5": 0.478,
+    "sumas_R1_RR5_R5": [
+     36.0,
+     52.3167,
+     76.0
+    ]
+   }
+  },
+  "mascara_columnas_cambiadas_media": 3.941,
+  "indicadores": {
+   "A_sin_[dims,sk,bridges,syn]": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "v_sin_[dims,sk,bridges,syn]": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "sensibilidad_regla_motor_preguntas": {
+   "resto": 609,
+   "guardia": 120
+  }
+ },
+ "tiempos_s": {
+  "pistas": 0.4,
+  "busqueda": 2373.7,
+  "preguntas": 0.2,
+  "rasgos": 2.3,
+  "total": 2377.3
+ },
+ "todas_las_puertas": true
+}

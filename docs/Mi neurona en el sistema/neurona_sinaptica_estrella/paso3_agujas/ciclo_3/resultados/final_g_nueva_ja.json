@@ -1,0 +1,3043 @@
+{
+ "idioma": "ja",
+ "pesos": {
+  "commit": "0356cb441c42d5b99a9de779fcd302c781b1a74a",
+  "sha256": "92a5caf9b4f35bd27dfa888f04c9661f7a743533d827176f6ee5a12a61dcaf3a"
+ },
+ "manifiesto_g_nueva": "bf2863d05f1071ff900e86cf0bb045f596525e3f",
+ "huellas": {
+  "sha_corpus": "32231c5ea8fbcb6f03f14e0c5a0713590e91ade6a4295cb099678e1b98f4a5f3",
+  "sha_ciego": "0dff109eb24fafefe637d51a7966b461b2ea5164a9ca6e1311a6a62d673e59de",
+  "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+  "sha_corpus_gn": "0572395593d14182ae1051ab50ccc7233f23ab6497a661769a50e6e2ad626007",
+  "sha_ciego_gn": "4435732e461a612cfb681535afc5f70e86a3e1a2527e01197322533b579e52c8",
+  "sha_prueba_final": "20250011cbd83be92ba9d4f0a2a547cc29977e4aeae35a93788faec85ea6cc56",
+  "modo": "final"
+ },
+ "verificacion_base": {
+  "esperados": 1744,
+  "largo_plazo": 1744,
+  "distintas": 1744,
+  "conjunto_exacto": true,
+  "corto_plazo_ajenas": 0,
+  "guardia_vieja_en_base": 0,
+  "g_nueva_en_base": 350,
+  "claves_info_coinciden": true,
+  "ok": true
+ },
+ "recuerdos_g_nueva": 350,
+ "documentos_g_nueva": 47,
+ "primaria_G_nueva": {
+  "truncadas_K_C": {
+   "truncadas": 0,
+   "listas": 327
+  },
+  "dif_MRR5": {
+   "es": {
+    "medible": false
+   },
+   "en": {
+    "medible": false
+   },
+   "zh": {
+    "medible": false
+   },
+   "ja": {
+    "nodos": 168,
+    "documentos": 40,
+    "dif": 0.201389,
+    "IC95": [
+     0.142857,
+     0.264368
+    ],
+    "medible": true,
+    "cumple": true
+   }
+  },
+  "MRR5": {
+   "es": null,
+   "en": null,
+   "zh": null,
+   "ja": {
+    "piso": 0.771825,
+    "modelo": 0.973214
+   }
+  },
+  "Recall5": {
+   "es": null,
+   "en": null,
+   "zh": null,
+   "ja": {
+    "piso": 0.685218,
+    "modelo": 0.822123
+   }
+  },
+  "nDCG5": {
+   "es": null,
+   "en": null,
+   "zh": null,
+   "ja": {
+    "piso": 0.646998,
+    "modelo": 0.848758
+   }
+  }
+ },
+ "ampliada_E_V_G_nueva": {
+  "truncadas_K_C": {
+   "truncadas": 0,
+   "listas": 327
+  },
+  "dif_MRR5": {
+   "es": {
+    "medible": false
+   },
+   "en": {
+    "medible": false
+   },
+   "zh": {
+    "medible": false
+   },
+   "ja": {
+    "nodos": 191,
+    "documentos": 40,
+    "dif": 0.325044,
+    "IC95": [
+     0.258333,
+     0.395509
+    ],
+    "medible": true,
+    "cumple": true
+   }
+  },
+  "MRR5": {
+   "es": null,
+   "en": null,
+   "zh": null,
+   "ja": {
+    "piso": 0.625218,
+    "modelo": 0.950262
+   }
+  },
+  "Recall5": {
+   "es": null,
+   "en": null,
+   "zh": null,
+   "ja": {
+    "piso": 0.522426,
+    "modelo": 0.814136
+   }
+  },
+  "nDCG5": {
+   "es": null,
+   "en": null,
+   "zh": null,
+   "ja": {
+    "piso": 0.497016,
+    "modelo": 0.830903
+   }
+  }
+ },
+ "por_tipo_del_verdadero": {
+  "co_ocurrencia": {
+   "nodos": 9,
+   "dif": 0.37037
+  },
+  "co_semantica": {
+   "nodos": 1,
+   "dif": 0.666667
+  },
+  "sinonimo_explicito": {
+   "nodos": 158,
+   "dif": 0.188819
+  }
+ },
+ "nodos_primaria": [
+  {
+   "A": "キリストの共産主義的精神_無政府主義との区別_jac0ff6876",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/191_ruby_366/191_ruby_366.txt",
+   "piso": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "modelo": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "キリストの言論活動_安らかな晩年の不在_永遠の若さ_jaa316fc1f",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/191_ruby_366/191_ruby_366.txt",
+   "piso": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "modelo": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "万人の鏡_自分のキリスト像_書き継ぐ衝動_ja1113a1c5",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/191_ruby_366/191_ruby_366.txt",
+   "piso": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "modelo": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "上海の京劇見物_華麗な衣装_騒がしい囃子_ja98405e22",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/1682_ruby_11011/1682_ruby_11011.txt",
+   "piso": [
+    1.0,
+    0.25,
+    0.3903800499921017
+   ],
+   "modelo": [
+    1.0,
+    0.25,
+    0.3903800499921017
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "上海の歓楽街_娼楼の童女_輿の芸妓_jab453e3c1",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/1682_ruby_11011/1682_ruby_11011.txt",
+   "piso": [
+    0.5,
+    0.3333333333333333,
+    0.2960819109658652
+   ],
+   "modelo": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "不意の訪問者への応対_苛立ちと不審_平身低頭の男_ja726f739b",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/39_ruby_881/39_ruby_881.txt",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "不遇な文筆生活_翻訳の下請け_評判なき小説_ja3ab7ce2f",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/24399_ruby_13128/24399_ruby_13128.txt",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 9
+  },
+  {
+   "A": "両親の相次ぐ死_頼る者のない姫_乳母だけ_jab89ad553",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/130_ruby_825/130_ruby_825.txt",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "乞食の小船_白い飯の色_旅愁_ja7033239e",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/1682_ruby_11011/1682_ruby_11011.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "乳母の縁談話_丹波の前司_心細い暮らしからの脱出_ja6a492d9a",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/130_ruby_825/130_ruby_825.txt",
+   "piso": [
+    0.5,
+    0.5,
+    0.44149241373678083
+   ],
+   "modelo": [
+    1.0,
+    0.75,
+    0.8318724637288826
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "二つの山の見かけ_同じ岩石_暮れの寂しさ_jac7511311",
+   "idioma": "ja",
+   "doc": "aozora/000081/files/48202_ruby_32477/48202_ruby_32477.txt",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "二十年の奉公人_凄まじい見物_絵師の紹介へ_ja94f35333",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/60_ruby_821/60_ruby_821.txt",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "井戸投毒の流言_実行困難の推算_jaf1b3bdf1",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/43260_ruby_16905/43260_ruby_16905.txt",
+   "piso": [
+    1.0,
+    0.2,
+    0.3391602052736161
+   ],
+   "modelo": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "仏作家の好き嫌い_友人との比較_絢爛な文体_ja0bc521a5",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/56820_ruby_60835/56820_ruby_60835.txt",
+   "piso": [
+    0.5,
+    0.3333333333333333,
+    0.2960819109658652
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "仏作家短篇への不満_独劇作家との比較_影響説_ja2ad7e181",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/56820_ruby_60835/56820_ruby_60835.txt",
+   "piso": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "仏文学受容_文壇への影響_十九世紀偏重_jaff25351d",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/56820_ruby_60835/56820_ruby_60835.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "伊賀の風土と芭蕉_陶器の枯淡_大山師_ja242873c6",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/189_ruby_1257/189_ruby_1257.txt",
+   "piso": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "俳人の生涯の大要_西行との比較_作品だけが残る_ja168b9ac8",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/189_ruby_1257/189_ruby_1257.txt",
+   "piso": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "俳句修業の遍歴_五目流_俳壇の門外漢_ja17391f78",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/3771_ruby_26528/3771_ruby_26528.txt",
+   "piso": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6934264036172708
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "倒れた後の手当て_無言の看護_恩師のやさしい顔_ja6132cbef",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/42223_ruby_14033/42223_ruby_14033.txt",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "冬の夕暮れの車内_疲労と倦怠_寂しい駅_ja989d1455",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/24453_ruby_46814/24453_ruby_46814.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "切支丹迫害と奇跡_天使と悪魔の出没_殉教の記録_ja1fbac9b2",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/116_ruby_1095/116_ruby_1095.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "刑務所の門前_好人物の看守_控室の女_ja9bdcff7d",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/53_ruby_1557/53_ruby_1557.txt",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "刑務所の面会待ち_長時間の待機_無愛想な看守_ja9cdeeda1",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/53_ruby_1557/53_ruby_1557.txt",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "助手不在の孤立_呼べない苦痛_長い待機_ja9826177e",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/42223_ruby_14033/42223_ruby_14033.txt",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 7
+  },
+  {
+   "A": "原稿料の受け取り_明るい街の店先_高価な帯_ja73a81a43",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/24399_ruby_13128/24399_ruby_13128.txt",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "友人の自炊_七輪の火起こし_松葉の焚きつけ_ja2167b3e0",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/3824_ruby_27198/3824_ruby_27198.txt",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "友人宅の怪談話_テレパシー談義_減るコップの水_ja4133e7ef",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/3824_ruby_27198/3824_ruby_27198.txt",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7039180890341347
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "口調の数式化_口腔形状の数量_科学的研究_ja6ab0663f",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/46412_ruby_23426/46412_ruby_23426.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "古い宮家の姫_時勢に遅れた父_屋形の暮らし_jadec812b8",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/130_ruby_825/130_ruby_825.txt",
+   "piso": [
+    1.0,
+    0.25,
+    0.3903800499921017
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "古建築の芸術的価値_寂びを超えて_新築の容認_jae7c47010",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/96_ruby_1207/96_ruby_1207.txt",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "古社の神楽_小さな巫女の舞_初冬の古都の記憶_jab2fb4070",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/3748_ruby_27193/3748_ruby_27193.txt",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "古鏡の鋳潰し_銅像建設批判_文化財保護_ja19cc1406",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/96_ruby_1207/96_ruby_1207.txt",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "名高い絵師の風貌_卑しい人柄_赤い唇の不気味さ_jac0e840fa",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/60_ruby_821/60_ruby_821.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "告別後の後ろめたさ_冬枯れの桜_朝の目覚め感_ja2d00d13d",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/150_ruby_1239/150_ruby_1239.txt",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "噂の伝播モデル_燃焼との類比_媒質の役割_jadb343a9e",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/43260_ruby_16905/43260_ruby_16905.txt",
+   "piso": [
+    0.5,
+    0.25,
+    0.24630238874073
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "器物の組合せ展示_分類陳列への提案_茶会の美学_ja2754dc03",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/2463_ruby_11006/2463_ruby_11006.txt",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "地方講演の依頼_厚遇の辞退_閑静な宿の手配_jaf8c4417f",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/39_ruby_881/39_ruby_881.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "地震予知の流言_常識ある人の割合_噂の孵化_ja2c1e2dee",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/43260_ruby_16905/43260_ruby_16905.txt",
+   "piso": [
+    1.0,
+    0.75,
+    0.8318724637288826
+   ],
+   "modelo": [
+    1.0,
+    0.75,
+    0.8318724637288826
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "地震研究所の創設_震災の教訓_所長事務_ja2ca68e47",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/43076_ruby_18359/43076_ruby_18359.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "城下の静かな仮住まい_書院の座敷_木蓮の落花_jaf628f1e5",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/39_ruby_881/39_ruby_881.txt",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "城下町への愛憎_川の水への愛惜_jacf875adb",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/96_ruby_1207/96_ruby_1207.txt",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "報道の技術的起源_高速印刷と輸送_朝夕刊_ja2a67abfb",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/2492_ruby_10190/2492_ruby_10190.txt",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "報道の魔術_具体の抽象化_個別の類型化_ja35e8dd79",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/2492_ruby_10190/2492_ruby_10190.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "報道業の語義_辞書的定義_日本での含意_ja771d16dc",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/2492_ruby_10190/2492_ruby_10190.txt",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "夕暮れの砂道_咲いた花の名_背の高い娘_ja56317896",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/3824_ruby_27198/3824_ruby_27198.txt",
+   "piso": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "夜の座敷の孤独_仏画の気配_寝付けぬ夜_ja74409548",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/39_ruby_881/39_ruby_881.txt",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "夜更けの来訪者_襖の陰_戦慄_jaf861e430",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/39_ruby_881/39_ruby_881.txt",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "夜鳥の声_城の天守_春寒の浅い眠り_jaad9c4a74",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/39_ruby_881/39_ruby_881.txt",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "大殿の逸話_屏風の由来_恐ろしい伝承_ja9320ad4b",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/60_ruby_821/60_ruby_821.txt",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7039180890341347
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "大殿の非凡さ_誕生の霊夢_豪放な邸宅_ja4705fdf9",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/60_ruby_821/60_ruby_821.txt",
+   "piso": [
+    0.3333333333333333,
+    0.5,
+    0.3065735963827292
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "天守閣の日本化_封建時代の象徴_維新の破壊_jaf17ef58a",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/96_ruby_1207/96_ruby_1207.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "天岩戸神話と噴火_日蝕説への反論_ja138ab75c",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/2357_ruby_4684/2357_ruby_4684.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "女王の鼻_美の印象_装飾と雰囲気_jaf6f5d06f",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/43751_ruby_27860/43751_ruby_27860.txt",
+   "piso": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "孤独な下宿人_鏡を睨む癖_紙屋の娘_jab4501799",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/24399_ruby_13128/24399_ruby_13128.txt",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "学校知識の忘却_身につく割合_排泄の比喩_ja8f560356",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/42165_ruby_16420/42165_ruby_16420.txt",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_semantica",
+   "k": 3
+  },
+  {
+   "A": "学生時代の仏小説読書_近代作家中心_古典の欠落_ja0d91b76f",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/56820_ruby_60835/56820_ruby_60835.txt",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7039180890341347
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "学生時代の級友_俳句と印象派_句作回想_ja6ef30ced",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/3771_ruby_26528/3771_ruby_26528.txt",
+   "piso": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "定型詩のリズム_音数の分け方_組合せの変化_jad2670845",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/46412_ruby_23426/46412_ruby_23426.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "小屋が小さく見える所_枯れ萱の穂_呟く少年_jaff405a74",
+   "idioma": "ja",
+   "doc": "aozora/000081/files/4600_ruby_11839/4600_ruby_11839.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "少女の受洗_聖母への信仰_復活の教え_ja152347d5",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/116_ruby_1095/116_ruby_1095.txt",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "少年タネリ_母の言いつけ_森への禁止_ja67c174c6",
+   "idioma": "ja",
+   "doc": "aozora/000081/files/4600_ruby_11839/4600_ruby_11839.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "展覧会雑感_宝石のような画肌_東洋画への接近_jaee8bc6c5",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/43284_ruby_23749/43284_ruby_23749.txt",
+   "piso": [
+    0.5,
+    1.0,
+    0.6934264036172708
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "岩頸の山_石英安山岩の響き_不気味な禿山_ja8c29b870",
+   "idioma": "ja",
+   "doc": "aozora/000081/files/48202_ruby_32477/48202_ruby_32477.txt",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "島生み神話の解釈_海底火山と隆起_三角州_ja3692df61",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/2357_ruby_4684/2357_ruby_4684.txt",
+   "piso": [
+    0.5,
+    0.6666666666666666,
+    0.5307212739772434
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "崖の黒い柱状岩_貫入岩の説明_用語の選択_ja4a37d47d",
+   "idioma": "ja",
+   "doc": "aozora/000081/files/4416_ruby_9569/4416_ruby_9569.txt",
+   "piso": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "師の演奏姿_猫背と三昧_他と違う自由さ_jaf860732b",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/2451_ruby_11079/2451_ruby_11079.txt",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 6
+  },
+  {
+   "A": "師走の京都初訪問_古都の時雨_糺の森の風流_ja9adf40b9",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/3748_ruby_27193/3748_ruby_27193.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "平凡な会社員_北京赴任_人物紹介_jadaa138ff",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/174_ruby_1111/174_ruby_1111.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "年末の紙屋_境遇の比較_晴れ着の娘_ja0c675b2d",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/24399_ruby_13128/24399_ruby_13128.txt",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.6713860725233041
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    0.9674679834891693
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "幼子キリスト像_憐憫と同情_天国を見る悲劇_jaac966fa2",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/191_ruby_366/191_ruby_366.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "広い草原の帰路計画_植林の静けさ_天の近さ_ja607aed22",
+   "idioma": "ja",
+   "doc": "aozora/000081/files/48202_ruby_32477/48202_ruby_32477.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "弔問の記憶_書斎の柩_改まった心持ち_ja726b8db5",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/150_ruby_1239/150_ruby_1239.txt",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "待つ校長_林の前の足_光の波の行進_ja7cbd645f",
+   "idioma": "ja",
+   "doc": "aozora/000081/files/4416_ruby_9569/4416_ruby_9569.txt",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "恋は盲目_長所の探索_美化する心理_ja583b015f",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/43751_ruby_27860/43751_ruby_27860.txt",
+   "piso": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "modelo": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "恋愛と自己欺瞞_星の流転_鼻の警句_ja35998aa4",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/43751_ruby_27860/43751_ruby_27860.txt",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "恩師の死顔_もう一度見たい後悔_こみ上げる悲しみ_ja7e432fbc",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/150_ruby_1239/150_ruby_1239.txt",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "惟然の句と風狂_芭蕉に及ばぬ詩人の慟哭_ja243f37fb",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/189_ruby_1257/189_ruby_1257.txt",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "愛読書の発見_仏作家の小説_警句への傍線_ja356d89b7",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/56820_ruby_60835/56820_ruby_60835.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "扇風機の防振_捩れ計の考案_煙突振動の研究_ja90909bca",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/43076_ruby_18359/43076_ruby_18359.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "手当たり次第の仏小説_省略版で読了_師も退屈と言う_ja1e4bd541",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/56820_ruby_60835/56820_ruby_60835.txt",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "投毒に要する量_科学的常識による推算_ja80dc961f",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/43260_ruby_16905/43260_ruby_16905.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "捉えどころのない報道現象_書斎からの素描_語義の揺れ_ja0e6e2394",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/2492_ruby_10190/2492_ruby_10190.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "放送講演の聞き苦しさ_半端に分かる日本語_注意の消耗_ja36331214",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/42231_ruby_13980/42231_ruby_13980.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "教育映画_実物観察との比較_河馬の例_jab425d9b7",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/43279_ruby_24720/43279_ruby_24720.txt",
+   "piso": [
+    0.5,
+    0.3333333333333333,
+    0.2960819109658652
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "教育映画の役割_観客の眼の案内者_ja89a8121a",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/43279_ruby_24720/43279_ruby_24720.txt",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "教育映画研究の不足_書物の乏しさ_調査会の不振_ja90cd15f3",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/43279_ruby_24720/43279_ruby_24720.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "新聞工場見学_輪転機の奔流_転倒の失敗_jabd66bd13",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/2492_ruby_10190/2492_ruby_10190.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "明治の音楽会事情_卒業演奏会_洋楽と邦楽_ja05b09090",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/2451_ruby_11079/2451_ruby_11079.txt",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 5
+  },
+  {
+   "A": "星への同情_明滅する光の感情_詩人の真理_ja4ba3b71f",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/43751_ruby_27860/43751_ruby_27860.txt",
+   "piso": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "映画と文字の分担_眼の代理者_遠い出来事の再現_ja3dc7fa5a",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/43279_ruby_24720/43279_ruby_24720.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "最初の仏小説体験_英訳で読む_明け方のパリの描写_ja987a4c32",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/56820_ruby_60835/56820_ruby_60835.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "最後の別れ_白い屏風_書斎に集う人々_ja69a449f1",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/150_ruby_1239/150_ruby_1239.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "最後の審判への信仰_聖体の秘跡_養女の幸福_jaf641845d",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/116_ruby_1095/116_ruby_1095.txt",
+   "piso": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "柩の中の師_蝋の面型_先生ではない感覚_jab2f1a2e6",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/150_ruby_1239/150_ruby_1239.txt",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "楽器店の横柄さ_通信注文_音楽関係者の悪印象_jab6b22b4a",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/2451_ruby_11079/2451_ruby_11079.txt",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 3
+  },
+  {
+   "A": "欲望による自己欺瞞_認知の偏り_偶然の神意_ja0c3c0edc",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/43751_ruby_27860/43751_ruby_27860.txt",
+   "piso": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "modelo": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "歴史を動かす愚昧_自己欺瞞の力_鼻の警句の転倒_ja70af1788",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/43751_ruby_27860/43751_ruby_27860.txt",
+   "piso": [
+    0.5,
+    0.4,
+    0.38356636737133565
+   ],
+   "modelo": [
+    1.0,
+    0.6,
+    0.7227265726449519
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "母音配列_唇形の推移_音声学的仮説_ja1b22e202",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/46412_ruby_23426/46412_ruby_23426.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "江を遡る小汽艇_春の田園_郊外の墓_jaf23a9b67",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/1682_ruby_11011/1682_ruby_11011.txt",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "汽車の窓と煤煙_少女への苛立ち_咳き込み_ja07323672",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/24453_ruby_46814/24453_ruby_46814.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "没落する屋形_乳母の献身_変わらぬ姫の遊び_jadb782d36",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/130_ruby_825/130_ruby_825.txt",
+   "piso": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "油絵の稽古_庭の写生_制作枚数の記録_ja0e1eac7a",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/2442_ruby_10346/2442_ruby_10346.txt",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 3
+  },
+  {
+   "A": "洋画家の友と語らう午後_義足_紫苑の花_jad92a9468",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/3824_ruby_27198/3824_ruby_27198.txt",
+   "piso": [
+    1.0,
+    0.2,
+    0.3391602052736161
+   ],
+   "modelo": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "流言の責任は市民に_火花と媒質_伝播の不成立_ja7b218a07",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/43260_ruby_16905/43260_ruby_16905.txt",
+   "piso": [
+    0.5,
+    0.5,
+    0.44149241373678083
+   ],
+   "modelo": [
+    1.0,
+    0.75,
+    0.8318724637288826
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "浅草から向島へ_道を尋ねる散策_成金への癪_jaf2987d41",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/24404_ruby_12188/24404_ruby_12188.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "深夜の訪問者の挨拶_古風な礼_折り入っての願い_ja4990c1a5",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/39_ruby_881/39_ruby_881.txt",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "測候所までの待ち時間_異国の僧院_辮髪の男_jae61e46e2",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/1682_ruby_11011/1682_ruby_11011.txt",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "滝への遠足_時間の段取り_荷物を置く指示_ja8805d53a",
+   "idioma": "ja",
+   "doc": "aozora/000081/files/4416_ruby_9569/4416_ruby_9569.txt",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "演奏会の記憶_余韻に聴き入る師_はにかみ_ja60b3707a",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/2451_ruby_11079/2451_ruby_11079.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "無声と発声の区別_論述の順序_映画史に沿う方針_ja31c5f2ee",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/2469_ruby_9297/2469_ruby_9297.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "無抵抗の思想_不信からの柔和_雪の比喩_ja8ff791dd",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/191_ruby_366/191_ruby_366.txt",
+   "piso": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "modelo": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "燃え尽きる蝋燭_最速の生涯_仏陀との対比_ja8e42010f",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/191_ruby_366/191_ruby_366.txt",
+   "piso": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "modelo": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "現存天守の希少さ_偶像破壊への皮肉_松江への祝意_jaf41ad744",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/96_ruby_1207/96_ruby_1207.txt",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "画家評_写実と詩情_裸婦の余白_jad3406820",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/43284_ruby_23749/43284_ruby_23749.txt",
+   "piso": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "異教徒の母_極楽を夢見る死者_宣教師の断罪_ja318dcd6d",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/116_ruby_1095/116_ruby_1095.txt",
+   "piso": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "病院車の洗車_路上の水模様_騒音_jaecaec8f4",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/24403_ruby_13277/24403_ruby_13277.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "発車間際の少女_慌ただしい乗車_遠ざかる駅_jad785696f",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/24453_ruby_46814/24453_ruby_46814.txt",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "砂丘での写生_白い洋館_秋の若松_ja424f92f6",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/3824_ruby_27198/3824_ruby_27198.txt",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "研究室での吐血_黒い血の予感_医者を呼ぶ依頼_ja180ccec9",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/42223_ruby_14033/42223_ruby_14033.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "神話に映る風土_北欧の氷雪描写_地球物理学者の視点_ja5a74297f",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/2357_ruby_4684/2357_ruby_4684.txt",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "神話解釈の但し書き_自然現象の借用_人格化説の否定_jaf769e9b6",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/2357_ruby_4684/2357_ruby_4684.txt",
+   "piso": [
+    1.0,
+    0.75,
+    0.8048099750039491
+   ],
+   "modelo": [
+    1.0,
+    0.75,
+    0.8318724637288826
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "福音書のキリスト像比較_マコの写実_ヨハネの荘厳_ja61469329",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/191_ruby_366/191_ruby_366.txt",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "福音書比較_ヨハネの脚色_救世主像_jade73b6b1",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/191_ruby_366/191_ruby_366.txt",
+   "piso": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "modelo": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "秋分の日曜_寺町の参詣_新墓に祈る女たち_ja8225ab4e",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/24404_ruby_12188/24404_ruby_12188.txt",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 6
+  },
+  {
+   "A": "窓から顔を出す少女_流れ込む外気_叱責の衝動_jabc032544",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/24453_ruby_46814/24453_ruby_46814.txt",
+   "piso": [
+    0.5,
+    1.0,
+    0.6934264036172708
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "窓を閉める友_留守宅の気配_外出前の冗談_ja16b9b186",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/3824_ruby_27198/3824_ruby_27198.txt",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "笑いの欠如_まじめな葬列_日本文壇評_jab8d9427e",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/56820_ruby_60835/56820_ruby_60835.txt",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "管形電灯の欠点_破損と停電_高圧電流の費用_ja4aa7f606",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/61021_ruby_75271/61021_ruby_75271.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "箱入りの姫君_受け身の縁談_喜びも悲しみもない日々_ja811581cd",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/130_ruby_825/130_ruby_825.txt",
+   "piso": [
+    0.3333333333333333,
+    0.25,
+    0.19519002499605084
+   ],
+   "modelo": [
+    1.0,
+    0.75,
+    0.8318724637288826
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "絵師の渾名_愛らしい一人娘_御邸の小女房_ja58a16d01",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/60_ruby_821/60_ruby_821.txt",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "編集された動物映像_大写しの効用_実物観察に勝る点_jab2d0a592",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/43279_ruby_24720/43279_ruby_24720.txt",
+   "piso": [
+    0.5,
+    0.25,
+    0.24630238874073
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "署長の免官宣告_職を失った男_無一文の境遇_ja6cefe587",
+   "idioma": "ja",
+   "doc": "aozora/000081/files/45659_ruby_35578/45659_ruby_35578.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "義足の友との再会_巡査とのやりとり_夕暮れの町_jad9ac4695",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/3824_ruby_27198/3824_ruby_27198.txt",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "職場での吐血_同僚の介抱_妻の到着_ja33b45831",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/42223_ruby_14033/42223_ruby_14033.txt",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "船旅の海鳥_上海入港_平坦な岸_ja87615447",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/1682_ruby_11011/1682_ruby_11011.txt",
+   "piso": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "modelo": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "芭蕉の処世術_門人統率_漢語の借用_ja37a28236",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/189_ruby_1257/189_ruby_1257.txt",
+   "piso": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "modelo": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "芭蕉の漢語活用_翻訳的冒険_当代の新しさ_jac4a4df19",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/189_ruby_1257/189_ruby_1257.txt",
+   "piso": [
+    1.0,
+    0.75,
+    0.8318724637288826
+   ],
+   "modelo": [
+    1.0,
+    0.75,
+    0.8318724637288826
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "芭蕉の無常観_自暴自棄の勇気_文芸的英雄_ja44e3eb94",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/189_ruby_1257/189_ruby_1257.txt",
+   "piso": [
+    1.0,
+    0.75,
+    0.8318724637288826
+   ],
+   "modelo": [
+    1.0,
+    0.75,
+    0.8318724637288826
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "花園の広告への嫌悪_鳶を見て笑う_渡し舟_jab4f0d217",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/24404_ruby_12188/24404_ruby_12188.txt",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 3
+  },
+  {
+   "A": "荒ぶる神の記述_噴火と降灰の暗示_火山性地震_ja8a91dca0",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/2357_ruby_4684/2357_ruby_4684.txt",
+   "piso": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "華やぐ屋形_活気づく乳母_寂しげな姫_jaf6ba79ac",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/130_ruby_825/130_ruby_825.txt",
+   "piso": [
+    0.5,
+    0.25,
+    0.24630238874073
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "葬儀場の様子_朱塗りの椅子_友への軽口_ja305fffd2",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/150_ruby_1239/150_ruby_1239.txt",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "葬儀後の休所_炉端の追憶談_心に空いた穴_ja6959358c",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/150_ruby_1239/150_ruby_1239.txt",
+   "piso": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "見合い結婚の妻_絶えぬ微笑_除虫菊の備え_ja21530fab",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/174_ruby_1111/174_ruby_1111.txt",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "記者の頭のカタログ_類型への当てはめ_もっともらしい物語_jaa475bd3d",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/2492_ruby_10190/2492_ruby_10190.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "訪問者の観察_品の良い風采_欠けた指_ja12bbc5f2",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/39_ruby_881/39_ruby_881.txt",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "詩歌の調べの良否_普遍的基準の困難_ja09a6c1ea",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/46412_ruby_23426/46412_ruby_23426.txt",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "話し手の顔の記憶_聴覚と視覚の統合_ラジオ聴取_jaff3f0c66",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/42231_ruby_13980/42231_ruby_13980.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "踏切の三人の男の子_寂れた町はずれ_汽車への歓声_jaa10eff0e",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/24453_ruby_46814/24453_ruby_46814.txt",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "造船工学者の生い立ち_士族の家系_学歴と修業_ja9e3ded4f",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/43076_ruby_18359/43076_ruby_18359.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "進水時の応力_舶用タービンの振動_釣合い法の考案_jaba5f20f6",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/43076_ruby_18359/43076_ruby_18359.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "野外での地質講義_岩脈と沖積扇_伝わらぬ寂しさ_ja1628e0d6",
+   "idioma": "ja",
+   "doc": "aozora/000081/files/4416_ruby_9569/4416_ruby_9569.txt",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "野外観察の授業_説明の後悔_崖の新緑_ja6057ae36",
+   "idioma": "ja",
+   "doc": "aozora/000081/files/4416_ruby_9569/4416_ruby_9569.txt",
+   "piso": [
+    0.5,
+    0.25,
+    0.24630238874073
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "降誕祭の夜の捕縛_信仰の覚悟_役人の連行_jaefa1a6e5",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/116_ruby_1095/116_ruby_1095.txt",
+   "piso": [
+    0.5,
+    0.6666666666666666,
+    0.49818925746641285
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "隠れ信仰_少女の祈り_月下の井戸端_ja6be61520",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/116_ruby_1095/116_ruby_1095.txt",
+   "piso": [
+    1.0,
+    0.75,
+    0.8318724637288826
+   ],
+   "modelo": [
+    1.0,
+    0.75,
+    0.8318724637288826
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "隧道の中の夕刊_平凡な記事_退屈な人生の象徴_ja9782e0f8",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/24453_ruby_46814/24453_ruby_46814.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "隧道前の窓開け_理解できない行動_少女の奮闘_ja9ecc1a8b",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/24453_ruby_46814/24453_ruby_46814.txt",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.6713860725233041
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "雨の卵_空のゆらめき_少年の叫び_ja35cab682",
+   "idioma": "ja",
+   "doc": "aozora/000081/files/4600_ruby_11839/4600_ruby_11839.txt",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "震災時の流言_市民の思考実験_jae3808c7d",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/43260_ruby_16905/43260_ruby_16905.txt",
+   "piso": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "modelo": [
+    1.0,
+    0.4,
+    0.5531464700081437
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "青磁と秋草_器の取り合わせ_寂しさの感覚_ja7f47e040",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/2463_ruby_11006/2463_ruby_11006.txt",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "青磁と食物の取り合わせ_刺身の光沢_陶器と官能_jaa53dcf5e",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/2463_ruby_11006/2463_ruby_11006.txt",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "静物の不気味さ_形と感じの逆転_画家比較_ja78b5c016",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/43284_ruby_23749/43284_ruby_23749.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "静物を避けた理由_しおれる花_戸外の生きた自然_ja0f835b4f",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/2442_ruby_10346/2442_ruby_10346.txt",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 4
+  },
+  {
+   "A": "黄濁する海_測深と停船_泥水の渦_ja52076ae1",
+   "idioma": "ja",
+   "doc": "aozora/000042/files/1682_ruby_11011/1682_ruby_11011.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "黄色い粘土の道_新鮮な生徒_遠くの黒い岩脈_jaa02e28c7",
+   "idioma": "ja",
+   "doc": "aozora/000081/files/4416_ruby_9569/4416_ruby_9569.txt",
+   "piso": [
+    1.0,
+    0.25,
+    0.3903800499921017
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "黒猫の飼育_都会で鼠を捕らなくなる_塩味の俗説_jaea4f9613",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/65_ruby_1386/65_ruby_1386.txt",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "鼠を捕らぬ猫_妻の苛立ち_都会化という冗談_ja34a3cc7c",
+   "idioma": "ja",
+   "doc": "aozora/000879/files/65_ruby_1386/65_ruby_1386.txt",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  }
+ ],
+ "info_construccion": {
+  "guardia_en_base": false,
+  "sha_corpus": "32231c5ea8fbcb6f03f14e0c5a0713590e91ade6a4295cb099678e1b98f4a5f3",
+  "sha_ciego": "0dff109eb24fafefe637d51a7966b461b2ea5164a9ca6e1311a6a62d673e59de",
+  "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+  "sha_corpus_gn": "0572395593d14182ae1051ab50ccc7233f23ab6497a661769a50e6e2ad626007",
+  "sha_ciego_gn": "4435732e461a612cfb681535afc5f70e86a3e1a2527e01197322533b579e52c8",
+  "sha_prueba_final": "20250011cbd83be92ba9d4f0a2a547cc29977e4aeae35a93788faec85ea6cc56",
+  "modo": "final",
+  "bridges_rechazados": 0,
+  "dims_inventadas": 0,
+  "dims_error": 0,
+  "t_sueno": 630.3206731110008,
+  "n_suenos": 35,
+  "sqlite_now": 1603025744.0,
+  "reloj_final": 1603025744.0,
+  "verificacion_base": {
+   "esperados": 1744,
+   "largo_plazo": 1744,
+   "distintas": 1744,
+   "conjunto_exacto": true,
+   "corto_plazo_ajenas": 0,
+   "guardia_vieja_en_base": 0,
+   "g_nueva_en_base": 350,
+   "claves_info_coinciden": true,
+   "ok": true
+  }
+ },
+ "t_total_s": 670.6,
+ "pasa": true,
+ "seco": false
+}

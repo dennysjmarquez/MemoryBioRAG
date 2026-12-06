@@ -1,0 +1,47 @@
+[
+  {
+    "id": "vela",
+    "evidencia": [
+      {
+        "fuente": "qa_ficha_reseda",
+        "fragmento": "Se seca con aire frío durante veinte minutos."
+      }
+    ],
+    "pistas": [
+      "qa_indice_conservacion"
+    ],
+    "abstencion": false
+  },
+  {
+    "id": "deposito",
+    "evidencia": [
+      {
+        "fuente": "qa_inventario_espino",
+        "fragmento": "Los planos se guardaron en la sala norte."
+      }
+    ],
+    "pistas": [
+      "qa_indice_custodia"
+    ],
+    "abstencion": false
+  },
+  {
+    "id": "sensor",
+    "evidencia": [
+      {
+        "fuente": "qa_register_saffron",
+        "fragmento": "The sensor is recalibrated every nine days."
+      }
+    ],
+    "pistas": [
+      "qa_index_maintenance"
+    ],
+    "abstencion": false
+  },
+  {
+    "id": "operador",
+    "evidencia": [],
+    "pistas": [],
+    "abstencion": true
+  }
+]

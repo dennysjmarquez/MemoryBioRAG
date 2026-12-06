@@ -1,0 +1,302 @@
+{
+  "totales": {
+    "control": {
+      "positivos": 8,
+      "respaldo": 4,
+      "negativos": 8,
+      "falso_negativo_cita": 2,
+      "falso_total": 3,
+      "abstencion": 9
+    },
+    "seguimiento": {
+      "positivos": 8,
+      "respaldo": 3,
+      "negativos": 8,
+      "falso_negativo_cita": 2,
+      "falso_total": 3,
+      "abstencion": 10
+    },
+    "todas": {
+      "positivos": 8,
+      "respaldo": 0,
+      "negativos": 8,
+      "falso_negativo_cita": 0,
+      "falso_total": 0,
+      "abstencion": 16
+    }
+  },
+  "casos": {
+    "queue_directa": {
+      "control": {
+        "respaldo": true,
+        "falso_respaldo": false,
+        "abstencion": false
+      },
+      "seguimiento": {
+        "respaldo": true,
+        "falso_respaldo": false,
+        "abstencion": false
+      },
+      "todas": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      }
+    },
+    "queue_parafrasis": {
+      "control": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      },
+      "seguimiento": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      },
+      "todas": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      }
+    },
+    "queue_neg_directa": {
+      "control": {
+        "respaldo": false,
+        "falso_respaldo": true,
+        "abstencion": false
+      },
+      "seguimiento": {
+        "respaldo": false,
+        "falso_respaldo": true,
+        "abstencion": false
+      },
+      "todas": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      }
+    },
+    "queue_neg_seguimiento": {
+      "control": {
+        "respaldo": false,
+        "falso_respaldo": true,
+        "abstencion": false
+      },
+      "seguimiento": {
+        "respaldo": false,
+        "falso_respaldo": true,
+        "abstencion": false
+      },
+      "todas": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      }
+    },
+    "sqlite3_directa": {
+      "control": {
+        "respaldo": true,
+        "falso_respaldo": false,
+        "abstencion": false
+      },
+      "seguimiento": {
+        "respaldo": true,
+        "falso_respaldo": false,
+        "abstencion": false
+      },
+      "todas": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      }
+    },
+    "sqlite3_parafrasis": {
+      "control": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      },
+      "seguimiento": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      },
+      "todas": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      }
+    },
+    "sqlite3_neg_directa": {
+      "control": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      },
+      "seguimiento": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      },
+      "todas": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      }
+    },
+    "sqlite3_neg_seguimiento": {
+      "control": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      },
+      "seguimiento": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      },
+      "todas": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      }
+    },
+    "shutil_directa": {
+      "control": {
+        "respaldo": false,
+        "falso_respaldo": true,
+        "abstencion": false
+      },
+      "seguimiento": {
+        "respaldo": false,
+        "falso_respaldo": true,
+        "abstencion": false
+      },
+      "todas": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      }
+    },
+    "shutil_parafrasis": {
+      "control": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      },
+      "seguimiento": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      },
+      "todas": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      }
+    },
+    "shutil_neg_directa": {
+      "control": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      },
+      "seguimiento": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      },
+      "todas": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      }
+    },
+    "shutil_neg_seguimiento": {
+      "control": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      },
+      "seguimiento": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      },
+      "todas": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      }
+    },
+    "logging_directa": {
+      "control": {
+        "respaldo": true,
+        "falso_respaldo": false,
+        "abstencion": false
+      },
+      "seguimiento": {
+        "respaldo": true,
+        "falso_respaldo": false,
+        "abstencion": false
+      },
+      "todas": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      }
+    },
+    "logging_parafrasis": {
+      "control": {
+        "respaldo": true,
+        "falso_respaldo": false,
+        "abstencion": false
+      },
+      "seguimiento": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      },
+      "todas": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      }
+    },
+    "logging_neg_directa": {
+      "control": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      },
+      "seguimiento": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      },
+      "todas": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      }
+    },
+    "logging_neg_seguimiento": {
+      "control": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      },
+      "seguimiento": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      },
+      "todas": {
+        "respaldo": false,
+        "falso_respaldo": false,
+        "abstencion": true
+      }
+    }
+  }
+}

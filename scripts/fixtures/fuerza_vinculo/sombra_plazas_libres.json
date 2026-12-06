@@ -1,0 +1,69 @@
+{
+  "plazas_libres_tevrana": {
+    "nodes": [
+      [
+        "qa_torre_tevrana",
+        "Torre Tevrana: panel mecánico, control nocturno.",
+        "torre,vardena,panel"
+      ],
+      [
+        "qa_indice_faro",
+        "Faro anexo: archivo nocturno. Término de consulta: jadeíta.",
+        "faro,archivo"
+      ],
+      [
+        "qa_registro_jadeita",
+        "Registro jadeíta. Se libera girando el seguro rojo.",
+        "registro,jadeíta,seguro"
+      ],
+      [
+        "qa_apunte_0",
+        "Control de inventario.",
+        "nota,archivo"
+      ],
+      [
+        "qa_apunte_1",
+        "Registro nocturno.",
+        "nota,archivo"
+      ],
+      [
+        "qa_apunte_2",
+        "Anexo de archivo.",
+        "nota,archivo"
+      ],
+      [
+        "qa_apunte_3",
+        "Nota de depósito.",
+        "nota,archivo"
+      ],
+      [
+        "qa_apunte_4",
+        "Nota de ruta.",
+        "nota,archivo"
+      ]
+    ],
+    "args": {
+      "query": "¿Cómo se libera el panel de la torre Tevrana?",
+      "sustantivos_clave": "torre,tevrana,panel"
+    },
+    "routes": [
+      "comunicaciones"
+    ],
+    "message": "torre panel faro anexo",
+    "evidence": "Se libera girando el seguro rojo.",
+    "competidores": [
+      [
+        "qa_apunte_0",
+        "co_semantica"
+      ],
+      [
+        "qa_apunte_1",
+        "co_semantica"
+      ],
+      [
+        "qa_apunte_2",
+        "co_semantica"
+      ]
+    ]
+  }
+}

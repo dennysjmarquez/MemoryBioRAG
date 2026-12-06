@@ -673,13 +673,10 @@ def _transform_hebbian_schema(tree: Path) -> list[str]:
 
 def _disable_dashboard_cli(text: str) -> str:
     """Hide the dashboard command while preserving its handler for later reuse."""
-    doc_start = "  python3 biorag.py dashboard\n"
-    doc_end = "PROTOCOLO PARA EL AGENTE"
-    if text.count(doc_start) != 1 or text.count(doc_end) != 1:
-        raise PackagingError("Could not identify the dashboard help section in biorag.py.")
-    start = text.index(doc_start)
-    end = text.index(doc_end, start)
-    text = text[:start] + text[end:]
+    # Remove only the command paragraph, not adjacent help sections.
+    text, count = re.subn(r'(?m)^  python3 biorag\.py dashboard\n(?:    [^\n]*\n)*\n', '', text)
+    if count != 1:
+        raise PackagingError("Could not identify exactly one dashboard help paragraph in biorag.py.")
     text = _replace_once(
         text,
         '        "dashboard": cmd_dashboard,\n',
@@ -983,6 +980,9 @@ def _non_english_findings(tree: Path, manifest: dict[str, Any]) -> list[dict[str
         matches: set[tuple[int, str, str]] = set()
         for line_number, kind, segment in _language_segments(path, text, scan_python, scan_identifiers):
             normalized = segment.casefold()
+            if path.name == 'ENVIRONMENT.example':
+                # Runtime identifiers are not prose; still check values and comments.
+                normalized = re.sub(r'^\s*biorag_[a-z0-9_]+\s*=\s*', '', normalized)
             for exception in exceptions:
                 normalized = normalized.replace(exception, "")
             for marker in markers:
@@ -1164,6 +1164,13 @@ def _write_stage_reports(stage_dir: Path, payload: dict[str, Any]) -> None:
         "## Blockers",
         "",
     ]
+    if 'source_cut' in payload:
+        cut, base, delta = (payload[k] for k in ('source_cut', 'stable_baseline', 'product_delta'))
+        lines[4:4] = [f"- **DEV commit:** `{cut['commit']}`",
+                      f"- **Selection policy SHA-256:** `{cut['policy_sha256']}`",
+                      f"- **Stable baseline:** `{base['tag']}` at `{base['commit']}`",
+                      f"- **Product diff:** {len(delta['added'])} added, {len(delta['changed'])} changed, "
+                      f"{len(delta['removed'])} removed. Full paths are in `manifest.json`."]
     if payload["blockers"]:
         for problem in payload["blockers"]:
             lines.append(f"- `{problem.get('code')}` — `{problem.get('path', '-')}`: {problem.get('message')}")
@@ -1757,10 +1764,13 @@ def _build_archive(tree: Path, destination: Path, version: str, prefix: str) -> 
             archive.writestr(info, path.read_bytes())
 
 
-def create_stage(root: Path = REPOSITORY_ROOT, requested_version: str | None = None) -> dict[str, Any]:
+def create_stage(root: Path = REPOSITORY_ROOT, requested_version: str | None = None, *,
+                 source: Path | None = None, provenance: dict | None = None,
+                 tracked: set[str] | None = None, base: dict | None = None) -> dict[str, Any]:
     root = root.resolve()
-    manifest = _load_manifest(root)
-    source_version, _ = _read_source_version(root, manifest)
+    source = source or root
+    manifest = _load_manifest(source)
+    source_version, _ = _read_source_version(source, manifest)
     if requested_version is None:
         raise PackagingError("Stage requires an explicit --version vX.X; no version is selected automatically.")
     version = validate_stable_tag(requested_version)
@@ -1772,11 +1782,23 @@ def create_stage(root: Path = REPOSITORY_ROOT, requested_version: str | None = N
         tree.mkdir()
         blockers: list[dict[str, str]] = []
         warnings: list[dict[str, str]] = []
-        state = _git_state(root)
-        _validate_required_source(root, manifest, blockers)
-        records = _walk_source(root, manifest, state, blockers)
-        _copy_selected_sources(root, tree, records, manifest, blockers)
-        transform_notes = _transform_candidate(root, tree, version, records, blockers)
+        state = (_git_state(source) if tracked is None else
+                 dict(tracked=tracked, deleted=set(), modified=set(), staged=set(), untracked=set()))
+        _validate_required_source(source, manifest, blockers)
+        records = _walk_source(source, manifest, state, blockers)
+        _copy_selected_sources(source, tree, records, manifest, blockers)
+        transform_notes = _transform_candidate(source, tree, version, records, blockers)
+        if (tree / 'core/memory/anchor_c2.py').is_file():
+            # C3 must be actually loadable in the isolated product tree.
+            try:
+                result = subprocess.run([sys.executable, '-I', '-B', '-c',
+                    'import sys; sys.path.insert(0, sys.argv[1]); from core.memory.anchor_c2 import _load; _load()',
+                    str(tree)], cwd=tree, capture_output=True, timeout=45)
+                if result.returncode:
+                    raise PackagingError('C3 inference could not load from the selected Stable tree.')
+            except (PackagingError, OSError, subprocess.TimeoutExpired):
+                blockers.append(dict(code='c3-runtime-unverified', path='core/memory/anchor_c2.py',
+                    message='C3 could not load in isolation; missing assets or dependencies cannot fall back silently.'))
 
         try:
             project = tomllib.loads((tree / "pyproject.toml").read_text(encoding="utf-8"))
@@ -1823,6 +1845,11 @@ def create_stage(root: Path = REPOSITORY_ROOT, requested_version: str | None = N
             "files": files,
             "publication_actions": [],
         }
+        if provenance and base:
+            from stable_cut import product_delta
+            payload['source_cut'] = provenance
+            payload['stable_baseline'] = {k: base[k] for k in ('tag', 'commit')}
+            payload['product_delta'] = product_delta(base['files'], payload['tree_files'])
         _write_stage_reports(build_dir, payload)
         _promote_current_preview(root, manifest, build_dir, preview_dir)
         promoted = True
@@ -1883,6 +1910,9 @@ def create_release(
     stage_dir, stage_manifest = _safe_stage_tree(root, manifest, stage_directory)
     if stage_manifest.get("status") != "ready":
         raise PackagingError("The selected stage is blocked; resolve every blocker and create a fresh preview before release.")
+    cut = stage_manifest.get('source_cut')
+    if cut and _sha256_file(root / MANIFEST_NAME) != cut.get('policy_sha256'):
+        raise PackagingError('The local release policy differs from the reviewed cut. Restage under the same policy.')
     if stage_manifest.get("version") != version:
         raise PackagingError("The selected stage version does not match --version.")
     tree = stage_dir / "tree"
@@ -1958,6 +1988,9 @@ def create_release(
             "publication_actions": [],
             "notes": "No commit, tag, push, merge, upload, or publication was performed.",
         }
+        for key in ('source_cut', 'stable_baseline', 'product_delta'):
+            if key in stage_manifest:
+                release_payload[key] = stage_manifest[key]
         (candidate_dir / "release-manifest.json").write_text(
             json.dumps(release_payload, indent=2, sort_keys=True) + "\n", encoding="utf-8",
         )

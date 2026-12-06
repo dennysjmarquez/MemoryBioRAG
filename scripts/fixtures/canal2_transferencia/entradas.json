@@ -1,0 +1,16 @@
+[
+  {
+    "id": "riego",
+    "episodio": "mirava",
+    "idioma": "es",
+    "query": "¿Cuánta agua se les pone a las orquídeas del vivero Mirava?",
+    "sustantivos_clave": "agua,orquídeas,mirava"
+  },
+  {
+    "id": "calor",
+    "episodio": "terven",
+    "idioma": "en",
+    "query": "How hot did the furnace get when making the ceramic tiles at Terven?",
+    "sustantivos_clave": "furnace,tiles,terven"
+  }
+]

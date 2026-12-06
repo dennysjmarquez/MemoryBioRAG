@@ -550,8 +550,15 @@ class SQLiteMemoryBioRAG:
         return scoring._rerank_jaccard_protect_r0(self, resultados=resultados, frase_limpia=frase_limpia, preview_chars=preview_chars)
 
 
-    def obtener_asociaciones_enriquecidas(self, conceptos_top, top_vecinos=5, peso_min=0.50):
-        return synapses.obtener_asociaciones_enriquecidas(self, conceptos_top, top_vecinos=top_vecinos, peso_min=peso_min)
+    def obtener_asociaciones_enriquecidas(self, conceptos_top, top_vecinos=5, peso_min=0.50, *, estable_por_raiz=False, ancla_c3=False):
+        def ordenar(raiz, pool):
+            from core.memory.anchor_c2 import rank
+            return rank(self.cursor, raiz, pool)
+
+        return synapses.obtener_asociaciones_enriquecidas(
+            self, conceptos_top, top_vecinos=top_vecinos, peso_min=peso_min,
+            estable_por_raiz=estable_por_raiz, ordenar_candidatos=ordenar if ancla_c3 else None,
+        )
 
     # OPT-NUEVA-5: constates de evaluacion epistemica (Ce). Umbrales = HIPOTESIS
     # inicial documentada (sin set calibrado); ranking intacto por construccion.

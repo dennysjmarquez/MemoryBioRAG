@@ -1,0 +1,592 @@
+{
+ "idioma": "zh",
+ "huellas": {
+  "sha_corpus": "2170aabaabdc42d549c91be5590e59a037f1d0261b269888d7fd9d74490d6e57",
+  "sha_ciego": "93d885d940d1413c2f48b16678902417b0479241f1f05cf4f013b17352020d4f",
+  "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+  "sha_prueba_sellada": "4ba1f91d436a15ad62b982491d7a398f3942ef4614d61341eeeec9bafbad914b",
+  "modo": "control"
+ },
+ "verificacion_base": {
+  "modo": "control",
+  "esperados": 1344,
+  "largo_plazo": 1344,
+  "distintas": 1344,
+  "conjunto_exacto": true,
+  "corto_plazo_ajenas": 0,
+  "guardia_real_en_base": 0,
+  "claves_info_coinciden": true,
+  "ok": true
+ },
+ "t_construir_s": 487.9,
+ "control_2": {
+  "conteos": {
+   "n_aristas_canal2": {
+    "medido": 25122,
+    "publicado": 25122,
+    "igual": true
+   },
+   "n_pares_E": {
+    "medido": 9272,
+    "publicado": 9272,
+    "igual": true
+   },
+   "n_pares_V": {
+    "medido": 1032,
+    "publicado": 1032,
+    "igual": true
+   },
+   "positivos_E": {
+    "medido": 262,
+    "publicado": 262,
+    "igual": true
+   },
+   "positivos_V": {
+    "medido": 80,
+    "publicado": 80,
+    "igual": true
+   }
+  },
+  "agujas": {
+   "S_tem": {
+    "medido": {
+     "nodos": 58,
+     "MRR": 0.713227,
+     "dif": 0.04022,
+     "IC95": [
+      -0.005176,
+      0.08321
+     ]
+    },
+    "publicado": {
+     "nodos": 58,
+     "MRR": 0.713227,
+     "dif": 0.04022,
+     "IC95": [
+      -0.005176,
+      0.08321
+     ]
+    },
+    "igual": true
+   },
+   "X_min": {
+    "medido": {
+     "nodos": 58,
+     "MRR": 0.843568,
+     "dif": 0.17056,
+     "IC95": [
+      0.096342,
+      0.259481
+     ]
+    },
+    "publicado": {
+     "nodos": 58,
+     "MRR": 0.843568,
+     "dif": 0.17056,
+     "IC95": [
+      0.096342,
+      0.259481
+     ]
+    },
+    "igual": true
+   },
+   "X_contenido": {
+    "medido": {
+     "nodos": 58,
+     "MRR": 0.855351,
+     "dif": 0.182344,
+     "IC95": [
+      0.097209,
+      0.279423
+     ]
+    },
+    "publicado": {
+     "nodos": 58,
+     "MRR": 0.855351,
+     "dif": 0.182344,
+     "IC95": [
+      0.097209,
+      0.279423
+     ]
+    },
+    "igual": true
+   }
+  },
+  "ok": true
+ },
+ "control_1": {
+  "evaluacion_V_como_G": {
+   "n_pares_S": 1032,
+   "positivos_S": 80,
+   "n_pares_S_ampliada": 4161,
+   "tipos_S": {
+    "co_ocurrencia": 850,
+    "sinonimo_explicito": 182
+   },
+   "potencia": {
+    "primaria": {
+     "nodos": 58,
+     "documentos": 22
+    },
+    "ampliada": {
+     "nodos": 58,
+     "documentos": 22
+    }
+   },
+   "MRR_piso": 0.673008,
+   "negativos_duros": 46,
+   "modelos": {
+    "S_tem": {
+     "C3.5": {
+      "medible": true,
+      "nodos": 58,
+      "documentos": 22,
+      "MRR": 0.713227,
+      "MRR_piso": 0.673008,
+      "dif": 0.04022,
+      "IC95": [
+       -0.005176,
+       0.08321
+      ],
+      "cumple": false
+     },
+     "C3.5_ampliada": {
+      "medible": true,
+      "nodos": 58,
+      "documentos": 22,
+      "MRR": 0.518835,
+      "MRR_piso": 0.384117,
+      "dif": 0.134718,
+      "IC95": [
+       0.07529,
+       0.194402
+      ],
+      "cumple": true
+     },
+     "C3.3": {
+      "medible": true,
+      "AUC": 0.7026,
+      "IC95": [
+       0.6287,
+       0.7764
+      ]
+     },
+     "C3.3_duros": {
+      "medible": true,
+      "AUC": 0.6054,
+      "IC95": [
+       0.4801,
+       0.7333
+      ]
+     },
+     "C3.7_rho": 0.0668
+    },
+    "X_min": {
+     "C3.5": {
+      "medible": true,
+      "nodos": 58,
+      "documentos": 22,
+      "MRR": 0.843568,
+      "MRR_piso": 0.673008,
+      "dif": 0.17056,
+      "IC95": [
+       0.096342,
+       0.259481
+      ],
+      "cumple": true
+     },
+     "C3.5_ampliada": {
+      "medible": true,
+      "nodos": 58,
+      "documentos": 22,
+      "MRR": 0.673928,
+      "MRR_piso": 0.384117,
+      "dif": 0.289811,
+      "IC95": [
+       0.183487,
+       0.405594
+      ],
+      "cumple": true
+     },
+     "C3.3": {
+      "medible": true,
+      "AUC": 0.785,
+      "IC95": [
+       0.706,
+       0.8583
+      ]
+     },
+     "C3.3_duros": {
+      "medible": true,
+      "AUC": 0.7212,
+      "IC95": [
+       0.6173,
+       0.8156
+      ]
+     },
+     "C3.7_rho": -0.0537
+    },
+    "X_contenido": {
+     "C3.5": {
+      "medible": true,
+      "nodos": 58,
+      "documentos": 22,
+      "MRR": 0.855351,
+      "MRR_piso": 0.673008,
+      "dif": 0.182344,
+      "IC95": [
+       0.097209,
+       0.279423
+      ],
+      "cumple": true
+     },
+     "C3.5_ampliada": {
+      "medible": true,
+      "nodos": 58,
+      "documentos": 22,
+      "MRR": 0.707742,
+      "MRR_piso": 0.384117,
+      "dif": 0.323625,
+      "IC95": [
+       0.214982,
+       0.44048
+      ],
+      "cumple": true
+     },
+     "C3.3": {
+      "medible": true,
+      "AUC": 0.8387,
+      "IC95": [
+       0.7468,
+       0.9092
+      ]
+     },
+     "C3.3_duros": {
+      "medible": true,
+      "AUC": 0.75,
+      "IC95": [
+       0.6331,
+       0.8465
+      ]
+     },
+     "C3.7_rho": -0.0588
+    },
+    "combinacion": {
+     "C3.5": {
+      "medible": true,
+      "nodos": 58,
+      "documentos": 22,
+      "MRR": 0.877999,
+      "MRR_piso": 0.673008,
+      "dif": 0.204992,
+      "IC95": [
+       0.120969,
+       0.303853
+      ],
+      "cumple": true
+     },
+     "C3.5_ampliada": {
+      "medible": true,
+      "nodos": 58,
+      "documentos": 22,
+      "MRR": 0.75888,
+      "MRR_piso": 0.384117,
+      "dif": 0.374763,
+      "IC95": [
+       0.269849,
+       0.483778
+      ],
+      "cumple": true
+     }
+    }
+   }
+  },
+  "decision_V_como_G": {
+   "S_tem": {
+    "C3.5_IC_inf>0": false,
+    "C3.3_AUC>=0.60": true,
+    "pasa": false
+   },
+   "X_min": {
+    "C3.5_IC_inf>0": true,
+    "C3.3_AUC>=0.60": true,
+    "pasa": true
+   },
+   "X_contenido": {
+    "C3.5_IC_inf>0": true,
+    "C3.3_AUC>=0.60": true,
+    "pasa": true
+   },
+   "combinacion": {
+    "C3.5_IC_inf>0": true,
+    "pasa": true
+   }
+  },
+  "comparacion": {
+   "S_tem": {
+    "C3.5": {
+     "igual": true,
+     "medido": {
+      "nodos": 58,
+      "MRR": 0.713227,
+      "dif": 0.04022,
+      "IC95": [
+       -0.005176,
+       0.08321
+      ]
+     },
+     "publicado": {
+      "nodos": 58,
+      "MRR": 0.713227,
+      "dif": 0.04022,
+      "IC95": [
+       -0.005176,
+       0.08321
+      ]
+     }
+    },
+    "C3.5_ampliada": {
+     "igual": true,
+     "medido": {
+      "nodos": 58,
+      "MRR": 0.518835,
+      "dif": 0.134718,
+      "IC95": [
+       0.07529,
+       0.194402
+      ]
+     },
+     "publicado": {
+      "nodos": 58,
+      "MRR": 0.518835,
+      "dif": 0.134718,
+      "IC95": [
+       0.07529,
+       0.194402
+      ]
+     }
+    },
+    "C3.3": {
+     "igual": true,
+     "medido": {
+      "AUC": 0.7026,
+      "IC95": [
+       0.6287,
+       0.7764
+      ]
+     },
+     "publicado": {
+      "AUC": 0.7026,
+      "IC95": [
+       0.6287,
+       0.7764
+      ]
+     }
+    },
+    "C3.3_duros": {
+     "igual": true,
+     "medido": {
+      "AUC": 0.6054,
+      "IC95": [
+       0.4801,
+       0.7333
+      ]
+     },
+     "publicado": {
+      "AUC": 0.6054,
+      "IC95": [
+       0.4801,
+       0.7333
+      ]
+     }
+    },
+    "C3.7_rho": {
+     "igual": true,
+     "medido": 0.0668,
+     "publicado": 0.0668
+    }
+   },
+   "X_min": {
+    "C3.5": {
+     "igual": true,
+     "medido": {
+      "nodos": 58,
+      "MRR": 0.843568,
+      "dif": 0.17056,
+      "IC95": [
+       0.096342,
+       0.259481
+      ]
+     },
+     "publicado": {
+      "nodos": 58,
+      "MRR": 0.843568,
+      "dif": 0.17056,
+      "IC95": [
+       0.096342,
+       0.259481
+      ]
+     }
+    },
+    "C3.5_ampliada": {
+     "igual": true,
+     "medido": {
+      "nodos": 58,
+      "MRR": 0.673928,
+      "dif": 0.289811,
+      "IC95": [
+       0.183487,
+       0.405594
+      ]
+     },
+     "publicado": {
+      "nodos": 58,
+      "MRR": 0.673928,
+      "dif": 0.289811,
+      "IC95": [
+       0.183487,
+       0.405594
+      ]
+     }
+    },
+    "C3.3": {
+     "igual": true,
+     "medido": {
+      "AUC": 0.785,
+      "IC95": [
+       0.706,
+       0.8583
+      ]
+     },
+     "publicado": {
+      "AUC": 0.785,
+      "IC95": [
+       0.706,
+       0.8583
+      ]
+     }
+    },
+    "C3.3_duros": {
+     "igual": true,
+     "medido": {
+      "AUC": 0.7212,
+      "IC95": [
+       0.6173,
+       0.8156
+      ]
+     },
+     "publicado": {
+      "AUC": 0.7212,
+      "IC95": [
+       0.6173,
+       0.8156
+      ]
+     }
+    },
+    "C3.7_rho": {
+     "igual": true,
+     "medido": -0.0537,
+     "publicado": -0.0537
+    }
+   },
+   "X_contenido": {
+    "C3.5": {
+     "igual": true,
+     "medido": {
+      "nodos": 58,
+      "MRR": 0.855351,
+      "dif": 0.182344,
+      "IC95": [
+       0.097209,
+       0.279423
+      ]
+     },
+     "publicado": {
+      "nodos": 58,
+      "MRR": 0.855351,
+      "dif": 0.182344,
+      "IC95": [
+       0.097209,
+       0.279423
+      ]
+     }
+    },
+    "C3.5_ampliada": {
+     "igual": true,
+     "medido": {
+      "nodos": 58,
+      "MRR": 0.707742,
+      "dif": 0.323625,
+      "IC95": [
+       0.214982,
+       0.44048
+      ]
+     },
+     "publicado": {
+      "nodos": 58,
+      "MRR": 0.707742,
+      "dif": 0.323625,
+      "IC95": [
+       0.214982,
+       0.44048
+      ]
+     }
+    },
+    "C3.3": {
+     "igual": true,
+     "medido": {
+      "AUC": 0.8387,
+      "IC95": [
+       0.7468,
+       0.9092
+      ]
+     },
+     "publicado": {
+      "AUC": 0.8387,
+      "IC95": [
+       0.7468,
+       0.9092
+      ]
+     }
+    },
+    "C3.3_duros": {
+     "igual": true,
+     "medido": {
+      "AUC": 0.75,
+      "IC95": [
+       0.6331,
+       0.8465
+      ]
+     },
+     "publicado": {
+      "AUC": 0.75,
+      "IC95": [
+       0.6331,
+       0.8465
+      ]
+     }
+    },
+    "C3.7_rho": {
+     "igual": true,
+     "medido": -0.0588,
+     "publicado": -0.0588
+    }
+   }
+  },
+  "otros": {
+   "MRR_piso": {
+    "medido": 0.673008,
+    "publicado": 0.673008,
+    "igual": true
+   },
+   "negativos_duros": {
+    "medido": 46,
+    "publicado": 46,
+    "igual": true
+   }
+  },
+  "ok": true
+ },
+ "ok": true,
+ "t_s": 492.4
+}

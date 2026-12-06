@@ -1,0 +1,297 @@
+{
+ "huellas_bases": {
+  "es": {
+   "sha_corpus": "1360a94af7d169e80dde6e9fec4735bdacbef3ef16927ac863ff861205bc8509",
+   "sha_ciego": "5de7c2a7bb651a9824fdb5676d96c3726c0e6ccd9428557ca8d066b6cf47a3c5",
+   "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+   "sha_prueba_sellada": "4ba1f91d436a15ad62b982491d7a398f3942ef4614d61341eeeec9bafbad914b",
+   "modo": "control"
+  },
+  "en": {
+   "sha_corpus": "64a96287b1934c2354e280c380725907a71bdaae1879bc552b9d36f87c5446a0",
+   "sha_ciego": "28de3ec2bf239dddb18709bec055c4b9c9e08d3c0764ce20949c4d4bae5f697d",
+   "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+   "sha_prueba_sellada": "4ba1f91d436a15ad62b982491d7a398f3942ef4614d61341eeeec9bafbad914b",
+   "modo": "control"
+  },
+  "zh": {
+   "sha_corpus": "2170aabaabdc42d549c91be5590e59a037f1d0261b269888d7fd9d74490d6e57",
+   "sha_ciego": "93d885d940d1413c2f48b16678902417b0479241f1f05cf4f013b17352020d4f",
+   "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+   "sha_prueba_sellada": "4ba1f91d436a15ad62b982491d7a398f3942ef4614d61341eeeec9bafbad914b",
+   "modo": "control"
+  },
+  "ja": {
+   "sha_corpus": "32231c5ea8fbcb6f03f14e0c5a0713590e91ade6a4295cb099678e1b98f4a5f3",
+   "sha_ciego": "0dff109eb24fafefe637d51a7966b461b2ea5164a9ca6e1311a6a62d673e59de",
+   "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+   "sha_prueba_sellada": "4ba1f91d436a15ad62b982491d7a398f3942ef4614d61341eeeec9bafbad914b",
+   "modo": "control"
+  }
+ },
+ "sha": {
+  "prueba_final.py": "20250011cbd83be92ba9d4f0a2a547cc29977e4aeae35a93788faec85ea6cc56",
+  "ciclo3.py": "c8346fd20bf5305ead59899208938752f27c48b7b60a7e71b053f2639c534a82",
+  "unidades3.py": "a448dc98dbffe855814e5b21ee361ab50066dea4f8ddae48908d244406da63e4",
+  "rareza_E.json": "10ac1f2d0dfed8411d1f31f064f342affe2ed8bc95d676528ddff08edb9b9191",
+  "rareza_EV.json": "d903258848822eb195374b8c111850ce0a3a803c6470cc9adc4a6bd67ca5de0c",
+  "e_v.json": "30bb4622e7792b382ebe1785fa0d00b1090f76fd4159a97f2b3875952ae3b849"
+ },
+ "control_1_referencia_publicada": {
+  "max_abs_dif_w_E→V": 5.551115123125783e-17,
+  "max_abs_dif_w_V→E": 1.3877787807814457e-16,
+  "w_igual_bit_a_bit": false,
+  "sigma_igual_publicado": true,
+  "eps_igual_publicado": true,
+  "nodos": [
+   1137,
+   304
+  ],
+  "nodos_publicados": [
+   1137,
+   304
+  ],
+  "MRR5_igual_publicado": true,
+  "MRR5_piso_igual_publicado": true,
+  "dif_vs_piso_igual_publicado": true,
+  "ok": true
+ },
+ "control_2_camino_sellado": {
+  "w_igual": true,
+  "sigma_igual": true,
+  "eps_igual": true,
+  "nodos": 304,
+  "nodos_referencia": 304,
+  "nodo_a_nodo_igual": true,
+  "criterio_V_como_S": {
+   "dif_MRR5": {
+    "es": {
+     "nodos": 62,
+     "documentos": 21,
+     "dif": 0.224462,
+     "IC95": [
+      0.136612,
+      0.316901
+     ],
+     "medible": true,
+     "cumple": true
+    },
+    "en": {
+     "nodos": 80,
+     "documentos": 28,
+     "dif": 0.173542,
+     "IC95": [
+      0.10303,
+      0.248759
+     ],
+     "medible": true,
+     "cumple": true
+    },
+    "zh": {
+     "nodos": 70,
+     "documentos": 25,
+     "dif": 0.270952,
+     "IC95": [
+      0.176617,
+      0.370455
+     ],
+     "medible": true,
+     "cumple": true
+    },
+    "ja": {
+     "nodos": 92,
+     "documentos": 26,
+     "dif": 0.259058,
+     "IC95": [
+      0.190476,
+      0.33156
+     ],
+     "medible": true,
+     "cumple": true
+    }
+   },
+   "MRR5": {
+    "es": {
+     "piso": 0.759409,
+     "modelo": 0.983871
+    },
+    "en": {
+     "piso": 0.726458,
+     "modelo": 0.9
+    },
+    "zh": {
+     "piso": 0.675952,
+     "modelo": 0.946905
+    },
+    "ja": {
+     "piso": 0.694746,
+     "modelo": 0.953804
+    }
+   },
+   "Recall5": {
+    "es": {
+     "piso": 0.887097,
+     "modelo": 0.994624
+    },
+    "en": {
+     "piso": 0.714583,
+     "modelo": 0.920833
+    },
+    "zh": {
+     "piso": 0.84881,
+     "modelo": 0.991667
+    },
+    "ja": {
+     "piso": 0.681522,
+     "modelo": 0.867935
+    }
+   },
+   "nDCG5": {
+    "es": {
+     "piso": 0.777452,
+     "modelo": 0.98431
+    },
+    "en": {
+     "piso": 0.672992,
+     "modelo": 0.898162
+    },
+    "zh": {
+     "piso": 0.697047,
+     "modelo": 0.954394
+    },
+    "ja": {
+     "piso": 0.629085,
+     "modelo": 0.87744
+    }
+   }
+  },
+  "ok": true,
+  "informativo_ampliada_V_como_S": {
+   "truncadas_K_C": {
+    "truncadas": 2,
+    "listas": 1050
+   },
+   "dif_MRR5": {
+    "es": {
+     "nodos": 83,
+     "documentos": 29,
+     "dif": 0.481124,
+     "IC95": [
+      0.382468,
+      0.588384
+     ],
+     "medible": true,
+     "cumple": true
+    },
+    "en": {
+     "nodos": 83,
+     "documentos": 29,
+     "dif": 0.260442,
+     "IC95": [
+      0.177917,
+      0.341447
+     ],
+     "medible": true,
+     "cumple": true
+    },
+    "zh": {
+     "nodos": 79,
+     "documentos": 28,
+     "dif": 0.539241,
+     "IC95": [
+      0.416875,
+      0.662602
+     ],
+     "medible": true,
+     "cumple": true
+    },
+    "ja": {
+     "nodos": 114,
+     "documentos": 27,
+     "dif": 0.376608,
+     "IC95": [
+      0.292717,
+      0.477827
+     ],
+     "medible": true,
+     "cumple": true
+    }
+   },
+   "MRR5": {
+    "es": {
+     "piso": 0.460643,
+     "modelo": 0.941767
+    },
+    "en": {
+     "piso": 0.605823,
+     "modelo": 0.866265
+    },
+    "zh": {
+     "piso": 0.377426,
+     "modelo": 0.916667
+    },
+    "ja": {
+     "piso": 0.529825,
+     "modelo": 0.906433
+    }
+   },
+   "Recall5": {
+    "es": {
+     "piso": 0.564257,
+     "modelo": 0.961847
+    },
+    "en": {
+     "piso": 0.590361,
+     "modelo": 0.87751
+    },
+    "zh": {
+     "piso": 0.478903,
+     "modelo": 0.9673
+    },
+    "ja": {
+     "piso": 0.49576,
+     "modelo": 0.837865
+    }
+   },
+   "nDCG5": {
+    "es": {
+     "piso": 0.456466,
+     "modelo": 0.939169
+    },
+    "en": {
+     "piso": 0.554897,
+     "modelo": 0.857589
+    },
+    "zh": {
+     "piso": 0.385135,
+     "modelo": 0.924409
+    },
+    "ja": {
+     "piso": 0.44904,
+     "modelo": 0.838849
+    }
+   }
+  }
+ },
+ "control_3_construccion": {
+  "es": {
+   "corpus_igual": true,
+   "declaraciones_iguales": true
+  },
+  "en": {
+   "corpus_igual": true,
+   "declaraciones_iguales": true
+  },
+  "zh": {
+   "corpus_igual": true,
+   "declaraciones_iguales": true
+  },
+  "ja": {
+   "corpus_igual": true,
+   "declaraciones_iguales": true
+  },
+  "ok": true
+ },
+ "ok": true,
+ "t_s": 40.5
+}

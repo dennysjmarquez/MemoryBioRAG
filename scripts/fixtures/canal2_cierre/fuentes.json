@@ -1,0 +1,52 @@
+{
+  "nodos": {
+    "qa_raiz_brinas": "El molino de Brinas conserva un inventario con índices de mantenimiento, compras y horarios.",
+    "qa_pista_brinas": "El mantenimiento del eje remite al registro nogal.",
+    "qa_registro_nogal": "nogal. Usaron aceite de linaza.",
+    "qa_ruido_brinas_0": "La lista de embalaje remite al catálogo cedro.",
+    "qa_ruido_brinas_1": "El horario de traslado remite al inventario sauce.",
+    "qa_raiz_selvia": "Selvia archive received a solar lamp. It lists packaging, handover and electrical inspection indexes.",
+    "qa_pista_selvia": "The brightness reading is filed under garnet in the archive.",
+    "qa_registro_garnet": "garnet. It measured seven lumens.",
+    "qa_ruido_selvia_0": "The shipping details are filed under jade in the archive.",
+    "qa_ruido_selvia_1": "The parts markings are filed under pearl in the archive."
+  },
+  "aristas": [
+    [
+      "qa_raiz_brinas",
+      "qa_pista_brinas",
+      "co_semantica",
+      0.71
+    ],
+    [
+      "qa_raiz_brinas",
+      "qa_ruido_brinas_0",
+      "co_semantica",
+      0.8
+    ],
+    [
+      "qa_raiz_brinas",
+      "qa_ruido_brinas_1",
+      "co_semantica",
+      0.78
+    ],
+    [
+      "qa_raiz_selvia",
+      "qa_pista_selvia",
+      "co_semantica",
+      0.71
+    ],
+    [
+      "qa_raiz_selvia",
+      "qa_ruido_selvia_0",
+      "co_semantica",
+      0.8
+    ],
+    [
+      "qa_raiz_selvia",
+      "qa_ruido_selvia_1",
+      "co_semantica",
+      0.78
+    ]
+  ]
+}

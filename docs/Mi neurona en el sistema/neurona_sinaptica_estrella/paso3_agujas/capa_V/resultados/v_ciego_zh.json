@@ -1,0 +1,2049 @@
+{
+ "idioma": "zh",
+ "escritor": "ciego",
+ "guardia_en_base": false,
+ "n_recuerdos": 1344,
+ "n_aristas_canal2": 25122,
+ "n_pares_E": 9272,
+ "n_pares_V": 1032,
+ "positivos_E": 262,
+ "positivos_V": 80,
+ "info_construccion": {
+  "guardia_en_base": false,
+  "sha_corpus": "2170aabaabdc42d549c91be5590e59a037f1d0261b269888d7fd9d74490d6e57",
+  "sha_ciego": "93d885d940d1413c2f48b16678902417b0479241f1f05cf4f013b17352020d4f",
+  "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+  "bridges_rechazados": 0,
+  "dims_inventadas": 0,
+  "dims_error": 0,
+  "t_sueno": 454.9782937279998,
+  "n_suenos": 27,
+  "sqlite_now": 1602334144.0,
+  "reloj_final": 1602334144.0,
+  "verificacion_base": {
+   "largo_plazo": {
+    "filas": 1344,
+    "distintas": 1344,
+    "de_guardia": 0,
+    "ajenas_a_E_V": 0
+   },
+   "corto_plazo": {
+    "filas": 0,
+    "distintas": 0,
+    "de_guardia": 0,
+    "ajenas_a_E_V": 0
+   },
+   "esperados_E_V": 1344,
+   "faltan": 0,
+   "conjunto_exacto": true,
+   "claves_info_coinciden": true,
+   "ok": true
+  }
+ },
+ "tipos_V": {
+  "co_ocurrencia": 850,
+  "sinonimo_explicito": 182
+ },
+ "tipos_V_positivos": {
+  "co_ocurrencia": 28,
+  "sinonimo_explicito": 52
+ },
+ "nodos_V_evaluables": 58,
+ "nodos_V_con_lista": 121,
+ "MRR_piso": 0.673008,
+ "potencia": {
+  "primaria|mismo_doc": {
+   "nodos_E": 169,
+   "nodos_V": 58,
+   "nodos": 227,
+   "documentos": 81
+  },
+  "primaria|con_puente": {
+   "nodos_E": 174,
+   "nodos_V": 58,
+   "nodos": 232,
+   "documentos": 85
+  },
+  "ampliada|mismo_doc": {
+   "nodos_E": 169,
+   "nodos_V": 58,
+   "nodos": 227,
+   "documentos": 81
+  },
+  "ampliada|con_puente": {
+   "nodos_E": 176,
+   "nodos_V": 61,
+   "nodos": 237,
+   "documentos": 89
+  }
+ },
+ "verdad_puente": {
+  "documentos_con_entidad": 210,
+  "pares_puente_E": 16,
+  "pares_puente_V": 0
+ },
+ "negativos_duros_V": 46,
+ "umbral_jaccard_duro": 0.030303,
+ "agujas": {
+  "S_tem": {
+   "constante_V": false,
+   "C3.3": {
+    "medible": true,
+    "AUC": 0.7026,
+    "IC95": [
+     0.6287,
+     0.7764
+    ],
+    "cumple": true
+   },
+   "C3.3_duros": {
+    "medible": true,
+    "AUC": 0.6054,
+    "IC95": [
+     0.4801,
+     0.7333
+    ],
+    "cumple": false
+   },
+   "C3.5": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.713227,
+     "dif": 0.04022,
+     "IC95": [
+      -0.005176,
+      0.08321
+     ],
+     "cumple": false
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.582481,
+     "dif": 0.073494,
+     "IC95": [
+      0.030916,
+      0.117998
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.064992,
+     "IC95": [
+      0.030313,
+      0.100836
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_ampliada": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.518835,
+     "dif": 0.134718,
+     "IC95": [
+      0.07529,
+      0.194402
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.532083,
+     "dif": 0.078037,
+     "IC95": [
+      0.034324,
+      0.123028
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.092519,
+     "IC95": [
+      0.056968,
+      0.131519
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_con_puente": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.713227,
+     "dif": 0.04022,
+     "IC95": [
+      -0.005176,
+      0.08321
+     ],
+     "cumple": false
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 174,
+     "MRR": 0.570099,
+     "dif": 0.068943,
+     "IC95": [
+      0.028245,
+      0.113355
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 232,
+     "documentos": 85,
+     "dif": 0.061762,
+     "IC95": [
+      0.02992,
+      0.095398
+     ],
+     "cumple": true
+    }
+   },
+   "C3.7_rho": 0.0668
+  },
+  "S_tono": {
+   "constante_V": false,
+   "C3.3": {
+    "medible": true,
+    "AUC": 0.6226,
+    "IC95": [
+     0.5259,
+     0.7255
+    ],
+    "cumple": true
+   },
+   "C3.3_duros": {
+    "medible": true,
+    "AUC": 0.5576,
+    "IC95": [
+     0.4463,
+     0.6836
+    ],
+    "cumple": false
+   },
+   "C3.5": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.706737,
+     "dif": 0.03373,
+     "IC95": [
+      0.001986,
+      0.069887
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.561177,
+     "dif": 0.052191,
+     "IC95": [
+      0.011208,
+      0.096385
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.047474,
+     "IC95": [
+      0.017803,
+      0.080353
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_ampliada": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.433066,
+     "dif": 0.048949,
+     "IC95": [
+      -0.004045,
+      0.11142
+     ],
+     "cumple": false
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.506547,
+     "dif": 0.052501,
+     "IC95": [
+      0.010892,
+      0.098121
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.051594,
+     "IC95": [
+      0.017802,
+      0.085888
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_con_puente": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.706737,
+     "dif": 0.03373,
+     "IC95": [
+      0.001986,
+      0.069887
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 174,
+     "MRR": 0.550281,
+     "dif": 0.049125,
+     "IC95": [
+      0.009277,
+      0.090849
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 232,
+     "documentos": 85,
+     "dif": 0.045276,
+     "IC95": [
+      0.01375,
+      0.076778
+     ],
+     "cumple": true
+    }
+   },
+   "C3.7_rho": -0.0072
+  },
+  "S_sk": {
+   "constante_V": false,
+   "C3.3": {
+    "medible": true,
+    "AUC": 0.7706,
+    "IC95": [
+     0.6861,
+     0.8422
+    ],
+    "cumple": true
+   },
+   "C3.3_duros": {
+    "medible": true,
+    "AUC": 0.7071,
+    "IC95": [
+     0.6063,
+     0.7979
+    ],
+    "cumple": true
+   },
+   "C3.5": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.823145,
+     "dif": 0.150137,
+     "IC95": [
+      0.078661,
+      0.234103
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.693395,
+     "dif": 0.184408,
+     "IC95": [
+      0.113184,
+      0.257932
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.175652,
+     "IC95": [
+      0.11874,
+      0.234752
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_ampliada": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.660738,
+     "dif": 0.276621,
+     "IC95": [
+      0.175776,
+      0.394926
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.659054,
+     "dif": 0.205009,
+     "IC95": [
+      0.128375,
+      0.285525
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.223306,
+     "IC95": [
+      0.157136,
+      0.28757
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_con_puente": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.823145,
+     "dif": 0.150137,
+     "IC95": [
+      0.078661,
+      0.234103
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 174,
+     "MRR": 0.693712,
+     "dif": 0.192556,
+     "IC95": [
+      0.124848,
+      0.262261
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 232,
+     "documentos": 85,
+     "dif": 0.181951,
+     "IC95": [
+      0.126288,
+      0.23664
+     ],
+     "cumple": true
+    }
+   },
+   "C3.7_rho": -0.0648
+  },
+  "X_min": {
+   "constante_V": false,
+   "C3.3": {
+    "medible": true,
+    "AUC": 0.785,
+    "IC95": [
+     0.706,
+     0.8583
+    ],
+    "cumple": true
+   },
+   "C3.3_duros": {
+    "medible": true,
+    "AUC": 0.7212,
+    "IC95": [
+     0.6173,
+     0.8156
+    ],
+    "cumple": true
+   },
+   "C3.5": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.843568,
+     "dif": 0.17056,
+     "IC95": [
+      0.096342,
+      0.259481
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.695013,
+     "dif": 0.186027,
+     "IC95": [
+      0.128133,
+      0.248931
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.182075,
+     "IC95": [
+      0.134017,
+      0.231695
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_ampliada": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.673928,
+     "dif": 0.289811,
+     "IC95": [
+      0.183487,
+      0.405594
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.659503,
+     "dif": 0.205457,
+     "IC95": [
+      0.14032,
+      0.273558
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.22701,
+     "IC95": [
+      0.170547,
+      0.281604
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_con_puente": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.843568,
+     "dif": 0.17056,
+     "IC95": [
+      0.096342,
+      0.259481
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 174,
+     "MRR": 0.68871,
+     "dif": 0.187554,
+     "IC95": [
+      0.129887,
+      0.2465
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 232,
+     "documentos": 85,
+     "dif": 0.183306,
+     "IC95": [
+      0.136002,
+      0.230098
+     ],
+     "cumple": true
+    }
+   },
+   "C3.7_rho": -0.0537
+  },
+  "X_max": {
+   "constante_V": false,
+   "C3.3": {
+    "medible": true,
+    "AUC": 0.8387,
+    "IC95": [
+     0.7468,
+     0.9092
+    ],
+    "cumple": true
+   },
+   "C3.3_duros": {
+    "medible": true,
+    "AUC": 0.75,
+    "IC95": [
+     0.6331,
+     0.8465
+    ],
+    "cumple": true
+   },
+   "C3.5": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.855351,
+     "dif": 0.182344,
+     "IC95": [
+      0.097209,
+      0.279423
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.795216,
+     "dif": 0.286229,
+     "IC95": [
+      0.234422,
+      0.34033
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.259686,
+     "IC95": [
+      0.211316,
+      0.307554
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_ampliada": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.707742,
+     "dif": 0.323625,
+     "IC95": [
+      0.214982,
+      0.44048
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.758425,
+     "dif": 0.304379,
+     "IC95": [
+      0.247294,
+      0.361009
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.309297,
+     "IC95": [
+      0.256896,
+      0.362522
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_con_puente": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.855351,
+     "dif": 0.182344,
+     "IC95": [
+      0.097209,
+      0.279423
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 174,
+     "MRR": 0.782842,
+     "dif": 0.281686,
+     "IC95": [
+      0.229353,
+      0.3362
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 232,
+     "documentos": 85,
+     "dif": 0.25685,
+     "IC95": [
+      0.209945,
+      0.303072
+     ],
+     "cumple": true
+    }
+   },
+   "C3.7_rho": -0.0588
+  },
+  "X_concepto": {
+   "constante_V": false,
+   "C3.3": {
+    "medible": true,
+    "AUC": 0.6972,
+    "IC95": [
+     0.6061,
+     0.7724
+    ],
+    "cumple": true
+   },
+   "C3.3_duros": {
+    "medible": true,
+    "AUC": 0.6696,
+    "IC95": [
+     0.5596,
+     0.7571
+    ],
+    "cumple": true
+   },
+   "C3.5": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.742453,
+     "dif": 0.069445,
+     "IC95": [
+      0.021116,
+      0.126226
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.686365,
+     "dif": 0.177378,
+     "IC95": [
+      0.110376,
+      0.243917
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.149801,
+     "IC95": [
+      0.098291,
+      0.203358
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_ampliada": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.513414,
+     "dif": 0.129297,
+     "IC95": [
+      0.040328,
+      0.21471
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.654403,
+     "dif": 0.200358,
+     "IC95": [
+      0.126372,
+      0.275492
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.182201,
+     "IC95": [
+      0.123302,
+      0.244907
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_con_puente": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.742453,
+     "dif": 0.069445,
+     "IC95": [
+      0.021116,
+      0.126226
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 174,
+     "MRR": 0.686473,
+     "dif": 0.185317,
+     "IC95": [
+      0.122136,
+      0.253765
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 232,
+     "documentos": 85,
+     "dif": 0.156349,
+     "IC95": [
+      0.105373,
+      0.208982
+     ],
+     "cumple": true
+    }
+   },
+   "C3.7_rho": -0.0595
+  },
+  "X_sk": {
+   "constante_V": false,
+   "C3.3": {
+    "medible": true,
+    "AUC": 0.7922,
+    "IC95": [
+     0.7188,
+     0.856
+    ],
+    "cumple": true
+   },
+   "C3.3_duros": {
+    "medible": true,
+    "AUC": 0.7299,
+    "IC95": [
+     0.6254,
+     0.8191
+    ],
+    "cumple": true
+   },
+   "C3.5": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.831505,
+     "dif": 0.158497,
+     "IC95": [
+      0.08486,
+      0.237848
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.716035,
+     "dif": 0.207049,
+     "IC95": [
+      0.146235,
+      0.265861
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.194644,
+     "IC95": [
+      0.144546,
+      0.245438
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_ampliada": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.691329,
+     "dif": 0.307212,
+     "IC95": [
+      0.207877,
+      0.414223
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.673158,
+     "dif": 0.219113,
+     "IC95": [
+      0.150657,
+      0.286716
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.241623,
+     "IC95": [
+      0.183886,
+      0.296923
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_con_puente": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.831505,
+     "dif": 0.158497,
+     "IC95": [
+      0.08486,
+      0.237848
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 174,
+     "MRR": 0.712912,
+     "dif": 0.211756,
+     "IC95": [
+      0.155427,
+      0.269662
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 232,
+     "documentos": 85,
+     "dif": 0.198442,
+     "IC95": [
+      0.150542,
+      0.245209
+     ],
+     "cumple": true
+    }
+   },
+   "C3.7_rho": -0.0607
+  },
+  "X_contenido": {
+   "constante_V": false,
+   "C3.3": {
+    "medible": true,
+    "AUC": 0.8387,
+    "IC95": [
+     0.7468,
+     0.9092
+    ],
+    "cumple": true
+   },
+   "C3.3_duros": {
+    "medible": true,
+    "AUC": 0.75,
+    "IC95": [
+     0.6331,
+     0.8465
+    ],
+    "cumple": true
+   },
+   "C3.5": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.855351,
+     "dif": 0.182344,
+     "IC95": [
+      0.097209,
+      0.279423
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.786052,
+     "dif": 0.277065,
+     "IC95": [
+      0.221005,
+      0.332023
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.252863,
+     "IC95": [
+      0.204969,
+      0.30317
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_ampliada": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.707742,
+     "dif": 0.323625,
+     "IC95": [
+      0.214982,
+      0.44048
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.748361,
+     "dif": 0.294315,
+     "IC95": [
+      0.234735,
+      0.350528
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.301804,
+     "IC95": [
+      0.248676,
+      0.357723
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_con_puente": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.855351,
+     "dif": 0.182344,
+     "IC95": [
+      0.097209,
+      0.279423
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 174,
+     "MRR": 0.774162,
+     "dif": 0.273005,
+     "IC95": [
+      0.220693,
+      0.328814
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 232,
+     "documentos": 85,
+     "dif": 0.25034,
+     "IC95": [
+      0.201594,
+      0.297908
+     ],
+     "cumple": true
+    }
+   },
+   "C3.7_rho": -0.0588
+  },
+  "B_flag": {
+   "constante_V": false,
+   "C3.3": {
+    "medible": true,
+    "AUC": 0.525,
+    "IC95": [
+     0.5,
+     0.5769
+    ],
+    "cumple": false
+   },
+   "C3.3_duros": {
+    "medible": true,
+    "AUC": 0.525,
+    "IC95": [
+     0.5,
+     0.5741
+    ],
+    "cumple": false
+   },
+   "C3.5": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.697523,
+     "dif": 0.024515,
+     "IC95": [
+      0.0,
+      0.068321
+     ],
+     "cumple": false
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.534653,
+     "dif": 0.025667,
+     "IC95": [
+      0.001467,
+      0.054637
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.025373,
+     "IC95": [
+      0.006465,
+      0.048774
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_ampliada": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.437593,
+     "dif": 0.053476,
+     "IC95": [
+      0.0,
+      0.148672
+     ],
+     "cumple": false
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.484093,
+     "dif": 0.030048,
+     "IC95": [
+      0.003067,
+      0.062539
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.036034,
+     "IC95": [
+      0.010508,
+      0.066438
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_con_puente": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.697523,
+     "dif": 0.024515,
+     "IC95": [
+      0.0,
+      0.068321
+     ],
+     "cumple": false
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 174,
+     "MRR": 0.525391,
+     "dif": 0.024235,
+     "IC95": [
+      0.001348,
+      0.050949
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 232,
+     "documentos": 85,
+     "dif": 0.024305,
+     "IC95": [
+      0.005072,
+      0.047458
+     ],
+     "cumple": true
+    }
+   },
+   "C3.7_rho": -0.0387
+  },
+  "B_weight": {
+   "constante_V": false,
+   "C3.3": {
+    "medible": true,
+    "AUC": 0.525,
+    "IC95": [
+     0.5,
+     0.5769
+    ],
+    "cumple": false
+   },
+   "C3.3_duros": {
+    "medible": true,
+    "AUC": 0.525,
+    "IC95": [
+     0.5,
+     0.5741
+    ],
+    "cumple": false
+   },
+   "C3.5": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.697523,
+     "dif": 0.024515,
+     "IC95": [
+      0.0,
+      0.068321
+     ],
+     "cumple": false
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.534653,
+     "dif": 0.025667,
+     "IC95": [
+      0.001467,
+      0.054637
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.025373,
+     "IC95": [
+      0.006465,
+      0.048774
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_ampliada": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.437593,
+     "dif": 0.053476,
+     "IC95": [
+      0.0,
+      0.148672
+     ],
+     "cumple": false
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.484093,
+     "dif": 0.030048,
+     "IC95": [
+      0.003067,
+      0.062539
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.036034,
+     "IC95": [
+      0.010508,
+      0.066438
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_con_puente": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.697523,
+     "dif": 0.024515,
+     "IC95": [
+      0.0,
+      0.068321
+     ],
+     "cumple": false
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 174,
+     "MRR": 0.525391,
+     "dif": 0.024235,
+     "IC95": [
+      0.001348,
+      0.050949
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 232,
+     "documentos": 85,
+     "dif": 0.024305,
+     "IC95": [
+      0.005072,
+      0.047458
+     ],
+     "cumple": true
+    }
+   },
+   "C3.7_rho": -0.0387
+  },
+  "B_angulos": {
+   "constante_V": false,
+   "C3.3": {
+    "medible": true,
+    "AUC": 0.525,
+    "IC95": [
+     0.5,
+     0.5769
+    ],
+    "cumple": false
+   },
+   "C3.3_duros": {
+    "medible": true,
+    "AUC": 0.525,
+    "IC95": [
+     0.5,
+     0.5741
+    ],
+    "cumple": false
+   },
+   "C3.5": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.697523,
+     "dif": 0.024515,
+     "IC95": [
+      0.0,
+      0.068321
+     ],
+     "cumple": false
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.534653,
+     "dif": 0.025667,
+     "IC95": [
+      0.001467,
+      0.054637
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.025373,
+     "IC95": [
+      0.006465,
+      0.048774
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_ampliada": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.437593,
+     "dif": 0.053476,
+     "IC95": [
+      0.0,
+      0.148672
+     ],
+     "cumple": false
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.484093,
+     "dif": 0.030048,
+     "IC95": [
+      0.003067,
+      0.062539
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.036034,
+     "IC95": [
+      0.010508,
+      0.066438
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_con_puente": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.697523,
+     "dif": 0.024515,
+     "IC95": [
+      0.0,
+      0.068321
+     ],
+     "cumple": false
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 174,
+     "MRR": 0.525391,
+     "dif": 0.024235,
+     "IC95": [
+      0.001348,
+      0.050949
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 232,
+     "documentos": 85,
+     "dif": 0.024305,
+     "IC95": [
+      0.005072,
+      0.047458
+     ],
+     "cumple": true
+    }
+   },
+   "C3.7_rho": -0.0387
+  },
+  "Cat": {
+   "constante_V": true,
+   "C3.3": {
+    "medible": false
+   },
+   "C3.3_duros": {
+    "medible": false
+   },
+   "C3.5": {
+    "medible": false
+   },
+   "C3.5_ampliada": {
+    "medible": false
+   },
+   "C3.5_con_puente": {
+    "medible": false
+   },
+   "C3.7_rho": null
+  },
+  "R": {
+   "constante_V": false,
+   "C3.3": {
+    "medible": true,
+    "AUC": 0.6458,
+    "IC95": [
+     0.5802,
+     0.7086
+    ],
+    "cumple": true
+   },
+   "C3.3_duros": {
+    "medible": true,
+    "AUC": 0.6283,
+    "IC95": [
+     0.5569,
+     0.6861
+    ],
+    "cumple": true
+   },
+   "C3.5": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.761106,
+     "dif": 0.088098,
+     "IC95": [
+      0.001899,
+      0.185949
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.645068,
+     "dif": 0.136082,
+     "IC95": [
+      0.082776,
+      0.190973
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.123822,
+     "IC95": [
+      0.07792,
+      0.173983
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_ampliada": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.586368,
+     "dif": 0.202251,
+     "IC95": [
+      0.082011,
+      0.33509
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 169,
+     "MRR": 0.606967,
+     "dif": 0.152921,
+     "IC95": [
+      0.092559,
+      0.216423
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 227,
+     "documentos": 81,
+     "dif": 0.165525,
+     "IC95": [
+      0.110142,
+      0.223336
+     ],
+     "cumple": true
+    }
+   },
+   "C3.5_con_puente": {
+    "E→V": {
+     "medible": true,
+     "nodos": 58,
+     "MRR": 0.761106,
+     "dif": 0.088098,
+     "IC95": [
+      0.001899,
+      0.185949
+     ],
+     "cumple": true
+    },
+    "V→E": {
+     "medible": true,
+     "nodos": 174,
+     "MRR": 0.632956,
+     "dif": 0.1318,
+     "IC95": [
+      0.079471,
+      0.187901
+     ],
+     "cumple": true
+    },
+    "cruzado": {
+     "medible": true,
+     "nodos": 232,
+     "documentos": 85,
+     "dif": 0.120874,
+     "IC95": [
+      0.076125,
+      0.167915
+     ],
+     "cumple": true
+    }
+   },
+   "C3.7_rho": -0.0549
+  }
+ },
+ "combinaciones": {
+  "S+X": {
+   "E→V": {
+    "medible": true,
+    "nodos": 58,
+    "MRR": 0.872106,
+    "dif": 0.199099,
+    "IC95": [
+     0.116687,
+     0.292615
+    ],
+    "cumple": true
+   },
+   "V→E": {
+    "medible": true,
+    "nodos": 169,
+    "MRR": 0.818384,
+    "dif": 0.309397,
+    "IC95": [
+     0.249003,
+     0.372808
+    ],
+    "cumple": true
+   },
+   "cruzado": {
+    "medible": true,
+    "nodos": 227,
+    "documentos": 81,
+    "dif": 0.281215,
+    "IC95": [
+     0.229447,
+     0.334408
+    ],
+    "cumple": true
+   }
+  },
+  "12_limpias": {
+   "E→V": {
+    "medible": true,
+    "nodos": 58,
+    "MRR": 0.876013,
+    "dif": 0.203005,
+    "IC95": [
+     0.118973,
+     0.297282
+    ],
+    "cumple": true
+   },
+   "V→E": {
+    "medible": true,
+    "nodos": 169,
+    "MRR": 0.821908,
+    "dif": 0.312921,
+    "IC95": [
+     0.253301,
+     0.375597
+    ],
+    "cumple": true
+   },
+   "cruzado": {
+    "medible": true,
+    "nodos": 227,
+    "documentos": 81,
+    "dif": 0.284837,
+    "IC95": [
+     0.232318,
+     0.338396
+    ],
+    "cumple": true
+   }
+  },
+  "12_limpias+R": {
+   "E→V": {
+    "medible": true,
+    "nodos": 58,
+    "MRR": 0.876013,
+    "dif": 0.203005,
+    "IC95": [
+     0.116329,
+     0.298572
+    ],
+    "cumple": true
+   },
+   "V→E": {
+    "medible": true,
+    "nodos": 169,
+    "MRR": 0.823318,
+    "dif": 0.314331,
+    "IC95": [
+     0.256805,
+     0.374801
+    ],
+    "cumple": true
+   },
+   "cruzado": {
+    "medible": true,
+    "nodos": 227,
+    "documentos": 81,
+    "dif": 0.285887,
+    "IC95": [
+     0.23427,
+     0.338598
+    ],
+    "cumple": true
+   }
+  }
+ },
+ "combinaciones_ampliada": {
+  "S+X": {
+   "E→V": {
+    "medible": true,
+    "nodos": 58,
+    "MRR": 0.742673,
+    "dif": 0.358556,
+    "IC95": [
+     0.256438,
+     0.466701
+    ],
+    "cumple": true
+   },
+   "V→E": {
+    "medible": true,
+    "nodos": 169,
+    "MRR": 0.784681,
+    "dif": 0.330635,
+    "IC95": [
+     0.265884,
+     0.399508
+    ],
+    "cumple": true
+   },
+   "cruzado": {
+    "medible": true,
+    "nodos": 227,
+    "documentos": 81,
+    "dif": 0.337769,
+    "IC95": [
+     0.280332,
+     0.39435
+    ],
+    "cumple": true
+   }
+  },
+  "12_limpias": {
+   "E→V": {
+    "medible": true,
+    "nodos": 58,
+    "MRR": 0.754998,
+    "dif": 0.370881,
+    "IC95": [
+     0.263931,
+     0.482983
+    ],
+    "cumple": true
+   },
+   "V→E": {
+    "medible": true,
+    "nodos": 169,
+    "MRR": 0.788234,
+    "dif": 0.334188,
+    "IC95": [
+     0.269408,
+     0.402227
+    ],
+    "cumple": true
+   },
+   "cruzado": {
+    "medible": true,
+    "nodos": 227,
+    "documentos": 81,
+    "dif": 0.343564,
+    "IC95": [
+     0.286872,
+     0.400401
+    ],
+    "cumple": true
+   }
+  },
+  "12_limpias+R": {
+   "E→V": {
+    "medible": true,
+    "nodos": 58,
+    "MRR": 0.75428,
+    "dif": 0.370163,
+    "IC95": [
+     0.262808,
+     0.485569
+    ],
+    "cumple": true
+   },
+   "V→E": {
+    "medible": true,
+    "nodos": 169,
+    "MRR": 0.802196,
+    "dif": 0.348151,
+    "IC95": [
+     0.282762,
+     0.414368
+    ],
+    "cumple": true
+   },
+   "cruzado": {
+    "medible": true,
+    "nodos": 227,
+    "documentos": 81,
+    "dif": 0.353775,
+    "IC95": [
+     0.296607,
+     0.41169
+    ],
+    "cumple": true
+   }
+  }
+ },
+ "combinaciones_con_puente": {
+  "S+X": {
+   "E→V": {
+    "medible": true,
+    "nodos": 58,
+    "MRR": 0.872106,
+    "dif": 0.199099,
+    "IC95": [
+     0.116687,
+     0.292615
+    ],
+    "cumple": true
+   },
+   "V→E": {
+    "medible": true,
+    "nodos": 174,
+    "MRR": 0.808524,
+    "dif": 0.307368,
+    "IC95": [
+     0.246927,
+     0.369142
+    ],
+    "cumple": true
+   },
+   "cruzado": {
+    "medible": true,
+    "nodos": 232,
+    "documentos": 85,
+    "dif": 0.280301,
+    "IC95": [
+     0.229699,
+     0.332178
+    ],
+    "cumple": true
+   }
+  },
+  "12_limpias": {
+   "E→V": {
+    "medible": true,
+    "nodos": 58,
+    "MRR": 0.876013,
+    "dif": 0.203005,
+    "IC95": [
+     0.118973,
+     0.297282
+    ],
+    "cumple": true
+   },
+   "V→E": {
+    "medible": true,
+    "nodos": 174,
+    "MRR": 0.811947,
+    "dif": 0.31079,
+    "IC95": [
+     0.251908,
+     0.371382
+    ],
+    "cumple": true
+   },
+   "cruzado": {
+    "medible": true,
+    "nodos": 232,
+    "documentos": 85,
+    "dif": 0.283844,
+    "IC95": [
+     0.234191,
+     0.334444
+    ],
+    "cumple": true
+   }
+  },
+  "12_limpias+R": {
+   "E→V": {
+    "medible": true,
+    "nodos": 58,
+    "MRR": 0.867392,
+    "dif": 0.194384,
+    "IC95": [
+     0.107284,
+     0.292417
+    ],
+    "cumple": true
+   },
+   "V→E": {
+    "medible": true,
+    "nodos": 174,
+    "MRR": 0.816184,
+    "dif": 0.315027,
+    "IC95": [
+     0.258145,
+     0.373214
+    ],
+    "cumple": true
+   },
+   "cruzado": {
+    "medible": true,
+    "nodos": 232,
+    "documentos": 85,
+    "dif": 0.284867,
+    "IC95": [
+     0.23482,
+     0.335345
+    ],
+    "cumple": true
+   }
+  }
+ },
+ "azar": {
+  "n_pos": 1053,
+  "n_neg": 1053,
+  "AUC": {
+   "S_tem": 0.6726,
+   "S_tono": 0.5421,
+   "S_sk": 0.6692,
+   "X_min": 0.6886,
+   "X_max": 0.7663,
+   "X_concepto": 0.6543,
+   "X_sk": 0.708,
+   "X_contenido": 0.7658,
+   "B_flag": 0.5095,
+   "B_weight": 0.5095,
+   "B_angulos": 0.5095,
+   "Cat": null,
+   "R": 0.5769
+  }
+ },
+ "t_construir_s": 484.1,
+ "t_total_s": 861.7,
+ "original_intacta": true,
+ "verificacion_base": {
+  "largo_plazo": {
+   "filas": 1344,
+   "distintas": 1344,
+   "de_guardia": 0,
+   "ajenas_a_E_V": 0
+  },
+  "corto_plazo": {
+   "filas": 0,
+   "distintas": 0,
+   "de_guardia": 0,
+   "ajenas_a_E_V": 0
+  },
+  "esperados_E_V": 1344,
+  "faltan": 0,
+  "conjunto_exacto": true,
+  "claves_info_coinciden": true,
+  "ok": true
+ },
+ "huellas": {
+  "sha_corpus": "2170aabaabdc42d549c91be5590e59a037f1d0261b269888d7fd9d74490d6e57",
+  "sha_ciego": "93d885d940d1413c2f48b16678902417b0479241f1f05cf4f013b17352020d4f",
+  "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7"
+ },
+ "config": {
+  "escritor": "ciego",
+  "seco": false,
+  "n_seco": null,
+  "semilla": 2711,
+  "cada": 50,
+  "dia": 86400.0,
+  "peso_min": 0.5,
+  "min_nodos_docs": [
+   30,
+   10
+  ],
+  "ent_df": [
+   2,
+   3
+  ],
+  "ent_min_rep": 2,
+  "limpias": [
+   "S_tem",
+   "S_tono",
+   "S_sk",
+   "X_min",
+   "X_max",
+   "X_concepto",
+   "X_sk",
+   "X_contenido",
+   "B_flag",
+   "B_weight",
+   "B_angulos",
+   "Cat"
+  ],
+  "entorno": {
+   "BIORAG_NO_LOG": "1",
+   "BIORAG_WORDNET_ENABLED": "0",
+   "CAPA_L_RELOJ_SQLITE": "1"
+  },
+  "base_env": {
+   "BIORAG_NO_LOG": "1",
+   "BIORAG_WORDNET_ENABLED": "0",
+   "PYTHONHASHSEED": "18"
+  },
+  "env_medir": {
+   "BIORAG_DMN_SINTESIS_ACTIVA": "0",
+   "BIORAG_NEURONA": "0",
+   "BIORAG_PPMI_WEIGHT": "0"
+  },
+  "sha_laboratorio_V": "6890dee612fe83c98a47448cbe84c6c3e875718b156ae6714fa30a76d353d702",
+  "sha_laboratorio_L": "aef2f765632386b7dbe97cadae894f25929196b0ced292029b2d944945e3fb31",
+  "arbol_core": "4e113c69bbbad52ccad910eb37c034ccc4383978"
+ }
+}

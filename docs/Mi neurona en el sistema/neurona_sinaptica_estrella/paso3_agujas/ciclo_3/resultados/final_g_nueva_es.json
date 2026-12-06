@@ -1,0 +1,1857 @@
+{
+ "idioma": "es",
+ "pesos": {
+  "commit": "0356cb441c42d5b99a9de779fcd302c781b1a74a",
+  "sha256": "92a5caf9b4f35bd27dfa888f04c9661f7a743533d827176f6ee5a12a61dcaf3a"
+ },
+ "manifiesto_g_nueva": "bf2863d05f1071ff900e86cf0bb045f596525e3f",
+ "huellas": {
+  "sha_corpus": "1360a94af7d169e80dde6e9fec4735bdacbef3ef16927ac863ff861205bc8509",
+  "sha_ciego": "5de7c2a7bb651a9824fdb5676d96c3726c0e6ccd9428557ca8d066b6cf47a3c5",
+  "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+  "sha_corpus_gn": "45e0ee6fc9bdc47536877a5683f1e9570fc9e389c15dd0fa068b5548a07d6136",
+  "sha_ciego_gn": "df7cf40f563a440ae8566c2dc02283233f1942333906a57d93cfbfffd4161578",
+  "sha_prueba_final": "20250011cbd83be92ba9d4f0a2a547cc29977e4aeae35a93788faec85ea6cc56",
+  "modo": "final"
+ },
+ "verificacion_base": {
+  "esperados": 1751,
+  "largo_plazo": 1751,
+  "distintas": 1751,
+  "conjunto_exacto": true,
+  "corto_plazo_ajenas": 0,
+  "guardia_vieja_en_base": 0,
+  "g_nueva_en_base": 350,
+  "claves_info_coinciden": true,
+  "ok": true
+ },
+ "recuerdos_g_nueva": 350,
+ "documentos_g_nueva": 82,
+ "primaria_G_nueva": {
+  "truncadas_K_C": {
+   "truncadas": 0,
+   "listas": 244
+  },
+  "dif_MRR5": {
+   "es": {
+    "nodos": 98,
+    "documentos": 37,
+    "dif": 0.217687,
+    "IC95": [
+     0.146739,
+     0.28876
+    ],
+    "medible": true,
+    "cumple": true
+   },
+   "en": {
+    "medible": false
+   },
+   "zh": {
+    "medible": false
+   },
+   "ja": {
+    "medible": false
+   }
+  },
+  "MRR5": {
+   "es": {
+    "piso": 0.736395,
+    "modelo": 0.954082
+   },
+   "en": null,
+   "zh": null,
+   "ja": null
+  },
+  "Recall5": {
+   "es": {
+    "piso": 0.718537,
+    "modelo": 0.896259
+   },
+   "en": null,
+   "zh": null,
+   "ja": null
+  },
+  "nDCG5": {
+   "es": {
+    "piso": 0.661225,
+    "modelo": 0.895287
+   },
+   "en": null,
+   "zh": null,
+   "ja": null
+  }
+ },
+ "ampliada_E_V_G_nueva": {
+  "truncadas_K_C": {
+   "truncadas": 0,
+   "listas": 244
+  },
+  "dif_MRR5": {
+   "es": {
+    "nodos": 113,
+    "documentos": 41,
+    "dif": 0.443953,
+    "IC95": [
+     0.355856,
+     0.539216
+    ],
+    "medible": true,
+    "cumple": true
+   },
+   "en": {
+    "medible": false
+   },
+   "zh": {
+    "medible": false
+   },
+   "ja": {
+    "medible": false
+   }
+  },
+  "MRR5": {
+   "es": {
+    "piso": 0.475221,
+    "modelo": 0.919174
+   },
+   "en": null,
+   "zh": null,
+   "ja": null
+  },
+  "Recall5": {
+   "es": {
+    "piso": 0.44174,
+    "modelo": 0.879056
+   },
+   "en": null,
+   "zh": null,
+   "ja": null
+  },
+  "nDCG5": {
+   "es": {
+    "piso": 0.402071,
+    "modelo": 0.864605
+   },
+   "en": null,
+   "zh": null,
+   "ja": null
+  }
+ },
+ "por_tipo_del_verdadero": {
+  "co_ocurrencia": {
+   "nodos": 2,
+   "dif": 0.416667
+  },
+  "co_semantica": {
+   "nodos": 1,
+   "dif": 0.5
+  },
+  "pmi_hebbiano": {
+   "nodos": 1,
+   "dif": 0.5
+  },
+  "sinonimo_explicito": {
+   "nodos": 94,
+   "dif": 0.207447
+  }
+ },
+ "nodos_primaria": [
+  {
+   "A": "actor_regresa_tablas_abadia_con_jose_luis_gomez_es1644aeed",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20020401-79",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "alineacion_boca_juniors_cordoba_riquelme_samuel_esc766c7f8",
+   "idioma": "es",
+   "doc": "CESS-CAST-A-20000518-13703",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "amazona_ferrer_salat_homenaje_padre_sydney_esdb6b49e8",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000704-2252",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "amazona_pide_mas_medios_para_competir_con_alemanes_es604190cf",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000704-2252",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "amazona_quiere_honrar_en_sydney_a_su_padre_es3b44c745",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000704-2252",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.6508205185601091
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "ampliacion_horarios_apertura_tiendas_y_domingos_esc680b830",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20000701-92",
+   "piso": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "aprender_lenguas_del_entorno_sin_renunciar_a_la_propia_es0e60455c",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20020601-4_c",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 20
+  },
+  {
+   "A": "asedio_monocorde_de_la_u_sin_doblegar_a_river_ese4697b0d",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000407-4900",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "ayuntamiento_ejerce_tanteo_tibidabo_frente_chupa_chups_es2f6a1bd6",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000128-20751",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "beca_en_nueva_york_y_familia_con_marel_malaret_es52d672f7",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20020501-85",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "cantera_ciclista_amenazada_pese_a_indurain_es266b2e02",
+   "idioma": "es",
+   "doc": "3LB-CAST-d2-0",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "catedratico_considera_excepcion_los_manuales_sesgados_es512f626e",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20000702-1",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "collar_reciclado_con_huesos_de_aceituna_satira_es2956e751",
+   "idioma": "es",
+   "doc": "3LB-CAST-a15-8",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "colombia_propone_dialogo_con_venezuela_en_lima_es8f939213",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000911-7726",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "comerciantes_catalanes_aplauden_voto_ciu_y_recurso_es1c9db1b7",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20000701-92",
+   "piso": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "comerciantes_se_sienten_traicionados_por_el_gobierno_es48e58e39",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20000701-92",
+   "piso": [
+    0.5,
+    0.25,
+    0.24630238874073
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "compromisos_con_indigenas_y_victimas_del_conflicto_armado_es15bb4788",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000115-9462",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "condena_al_trabajo_forzoso_y_paro_registrado_en_mayo_es31537578",
+   "idioma": "es",
+   "doc": "3LB-CAST-204_c-5",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "conflicto_camiones_venezuela_colombia_corte_andina_es4e727cac",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000911-7726",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "connecticut_aspirante_con_marshall_y_sheffer_esdc2f0d9c",
+   "idioma": "es",
+   "doc": "3LB-CAST-d1-3",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "consejo_ironico_contra_palillos_y_tirar_dientes_es7228b87f",
+   "idioma": "es",
+   "doc": "3LB-CAST-a15-8",
+   "piso": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "convivencia_vecinal_comunidad_musulmana_nueva_york_esa3ce7f75",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20011001-17",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "critica_tv_espacio_poesia_hierro_frente_a_musicales_esc041a674",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20020802-42",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "denuncia_paliza_joven_atleta_barrio_gracia_es558c71f2",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-19991001-69",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "descenso_paro_registrado_mayo_por_sectores_es105baa35",
+   "idioma": "es",
+   "doc": "3LB-CAST-204_c-5",
+   "piso": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "disputa_parque_cumbre_chupa_chups_y_alcalde_clos_esb8031f2b",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000128-20751",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "duelo_que_silencio_a_un_poeta_incomodo_en_rusia_es2134e5bf",
+   "idioma": "es",
+   "doc": "3LB-CAST-dc10-5",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "enfado_corcuera_por_escandalo_roldan_tras_partida_es3c0b351a",
+   "idioma": "es",
+   "doc": "3LB-CAST-r2-7",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "entrega_decreto_disolucion_dieta_japonesa_es372a1347",
+   "idioma": "es",
+   "doc": "3LB-CAST-211_C-1",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "errata_contrato_traspaso_werder_bremen_zagreb_ese1c87b2c",
+   "idioma": "es",
+   "doc": "CESS-CAST-A-20000823-15197",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "error_mecanografico_en_cifra_del_traspaso_werder_zagreb_es29803545",
+   "idioma": "es",
+   "doc": "CESS-CAST-A-20000823-15197",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "escrito_de_la_comisaria_avala_tesis_de_los_clubes_esc91254d8",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20001107-4738",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "estudiantes_levantinos_salen_de_palma_en_avion_alquilado_es6619ebbf",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000630-25185",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "exigencia_ceses_consejeros_por_gestion_saturno_esb0a01bc0",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000131-22292",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "exigencia_comision_parlamentaria_depurar_culpas_esfdeb83d0",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000131-22292",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "expertos_desmienten_informe_sobre_historia_autonomica_es322ce957",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20000702-1",
+   "piso": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "expresidente_pide_analisis_conjunto_de_urgencias_esd328cbc2",
+   "idioma": "es",
+   "doc": "3LB-CAST-211_C-1",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "ferrer_salat_prepara_aquisgran_antes_de_cuarentena_esccbbe67a",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000704-2252",
+   "piso": [
+    0.5,
+    0.6666666666666666,
+    0.49818925746641285
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "gol_anulado_polemica_superclasico_argentino_ese22ef89a",
+   "idioma": "es",
+   "doc": "CESS-CAST-A-20000518-13703",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "pmi_hebbiano",
+   "k": 14
+  },
+  {
+   "A": "hombre_armado_toma_rehenes_guarderia_es4d224cb7",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20000601-61",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "iaaf_aprueba_final_maraton_en_ceremonia_edmonton_esc6767439",
+   "idioma": "es",
+   "doc": "CESS-CAST-A-20000403-1508",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "igualdad_de_trato_laboral_para_jugadores_afectados_es80beba38",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20001107-4738",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "iman_encerrado_en_su_lengua_frente_a_marroquies_que_aprenden_es75b861f1",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20020601-4_c",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "impacto_de_ave_obliga_a_desviar_el_avion_a_palma_es5e737be1",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000630-25185",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "interprete_para_imanes_consolida_su_extranjeria_esae994759",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20020601-4_c",
+   "piso": [
+    0.5,
+    0.3333333333333333,
+    0.2960819109658652
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "intolerancia_sectarismo_dirigentes_rigidos_es771ce153",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20020601-4_c",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 20
+  },
+  {
+   "A": "investigacion_interna_por_asesinato_del_obispo_gerardi_ese3f38c28",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000115-9462",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "junta_miami_dade_aprueba_revisar_614_colegios_ese61335b2",
+   "idioma": "es",
+   "doc": "CESS-CAST-A-20001120-15355",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "lazzarini_evoca_a_strehler_en_dias_felices_es7f93df43",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-19991201-135_a",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "legitimacion_moral_tras_un_proceso_duro_esd1d60b9f",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20001107-4738",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "llamado_a_unir_representantes_de_pymes_sin_personalismos_es3d1373cd",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20011001-67",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 18
+  },
+  {
+   "A": "mandatario_comparte_inquietud_opositora_sobre_transparencia_electoral_esb1181718",
+   "idioma": "es",
+   "doc": "3LB-CAST-211_C-1",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 8
+  },
+  {
+   "A": "manual_de_anaya_supera_temario_comun_en_aulas_vascas_esdec80db2",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20000702-1",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 16
+  },
+  {
+   "A": "mejores_tiempos_y_debut_espanol_en_ensayos_gaditanos_es7fbc62a4",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000509-6627",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "ministra_ve_pretexto_en_asesinato_de_camionero_venezolano_esa56a5b6e",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000911-7726",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "monitores_estudian_denuncia_con_abogados_ese7a6150b",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000630-25185",
+   "piso": [
+    0.5,
+    0.3333333333333333,
+    0.2960819109658652
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "motivos_nimios_para_batirse_en_duelo_esef5b606d",
+   "idioma": "es",
+   "doc": "3LB-CAST-dc10-5",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "ninos_varados_en_son_sant_joan_reclaman_a_spanair_esad9f8a33",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000630-25185",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "no_hablar_idioma_local_tras_doce_anos_es_no_querer_esf5d55178",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20020601-4_c",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 23
+  },
+  {
+   "A": "objetos_del_bolso_de_winnie_y_anecdotas_de_lazzarini_es7ffab626",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-19991201-135_a",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "parentesco_entre_dos_filmes_de_egoyan_esb5f8a064",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20000502-103",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "patronal_catalana_fragmentada_y_debil_es8157e5a3",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20011001-67",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "penalti_fingido_da_empate_a_la_u_ante_river_es31ece257",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000407-4900",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "periodista_con_alma_de_poeta_y_gran_bondad_es328447c2",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20020501-85",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "persecucion_y_paliza_racista_desde_autobus_es156f299e",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-19991001-69",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "piccolo_teatro_estrena_dias_felices_en_girona_es2e5420f1",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-19991201-135_a",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 7
+  },
+  {
+   "A": "placidez_del_protagonista_frente_a_clima_asfixiante_del_filme_es39a3123f",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20000502-103",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "polemica_manipulacion_curriculo_historia_autonomias_escd3ae2f2",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20000702-1",
+   "piso": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "portela_critica_a_la_feb_por_recurrir_a_luxemburgo_esdc723a80",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20001107-4738",
+   "piso": [
+    1.0,
+    0.3333333333333333,
+    0.46927872602275644
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "prats_tacha_de_injusto_el_informe_sobre_manuales_ese950a0e8",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20000702-1",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 6
+  },
+  {
+   "A": "precontrato_de_saturno_con_minera_en_quiebra_tecnica_es92d765f9",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000131-22292",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "presion_radical_sobre_medios_y_tardanza_de_la_ertzaintza_es25c9cd3c",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20000402-56",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "prestamo_del_bid_a_peru_para_secundaria_es770509b4",
+   "idioma": "es",
+   "doc": "CESS-CAST-A-20000120-13108",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "propositos_amorosos_y_nostalgia_revolucionaria_es18b4a526",
+   "idioma": "es",
+   "doc": "3LB-CAST-c5-0",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "psoe_acusa_gobierno_canario_de_ser_juez_y_parte_es7d1353bc",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000131-22292",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "pymes_proponen_jueves_comercial_y_aperturas_en_agosto_esdee644a2",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20000701-92",
+   "piso": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "racismo_violencia_xenofoba_eeuu_tras_atentados_es485b2cb4",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20011001-17",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "reaccion_silenciosa_publico_teatro_realista_es7be2fe40",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20020401-79",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "recelo_hacia_arabes_comparado_con_internamiento_japones_es745c152d",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20011001-17",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "recuento_manual_florida_gore_gana_votos_broward_esad99ea10",
+   "idioma": "es",
+   "doc": "CESS-CAST-A-20001120-15355",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "regreso_de_perec_aviva_la_presion_sobre_freeman_esa66cfe5b",
+   "idioma": "es",
+   "doc": "CESS-CAST-A-20000920-15595",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "regreso_de_perec_para_duelo_con_freeman_es9b60bfaf",
+   "idioma": "es",
+   "doc": "CESS-CAST-A-20000920-15595",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 11
+  },
+  {
+   "A": "retroceso_contratacion_fija_y_aumento_temporalidad_es15d2986b",
+   "idioma": "es",
+   "doc": "3LB-CAST-204_c-5",
+   "piso": [
+    0.5,
+    1.0,
+    0.6240505200038379
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_semantica",
+   "k": 6
+  },
+  {
+   "A": "reutilizar_palillos_recalentar_agua_satira_esc182aa38",
+   "idioma": "es",
+   "doc": "3LB-CAST-a15-8",
+   "piso": [
+    1.0,
+    1.0,
+    0.9197207891481876
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "rivalidad_mnr_mir_y_cierre_camara_japonesa_esbf095054",
+   "idioma": "es",
+   "doc": "3LB-CAST-211_C-1",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 9
+  },
+  {
+   "A": "river_conforme_con_igualdad_ante_club_chileno_es15fc308c",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000407-4900",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 13
+  },
+  {
+   "A": "socialistas_piden_cese_por_irregularidades_de_saturno_es487fb71e",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000131-22292",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "spanair_explica_retirada_del_avion_por_horas_de_tripulacion_esbe7b8011",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000630-25185",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 9
+  },
+  {
+   "A": "supremo_de_florida_decide_validez_de_recuentos_es0e371030",
+   "idioma": "es",
+   "doc": "CESS-CAST-A-20001120-15355",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 15
+  },
+  {
+   "A": "talento_y_esfuerzo_en_reportajes_de_un_periodista_esd13d9de0",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20020501-85",
+   "piso": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6131471927654584
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 8
+  },
+  {
+   "A": "taxistas_arabes_de_nueva_york_amenazados_y_sin_clientes_escb24c69f",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20011001-17",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "tenderos_prefieren_pagar_mas_impuesto_que_cambiar_horarios_ese8902db7",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20000701-92",
+   "piso": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "modelo": [
+    1.0,
+    0.5,
+    0.6366824387328317
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 10
+  },
+  {
+   "A": "tentacion_suicida_en_el_mar_bajo_la_tormenta_es9df5a278",
+   "idioma": "es",
+   "doc": "3LB-CAST-t3-6",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 3
+  },
+  {
+   "A": "trabas_caraquenas_a_camioneros_colombianos_por_inseguridad_es1ded2080",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000911-7726",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 4
+  },
+  {
+   "A": "un_solo_caballo_por_jinete_a_australia_por_coste_esea5c9e84",
+   "idioma": "es",
+   "doc": "CESS-CAST-AA-20000704-2252",
+   "piso": [
+    0.5,
+    0.3333333333333333,
+    0.2960819109658652
+   ],
+   "modelo": [
+    1.0,
+    0.6666666666666666,
+    0.7653606369886217
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 14
+  },
+  {
+   "A": "vigencia_de_beckett_y_giro_comercial_del_piccolo_esfa71f081",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-19991201-135_a",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 18
+  },
+  {
+   "A": "yemeni_en_nueva_york_y_el_miedo_arabe_tras_atentados_esb9dc9d1e",
+   "idioma": "es",
+   "doc": "CESS-CAST-P-20011001-17",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 12
+  },
+  {
+   "A": "yepes_sostiene_ventaja_y_tridente_ofensivo_millonario_es350c6a8c",
+   "idioma": "es",
+   "doc": "CESS-CAST-A-20000518-13703",
+   "piso": [
+    0.5,
+    0.5,
+    0.38685280723454163
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    0.8772153153380493
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 20
+  }
+ ],
+ "info_construccion": {
+  "guardia_en_base": false,
+  "sha_corpus": "1360a94af7d169e80dde6e9fec4735bdacbef3ef16927ac863ff861205bc8509",
+  "sha_ciego": "5de7c2a7bb651a9824fdb5676d96c3726c0e6ccd9428557ca8d066b6cf47a3c5",
+  "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+  "sha_corpus_gn": "45e0ee6fc9bdc47536877a5683f1e9570fc9e389c15dd0fa068b5548a07d6136",
+  "sha_ciego_gn": "df7cf40f563a440ae8566c2dc02283233f1942333906a57d93cfbfffd4161578",
+  "sha_prueba_final": "20250011cbd83be92ba9d4f0a2a547cc29977e4aeae35a93788faec85ea6cc56",
+  "modo": "final",
+  "bridges_rechazados": 0,
+  "dims_inventadas": 0,
+  "dims_error": 0,
+  "t_sueno": 1996.9041711580003,
+  "n_suenos": 36,
+  "sqlite_now": 1603112151.0,
+  "reloj_final": 1603112151.0,
+  "verificacion_base": {
+   "esperados": 1751,
+   "largo_plazo": 1751,
+   "distintas": 1751,
+   "conjunto_exacto": true,
+   "corto_plazo_ajenas": 0,
+   "guardia_vieja_en_base": 0,
+   "g_nueva_en_base": 350,
+   "claves_info_coinciden": true,
+   "ok": true
+  }
+ },
+ "t_total_s": 2114.2,
+ "pasa": true,
+ "seco": false
+}

@@ -1,5 +1,12 @@
 # BioRAG Changelog
 
+## [v36.3] — Cierre operativo y bitácora de memoria asociativa (DEV)
+
+- Alinea `VERSION` y `pyproject.toml` en `v36.3` / `36.3.0`; sin cambios de fórmula ni publicación Stable.
+- Registra el corte Producción v1 sobre `0e403a7`: C3 y Fuerza activos; pista opcional y filtros de pertinencia solo en QA.
+- Archiva gate de 921, trazas MCP, auditoría de dormidos, evaluaciones negativas y el alcance diferido a v1.1.
+- Documenta la separación entre actualización de una instalación, staging local y publicación Stable. [Informe](docs/CIERRE_VERSION_36_3.md).
+
 ## [v36.2] — Correcciones contextuales en core/MCP (candidata)
 
 ### Added

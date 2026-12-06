@@ -1,0 +1,1004 @@
+{
+ "protocolo": "PROTOCOLO_PASO4.md v1.3",
+ "huellas_codigo_corridas": {
+  "simulacion_p4.py": "d25e59f67bca09b96a607b777415c56a9b6cf655b8381a926af9e6038bad52f2",
+  "examen_j1.py": "74d4673fa22929f51d1ab00b229262c00570277a4f073b1ace0f72debe1cb8f4",
+  "mundos.py": "4889e5c8d174b3e01fc7281724b88a30ceedc4eb94393173a68898a30fc4289f",
+  "core/memory/neurona.py": "da5943dab2d32c512c303a8fe8e3ab78cb01a8e87bcf180dbfdfc0f1eb38abe7"
+ },
+ "huella_seleccion_p4.py": "b34c46002ddf953d443d64f058a9333e340c035197e21cbf2b04662017cd1721",
+ "brazos_frente_a_G0": {
+  "G6": {
+   "Delta_conjunto": 0.001095,
+   "IC95": [
+    7.4e-05,
+    0.002266
+   ],
+   "Delta_por_idioma": {
+    "es": 0.0,
+    "en": 0.001488,
+    "zh": 0.001371,
+    "ja": 0.00152
+   },
+   "Delta_por_semilla": {
+    "2711": 0.001045,
+    "2712": 0.001364,
+    "2713": 0.000875
+   },
+   "memoriza": 175,
+   "criterios": {
+    "1_IC95_inferior_conjunto_>_0": true,
+    "2_Delta_>=_0_en_cada_idioma": true,
+    "3_Delta_>_0_en_cada_semilla": true,
+    "4_memoriza_X_<=_G0": false
+   },
+   "reemplaza_a_G0": false
+  },
+  "G12": {
+   "Delta_conjunto": 0.002091,
+   "IC95": [
+    0.000489,
+    0.004086
+   ],
+   "Delta_por_idioma": {
+    "es": 0.0,
+    "en": 0.0,
+    "zh": 0.007589,
+    "ja": 0.000774
+   },
+   "Delta_por_semilla": {
+    "2711": 0.001516,
+    "2712": 0.00102,
+    "2713": 0.003736
+   },
+   "memoriza": 223,
+   "criterios": {
+    "1_IC95_inferior_conjunto_>_0": true,
+    "2_Delta_>=_0_en_cada_idioma": true,
+    "3_Delta_>_0_en_cada_semilla": true,
+    "4_memoriza_X_<=_G0": false
+   },
+   "reemplaza_a_G0": false
+  },
+  "G24": {
+   "Delta_conjunto": 0.000491,
+   "IC95": [
+    -0.000349,
+    0.001416
+   ],
+   "Delta_por_idioma": {
+    "es": 0.0,
+    "en": 0.0,
+    "zh": 0.001631,
+    "ja": 0.000332
+   },
+   "Delta_por_semilla": {
+    "2711": 0.000426,
+    "2712": 7.9e-05,
+    "2713": 0.000967
+   },
+   "memoriza": 252,
+   "criterios": {
+    "1_IC95_inferior_conjunto_>_0": false,
+    "2_Delta_>=_0_en_cada_idioma": true,
+    "3_Delta_>_0_en_cada_semilla": true,
+    "4_memoriza_X_<=_G0": false
+   },
+   "reemplaza_a_G0": false
+  },
+  "E0": {
+   "Delta_conjunto": 0.0,
+   "IC95": [
+    0.0,
+    0.0
+   ],
+   "Delta_por_idioma": {
+    "es": 0.0,
+    "en": 0.0,
+    "zh": 0.0,
+    "ja": 0.0
+   },
+   "Delta_por_semilla": {
+    "2711": 0.0,
+    "2712": 0.0,
+    "2713": 0.0
+   },
+   "memoriza": 24,
+   "criterios": {
+    "1_IC95_inferior_conjunto_>_0": false,
+    "2_Delta_>=_0_en_cada_idioma": true,
+    "3_Delta_>_0_en_cada_semilla": false,
+    "4_memoriza_X_<=_G0": true
+   },
+   "reemplaza_a_G0": false
+  },
+  "E6": {
+   "Delta_conjunto": 0.000795,
+   "IC95": [
+    -8.7e-05,
+    0.00191
+   ],
+   "Delta_por_idioma": {
+    "es": 0.000699,
+    "en": 0.0,
+    "zh": 0.002482,
+    "ja": 0.0
+   },
+   "Delta_por_semilla": {
+    "2711": 0.000705,
+    "2712": 0.001418,
+    "2713": 0.000262
+   },
+   "memoriza": 93,
+   "criterios": {
+    "1_IC95_inferior_conjunto_>_0": false,
+    "2_Delta_>=_0_en_cada_idioma": true,
+    "3_Delta_>_0_en_cada_semilla": true,
+    "4_memoriza_X_<=_G0": false
+   },
+   "reemplaza_a_G0": false
+  },
+  "E12": {
+   "Delta_conjunto": 0.001295,
+   "IC95": [
+    0.00019,
+    0.00266
+   ],
+   "Delta_por_idioma": {
+    "es": 0.000349,
+    "en": 0.0,
+    "zh": 0.001182,
+    "ja": 0.003648
+   },
+   "Delta_por_semilla": {
+    "2711": 0.001755,
+    "2712": 0.000622,
+    "2713": 0.001508
+   },
+   "memoriza": 85,
+   "criterios": {
+    "1_IC95_inferior_conjunto_>_0": true,
+    "2_Delta_>=_0_en_cada_idioma": true,
+    "3_Delta_>_0_en_cada_semilla": true,
+    "4_memoriza_X_<=_G0": false
+   },
+   "reemplaza_a_G0": false
+  },
+  "E24": {
+   "Delta_conjunto": 0.000641,
+   "IC95": [
+    -0.000382,
+    0.001786
+   ],
+   "Delta_por_idioma": {
+    "es": 0.000349,
+    "en": -0.000744,
+    "zh": 0.002128,
+    "ja": 0.000829
+   },
+   "Delta_por_semilla": {
+    "2711": 0.000884,
+    "2712": -0.000203,
+    "2713": 0.001241
+   },
+   "memoriza": 104,
+   "criterios": {
+    "1_IC95_inferior_conjunto_>_0": false,
+    "2_Delta_>=_0_en_cada_idioma": false,
+    "3_Delta_>_0_en_cada_semilla": false,
+    "4_memoriza_X_<=_G0": false
+   },
+   "reemplaza_a_G0": false
+  }
+ },
+ "aptos": [],
+ "elegido": "G0",
+ "semilla_servida": {
+  "es": 2711,
+  "en": 2711,
+  "zh": 2711,
+  "ja": 2711
+ },
+ "memoriza_por_brazo": {
+  "G0": 42,
+  "G6": 175,
+  "G12": 223,
+  "G24": 252,
+  "E0": 24,
+  "E6": 93,
+  "E12": 85,
+  "E24": 104
+ },
+ "MRR5_validacion_servido": {
+  "es|G0|2711": 0.329036,
+  "es|G0|2712": 0.329036,
+  "es|G0|2713": 0.329036,
+  "es|G6|2711": 0.329036,
+  "es|G6|2712": 0.329036,
+  "es|G6|2713": 0.329036,
+  "es|G12|2711": 0.329036,
+  "es|G12|2712": 0.329036,
+  "es|G12|2713": 0.329036,
+  "es|G24|2711": 0.329036,
+  "es|G24|2712": 0.329036,
+  "es|G24|2713": 0.329036,
+  "es|E0|2711": 0.329036,
+  "es|E0|2712": 0.329036,
+  "es|E0|2713": 0.329036,
+  "es|E6|2711": 0.330084,
+  "es|E6|2712": 0.329036,
+  "es|E6|2713": 0.330084,
+  "es|E12|2711": 0.330084,
+  "es|E12|2712": 0.329036,
+  "es|E12|2713": 0.329036,
+  "es|E24|2711": 0.330084,
+  "es|E24|2712": 0.329036,
+  "es|E24|2713": 0.329036,
+  "en|G0|2711": 0.313616,
+  "en|G0|2712": 0.313616,
+  "en|G0|2713": 0.313616,
+  "en|G6|2711": 0.31808,
+  "en|G6|2712": 0.313616,
+  "en|G6|2713": 0.313616,
+  "en|G12|2711": 0.313616,
+  "en|G12|2712": 0.313616,
+  "en|G12|2713": 0.313616,
+  "en|G24|2711": 0.313616,
+  "en|G24|2712": 0.313616,
+  "en|G24|2713": 0.313616,
+  "en|E0|2711": 0.313616,
+  "en|E0|2712": 0.313616,
+  "en|E0|2713": 0.313616,
+  "en|E6|2711": 0.313616,
+  "en|E6|2712": 0.313616,
+  "en|E6|2713": 0.313616,
+  "en|E12|2711": 0.313616,
+  "en|E12|2712": 0.313616,
+  "en|E12|2713": 0.313616,
+  "en|E24|2711": 0.313616,
+  "en|E24|2712": 0.311384,
+  "en|E24|2713": 0.313616,
+  "zh|G0|2711": 0.26,
+  "zh|G0|2712": 0.26,
+  "zh|G0|2713": 0.26,
+  "zh|G6|2711": 0.25922,
+  "zh|G6|2712": 0.262057,
+  "zh|G6|2713": 0.262837,
+  "zh|G12|2711": 0.265816,
+  "zh|G12|2712": 0.262837,
+  "zh|G12|2713": 0.274113,
+  "zh|G24|2711": 0.260709,
+  "zh|G24|2712": 0.26156,
+  "zh|G24|2713": 0.262624,
+  "zh|E0|2711": 0.26,
+  "zh|E0|2712": 0.26,
+  "zh|E0|2713": 0.26,
+  "zh|E6|2711": 0.261773,
+  "zh|E6|2712": 0.265674,
+  "zh|E6|2713": 0.26,
+  "zh|E12|2711": 0.26,
+  "zh|E12|2712": 0.26,
+  "zh|E12|2713": 0.263546,
+  "zh|E24|2711": 0.26,
+  "zh|E24|2712": 0.261418,
+  "zh|E24|2713": 0.264965,
+  "ja|G0|2711": 0.402736,
+  "ja|G0|2712": 0.402736,
+  "ja|G0|2713": 0.402736,
+  "ja|G6|2711": 0.403234,
+  "ja|G6|2712": 0.406136,
+  "ja|G6|2713": 0.4034,
+  "ja|G12|2711": 0.402985,
+  "ja|G12|2712": 0.40398,
+  "ja|G12|2713": 0.403566,
+  "ja|G24|2711": 0.403731,
+  "ja|G24|2712": 0.401493,
+  "ja|G24|2713": 0.40398,
+  "ja|E0|2711": 0.402736,
+  "ja|E0|2712": 0.402736,
+  "ja|E0|2713": 0.402736,
+  "ja|E6|2711": 0.402736,
+  "ja|E6|2712": 0.402736,
+  "ja|E6|2713": 0.402736,
+  "ja|E12|2711": 0.408706,
+  "ja|E12|2712": 0.405224,
+  "ja|E12|2713": 0.405224,
+  "ja|E24|2711": 0.405224,
+  "ja|E24|2712": 0.402736,
+  "ja|E24|2713": 0.402736
+ },
+ "ES_frente_a_G_informativo": {
+  "E0_menos_G0": {
+   "Delta_conjunto": 0.0,
+   "IC95": [
+    0.0,
+    0.0
+   ]
+  },
+  "E6_menos_G6": {
+   "Delta_conjunto": -0.0003,
+   "IC95": [
+    -0.001647,
+    0.000942
+   ]
+  },
+  "E12_menos_G12": {
+   "Delta_conjunto": -0.000796,
+   "IC95": [
+    -0.002697,
+    0.001034
+   ]
+  },
+  "E24_menos_G24": {
+   "Delta_conjunto": 0.00015,
+   "IC95": [
+    -0.001054,
+    0.001339
+   ]
+  }
+ },
+ "preguntas_validacion": {
+  "es": 159,
+  "en": 224,
+  "zh": 235,
+  "ja": 201
+ },
+ "operativo": {
+  "E0": {
+   "en": {
+    "ascensos": 4,
+    "retiros": 4,
+    "reinicios": 0,
+    "memoriza": 0,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 153,
+    "vacias": 3,
+    "juntando": 78,
+    "tranquilas": 57,
+    "con_campeon_al_final": 0,
+    "margenes_servidos": [
+     null,
+     null,
+     null
+    ],
+    "t_ronda_max_s": 0.0789,
+    "t_total_s": 4.2
+   },
+   "es": {
+    "ascensos": 6,
+    "retiros": 0,
+    "reinicios": 0,
+    "memoriza": 0,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 105,
+    "vacias": 3,
+    "juntando": 75,
+    "tranquilas": 40,
+    "con_campeon_al_final": 2,
+    "margenes_servidos": [
+     null,
+     0.05,
+     0.1
+    ],
+    "t_ronda_max_s": 0.0729,
+    "t_total_s": 2.4
+   },
+   "ja": {
+    "ascensos": 3,
+    "retiros": 3,
+    "reinicios": 24,
+    "memoriza": 24,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 201,
+    "vacias": 0,
+    "juntando": 57,
+    "tranquilas": 71,
+    "con_campeon_al_final": 0,
+    "margenes_servidos": [
+     null,
+     null,
+     null
+    ],
+    "t_ronda_max_s": 0.0763,
+    "t_total_s": 5.2
+   },
+   "zh": {
+    "ascensos": 5,
+    "retiros": 3,
+    "reinicios": 0,
+    "memoriza": 0,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 162,
+    "vacias": 0,
+    "juntando": 60,
+    "tranquilas": 55,
+    "con_campeon_al_final": 0,
+    "margenes_servidos": [
+     null,
+     null,
+     null
+    ],
+    "t_ronda_max_s": 0.1404,
+    "t_total_s": 5.7
+   }
+  },
+  "E12": {
+   "en": {
+    "ascensos": 4,
+    "retiros": 3,
+    "reinicios": 0,
+    "memoriza": 0,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 153,
+    "vacias": 3,
+    "juntando": 78,
+    "tranquilas": 58,
+    "con_campeon_al_final": 0,
+    "margenes_servidos": [
+     null,
+     null,
+     null
+    ],
+    "t_ronda_max_s": 0.462,
+    "t_total_s": 23.8
+   },
+   "es": {
+    "ascensos": 9,
+    "retiros": 6,
+    "reinicios": 23,
+    "memoriza": 23,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 105,
+    "vacias": 3,
+    "juntando": 75,
+    "tranquilas": 21,
+    "con_campeon_al_final": 1,
+    "margenes_servidos": [
+     0.2,
+     null,
+     null
+    ],
+    "t_ronda_max_s": 0.4067,
+    "t_total_s": 18.8
+   },
+   "ja": {
+    "ascensos": 5,
+    "retiros": 1,
+    "reinicios": 62,
+    "memoriza": 62,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 201,
+    "vacias": 0,
+    "juntando": 57,
+    "tranquilas": 76,
+    "con_campeon_al_final": 3,
+    "margenes_servidos": [
+     0.2,
+     0.2,
+     0.2
+    ],
+    "t_ronda_max_s": 0.4823,
+    "t_total_s": 28.2
+   },
+   "zh": {
+    "ascensos": 17,
+    "retiros": 3,
+    "reinicios": 0,
+    "memoriza": 0,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 162,
+    "vacias": 0,
+    "juntando": 60,
+    "tranquilas": 46,
+    "con_campeon_al_final": 1,
+    "margenes_servidos": [
+     null,
+     null,
+     0.5
+    ],
+    "t_ronda_max_s": 0.4927,
+    "t_total_s": 31.9
+   }
+  },
+  "E24": {
+   "en": {
+    "ascensos": 9,
+    "retiros": 5,
+    "reinicios": 3,
+    "memoriza": 3,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 153,
+    "vacias": 3,
+    "juntando": 78,
+    "tranquilas": 42,
+    "con_campeon_al_final": 1,
+    "margenes_servidos": [
+     null,
+     1.0,
+     null
+    ],
+    "t_ronda_max_s": 0.9213,
+    "t_total_s": 46.6
+   },
+   "es": {
+    "ascensos": 10,
+    "retiros": 3,
+    "reinicios": 37,
+    "memoriza": 37,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 105,
+    "vacias": 3,
+    "juntando": 75,
+    "tranquilas": 20,
+    "con_campeon_al_final": 2,
+    "margenes_servidos": [
+     0.5,
+     0.5,
+     null
+    ],
+    "t_ronda_max_s": 0.6626,
+    "t_total_s": 34.8
+   },
+   "ja": {
+    "ascensos": 10,
+    "retiros": 5,
+    "reinicios": 63,
+    "memoriza": 63,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 201,
+    "vacias": 0,
+    "juntando": 57,
+    "tranquilas": 58,
+    "con_campeon_al_final": 2,
+    "margenes_servidos": [
+     0.5,
+     null,
+     0.5
+    ],
+    "t_ronda_max_s": 0.8178,
+    "t_total_s": 56.5
+   },
+   "zh": {
+    "ascensos": 19,
+    "retiros": 3,
+    "reinicios": 1,
+    "memoriza": 1,
+    "divergencias": 0,
+    "veto_campeon": 2,
+    "evaluadas": 162,
+    "vacias": 0,
+    "juntando": 60,
+    "tranquilas": 53,
+    "con_campeon_al_final": 2,
+    "margenes_servidos": [
+     null,
+     1.0,
+     0.5
+    ],
+    "t_ronda_max_s": 1.0094,
+    "t_total_s": 54.2
+   }
+  },
+  "E6": {
+   "en": {
+    "ascensos": 7,
+    "retiros": 4,
+    "reinicios": 2,
+    "memoriza": 2,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 153,
+    "vacias": 3,
+    "juntando": 78,
+    "tranquilas": 60,
+    "con_campeon_al_final": 0,
+    "margenes_servidos": [
+     null,
+     null,
+     null
+    ],
+    "t_ronda_max_s": 0.2798,
+    "t_total_s": 13.5
+   },
+   "es": {
+    "ascensos": 10,
+    "retiros": 5,
+    "reinicios": 44,
+    "memoriza": 44,
+    "divergencias": 0,
+    "veto_campeon": 1,
+    "evaluadas": 105,
+    "vacias": 3,
+    "juntando": 75,
+    "tranquilas": 24,
+    "con_campeon_al_final": 2,
+    "margenes_servidos": [
+     0.1,
+     null,
+     0.5
+    ],
+    "t_ronda_max_s": 0.1913,
+    "t_total_s": 10.6
+   },
+   "ja": {
+    "ascensos": 5,
+    "retiros": 2,
+    "reinicios": 46,
+    "memoriza": 46,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 201,
+    "vacias": 0,
+    "juntando": 57,
+    "tranquilas": 83,
+    "con_campeon_al_final": 2,
+    "margenes_servidos": [
+     0.5,
+     0.2,
+     null
+    ],
+    "t_ronda_max_s": 0.2532,
+    "t_total_s": 16.7
+   },
+   "zh": {
+    "ascensos": 11,
+    "retiros": 1,
+    "reinicios": 1,
+    "memoriza": 1,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 162,
+    "vacias": 0,
+    "juntando": 60,
+    "tranquilas": 61,
+    "con_campeon_al_final": 2,
+    "margenes_servidos": [
+     0.5,
+     0.5,
+     null
+    ],
+    "t_ronda_max_s": 0.5024,
+    "t_total_s": 18.8
+   }
+  },
+  "G0": {
+   "en": {
+    "ascensos": 0,
+    "retiros": 0,
+    "reinicios": 30,
+    "memoriza": 30,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 153,
+    "vacias": 3,
+    "juntando": 78,
+    "tranquilas": 81,
+    "con_campeon_al_final": 0,
+    "margenes_servidos": [
+     null,
+     null,
+     null
+    ],
+    "t_ronda_max_s": 0.0121,
+    "t_total_s": 0.6
+   },
+   "es": {
+    "ascensos": 12,
+    "retiros": 3,
+    "reinicios": 3,
+    "memoriza": 3,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 105,
+    "vacias": 3,
+    "juntando": 75,
+    "tranquilas": 0,
+    "con_campeon_al_final": 0,
+    "margenes_servidos": [
+     null,
+     null,
+     null
+    ],
+    "t_ronda_max_s": 0.0127,
+    "t_total_s": 0.6
+   },
+   "ja": {
+    "ascensos": 6,
+    "retiros": 3,
+    "reinicios": 3,
+    "memoriza": 3,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 201,
+    "vacias": 0,
+    "juntando": 57,
+    "tranquilas": 75,
+    "con_campeon_al_final": 3,
+    "margenes_servidos": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "t_ronda_max_s": 0.0196,
+    "t_total_s": 1.2
+   },
+   "zh": {
+    "ascensos": 9,
+    "retiros": 6,
+    "reinicios": 6,
+    "memoriza": 6,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 162,
+    "vacias": 0,
+    "juntando": 60,
+    "tranquilas": 48,
+    "con_campeon_al_final": 0,
+    "margenes_servidos": [
+     null,
+     null,
+     null
+    ],
+    "t_ronda_max_s": 0.0453,
+    "t_total_s": 1.3
+   }
+  },
+  "G12": {
+   "en": {
+    "ascensos": 2,
+    "retiros": 1,
+    "reinicios": 38,
+    "memoriza": 38,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 153,
+    "vacias": 3,
+    "juntando": 78,
+    "tranquilas": 71,
+    "con_campeon_al_final": 1,
+    "margenes_servidos": [
+     null,
+     1.0,
+     null
+    ],
+    "t_ronda_max_s": 0.0652,
+    "t_total_s": 3.4
+   },
+   "es": {
+    "ascensos": 5,
+    "retiros": 5,
+    "reinicios": 53,
+    "memoriza": 53,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 105,
+    "vacias": 3,
+    "juntando": 75,
+    "tranquilas": 35,
+    "con_campeon_al_final": 0,
+    "margenes_servidos": [
+     null,
+     null,
+     null
+    ],
+    "t_ronda_max_s": 0.0567,
+    "t_total_s": 2.5
+   },
+   "ja": {
+    "ascensos": 18,
+    "retiros": 4,
+    "reinicios": 79,
+    "memoriza": 79,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 201,
+    "vacias": 0,
+    "juntando": 57,
+    "tranquilas": 46,
+    "con_campeon_al_final": 3,
+    "margenes_servidos": [
+     2.0,
+     1.0,
+     1.0
+    ],
+    "t_ronda_max_s": 0.0674,
+    "t_total_s": 5.7
+   },
+   "zh": {
+    "ascensos": 10,
+    "retiros": 2,
+    "reinicios": 53,
+    "memoriza": 53,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 162,
+    "vacias": 0,
+    "juntando": 60,
+    "tranquilas": 65,
+    "con_campeon_al_final": 3,
+    "margenes_servidos": [
+     0.5,
+     1.0,
+     0.5
+    ],
+    "t_ronda_max_s": 0.0894,
+    "t_total_s": 4.7
+   }
+  },
+  "G24": {
+   "en": {
+    "ascensos": 0,
+    "retiros": 0,
+    "reinicios": 29,
+    "memoriza": 29,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 153,
+    "vacias": 3,
+    "juntando": 78,
+    "tranquilas": 81,
+    "con_campeon_al_final": 0,
+    "margenes_servidos": [
+     null,
+     null,
+     null
+    ],
+    "t_ronda_max_s": 0.1092,
+    "t_total_s": 4.6
+   },
+   "es": {
+    "ascensos": 8,
+    "retiros": 5,
+    "reinicios": 76,
+    "memoriza": 76,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 105,
+    "vacias": 3,
+    "juntando": 75,
+    "tranquilas": 9,
+    "con_campeon_al_final": 0,
+    "margenes_servidos": [
+     null,
+     null,
+     null
+    ],
+    "t_ronda_max_s": 0.0822,
+    "t_total_s": 5.2
+   },
+   "ja": {
+    "ascensos": 7,
+    "retiros": 0,
+    "reinicios": 97,
+    "memoriza": 97,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 201,
+    "vacias": 0,
+    "juntando": 57,
+    "tranquilas": 73,
+    "con_campeon_al_final": 3,
+    "margenes_servidos": [
+     2.0,
+     1.0,
+     1.0
+    ],
+    "t_ronda_max_s": 0.0884,
+    "t_total_s": 7.1
+   },
+   "zh": {
+    "ascensos": 10,
+    "retiros": 3,
+    "reinicios": 50,
+    "memoriza": 50,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 162,
+    "vacias": 0,
+    "juntando": 60,
+    "tranquilas": 61,
+    "con_campeon_al_final": 3,
+    "margenes_servidos": [
+     1.0,
+     1.0,
+     0.5
+    ],
+    "t_ronda_max_s": 0.1257,
+    "t_total_s": 7.9
+   }
+  },
+  "G6": {
+   "en": {
+    "ascensos": 2,
+    "retiros": 0,
+    "reinicios": 26,
+    "memoriza": 26,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 153,
+    "vacias": 3,
+    "juntando": 78,
+    "tranquilas": 75,
+    "con_campeon_al_final": 1,
+    "margenes_servidos": [
+     1.0,
+     null,
+     null
+    ],
+    "t_ronda_max_s": 0.045,
+    "t_total_s": 2.2
+   },
+   "es": {
+    "ascensos": 10,
+    "retiros": 6,
+    "reinicios": 60,
+    "memoriza": 60,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 105,
+    "vacias": 3,
+    "juntando": 75,
+    "tranquilas": 15,
+    "con_campeon_al_final": 0,
+    "margenes_servidos": [
+     null,
+     null,
+     null
+    ],
+    "t_ronda_max_s": 0.046,
+    "t_total_s": 2.4
+   },
+   "ja": {
+    "ascensos": 15,
+    "retiros": 3,
+    "reinicios": 45,
+    "memoriza": 45,
+    "divergencias": 0,
+    "veto_campeon": 0,
+    "evaluadas": 201,
+    "vacias": 0,
+    "juntando": 57,
+    "tranquilas": 68,
+    "con_campeon_al_final": 3,
+    "margenes_servidos": [
+     2.0,
+     1.0,
+     1.0
+    ],
+    "t_ronda_max_s": 0.0438,
+    "t_total_s": 3.3
+   },
+   "zh": {
+    "ascensos": 9,
+    "retiros": 5,
+    "reinicios": 44,
+    "memoriza": 44,
+    "divergencias": 0,
+    "veto_campeon": 2,
+    "evaluadas": 162,
+    "vacias": 0,
+    "juntando": 60,
+    "tranquilas": 46,
+    "con_campeon_al_final": 3,
+    "margenes_servidos": [
+     0.2,
+     0.5,
+     1.0
+    ],
+    "t_ronda_max_s": 0.0604,
+    "t_total_s": 4.1
+   }
+  }
+ }
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "vela",
+    "episodio": "archivo",
+    "idioma": "es",
+    "query": "¿Con qué método se seca la tinta de los planos de Lumeria?",
+    "sustantivos_clave": "tinta,planos,lumeria"
+  },
+  {
+    "id": "deposito",
+    "episodio": "archivo",
+    "idioma": "es",
+    "query": "¿En qué sala se guardaron los planos de Lumeria?",
+    "sustantivos_clave": "sala,planos,lumeria"
+  },
+  {
+    "id": "sensor",
+    "episodio": "estacion",
+    "idioma": "en",
+    "query": "What interval is used to recalibrate the sensor at Velora station?",
+    "sustantivos_clave": "interval,sensor,velora"
+  },
+  {
+    "id": "operador",
+    "episodio": "estacion",
+    "idioma": "en",
+    "query": "Who approved the Velora sensor installation?",
+    "sustantivos_clave": "approval,sensor,velora"
+  }
+]

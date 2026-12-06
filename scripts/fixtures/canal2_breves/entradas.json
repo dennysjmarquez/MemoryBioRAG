@@ -1,0 +1,16 @@
+[
+  {
+    "id": "bruma",
+    "episodio": "bruma",
+    "idioma": "en",
+    "query": "How dry was the air in the Norelia chamber?",
+    "sustantivos_clave": "air,norelia,chamber"
+  },
+  {
+    "id": "trayecto",
+    "episodio": "trayecto",
+    "idioma": "en",
+    "query": "How far did the Arelvia wagon travel?",
+    "sustantivos_clave": "wagon,arelvia,travel"
+  }
+]

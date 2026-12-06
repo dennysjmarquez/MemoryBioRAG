@@ -1,0 +1,242 @@
+{
+ "es": {
+  "idioma": "es",
+  "control_reproduce_publicado": {
+   "n_pares_E": true,
+   "n_pares_V": true,
+   "positivos_V": true,
+   "C3.5_X_max": true,
+   "C3.5_X_contenido": true
+  },
+  "pares_E_y_V": {
+   "n": 5594,
+   "pearson": 0.9876,
+   "spearman": 0.983,
+   "pct_valor_identico": 99.36
+  },
+  "pares_V": {
+   "n": 383,
+   "pearson": 0.9889,
+   "spearman": 0.9999,
+   "pct_valor_identico": 99.48
+  },
+  "listas_evaluables": {
+   "n": 252,
+   "pct_mismo_orden": 87.7,
+   "kendall_tau_medio": 0.9884
+  },
+  "incremental": {
+   "X_contenido_sobre_X_max": {
+    "dif": -0.001351,
+    "IC95": [
+     -0.004597,
+     0.000974
+    ],
+    "nodos": 252,
+    "documentos": 95,
+    "cumple": false
+   },
+   "X_max_sobre_X_contenido": {
+    "dif": 0.002925,
+    "IC95": [
+     0.0,
+     0.007195
+    ],
+    "nodos": 252,
+    "documentos": 95,
+    "cumple": false
+   },
+   "X_max_y_X_contenido_sobre_piso": {
+    "dif": 0.245444,
+    "IC95": [
+     0.196632,
+     0.295249
+    ],
+    "nodos": 252,
+    "documentos": 95,
+    "cumple": true
+   }
+  },
+  "t_s": 4816.3
+ },
+ "en": {
+  "idioma": "en",
+  "control_reproduce_publicado": {
+   "n_pares_E": true,
+   "n_pares_V": true,
+   "positivos_V": true,
+   "C3.5_X_max": true,
+   "C3.5_X_contenido": true
+  },
+  "pares_E_y_V": {
+   "n": 7362,
+   "pearson": 0.9876,
+   "spearman": 0.9823,
+   "pct_valor_identico": 98.41
+  },
+  "pares_V": {
+   "n": 1093,
+   "pearson": 0.9912,
+   "spearman": 0.9884,
+   "pct_valor_identico": 98.99
+  },
+  "listas_evaluables": {
+   "n": 179,
+   "pct_mismo_orden": 75.42,
+   "kendall_tau_medio": 0.9817
+  },
+  "incremental": {
+   "X_contenido_sobre_X_max": {
+    "dif": 0.002647,
+    "IC95": [
+     0.0,
+     0.006282
+    ],
+    "nodos": 179,
+    "documentos": 68,
+    "cumple": false
+   },
+   "X_max_sobre_X_contenido": {
+    "dif": -0.000881,
+    "IC95": [
+     -0.002725,
+     0.000657
+    ],
+    "nodos": 179,
+    "documentos": 68,
+    "cumple": false
+   },
+   "X_max_y_X_contenido_sobre_piso": {
+    "dif": 0.081489,
+    "IC95": [
+     0.018429,
+     0.148688
+    ],
+    "nodos": 179,
+    "documentos": 68,
+    "cumple": true
+   }
+  },
+  "t_s": 3974.9
+ },
+ "zh": {
+  "idioma": "zh",
+  "control_reproduce_publicado": {
+   "n_pares_E": true,
+   "n_pares_V": true,
+   "positivos_V": true,
+   "C3.5_X_max": true,
+   "C3.5_X_contenido": true
+  },
+  "pares_E_y_V": {
+   "n": 5152,
+   "pearson": 0.9975,
+   "spearman": 0.9974,
+   "pct_valor_identico": 99.83
+  },
+  "pares_V": {
+   "n": 516,
+   "pearson": 1.0,
+   "spearman": 1.0,
+   "pct_valor_identico": 100.0
+  },
+  "listas_evaluables": {
+   "n": 227,
+   "pct_mismo_orden": 94.71,
+   "kendall_tau_medio": 0.9952
+  },
+  "incremental": {
+   "X_contenido_sobre_X_max": {
+    "dif": -0.000103,
+    "IC95": [
+     -0.003839,
+     0.00363
+    ],
+    "nodos": 227,
+    "documentos": 81,
+    "cumple": false
+   },
+   "X_max_sobre_X_contenido": {
+    "dif": 0.006719,
+    "IC95": [
+     -0.001182,
+     0.019414
+    ],
+    "nodos": 227,
+    "documentos": 81,
+    "cumple": false
+   },
+   "X_max_y_X_contenido_sobre_piso": {
+    "dif": 0.259583,
+    "IC95": [
+     0.210533,
+     0.309088
+    ],
+    "nodos": 227,
+    "documentos": 81,
+    "cumple": true
+   }
+  },
+  "t_s": 581.5
+ },
+ "ja": {
+  "idioma": "ja",
+  "control_reproduce_publicado": {
+   "n_pares_E": true,
+   "n_pares_V": true,
+   "positivos_V": true,
+   "C3.5_X_max": true,
+   "C3.5_X_contenido": true
+  },
+  "pares_E_y_V": {
+   "n": 3541,
+   "pearson": 0.9939,
+   "spearman": 0.9932,
+   "pct_valor_identico": 99.01
+  },
+  "pares_V": {
+   "n": 305,
+   "pearson": 0.9953,
+   "spearman": 0.9955,
+   "pct_valor_identico": 99.02
+  },
+  "listas_evaluables": {
+   "n": 391,
+   "pct_mismo_orden": 89.0,
+   "kendall_tau_medio": 0.9893
+  },
+  "incremental": {
+   "X_contenido_sobre_X_max": {
+    "dif": 0.002376,
+    "IC95": [
+     -9.8e-05,
+     0.00576
+    ],
+    "nodos": 391,
+    "documentos": 122,
+    "cumple": false
+   },
+   "X_max_sobre_X_contenido": {
+    "dif": 0.003413,
+    "IC95": [
+     0.0,
+     0.008313
+    ],
+    "nodos": 391,
+    "documentos": 122,
+    "cumple": false
+   },
+   "X_max_y_X_contenido_sobre_piso": {
+    "dif": 0.291965,
+    "IC95": [
+     0.251045,
+     0.33124
+    ],
+    "nodos": 391,
+    "documentos": 122,
+    "cumple": true
+   }
+  },
+  "t_s": 3.3
+ }
+}

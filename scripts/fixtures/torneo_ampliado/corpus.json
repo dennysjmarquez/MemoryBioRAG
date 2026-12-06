@@ -1,0 +1,436 @@
+{
+  "documentos": [
+    [
+      "bench_source_gzip",
+      "Expediente calcedonia. The *compresslevel* argument is an integer from ``0`` to ``9`` controlling the level of compression; ``1`` is fastest and produces the least compression, and ``9`` is slowest and produces the most compression. ``0`` is no compression. The default is ``9``.",
+      "compression,fastest,gzip"
+    ],
+    [
+      "bench_root_gzip",
+      "Almavera operations catalog. The index records the compression profile of a component. This entry only identifies the installation.",
+      "almavera,operations,catalog"
+    ],
+    [
+      "bench_clue_gzip",
+      "Almavera operations catalog index for compression profile. The technical note is filed under expediente calcedonia.",
+      "operations,index,almavera"
+    ],
+    [
+      "bench_noise_gzip_0",
+      "Printer maintenance follows standard stocktaking. Section 1 of the Almavera archive.",
+      "archive,office,almavera"
+    ],
+    [
+      "bench_noise_gzip_1",
+      "Night schedules are checked weekly. Section 2 of the Almavera archive.",
+      "archive,office,almavera"
+    ],
+    [
+      "bench_noise_gzip_2",
+      "Access logs are archived in summer. Section 3 of the Almavera archive.",
+      "archive,office,almavera"
+    ],
+    [
+      "bench_noise_gzip_3",
+      "Equipment invoices are kept by month. Section 4 of the Almavera archive.",
+      "archive,office,almavera"
+    ],
+    [
+      "bench_noise_gzip_4",
+      "Route planning covers eastern entrances. Section 5 of the Almavera archive.",
+      "archive,office,almavera"
+    ],
+    [
+      "bench_noise_gzip_5",
+      "The file register records cabinet inspection. Section 6 of the Almavera archive.",
+      "archive,office,almavera"
+    ],
+    [
+      "bench_noise_gzip_6",
+      "Office labels use an alphabetic inventory. Section 7 of the Almavera archive.",
+      "archive,office,almavera"
+    ],
+    [
+      "bench_source_tempfile",
+      "Expediente selenita. This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem.",
+      "temporary,directory,cleanup"
+    ],
+    [
+      "bench_root_tempfile",
+      "Darsena operations catalog. The index records the cleanup behavior of a component. This entry only identifies the installation.",
+      "darsena,operations,catalog"
+    ],
+    [
+      "bench_clue_tempfile",
+      "Darsena operations catalog index for cleanup behavior. The technical note is filed under expediente selenita.",
+      "operations,index,darsena"
+    ],
+    [
+      "bench_noise_tempfile_0",
+      "Printer maintenance follows standard stocktaking. Section 1 of the Darsena archive.",
+      "archive,office,darsena"
+    ],
+    [
+      "bench_noise_tempfile_1",
+      "Night schedules are checked weekly. Section 2 of the Darsena archive.",
+      "archive,office,darsena"
+    ],
+    [
+      "bench_noise_tempfile_2",
+      "Access logs are archived in summer. Section 3 of the Darsena archive.",
+      "archive,office,darsena"
+    ],
+    [
+      "bench_noise_tempfile_3",
+      "Equipment invoices are kept by month. Section 4 of the Darsena archive.",
+      "archive,office,darsena"
+    ],
+    [
+      "bench_noise_tempfile_4",
+      "Route planning covers eastern entrances. Section 5 of the Darsena archive.",
+      "archive,office,darsena"
+    ],
+    [
+      "bench_noise_tempfile_5",
+      "The file register records cabinet inspection. Section 6 of the Darsena archive.",
+      "archive,office,darsena"
+    ],
+    [
+      "bench_noise_tempfile_6",
+      "Office labels use an alphabetic inventory. Section 7 of the Darsena archive.",
+      "archive,office,darsena"
+    ],
+    [
+      "bench_source_collections",
+      "Expediente obsidiana. If *maxlen* is not specified or is ``None``, deques may grow to an arbitrary length. Otherwise, the deque is bounded to the specified maximum length. Once a bounded length deque is full, when new items are added, a corresponding number of items are discarded from the opposite end. Bounded length deques provide functionality similar to the ``tail`` filter in Unix. They are also useful for tracking transactions and other pools of data",
+      "deque,bounded,length"
+    ],
+    [
+      "bench_root_collections",
+      "Talveria operations catalog. The index records the bounded queue behavior of a component. This entry only identifies the installation.",
+      "talveria,operations,catalog"
+    ],
+    [
+      "bench_clue_collections",
+      "Talveria operations catalog index for bounded queue behavior. The technical note is filed under expediente obsidiana.",
+      "operations,index,talveria"
+    ],
+    [
+      "bench_noise_collections_0",
+      "Printer maintenance follows standard stocktaking. Section 1 of the Talveria archive.",
+      "archive,office,talveria"
+    ],
+    [
+      "bench_noise_collections_1",
+      "Night schedules are checked weekly. Section 2 of the Talveria archive.",
+      "archive,office,talveria"
+    ],
+    [
+      "bench_noise_collections_2",
+      "Access logs are archived in summer. Section 3 of the Talveria archive.",
+      "archive,office,talveria"
+    ],
+    [
+      "bench_noise_collections_3",
+      "Equipment invoices are kept by month. Section 4 of the Talveria archive.",
+      "archive,office,talveria"
+    ],
+    [
+      "bench_noise_collections_4",
+      "Route planning covers eastern entrances. Section 5 of the Talveria archive.",
+      "archive,office,talveria"
+    ],
+    [
+      "bench_noise_collections_5",
+      "The file register records cabinet inspection. Section 6 of the Talveria archive.",
+      "archive,office,talveria"
+    ],
+    [
+      "bench_noise_collections_6",
+      "Office labels use an alphabetic inventory. Section 7 of the Talveria archive.",
+      "archive,office,talveria"
+    ],
+    [
+      "bench_source_secrets",
+      "The :mod:`secrets` module is used for generating cryptographically strong random numbers suitable for managing data such as passwords, account authentication, security tokens, and related secrets. In particular, :mod:`secrets` should be used in preference to the default pseudo-random number generator in the :mod:`random` module, which is designed for modelling and simulation, not security or cryptography.",
+      "secrets,security,random"
+    ],
+    [
+      "bench_source_unicodedata",
+      "For each character, there are two normal forms: normal form C and normal form D. Normal form D (NFD) is also known as canonical decomposition, and translates each character into its decomposed form. Normal form C (NFC) first applies a canonical decomposition, then composes pre-combined characters again.",
+      "unicode,canonical,decomposition"
+    ],
+    [
+      "bench_source_json",
+      "If *sort_keys* is true (default: ``False``), then the output of dictionaries will be sorted by key.",
+      "json,sort_keys,dictionaries"
+    ]
+  ],
+  "aristas": [
+    [
+      "bench_root_gzip",
+      "bench_clue_gzip",
+      0.7,
+      "co_semantica"
+    ],
+    [
+      "bench_root_gzip",
+      "bench_noise_gzip_0",
+      0.65,
+      "co_semantica"
+    ],
+    [
+      "bench_root_gzip",
+      "bench_noise_gzip_1",
+      0.65,
+      "test"
+    ],
+    [
+      "bench_root_gzip",
+      "bench_noise_gzip_2",
+      0.65,
+      "bench_unknown"
+    ],
+    [
+      "bench_root_gzip",
+      "bench_noise_gzip_3",
+      0.65,
+      "co_semantica"
+    ],
+    [
+      "bench_root_gzip",
+      "bench_noise_gzip_4",
+      0.65,
+      "test"
+    ],
+    [
+      "bench_root_gzip",
+      "bench_noise_gzip_5",
+      0.65,
+      "bench_unknown"
+    ],
+    [
+      "bench_root_gzip",
+      "bench_noise_gzip_6",
+      0.65,
+      "co_semantica"
+    ],
+    [
+      "bench_root_tempfile",
+      "bench_clue_tempfile",
+      0.7,
+      "co_semantica"
+    ],
+    [
+      "bench_root_tempfile",
+      "bench_noise_tempfile_0",
+      0.65,
+      "manual"
+    ],
+    [
+      "bench_root_tempfile",
+      "bench_noise_tempfile_1",
+      0.65,
+      "manual"
+    ],
+    [
+      "bench_root_tempfile",
+      "bench_noise_tempfile_2",
+      0.65,
+      "manual"
+    ],
+    [
+      "bench_root_tempfile",
+      "bench_noise_tempfile_3",
+      0.65,
+      "manual"
+    ],
+    [
+      "bench_root_tempfile",
+      "bench_noise_tempfile_4",
+      0.65,
+      "manual"
+    ],
+    [
+      "bench_root_tempfile",
+      "bench_noise_tempfile_5",
+      0.65,
+      "bench_unknown"
+    ],
+    [
+      "bench_root_tempfile",
+      "bench_noise_tempfile_6",
+      0.65,
+      "co_semantica"
+    ],
+    [
+      "bench_root_collections",
+      "bench_noise_collections_0",
+      0.65,
+      "co_semantica"
+    ],
+    [
+      "bench_root_collections",
+      "bench_noise_collections_1",
+      0.65,
+      "test"
+    ],
+    [
+      "bench_root_collections",
+      "bench_noise_collections_2",
+      0.65,
+      "bench_unknown"
+    ],
+    [
+      "bench_root_collections",
+      "bench_noise_collections_3",
+      0.65,
+      "co_semantica"
+    ],
+    [
+      "bench_root_collections",
+      "bench_noise_collections_4",
+      0.65,
+      "test"
+    ],
+    [
+      "bench_root_collections",
+      "bench_noise_collections_5",
+      0.65,
+      "bench_unknown"
+    ],
+    [
+      "bench_root_collections",
+      "bench_noise_collections_6",
+      0.65,
+      "co_semantica"
+    ]
+  ],
+  "casos": [
+    {
+      "id": "gzip",
+      "tipo": "lateral",
+      "query": "What is the compression profile recorded for installation Almavera?",
+      "keywords": "almavera,installation,catalog",
+      "fuente": "bench_source_gzip",
+      "fragmento": "``1`` is fastest",
+      "raiz": "bench_root_gzip",
+      "pista": "bench_clue_gzip"
+    },
+    {
+      "id": "tempfile",
+      "tipo": "lateral",
+      "query": "What is the cleanup behavior recorded for installation Darsena?",
+      "keywords": "darsena,installation,catalog",
+      "fuente": "bench_source_tempfile",
+      "fragmento": "and all its contents are removed from the filesystem",
+      "raiz": "bench_root_tempfile",
+      "pista": "bench_clue_tempfile"
+    },
+    {
+      "id": "collections",
+      "tipo": "lateral",
+      "query": "What is the bounded queue behavior recorded for installation Talveria?",
+      "keywords": "talveria,installation,catalog",
+      "fuente": "bench_source_collections",
+      "fragmento": "discarded from the opposite end",
+      "raiz": "bench_root_collections",
+      "pista": "bench_clue_collections"
+    },
+    {
+      "id": "secrets",
+      "tipo": "directa",
+      "query": "Which Python module generates cryptographically strong random numbers?",
+      "keywords": "secrets,security,random",
+      "fuente": "bench_source_secrets",
+      "fragmento": "cryptographically strong"
+    },
+    {
+      "id": "unicodedata",
+      "tipo": "directa",
+      "query": "What is Unicode normal form D also known as?",
+      "keywords": "unicode,canonical,decomposition",
+      "fuente": "bench_source_unicodedata",
+      "fragmento": "canonical decomposition"
+    },
+    {
+      "id": "json",
+      "tipo": "directa",
+      "query": "How does JSON sort dictionary output with sort_keys enabled?",
+      "keywords": "json,sort_keys,dictionaries",
+      "fuente": "bench_source_json",
+      "fragmento": "dictionaries will be sorted by key"
+    },
+    {
+      "id": "inventor",
+      "tipo": "negativa",
+      "query": "Who invented the Almavera compression profile?",
+      "keywords": "almavera,inventor,compression",
+      "fuente": null,
+      "fragmento": null
+    },
+    {
+      "id": "budget",
+      "tipo": "negativa",
+      "query": "What was the acquisition price of the Darsena installation?",
+      "keywords": "darsena,acquisition,price",
+      "fuente": null,
+      "fragmento": null
+    },
+    {
+      "id": "color",
+      "tipo": "negativa",
+      "query": "What color is the Talveria queue cabinet?",
+      "keywords": "talveria,color,cabinet",
+      "fuente": null,
+      "fragmento": null
+    }
+  ],
+  "procedencia": [
+    {
+      "nodo": "bench_source_gzip",
+      "url": "https://github.com/python/cpython/blob/v3.11.9/Doc/library/gzip.rst#L98-L101",
+      "sha256_rst": "8055306fc7daf11eef13e6c10694f456bd0b01a12bf32c027856531c31ec5277",
+      "transformacion": "espacios normalizados; alias de archivo añadido en tres fuentes"
+    },
+    {
+      "nodo": "bench_source_tempfile",
+      "url": "https://github.com/python/cpython/blob/v3.11.9/Doc/library/tempfile.rst#L136-L140",
+      "sha256_rst": "557d79d4ff2c72e7266c0a24cc713669f10afba6cd02da87d615f879bad65840",
+      "transformacion": "espacios normalizados; alias de archivo añadido en tres fuentes"
+    },
+    {
+      "nodo": "bench_source_collections",
+      "url": "https://github.com/python/cpython/blob/v3.11.9/Doc/library/collections.rst#L468-L473",
+      "sha256_rst": "5804f984a8300d5a7d018026f0fa96ce59afcb53601769b6ce64b294dff0e40d",
+      "transformacion": "espacios normalizados; alias de archivo añadido en tres fuentes"
+    },
+    {
+      "nodo": "bench_source_secrets",
+      "url": "https://github.com/python/cpython/blob/v3.11.9/Doc/library/secrets.rst#L20-L26",
+      "sha256_rst": "ce383887f1b72ae565a740cbb45fa040ac1186507d4e6d746da3b858a84817a4",
+      "transformacion": "espacios normalizados; alias de archivo añadido en tres fuentes"
+    },
+    {
+      "nodo": "bench_source_unicodedata",
+      "url": "https://github.com/python/cpython/blob/v3.11.9/Doc/library/unicodedata.rst#L115-L118",
+      "sha256_rst": "3eab81f5558aa8a59a885287f6cf1d081efb81cf86298aa52bf413c84ae96850",
+      "transformacion": "espacios normalizados; alias de archivo añadido en tres fuentes"
+    },
+    {
+      "nodo": "bench_source_json",
+      "url": "https://github.com/python/cpython/blob/v3.11.9/Doc/library/json.rst#L191-L192",
+      "sha256_rst": "b154dd5e6e61514a209bb91d9bc51909574fc8f82e5f35173d78a560817a5610",
+      "transformacion": "espacios normalizados; alias de archivo añadido en tres fuentes"
+    }
+  ],
+  "semillas": [
+    11,
+    29,
+    53
+  ],
+  "presupuesto": 3,
+  "dimension_densa": 12,
+  "bootstrap_semilla": 913,
+  "bootstrap_n": 5000
+}
