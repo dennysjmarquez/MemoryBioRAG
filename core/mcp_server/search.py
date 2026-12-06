@@ -435,7 +435,7 @@ def _recordar_impl(
             if fechas_error:
                 return fechas_error
 
-            sql = "SELECT concepto, contenido, peso_sinaptico, estado, asociaciones FROM largo_plazo WHERE creado_en >= ? AND creado_en <= ?"
+            sql = "SELECT concepto, contenido, peso_sinaptico, estado, asociaciones, creado_en FROM largo_plazo WHERE creado_en >= ? AND creado_en <= ?"
             params = [desde_ts, hasta_ts]
             if cat:
                 cat_id = cerebro._resolver_categoria_id(cat)
@@ -448,15 +448,17 @@ def _recordar_impl(
             sql += " ORDER BY creado_en DESC LIMIT ?"
             params.append(limite)
             cerebro.cursor.execute(sql, tuple(params))
-            resultados = [(r[0], r[1], r[2], r[3], r[2], r[4]) for r in cerebro.cursor.fetchall()]
-            total = len(resultados)
+            filas = cerebro.cursor.fetchall()
+            total = len(filas)
             items = [
                 {"concepto": r[0], "contenido": r[1], "peso_sinaptico": r[2],
                  "estado": r[3], "score_hibrido": min(1.0, r[2]),
+                 "timestamp_creado": r[5],
+                 "fecha_legible": datetime.fromtimestamp(r[5]).strftime("%Y-%m-%d %H:%M") if r[5] else None,
                  "asociaciones": _serializar_asociaciones(
-                     r[5], asociados, asociaciones_max
+                     r[4], asociados, asociaciones_max
                  )}
-                for r in resultados
+                for r in filas
             ]
             return json.dumps({
                 "total": total,
