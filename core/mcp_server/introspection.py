@@ -65,6 +65,8 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="mapear",
         description=(
+            "Inspecciona el inventario completo. Para encontrar un recuerdo concreto, usa recordar; para "
+            "ver solo totales, usa introspeccion.\n\n"
             "Listá todos los nodos de la memoria — activos y dormidos — ordenados de más fuerte a más débil. Para explorar qué hay, detectar nodos huérfanos, revisar categorías, o verificar que algo se guardó bien. Ojo: si hay muchos nodos, la respuesta es larga. Sin parámetros."
         ),
     )
@@ -104,6 +106,8 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="metricas_historial",
         description=(
+            "Inspecciona métricas registradas por ciclos anteriores. Para ver el estado actual, usa "
+            "introspeccion.\n\n"
             "Mostrá el historial de ciclos de sueño — cuánto se consolidó, cuánto se olvidó, qué categoría se usa más, y si el cerebro está mejorando o empeorando. Requiere haber ejecutado consolidar al menos una vez."
         ),
     )

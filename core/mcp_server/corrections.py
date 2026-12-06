@@ -20,7 +20,14 @@ def register(mcp, *, stdio=False):
                              observado_en: float, efectivo_desde: float,
                              contexto: dict, valor_anterior: str, valor_nuevo: str,
                              anterior_desde: Optional[float] = None) -> dict:
-        """Proponer sustitución estructurada: TÚ interpretas el mensaje, no el motor.
+        """Proponer qué dato sustituyó a otro, sin borrar el historial.
+
+        USAR cuando cambia un valor exclusivo en la misma entidad, atributo y alcance:
+        por ejemplo, el puerto de un servicio pasó de 8080 a 8443 en producción.
+        Producción y pruebas son alcances distintos. Nombres parecidos, mayor similitud o un Top 1 equivocado no
+        demuestran sustitución. NO usar como ajuste de ranking. Para recuperar un nodo
+        por vocabulario distinto, ver concept_hub_crear; para comparar relevancia, recordar.
+        Disponible en MCP stdio local habilitado, incluso con el prototipo temporal apagado.
 
         contexto exige {entity,attribute,scope} con identificadores estables exactos;
         valor_anterior/valor_nuevo son valores explícitos, no palabras detectadas.
@@ -52,6 +59,8 @@ def register(mcp, *, stdio=False):
         """Confirmación explícita por el cliente MCP stdio local confiable.
         Revalidación y commit atómico de ledger+arista tipada+recibo en la misma DB.
         No modifica el contenido histórico, sinapsis asociativas ni pesos.
+        Para consultar el dato vigente, usar recordar/buscar con contexto_vigencia explícito.
+        No garantiza Top 1 en búsquedas normales ni si falta el candidato respaldado.
         """
         service=configured_service(stdio=stdio)
         try:

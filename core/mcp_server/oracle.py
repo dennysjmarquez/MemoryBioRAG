@@ -212,6 +212,8 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="oraculo_preguntar",
         description=(
+            "Usa esta herramienta solo si necesitas consultar el cuaderno externo configurado. La pregunta "
+            "se envía a NotebookLM; para recuerdos locales usa recordar.\n\n"
             "Consultá el oráculo (cuaderno NotebookLM) con una pregunta específica. "
             "Requiere que nlm esté instalado y BIORAG_NOTEBOOK_ID configurado.\n\n"
             "Formato de la query: 'Agente: pregunta'. El nombre del agente es OBLIGATORIO — "

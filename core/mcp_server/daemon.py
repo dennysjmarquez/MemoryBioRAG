@@ -18,6 +18,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="hormiguita",
         description=(
+            "Ejecuta mantenimiento sobre un recuerdo específico y puede podar conexiones. Para inspeccionar sin ejecutar, usa hormiguita_estado.\n\n"
             "Procesa UN nodo específico con la Hormiguita (Gemini). "
             "Evalúa sinapsis directas y latentes del nodo usando IA y poda conexiones espurias. "
             "Usa pre-filtrado para ahorrar tokens.\n\n"
@@ -77,6 +78,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="hormiguita_estado",
         description=(
+            "Consulta el progreso del mantenimiento de conexiones sin iniciar una revisión.\n\n"
             "Muestra el estado actual de la hormiguita: nodos visitados, "
             "frontier pendiente, ciclos completados, tokens gastados. Sin parámetros."
         ),
@@ -97,6 +99,8 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="estado_dmn",
         description=(
+            "Consulta el estado del proceso autónomo. Para métricas de mantenimiento de conexiones, usa "
+            "hormiguita_estado.\n\n"
             "Consulta el estado operativo de la Red por Defecto (Default Mode Network - DMN) y la curiosidad espontánea autónoma de BioRAG v21.0. "
             "Devuelve si el hilo autónomo está activo, el tiempo de inactividad actual y la última idea/insight generada en reposo."
         ),

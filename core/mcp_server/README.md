@@ -17,6 +17,8 @@ mcp_server.py (raíz)  →  server.py  →  register(mcp) de cada archivo  →  
 
 Principio que manda aquí: **"BioRAG no piensa, el agente piensa"** (Constitución §2). Las instrucciones que el agente recibe al conectarse están en `prompt.py`.
 
+[Mapa de herramientas y parámetros publicados, con prioridades de claridad](../../docs/mcp/MAPA_HERRAMIENTAS.md).
+
 ## Los archivos
 
 | Archivo | Herramientas que expone | Por qué existe / qué aporta | Se conecta con | Notas y estado |

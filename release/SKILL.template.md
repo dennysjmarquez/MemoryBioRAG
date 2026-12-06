@@ -19,7 +19,13 @@ BioRAG provides persistent, local memory tools to an AI agent. The host agent re
 
 ## MCP tools
 
-When the BioRAG MCP server is configured, use the tools exposed by that server. Common operations include `recordar` or `buscar` for retrieval, `aprender` for an explicit durable write, `vincular` for a meaningful association, and `estado` for a status check. Tool names and arguments are defined by the server; inspect its current tool descriptions rather than guessing parameters.
+Use the server's published descriptions and schemas, not guessed parameter values.
+
+- **Retrieve:** use `recordar` with a short query and concrete `sustantivos_clave`. If no useful result appears, reformulate or report that this search did not retrieve it. Searching can create automatic links; it is not guaranteed read-only.
+- **Save:** use `aprender` for a new record. Saving is not the same as consolidation. `consolidar` can affect other pending records and links; run it only when the intended workflow calls for it.
+- **Check what is current:** use `recordar` with `contexto_vigencia` when the scope and date are known. Do not treat the first result as authoritative if there is no resolved winner.
+- **Record a replacement:** if evidence shows an earlier value was replaced in the same scope, use `registrar_correccion` → `revisar_correccion` → `confirmar_correccion` through authorized local stdio. Do not use `actualizar` to erase that history or write anything just to answer a question.
+- **Inspect or connect:** use `introspeccion` for status and `vincular` for a meaningful relationship. Use a hub only to find a reference through alternative wording, not to change which fact is current.
 
 ## Command-line fallback
 
