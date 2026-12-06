@@ -75,7 +75,8 @@ Evaluación sobre el snapshot congelado oficial canónico (**921 casos totales e
 **v36.3** registra el cierre en DEV, no cambia la fórmula ni publica Stable.
 La [nota de producción](docs/releases/PRODUCCION-v1.md) fija
 `BIORAG_CANAL2_MODO=ancla_c3` y `BIORAG_NEURONA_ASOCIATIVA=1`. C3 ordena
-Canal 2 con sus siete señales congeladas; Fuerza solo decide el peso inicial
+Canal 2 con un modelo lineal congelado de 17 entradas (ver
+[Estrella C3](#-estrella-c3--neurona-de-ordenamiento-de-asociaciones)); Fuerza solo decide el peso inicial
 cuando las reglas ya decidieron que nace una co-ocurrencia. No altera tipo,
 creación ni refuerzo. Los controles y reversión están en [`.env.example`](.env.example).
 
@@ -92,9 +93,11 @@ creación ni refuerzo. Los controles y reversión están en [`.env.example`](.en
 `biorag update` actualiza una instalación desde su canal; **no construye ni
 publica** el paquete Stable. `stage_stable.py` aplica el manifiesto, no copia
 la memoria viva ni todo el checkout; `release_stable.py` empaqueta únicamente
-el árbol revisado. Antes de empaquetar C3, resolver y probar sus recursos de
-inferencia: hoy se cargan desde `docs/`, que Stable excluye. Este cambio no
-ejecutó esos pasos ni publicó Stable.
+el árbol revisado. Los recursos de inferencia de C3 ya viven en el producto:
+`core/memory/c3_data/*.json` (verificados por SHA-256 al cargarse), declarados en
+`pyproject.toml` (`package-data`) y en `release_manifest.toml`, junto con
+`core/memory/anchor_c2.py`, `c3_inference.py` y `c3_units.py`. Ya no dependen de
+`docs/` (`ebcfa31`). Este corte no publicó Stable ni ejecutó su ensayo de instalación.
 
 ---
 
@@ -555,7 +558,49 @@ Todo el detalle, con las salidas textuales: [Experimento 09 — Que aprenda sola
 
 ---
 
-## Neurona Sináptica Estrella — canal 2: ordenar pistas, no resultados principales
+## 🧠 Estrella C3 — neurona de ordenamiento de asociaciones
+
+**Qué hace.** En cada respuesta de `recordar`, el campo `asociaciones_enriquecidas` (Canal 2) muestra, para cada
+recuerdo del top, algunos vecinos ya enlazados en el grafo. C3 decide **en qué orden** aparecen esos vecinos antes
+del corte. No crea ni borra enlaces, no cambia los resultados principales (Canal 1), no recibe la pregunta y no
+decide qué respuesta es verdadera: solo intenta que una pista útil no quede fuera de la lista por culpa de un
+enlace fuerte pero poco informativo. El agente toma la pista, reformula y verifica contra la fuente.
+
+**Cómo puntúa.** Es un **modelo lineal congelado de 17 entradas**: los coeficientes están fijos; las entradas se
+calculan para cada candidato.
+- 9 entradas *one-hot* del tipo de enlace y 1 con el peso crudo de la arista;
+- 7 «agujas» de texto entre la raíz y el vecino: `C_tfidf`, `R_max`, `R_pistas`, `X_r0_max`, `X_r0_min`,
+  `S_tem_idf` y `B_r0`. Usan una tabla de rareza congelada (`rareza_EV.json`), no las frecuencias de tu base;
+- puntaje = `w · ((x − μ) / σ)`, sin capa oculta, sin bono posicional (ε = 0) y sin reentrenamiento en servicio.
+
+Los pesos (`pesos_congelados_ciclo3.json`) se entrenaron en el laboratorio con bases de control públicas en
+es/en/zh/ja, sin usar la base privada. Su huella SHA-256 se comprueba al cargarlos.
+
+**Topes que conserva.**
+- Los enlaces `manual` y `manual_v7` quedan arriba de todo y fuera del modelo.
+- Se muestran hasta 5 vecinos por raíz, con un máximo de 2 `sinonimo_explicito`.
+- Solo entran vecinos activos con peso de arista ≥ 0,50.
+
+**Si algo falla.** Si C3 no puede hidratar o puntuar cualquiera de las raíces, **toda** la respuesta de Canal 2
+vuelve al orden histórico; nunca se mezclan órdenes. C3 solo lee la base (consultas `SELECT` en lotes de 400).
+
+**Configuración.** `BIORAG_CANAL2_MODO=ancla_c3` (por defecto en el MCP), `historico` (sin C3) o
+`manual_estable` (control sin inferencia). Reiniciar el servidor MCP tras cambiarlo. La llamada Python
+`obtener_asociaciones_enriquecidas(...)` conserva `ancla_c3=False` por defecto: el modo de entorno lo aplica el
+servidor MCP.
+
+**Lo demostrado y sus límites.**
+- En la prueba sellada del laboratorio, el modelo mejoró el MRR@5 sobre el orden histórico en los 4 idiomas
+  (Ciclo 3). Es evidencia de laboratorio en bases de control, no una certificación sobre tu memoria.
+- En el Paso 4 ningún retador con capa oculta superó a este modelo en Validación (4A.3); por eso se sirve el
+  lineal congelado. La prueba final 4A.4 queda sellada y sin ejecutar.
+- La rareza es la del corpus de laboratorio: un término muy frecuente en tu base pero ausente de esa tabla
+  cuenta como raro. Su efecto real se está midiendo como experimento, sin activar nada.
+- El gate canónico de 921 casos mide Canal 1; no valida por sí solo el orden de Canal 2.
+
+Detalle técnico, anatomía y evidencia: [Neurona Sináptica Estrella](docs/Mi%20neurona%20en%20el%20sistema/neurona_sinaptica_estrella/README.md).
+
+### Canal 2: ordenar pistas, no resultados principales
 
 La [neurona C3](docs/Mi%20neurona%20en%20el%20sistema/neurona_sinaptica_estrella/README.md) ordena los vecinos de cada recuerdo en `asociaciones_enriquecidas`. BioRAG ya recorría su grafo sin ella; C3 existe para evitar que un vínculo fuerte pero poco útil desplace la pista con la que el agente podría reformular y verificar su respuesta. Sus **17 entradas y pesos congelados** son distintos de la neurona de 29 entradas y seis unidades ocultas del canal 1, descrita abajo.
 
