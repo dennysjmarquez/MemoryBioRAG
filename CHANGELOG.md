@@ -1127,7 +1127,7 @@ lineal como causa, y el escenario de "discriminación rota". Ver `EXPERIMENTS.md
 - `dmn_engine.py` (variante modificada) — DMN con curiosidad teleológica y escaneo de gaps en reposo.
 - Módulos de apoyo (copias o variantes): `auto_clustering.py`, `clasificador_wordnet.py`, `stemmer_es.py`, `ppmi_hybrid_search.py`, `dmn_reflexion.py`.
 - Demos y tests: `demo_vivo_neocortex.py`, `run_adn_test.py`, `run_neocortex_test.py`, `run_teleology_test.py`, `test_neocortex_teleologico.py`, `test_sdm_completo.py`.
-- Documentación: 4 documentos de arquitectura/briefing, `info.md`, `teoria_de_ejes_semanticos.md`, `slide_content.md`, `SKILL.md`, y presentación `Neocórtex de Sangre: La Evolución Genética de BioRAG.pptx`.
+- Documentación: 4 documentos de arquitectura/briefing, `info.md`, `teoria_de_ejes_semanticos.md`, `slide_content.md`, `SKILL.md`, y presentación `Neocórtex de Sangre - La Evolución Genética de BioRAG.pptx`.
 
 **Concepto central:** *"razonar por esencia, no por palabras"* — dos conceptos se relacionan si comparten genes mecánicos/abstractos (p.ej. "un error de código", "frustración" o "entropía") solo por sus firmas de ADN, sin explicación previa. Añade **honestidad epistémica** (filtro de incertidumbre: si el ADN no encaja, lanza error en vez de adivinar) y **evolución proactiva** (la memoria "sueña" y marca huecos a investigar).
 
