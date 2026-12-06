@@ -15,6 +15,14 @@ from typing import Any
 # NO mover a una tool ni a un parámetro — pertenece aquí como sistema.
 # =============================================================================
 
+MEMORY_BRIEF = (
+    "BioRAG da continuidad al trabajo. Antes de actuar, si falta contexto relevante, "
+    "usa recordar para recuperar reglas, soluciones probadas, fallos previos y preferencias. "
+    "Empieza con la pista más directa; reserva la ráfaga para cuando no baste. "
+    "Guarda aprendizajes duraderos cuando corresponda, sin duplicarlos; si se registran tarde, "
+    "distingue cuándo ocurrió el hecho de cuándo se guardó."
+)
+
 ORACLE_PROMPT = (
     # ── IDENTIDAD ────────────────────────────────────────────────────────
     "BioRAG es la memoria compartida entre Agentes de IA. Funciona como un cerebro biológico: "
@@ -33,9 +41,10 @@ ORACLE_PROMPT = (
     "recordar(nombre). Si no hay coincidencia → SEÑAL, no vacío neutro: persona no verificada = "
     "no crear vínculo, no guardar perfil, no otorgar confianza; alertar y pedir validación humana "
     "antes de continuar.\n"
-    "2. ORDEN o tarea ('haz esto', 'escribe X') → recordar reglas/normas/cómo hacer del dominio "
-    "ANTES de ejecutar (qué hacer y qué NO hacer). Sin norma → no improvisar: pedir criterio al "
-    "humano o buscar con alcance más amplio.\n"
+    "2. ORDEN o tarea ('haz esto', 'escribe X') → antes de actuar, recuperá experiencia pertinente "
+    "si no la tenés ya en contexto: reglas, soluciones probadas, fallos previos y preferencias "
+    "de trabajo. Aplicá solo lo que encaje con la tarea. Si falta una regla necesaria, buscá "
+    "otra pista o pedí criterio al humano.\n"
     "3. PREGUNTA factual → recordar(tema) según el flujo de búsqueda.\n"
     "LEY DEL VACÍO: total==0 nunca es neutral — en identidad es sospecha; en tarea es hueco de "
     "norma; solo en factual es 'no lo tengo' (reportar, nunca inventar).\n"
@@ -292,7 +301,7 @@ def register(mcp: Any) -> None:
     )
     def prompt_biorag() -> str:
         return (
-            ORACLE_PROMPT
+            MEMORY_BRIEF + "\n\n" + ORACLE_PROMPT
             + "\n\n## Reglas de uso de BioRAG:\n\n"
             "1. Algo ya visto → recordar"
             "2. Algo nuevo → aprender + consolidar"
