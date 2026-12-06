@@ -18,6 +18,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="hormiguita",
         description=(
+            "Ejecuta mantenimiento sobre un recuerdo específico y puede podar conexiones. Para inspeccionar sin ejecutar, usa hormiguita_estado.\n\n"
             "Procesa UN nodo específico con la Hormiguita (Gemini). "
             "Evalúa sinapsis directas y latentes del nodo usando IA y poda conexiones espurias. "
             "Usa pre-filtrado para ahorrar tokens.\n\n"

@@ -2,7 +2,7 @@
 
 Inventario de **46 herramientas** del servidor local stdio, con la configuración por defecto. Se inspeccionó el registro y el esquema publicado por FastMCP, sin ejecutar las herramientas ni abrir una memoria de trabajo. Los parámetros se muestran en orden de publicación; **negrita** significa requerido por el esquema, no que el resto sea opcional en todos los flujos. El catálogo no incluye recursos ni prompts, que son superficies distintas.
 
-Las herramientas de corrección y planificación de actualizaciones también aparecen en el catálogo sin stdio local, pero su ejecución está restringida. La descripción debe advertirlo: **estar listada no significa estar habilitada**.
+Las herramientas de corrección y planificación de actualizaciones también aparecen en el catálogo sin stdio local, pero su ejecución está restringida. **Estar listada no significa estar habilitada**.
 
 ## Dónde debe ir cada instrucción
 
@@ -84,14 +84,14 @@ Sin parámetros.
 
 ### `vincular`
 
-[Registro y descripciones](../../core/mcp_server/synapses.py#L42).
+[Registro y descripciones](../../core/mcp_server/synapses.py#L43).
 
 - **`a`**: a: Nombre del primer nodo (snake_case). Debe existir en la memoria.
 - **`b`**: b: Nombre del segundo nodo (snake_case). Debe existir en la memoria.
 
 ### `desvincular`
 
-[Registro y descripciones](../../core/mcp_server/synapses.py#L92).
+[Registro y descripciones](../../core/mcp_server/synapses.py#L94).
 
 - **`a`**: Primer concepto (clave normalizada).
 - **`b`**: Segundo concepto (clave normalizada).
@@ -100,7 +100,7 @@ Sin parámetros.
 
 ### `asociar`
 
-[Registro y descripciones](../../core/mcp_server/synapses.py#L125).
+[Registro y descripciones](../../core/mcp_server/synapses.py#L128).
 
 - **`a`**: Primer concepto (clave normalizada).
 - **`b`**: Segundo concepto (clave normalizada). La asociación es bidireccional.
@@ -145,7 +145,7 @@ Sin parámetros.
 
 ### `concept_hub_cargar_iniciales_tool`
 
-[Registro y descripciones](../../core/mcp_server/concept_hub_tools.py#L190).
+[Registro y descripciones](../../core/mcp_server/concept_hub_tools.py#L191).
 
 Sin parámetros.
 
@@ -195,7 +195,7 @@ Sin parámetros.
 
 ### `sueno`
 
-[Registro y descripciones](../../core/mcp_server/consolidation.py#L63).
+[Registro y descripciones](../../core/mcp_server/consolidation.py#L64).
 
 Sin parámetros.
 
@@ -213,13 +213,13 @@ Sin parámetros.
 
 ### `hormiguita_estado`
 
-[Registro y descripciones](../../core/mcp_server/daemon.py#L77).
+[Registro y descripciones](../../core/mcp_server/daemon.py#L78).
 
 Sin parámetros.
 
 ### `estado_dmn`
 
-[Registro y descripciones](../../core/mcp_server/daemon.py#L97).
+[Registro y descripciones](../../core/mcp_server/daemon.py#L98).
 
 Sin parámetros.
 
@@ -277,7 +277,7 @@ Sin parámetros.
 
 ### `export_full`
 
-[Registro y descripciones](../../core/mcp_server/sync.py#L77).
+[Registro y descripciones](../../core/mcp_server/sync.py#L78).
 
 Sin parámetros.
 
@@ -338,13 +338,13 @@ Sin parámetros.
 
 ### `sustantivos`
 
-[Registro y descripciones](../../core/mcp_server/write.py#L974).
+[Registro y descripciones](../../core/mcp_server/write.py#L975).
 
 - **`concepto`**: Nombre del nodo a consultar (snake_case).
 
 ### `actualizar`
 
-[Registro y descripciones](../../core/mcp_server/write.py#L1005).
+[Registro y descripciones](../../core/mcp_server/write.py#L1006).
 
 - **`concepto`**: Nombre del nodo a actualizar (snake_case). Debe existir en largo_plazo.
 - `contenido`; por defecto `None`: Nuevo contenido del nodo.
@@ -392,7 +392,7 @@ Sin parámetros.
 
 ### `buscar`
 
-[Registro y descripciones](../../core/mcp_server/search.py#L1534).
+[Registro y descripciones](../../core/mcp_server/search.py#L1535).
 
 - **`query`**: Texto o frase a buscar en la memoria. Usar sustantivos concretos del dominio.
 - `sustantivos_clave`; por defecto `None`: NÚCLEO TEMÁTICO DE LA INTENCIÓN — obligatorio cuando la consulta contiene texto.

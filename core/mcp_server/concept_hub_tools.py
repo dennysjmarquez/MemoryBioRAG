@@ -172,6 +172,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="concept_hub_eliminar",
         description=(
+            "Elimina un hub de búsqueda. No lo uses para corregir la vigencia de un recuerdo.\n\n"
             "Elimina un hub y todos sus bridges/nodos asociados. "
             "Reversible: las filas se borran limpiamente de concept_hubs, concept_hub_bridges y concept_hub_nodes."
         ),

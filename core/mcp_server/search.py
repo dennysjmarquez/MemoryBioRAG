@@ -1071,6 +1071,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="recordar",
         description=(
+            "Consulta recuerdos y compara su contenido; no uses un resultado parecido como prueba de vigencia. Para un hecho vigente, añade contexto_vigencia. La búsqueda puede crear enlaces automáticos; no la trates como una operación garantizada de solo lectura.\n\n"
             "Evocá recuerdos de la memoria. Busca por texto, conexiones, relevancia y asociaciones.\n\n"
             "═══════════════════════════════════════════════════════\n"
             "MENTALIDAD FUNDAMENTAL — leer antes de usar este tool\n"
@@ -1534,8 +1535,8 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="buscar",
         description=(
-            "(legado) Alias de 'recordar' — preferir 'recordar' para identificar la operación cognitiva real. "
-            "Misma funcionalidad y parámetros completos. Requiere sustantivos_clave obligatorios en búsquedas textuales.\n\n"
+            "Compatibilidad: usa recordar para búsquedas nuevas. Comparte el motor, no toda la interfaz. "
+            "Para filtrar por fecha o autor u ordenar resultados, usa recordar. En búsqueda textual, aporta sustantivos_clave. La búsqueda puede crear enlaces automáticos.\n\n"
             "Parámetros: query (str), sustantivos_clave (str), dimensiones (str JSON), deep (bool), cat (str), completo (bool), asociados (bool), "
             "limite (int), preview_chars (int), context_window (int 0-2), "
             "forzar_rafaga (bool), rafaga_palabras (str), pagina (int), parafrasis (str).\n\n"

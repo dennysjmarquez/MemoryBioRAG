@@ -873,6 +873,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="agregar_sustantivos",
         description=(
+            "Añade etiquetas de búsqueda a un recuerdo; para consultar las existentes usa sustantivos.\n\n"
             "Actualiza o agrega sustantivos_clave a un nodo existente en largo_plazo (o corto_plazo).\n"
             "Permite enriquecer nodos legacy creados antes de la introducción de sustantivos_clave "
             "o corregir/refinar el centro de gravedad semántico de un nodo.\n\n"
@@ -1005,6 +1006,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="actualizar",
         description=(
+            "Modifica un recuerdo existente. Para registrar que un hecho sustituyó a otro sin borrar el historial, usa el flujo de correcciones, no sobrescribir.\n\n"
             "Actualiza o sobrescribe campos de un nodo existente en largo_plazo sin restricción temporal.\n\n"
             "Parámetros:\n"
             "- concepto (str): Nombre del nodo a actualizar (snake_case).\n"

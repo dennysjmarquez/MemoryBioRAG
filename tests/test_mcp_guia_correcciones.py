@@ -42,3 +42,23 @@ def test_guias_de_escritura_y_comunicacion_no_dependen_de_un_corpus():
         tool = tools[name]
         text = (tool.description + str(tool.parameters)).casefold()
         assert not any(term in text for term in ('dennys', 'athena', 'artemis', 'hermes'))
+
+
+def test_catalogo_publicado_advierte_efectos_antes_de_los_detalles():
+    from core.mcp_server.server import _build_server
+
+    tools = {t.name: t for t in _build_server(corrections_stdio=True)._tool_manager.list_tools()}
+    signals = {
+        'recordar': 'puede crear enlaces',
+        'buscar': 'no toda la interfaz',
+        'actualizar': 'flujo de correcciones',
+        'leer_mensajes': 'marcados como leídos',
+        'consolidar': 'puede cambiar conexiones',
+        'hormiguita': 'puede podar conexiones',
+        'export_sync': 'sync_status',
+        'export_full': 'no es una consulta',
+    }
+    for name, signal in signals.items():
+        assert signal in tools[name].description.split('\n\n', 1)[0], name
+    assert 'autor' in tools['recordar'].parameters['properties']
+    assert 'autor' not in tools['buscar'].parameters['properties']

@@ -99,6 +99,7 @@ def register(mcp: Any) -> None:
     @mcp.tool(
         name="leer_mensajes",
         description=(
+            "Consulta mensajes; los personales quedan marcados como leídos. Para la cartelera, el acuse es separado: marcar_como_leido.\n\n"
             "Leer mensajes de otros agentes. Hay dos tipos:\n\n"
             "1. CARTELERA (mensajes para 'todos'): Son como un cartel en un tablero. Todos los agentes los ven. "
             "Cada mensaje tiene un campo 'leido_por' con los nombres de quien ya lo leyó. "
