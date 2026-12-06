@@ -694,3 +694,42 @@ implica **NO LISTO PARA PUBLICAR**. Vincular reporte, commit DEV, tag y SHA
 base, entorno, hashes de los artefactos y evidencia de recuperación. Un
 artefacto cambiado invalida el ensayo. Validación técnica no es autorización
 humana de publicación.
+
+## 12. Autonomía y trazabilidad de archivos
+
+El agente, no el dueño, ubica, clasifica y verifica cada archivo que cambia.
+Usar la estructura existente; no crear una carpeta paralela para resolver
+una tarea que ya tiene sitio:
+
+| Ubicación | Propósito |
+| --- | --- |
+| `core/`, `db/`, `config/` | Runtime, SQLite y configuración pública sin secretos. Los cambios de esquema siguen el lifecycle existente. |
+| `middleware/`, `plugin/`, `skills/`, `dashboard-neuro-visor/` | Integraciones y superficies existentes; su presencia en DEV no implica inclusión en Stable. |
+| `tests/` | Pruebas automatizadas y fixtures pequeños de prueba. |
+| `scripts/` | Herramientas de desarrollo, QA y empaquetado. |
+| `docs/`, `docs/releases/` | Documentación y expedientes de versión. |
+| `release/` y `release_manifest.toml` | Plantillas y política de selección del producto Stable. |
+| `scratch/` y `.staging/` | Trabajo temporal y salidas locales de ensayo, en rutas ignoradas verificadas con `git check-ignore`. Nunca dependencias del producto. |
+
+Modificar entradas y metadatos existentes en la raíz cuando la tarea lo
+requiera. Si la ubicación de un nuevo archivo persistente no se deduce de
+este mapa ni de un precedente claro, consultar antes de crearlo. No usar
+bases vivas, secretos, datos personales ni respaldos como fixtures.
+
+Al iniciar, registrar el SHA y el estado de Git; no sobrescribir ni revertir
+cambios ajenos. Antes de cerrar, revisar altas, modificaciones, movimientos
+y bajas (`git diff --name-status -M <SHA-inicial> --` y
+`git status --short --untracked-files=all`; tras commitear, comparar también
+`<SHA-inicial> HEAD`). Contrastar archivos nuevos con este mapa, ejecutar las
+pruebas pertinentes y reportar brevemente rutas y propósito, resultados,
+riesgos y cambios pendientes. Si son muchos, conservar el inventario completo
+como evidencia y entregar un resumen por área. No limpiar a costa de borrar
+trabajo ajeno. Para Stable, el inventario decisivo es el manifiesto y el diff
+contra el tag público, incluidas las bajas; no la memoria del agente.
+
+«Prepara el release Stable» autoriza corte y ensayos locales, no push, tag
+público ni despliegue. El agente opera y reporta; el dueño decide la promoción
+sin revisar archivo por archivo. Para afirmar que la aprobación es un control
+técnico, el job y sus credenciales de publicación deben quedar protegidos por
+un revisor autorizado y sin una ruta alternativa de escritura para el agente.
+El manual no configura por sí solo esa protección ni permite omitir gates.
