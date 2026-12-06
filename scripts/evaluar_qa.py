@@ -454,7 +454,8 @@ def run_evaluation(argv=None):
         guardada_origen=guardada_origen, viva=viva, viva_vale=viva_vale, ruta_viva=ruta_viva,
         base_dir=base_dir, decision_entrenar=decision_entrenar))
     print("")
-    print("\n".join(aviso_neurona))
+    print("\n".join(aviso_neurona), flush=True)
+    print("[QA] Preparando la evaluación; el bloque anterior informa el estado del modelo.", flush=True)
     print("")
 
     # ── E1: QA honesta (obsoletas y ambiguas) ──────────────────────────────
@@ -615,7 +616,13 @@ def run_evaluation(argv=None):
     espia.__enter__()
     comparacion = QN.Comparacion()
 
-    for case in cases:
+    print(f"─── EVALUANDO {len(cases)} CASOS: búsquedas en la copia temporal ───", flush=True)
+    siguiente_aviso = time.monotonic() + 15
+    for revisados, case in enumerate(cases):
+        if time.monotonic() >= siguiente_aviso:
+            print(f"[QA] Casos revisados: {revisados}/{len(cases)} · "
+                  f"en curso: caso {revisados + 1} ({case['categoria']}).", flush=True)
+            siguiente_aviso = time.monotonic() + 15
         case_id = case["id"]
         category = case["categoria"]
         query = case["query"]
@@ -790,6 +797,7 @@ def run_evaluation(argv=None):
         # Aislar el caso siguiente del estado que este caso dejó en la DB
         nodos_restaurados_total += _restaurar_estado_nodos(db, estado_inicial_nodos)
 
+    print(f"[QA] Casos revisados: {len(cases)}/{len(cases)} · preparando resultados.", flush=True)
     elapsed_time = time.time() - start_time
     espia.__exit__(None, None, None)
     db.conn.close()
