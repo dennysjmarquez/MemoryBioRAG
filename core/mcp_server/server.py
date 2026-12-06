@@ -68,6 +68,15 @@ from core.mcp_server import search as _mcp_search
 from core.mcp_server.prompt import ORACLE_PROMPT
 
 
+# Task order, not measured popularity. Clients may reorder the published catalog.
+_TOOL_PRIORITY = (
+    "recordar", "aprender", "consolidar", "actualizar",
+    "registrar_correccion", "revisar_correccion", "confirmar_correccion",
+    "introspeccion", "mapear", "vincular",
+)
+_LEGACY_ALIASES = frozenset({"buscar", "guardar", "estado", "corteza", "asociar"})
+
+
 def _build_server(*, corrections_stdio=False):
     try:
         from mcp.server.fastmcp import FastMCP
@@ -102,7 +111,15 @@ def _build_server(*, corrections_stdio=False):
         "status=ok and the database update ID is verified. If the MCP transport closes, "
         "inspect the receipt and wait for the host to reconnect; never replace the database."
     )
-    mcp = VersionAwareFastMCP(
+    class OrderedFastMCP(VersionAwareFastMCP):
+        async def list_tools(self):
+            tools = await super().list_tools()
+            priority = {name: i for i, name in enumerate(_TOOL_PRIORITY)}
+            return sorted(tools, key=lambda tool: priority.get(
+                tool.name, len(priority) + (tool.name in _LEGACY_ALIASES),
+            ))
+
+    mcp = OrderedFastMCP(
         "biorag",
         instructions=update_instructions,
     )

@@ -4,6 +4,10 @@ Inventario de **46 herramientas** del servidor local stdio, con la configuració
 
 Las herramientas de corrección y planificación de actualizaciones también aparecen en el catálogo sin stdio local, pero su ejecución está restringida. **Estar listada no significa estar habilitada**.
 
+## Orden del catálogo
+
+`tools/list` muestra primero recuperación, guardado, consolidación, edición y los pasos de corrección. Los alias de compatibilidad aparecen al final. Es un orden por flujo de trabajo, no por tráfico medido. El cliente puede reordenar el catálogo; todavía no se ha medido su efecto sobre la selección de herramientas por un modelo.
+
 ## Retirada gradual de alias
 
 | Operación | Nombre recomendado en MCP | Alias de compatibilidad MCP | Comando CLI (sin cambios) |

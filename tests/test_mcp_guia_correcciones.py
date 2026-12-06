@@ -92,3 +92,24 @@ def test_guia_distingue_inspeccion_sesion_y_consulta_externa(monkeypatch):
     assert 'para ver solo totales, usa introspeccion' in tools['mapear']
     assert 'no el contenido de los recuerdos' in tools['concept_hub_buscar']
     assert all(text.strip() for text in tools.values())
+
+
+def test_lista_publica_prioriza_operaciones_y_relega_alias(monkeypatch):
+    import asyncio
+    from mcp.shared.memory import create_connected_server_and_client_session
+    from core.mcp_server.server import _build_server
+
+    async def listed_names(server):
+        async with create_connected_server_and_client_session(server) as client:
+            return [tool.name for tool in (await client.list_tools()).tools]
+
+    for flag in ('0', '1'):
+        monkeypatch.setenv('BIORAG_MCP_LEGACY_ALIASES', flag)
+        mcp = _build_server(corrections_stdio=True)
+        names = asyncio.run(listed_names(mcp))
+        assert names[:3] == ['recordar', 'aprender', 'consolidar']
+        assert names[4:7] == ['registrar_correccion', 'revisar_correccion', 'confirmar_correccion']
+        assert names[-5 if flag == '1' else -3:] == (
+            ['asociar', 'estado', 'corteza', 'guardar', 'buscar'] if flag == '1'
+            else ['asociar', 'estado', 'corteza'])
+        assert set(names) == {tool.name for tool in mcp._tool_manager.list_tools()}
