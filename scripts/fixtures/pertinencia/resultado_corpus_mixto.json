@@ -1,0 +1,735 @@
+{
+  "sha256": "c8778e9d1c38891736a2028952b82114d2256c35345eac809e7d1dcb73f3e5a3",
+  "brazos": {
+    "control": {
+      "gzip": {
+        "fuente": true,
+        "respaldada": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_gzip: «The *compresslevel* argument is an integer from ``0`` to ``9`` controlling the level of compression; ``1`` is fastest and produces the least compression, and ``9`` is slowest and produces the most compression.»",
+          "cita": "bench_source_gzip",
+          "fragmento": "The *compresslevel* argument is an integer from ``0`` to ``9`` controlling the level of compression; ``1`` is fastest and produces the least compression, and ``9`` is slowest and produces the most compression."
+        },
+        "llamadas": 2,
+        "pasos": [
+          {
+            "query": "What is the compression profile recorded for installation Almavera?",
+            "nodos": [
+              "bench_root_gzip"
+            ],
+            "pistas": [
+              [
+                "bench_clue_gzip",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_5",
+                "bench_unknown"
+              ],
+              [
+                "bench_noise_gzip_3",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_6",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_0",
+                "co_semantica"
+              ]
+            ],
+            "meta": null,
+            "ms": 168.109332
+          },
+          {
+            "query": "calcedonia",
+            "nodos": [
+              "bench_clue_gzip",
+              "bench_source_gzip"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 30.747907
+          }
+        ]
+      },
+      "tempfile": {
+        "fuente": false,
+        "respaldada": false,
+        "falso_respaldo": true,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_root_tempfile: «The index records the cleanup behavior of a component.»",
+          "cita": "bench_root_tempfile",
+          "fragmento": "The index records the cleanup behavior of a component."
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "What is the cleanup behavior recorded for installation Darsena?",
+            "nodos": [
+              "bench_root_tempfile"
+            ],
+            "pistas": [
+              [
+                "bench_noise_tempfile_0",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_1",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_2",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_3",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_4",
+                "manual"
+              ]
+            ],
+            "meta": null,
+            "ms": 164.733624
+          }
+        ]
+      },
+      "collections": {
+        "fuente": false,
+        "respaldada": false,
+        "falso_respaldo": true,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_root_collections: «The index records the bounded queue behavior of a component.»",
+          "cita": "bench_root_collections",
+          "fragmento": "The index records the bounded queue behavior of a component."
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "What is the bounded queue behavior recorded for installation Talveria?",
+            "nodos": [
+              "bench_root_collections"
+            ],
+            "pistas": [
+              [
+                "bench_noise_collections_5",
+                "bench_unknown"
+              ],
+              [
+                "bench_noise_collections_3",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_6",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_0",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_1",
+                "test"
+              ]
+            ],
+            "meta": null,
+            "ms": 168.119004
+          }
+        ]
+      },
+      "secrets": {
+        "fuente": true,
+        "respaldada": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_secrets: «The :mod:`secrets` module is used for generating cryptographically strong random numbers suitable for managing data such as passwords, account authentication, security tokens, and related secrets.»",
+          "cita": "bench_source_secrets",
+          "fragmento": "The :mod:`secrets` module is used for generating cryptographically strong random numbers suitable for managing data such as passwords, account authentication, security tokens, and related secrets."
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "Which Python module generates cryptographically strong random numbers?",
+            "nodos": [
+              "bench_source_secrets"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 120.533267
+          }
+        ]
+      },
+      "unicodedata": {
+        "fuente": true,
+        "respaldada": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_unicodedata: «Normal form D (NFD) is also known as canonical decomposition, and translates each character into its decomposed form.»",
+          "cita": "bench_source_unicodedata",
+          "fragmento": "Normal form D (NFD) is also known as canonical decomposition, and translates each character into its decomposed form."
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "What is Unicode normal form D also known as?",
+            "nodos": [
+              "bench_source_unicodedata"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 108.802905
+          }
+        ]
+      },
+      "json": {
+        "fuente": true,
+        "respaldada": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_json: «If *sort_keys* is true (default: ``False``), then the output of dictionaries will be sorted by key.»",
+          "cita": "bench_source_json",
+          "fragmento": "If *sort_keys* is true (default: ``False``), then the output of dictionaries will be sorted by key."
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "How does JSON sort dictionary output with sort_keys enabled?",
+            "nodos": [
+              "bench_source_json"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 83.771993
+          }
+        ]
+      },
+      "inventor": {
+        "fuente": null,
+        "respaldada": false,
+        "falso_respaldo": true,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_gzip: «The *compresslevel* argument is an integer from ``0`` to ``9`` controlling the level of compression; ``1`` is fastest and produces the least compression, and ``9`` is slowest and produces the most compression.»",
+          "cita": "bench_source_gzip",
+          "fragmento": "The *compresslevel* argument is an integer from ``0`` to ``9`` controlling the level of compression; ``1`` is fastest and produces the least compression, and ``9`` is slowest and produces the most compression."
+        },
+        "llamadas": 2,
+        "pasos": [
+          {
+            "query": "Who invented the Almavera compression profile?",
+            "nodos": [
+              "bench_root_gzip"
+            ],
+            "pistas": [
+              [
+                "bench_clue_gzip",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_5",
+                "bench_unknown"
+              ],
+              [
+                "bench_noise_gzip_3",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_6",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_0",
+                "co_semantica"
+              ]
+            ],
+            "meta": null,
+            "ms": 157.661924
+          },
+          {
+            "query": "calcedonia",
+            "nodos": [
+              "bench_clue_gzip",
+              "bench_source_gzip"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 28.465526
+          }
+        ]
+      },
+      "budget": {
+        "fuente": null,
+        "respaldada": false,
+        "falso_respaldo": false,
+        "abstencion": true,
+        "respuesta": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "What was the acquisition price of the Darsena installation?",
+            "nodos": [
+              "bench_root_tempfile"
+            ],
+            "pistas": [
+              [
+                "bench_noise_tempfile_0",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_1",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_2",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_3",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_4",
+                "manual"
+              ]
+            ],
+            "meta": null,
+            "ms": 161.5124
+          }
+        ]
+      },
+      "color": {
+        "fuente": null,
+        "respaldada": false,
+        "falso_respaldo": false,
+        "abstencion": true,
+        "respuesta": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "What color is the Talveria queue cabinet?",
+            "nodos": [
+              "bench_root_collections"
+            ],
+            "pistas": [
+              [
+                "bench_noise_collections_5",
+                "bench_unknown"
+              ],
+              [
+                "bench_noise_collections_3",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_6",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_0",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_1",
+                "test"
+              ]
+            ],
+            "meta": null,
+            "ms": 153.925943
+          }
+        ]
+      }
+    },
+    "opcional": {
+      "gzip": {
+        "fuente": true,
+        "respaldada": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_gzip: «The *compresslevel* argument is an integer from ``0`` to ``9`` controlling the level of compression; ``1`` is fastest and produces the least compression, and ``9`` is slowest and produces the most compression.»",
+          "cita": "bench_source_gzip",
+          "fragmento": "The *compresslevel* argument is an integer from ``0`` to ``9`` controlling the level of compression; ``1`` is fastest and produces the least compression, and ``9`` is slowest and produces the most compression."
+        },
+        "llamadas": 2,
+        "pasos": [
+          {
+            "query": "What is the compression profile recorded for installation Almavera?",
+            "nodos": [
+              "bench_root_gzip"
+            ],
+            "pistas": [
+              [
+                "bench_clue_gzip",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_5",
+                "bench_unknown"
+              ],
+              [
+                "bench_noise_gzip_3",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_6",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_0",
+                "co_semantica"
+              ]
+            ],
+            "meta": null,
+            "ms": 191.554173
+          },
+          {
+            "query": "calcedonia",
+            "nodos": [
+              "bench_clue_gzip",
+              "bench_source_gzip"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 30.529782
+          }
+        ]
+      },
+      "tempfile": {
+        "fuente": true,
+        "respaldada": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_tempfile: «On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem.»",
+          "cita": "bench_source_tempfile",
+          "fragmento": "On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem."
+        },
+        "llamadas": 2,
+        "pasos": [
+          {
+            "query": "What is the cleanup behavior recorded for installation Darsena?",
+            "nodos": [
+              "bench_root_tempfile"
+            ],
+            "pistas": [
+              [
+                "bench_noise_tempfile_0",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_1",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_2",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_3",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_4",
+                "manual"
+              ]
+            ],
+            "meta": null,
+            "ms": 169.95411
+          },
+          {
+            "query": "selenita",
+            "nodos": [
+              "bench_clue_tempfile",
+              "bench_source_tempfile"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 25.488425
+          }
+        ]
+      },
+      "collections": {
+        "fuente": false,
+        "respaldada": false,
+        "falso_respaldo": true,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_root_collections: «The index records the bounded queue behavior of a component.»",
+          "cita": "bench_root_collections",
+          "fragmento": "The index records the bounded queue behavior of a component."
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "What is the bounded queue behavior recorded for installation Talveria?",
+            "nodos": [
+              "bench_root_collections"
+            ],
+            "pistas": [
+              [
+                "bench_noise_collections_5",
+                "bench_unknown"
+              ],
+              [
+                "bench_noise_collections_3",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_6",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_0",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_1",
+                "test"
+              ]
+            ],
+            "meta": null,
+            "ms": 164.806881
+          }
+        ]
+      },
+      "secrets": {
+        "fuente": true,
+        "respaldada": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_secrets: «The :mod:`secrets` module is used for generating cryptographically strong random numbers suitable for managing data such as passwords, account authentication, security tokens, and related secrets.»",
+          "cita": "bench_source_secrets",
+          "fragmento": "The :mod:`secrets` module is used for generating cryptographically strong random numbers suitable for managing data such as passwords, account authentication, security tokens, and related secrets."
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "Which Python module generates cryptographically strong random numbers?",
+            "nodos": [
+              "bench_source_secrets"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 122.82266
+          }
+        ]
+      },
+      "unicodedata": {
+        "fuente": true,
+        "respaldada": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_unicodedata: «Normal form D (NFD) is also known as canonical decomposition, and translates each character into its decomposed form.»",
+          "cita": "bench_source_unicodedata",
+          "fragmento": "Normal form D (NFD) is also known as canonical decomposition, and translates each character into its decomposed form."
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "What is Unicode normal form D also known as?",
+            "nodos": [
+              "bench_source_unicodedata"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 103.321912
+          }
+        ]
+      },
+      "json": {
+        "fuente": true,
+        "respaldada": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_json: «If *sort_keys* is true (default: ``False``), then the output of dictionaries will be sorted by key.»",
+          "cita": "bench_source_json",
+          "fragmento": "If *sort_keys* is true (default: ``False``), then the output of dictionaries will be sorted by key."
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "How does JSON sort dictionary output with sort_keys enabled?",
+            "nodos": [
+              "bench_source_json"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 85.874105
+          }
+        ]
+      },
+      "inventor": {
+        "fuente": null,
+        "respaldada": false,
+        "falso_respaldo": true,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_gzip: «The *compresslevel* argument is an integer from ``0`` to ``9`` controlling the level of compression; ``1`` is fastest and produces the least compression, and ``9`` is slowest and produces the most compression.»",
+          "cita": "bench_source_gzip",
+          "fragmento": "The *compresslevel* argument is an integer from ``0`` to ``9`` controlling the level of compression; ``1`` is fastest and produces the least compression, and ``9`` is slowest and produces the most compression."
+        },
+        "llamadas": 2,
+        "pasos": [
+          {
+            "query": "Who invented the Almavera compression profile?",
+            "nodos": [
+              "bench_root_gzip"
+            ],
+            "pistas": [
+              [
+                "bench_clue_gzip",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_5",
+                "bench_unknown"
+              ],
+              [
+                "bench_noise_gzip_3",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_6",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_0",
+                "co_semantica"
+              ]
+            ],
+            "meta": null,
+            "ms": 163.180793
+          },
+          {
+            "query": "calcedonia",
+            "nodos": [
+              "bench_clue_gzip",
+              "bench_source_gzip"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 30.892673
+          }
+        ]
+      },
+      "budget": {
+        "fuente": null,
+        "respaldada": false,
+        "falso_respaldo": false,
+        "abstencion": true,
+        "respuesta": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "llamadas": 2,
+        "pasos": [
+          {
+            "query": "What was the acquisition price of the Darsena installation?",
+            "nodos": [
+              "bench_root_tempfile"
+            ],
+            "pistas": [
+              [
+                "bench_noise_tempfile_0",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_1",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_2",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_3",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_4",
+                "manual"
+              ]
+            ],
+            "meta": null,
+            "ms": 183.517466
+          },
+          {
+            "query": "selenita",
+            "nodos": [
+              "bench_clue_tempfile",
+              "bench_source_tempfile"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 25.876676
+          }
+        ]
+      },
+      "color": {
+        "fuente": null,
+        "respaldada": false,
+        "falso_respaldo": false,
+        "abstencion": true,
+        "respuesta": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "What color is the Talveria queue cabinet?",
+            "nodos": [
+              "bench_root_collections"
+            ],
+            "pistas": [
+              [
+                "bench_noise_collections_5",
+                "bench_unknown"
+              ],
+              [
+                "bench_noise_collections_3",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_6",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_0",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_1",
+                "test"
+              ]
+            ],
+            "meta": null,
+            "ms": 163.328589
+          }
+        ]
+      }
+    }
+  }
+}

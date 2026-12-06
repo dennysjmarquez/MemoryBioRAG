@@ -1,0 +1,71 @@
+{
+ "fase": "4A.1b (en seco, sin métricas)",
+ "protocolo": "PROTOCOLO_PASO4.md v1.3 (5aadbb3)",
+ "simulacion_p4.py seco zh 40": {
+  "seco": "OK",
+  "idioma": "zh",
+  "rondas": 40,
+  "preguntas": 960,
+  "t_carga_s": 4.7,
+  "tiempos": {
+   "G0": {
+    "t_total_s": 0.1,
+    "rondas_con_decision": 20,
+    "t_ronda_max_s": 0.008
+   },
+   "G6": {
+    "t_total_s": 0.4,
+    "rondas_con_decision": 20,
+    "t_ronda_max_s": 0.03
+   },
+   "G12": {
+    "t_total_s": 0.7,
+    "rondas_con_decision": 20,
+    "t_ronda_max_s": 0.056
+   },
+   "G24": {
+    "t_total_s": 1.1,
+    "rondas_con_decision": 20,
+    "t_ronda_max_s": 0.078
+   },
+   "E0": {
+    "t_total_s": 0.8,
+    "rondas_con_decision": 20,
+    "t_ronda_max_s": 0.048
+   },
+   "E6": {
+    "t_total_s": 1.9,
+    "rondas_con_decision": 20,
+    "t_ronda_max_s": 0.15
+   },
+   "E12": {
+    "t_total_s": 4.1,
+    "rondas_con_decision": 20,
+    "t_ronda_max_s": 0.273
+   },
+   "E24": {
+    "t_total_s": 8.3,
+    "rondas_con_decision": 20,
+    "t_ronda_max_s": 0.551
+   }
+  }
+ },
+ "seleccion_p4.py seco": {
+  "seco": "OK",
+  "corridas_falsas": 96
+ },
+ "veredicto_p4.py seco zh 40 30": {
+  "seco": "OK",
+  "idioma": "zh",
+  "examen_D_preguntas": 60,
+  "t_veredicto_s": 4.3
+ },
+ "huellas": {
+  "simulacion_p4.py": "d25e59f67bca09b96a607b777415c56a9b6cf655b8381a926af9e6038bad52f2",
+  "seleccion_p4.py": "b34c46002ddf953d443d64f058a9333e340c035197e21cbf2b04662017cd1721",
+  "veredicto_p4.py": "376cff241d81920d948a93d5333c6ed9ee71602aaae8da51af77ad176e81fdff",
+  "examen_j1.py": "74d4673fa22929f51d1ab00b229262c00570277a4f073b1ace0f72debe1cb8f4",
+  "mundos.py": "4889e5c8d174b3e01fc7281724b88a30ceedc4eb94393173a68898a30fc4289f"
+ },
+ "core/memory/neurona.py": "da5943dab2d32c512c303a8fe8e3ab78cb01a8e87bcf180dbfdfc0f1eb38abe7"
+}

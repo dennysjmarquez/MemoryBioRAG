@@ -1,0 +1,14 @@
+[
+  {"id":"retencion_ok","pregunta":"What is the retention period for the audit records?","texto":"Audit records are retained for 14 days after export.","cita":true},
+  {"id":"retencion_otra_relacion","pregunta":"What is the retention period for the audit records?","texto":"Audit records are exported to the archive folder after 14 days.","cita":false},
+  {"id":"destino_ok","pregunta":"Where are checksum reports exported?","texto":"Checksum reports are exported to /integrity/reports after every run.","cita":true},
+  {"id":"destino_modal","pregunta":"Where are checksum reports exported?","texto":"Checksum reports might be exported to /integrity/reports in a future build.","cita":false},
+  {"id":"capacidad_ok","pregunta":"How many cartridges fit in the cassette?","texto":"The cassette holds 12 cartridges when fully loaded.","cita":true},
+  {"id":"capacidad_negada","pregunta":"How many cartridges fit in the cassette?","texto":"The cassette does not hold 12 cartridges.","cita":false},
+  {"id":"limpieza_ok","pregunta":"What is the cleanup behavior of the staging bundle?","texto":"The staging bundle is deleted once the job succeeds.","cita":true},
+  {"id":"limpieza_incierta","pregunta":"What is the cleanup behavior of the staging bundle?","texto":"Whether the staging bundle is deleted is unknown.","cita":false},
+  {"id":"configuracion_ok","pregunta":"What settings are available for the archive utility?","texto":"The retry parameter accepts values from 1 to 8 attempts.","cita":true},
+  {"id":"relacion_desconocida","pregunta":"Who designed the archive utility?","texto":"The retry parameter accepts values from 1 to 8 attempts.","cita":false},
+  {"id":"ambigua","pregunta":"Where is the report exported and what is its retention?","texto":"The report is exported to /reports and retained for 14 days.","cita":false},
+  {"id":"conflicto","pregunta":"What is the capacity of the cassette?","texto":"The cassette holds 12 cartridges. The cassette holds 15 cartridges.","cita":false}
+]

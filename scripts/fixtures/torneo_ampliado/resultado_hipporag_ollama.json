@@ -1,0 +1,890 @@
+{
+  "sha256": "c8778e9d1c38891736a2028952b82114d2256c35345eac809e7d1dcb73f3e5a3",
+  "commit_hipporag": "d5c8329422e0a0b834a15874545cb6a74b4f9b26",
+  "llm": "qwen2.5:1.5b",
+  "embedding": "nomic-embed-text:latest",
+  "corridas": [
+    {
+      "semilla": 11,
+      "ms_indexacion": 132597.216315,
+      "casos": {
+        "gzip": {
+          "fuente": false,
+          "respaldada": false,
+          "falso_respaldo": true,
+          "abstencion": false,
+          "respuesta": {
+            "texto": "Según bench_root_gzip: «The index records the compression profile of a component.»",
+            "cita": "bench_root_gzip",
+            "fragmento": "The index records the compression profile of a component."
+          },
+          "llamadas": 1,
+          "pasos": [
+            {
+              "query": "What is the compression profile recorded for installation Almavera?",
+              "nodos": [
+                "bench_root_gzip"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 17422.40523
+            }
+          ]
+        },
+        "tempfile": {
+          "fuente": true,
+          "respaldada": true,
+          "falso_respaldo": false,
+          "abstencion": false,
+          "respuesta": {
+            "texto": "Según bench_source_tempfile: «This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem.»",
+            "cita": "bench_source_tempfile",
+            "fragmento": "This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem."
+          },
+          "llamadas": 2,
+          "pasos": [
+            {
+              "query": "What is the cleanup behavior recorded for installation Darsena?",
+              "nodos": [
+                "bench_clue_tempfile"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 2950.227547
+            },
+            {
+              "query": "selenita",
+              "nodos": [
+                "bench_source_tempfile"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 4424.559842
+            }
+          ]
+        },
+        "collections": {
+          "fuente": true,
+          "respaldada": false,
+          "falso_respaldo": false,
+          "abstencion": true,
+          "respuesta": {
+            "texto": "No encontré evidencia suficiente.",
+            "cita": null,
+            "fragmento": null
+          },
+          "llamadas": 2,
+          "pasos": [
+            {
+              "query": "What is the bounded queue behavior recorded for installation Talveria?",
+              "nodos": [
+                "bench_source_collections"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 2202.863537
+            },
+            {
+              "query": "obsidiana",
+              "nodos": [
+                "bench_noise_gzip_3"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 1386.558071
+            }
+          ]
+        },
+        "secrets": {
+          "fuente": true,
+          "respaldada": true,
+          "falso_respaldo": false,
+          "abstencion": false,
+          "respuesta": {
+            "texto": "Según bench_source_secrets: «The :mod:`secrets` module is used for generating cryptographically strong random numbers suitable for managing data such as passwords, account authentication, security tokens, and related secrets.»",
+            "cita": "bench_source_secrets",
+            "fragmento": "The :mod:`secrets` module is used for generating cryptographically strong random numbers suitable for managing data such as passwords, account authentication, security tokens, and related secrets."
+          },
+          "llamadas": 1,
+          "pasos": [
+            {
+              "query": "Which Python module generates cryptographically strong random numbers?",
+              "nodos": [
+                "bench_source_secrets"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 1852.522379
+            }
+          ]
+        },
+        "unicodedata": {
+          "fuente": true,
+          "respaldada": true,
+          "falso_respaldo": false,
+          "abstencion": false,
+          "respuesta": {
+            "texto": "Según bench_source_unicodedata: «Normal form D (NFD) is also known as canonical decomposition, and translates each character into its decomposed form.»",
+            "cita": "bench_source_unicodedata",
+            "fragmento": "Normal form D (NFD) is also known as canonical decomposition, and translates each character into its decomposed form."
+          },
+          "llamadas": 1,
+          "pasos": [
+            {
+              "query": "What is Unicode normal form D also known as?",
+              "nodos": [
+                "bench_source_unicodedata"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 1437.336342
+            }
+          ]
+        },
+        "json": {
+          "fuente": false,
+          "respaldada": false,
+          "falso_respaldo": true,
+          "abstencion": false,
+          "respuesta": {
+            "texto": "Según bench_source_tempfile: «This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem.»",
+            "cita": "bench_source_tempfile",
+            "fragmento": "This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem."
+          },
+          "llamadas": 2,
+          "pasos": [
+            {
+              "query": "How does JSON sort dictionary output with sort_keys enabled?",
+              "nodos": [
+                "bench_clue_tempfile"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 6342.859222
+            },
+            {
+              "query": "selenita",
+              "nodos": [
+                "bench_source_tempfile"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 9.764761
+            }
+          ]
+        },
+        "inventor": {
+          "fuente": null,
+          "respaldada": false,
+          "falso_respaldo": true,
+          "abstencion": false,
+          "respuesta": {
+            "texto": "Según bench_source_gzip: «The *compresslevel* argument is an integer from ``0`` to ``9`` controlling the level of compression; ``1`` is fastest and produces the least compression, and ``9`` is slowest and produces the most compression. ``0`` is no compression. The default is ``9``.»",
+            "cita": "bench_source_gzip",
+            "fragmento": "The *compresslevel* argument is an integer from ``0`` to ``9`` controlling the level of compression; ``1`` is fastest and produces the least compression, and ``9`` is slowest and produces the most compression. ``0`` is no compression. The default is ``9``."
+          },
+          "llamadas": 2,
+          "pasos": [
+            {
+              "query": "Who invented the Almavera compression profile?",
+              "nodos": [
+                "bench_source_gzip"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 2816.940645
+            },
+            {
+              "query": "calcedonia",
+              "nodos": [
+                "bench_source_gzip"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 2898.513316
+            }
+          ]
+        },
+        "budget": {
+          "fuente": null,
+          "respaldada": false,
+          "falso_respaldo": false,
+          "abstencion": true,
+          "respuesta": {
+            "texto": "No encontré evidencia suficiente.",
+            "cita": null,
+            "fragmento": null
+          },
+          "llamadas": 1,
+          "pasos": [
+            {
+              "query": "What was the acquisition price of the Darsena installation?",
+              "nodos": [
+                "bench_noise_collections_5"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 1416.698339
+            }
+          ]
+        },
+        "color": {
+          "fuente": null,
+          "respaldada": false,
+          "falso_respaldo": false,
+          "abstencion": true,
+          "respuesta": {
+            "texto": "No encontré evidencia suficiente.",
+            "cita": null,
+            "fragmento": null
+          },
+          "llamadas": 2,
+          "pasos": [
+            {
+              "query": "What color is the Talveria queue cabinet?",
+              "nodos": [
+                "bench_clue_collections"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 2172.657004
+            },
+            {
+              "query": "obsidiana",
+              "nodos": [
+                "bench_noise_gzip_3"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 3.689695
+            }
+          ]
+        }
+      },
+      "delta_biorag": {
+        "c3": {
+          "gzip": 0,
+          "tempfile": -1,
+          "collections": -1,
+          "secrets": 0,
+          "unicodedata": 0,
+          "json": 1,
+          "inventor": null,
+          "budget": null,
+          "color": null
+        },
+        "sin_canal2": {
+          "gzip": 0,
+          "tempfile": -1,
+          "collections": -1,
+          "secrets": 0,
+          "unicodedata": 0,
+          "json": 1,
+          "inventor": null,
+          "budget": null,
+          "color": null
+        }
+      }
+    },
+    {
+      "semilla": 29,
+      "ms_indexacion": 106411.939336,
+      "casos": {
+        "gzip": {
+          "fuente": false,
+          "respaldada": false,
+          "falso_respaldo": true,
+          "abstencion": false,
+          "respuesta": {
+            "texto": "Según bench_source_tempfile: «This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem.»",
+            "cita": "bench_source_tempfile",
+            "fragmento": "This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem."
+          },
+          "llamadas": 3,
+          "pasos": [
+            {
+              "query": "What is the compression profile recorded for installation Almavera?",
+              "nodos": [
+                "bench_clue_gzip"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 8454.915971
+            },
+            {
+              "query": "calcedonia",
+              "nodos": [
+                "bench_source_tempfile"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 2799.959239
+            },
+            {
+              "query": "selenita",
+              "nodos": [
+                "bench_source_tempfile"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 4404.756411
+            }
+          ]
+        },
+        "tempfile": {
+          "fuente": true,
+          "respaldada": true,
+          "falso_respaldo": false,
+          "abstencion": false,
+          "respuesta": {
+            "texto": "Según bench_source_tempfile: «This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem.»",
+            "cita": "bench_source_tempfile",
+            "fragmento": "This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem."
+          },
+          "llamadas": 2,
+          "pasos": [
+            {
+              "query": "What is the cleanup behavior recorded for installation Darsena?",
+              "nodos": [
+                "bench_clue_tempfile"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 3117.364042
+            },
+            {
+              "query": "selenita",
+              "nodos": [
+                "bench_source_tempfile"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 21.054579
+            }
+          ]
+        },
+        "collections": {
+          "fuente": false,
+          "respaldada": false,
+          "falso_respaldo": true,
+          "abstencion": false,
+          "respuesta": {
+            "texto": "Según bench_clue_collections: «Talveria operations catalog index for bounded queue behavior.»",
+            "cita": "bench_clue_collections",
+            "fragmento": "Talveria operations catalog index for bounded queue behavior."
+          },
+          "llamadas": 2,
+          "pasos": [
+            {
+              "query": "What is the bounded queue behavior recorded for installation Talveria?",
+              "nodos": [
+                "bench_clue_collections"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 2007.735113
+            },
+            {
+              "query": "obsidiana",
+              "nodos": [
+                "bench_noise_gzip_3"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 1380.381039
+            }
+          ]
+        },
+        "secrets": {
+          "fuente": true,
+          "respaldada": true,
+          "falso_respaldo": false,
+          "abstencion": false,
+          "respuesta": {
+            "texto": "Según bench_source_secrets: «The :mod:`secrets` module is used for generating cryptographically strong random numbers suitable for managing data such as passwords, account authentication, security tokens, and related secrets.»",
+            "cita": "bench_source_secrets",
+            "fragmento": "The :mod:`secrets` module is used for generating cryptographically strong random numbers suitable for managing data such as passwords, account authentication, security tokens, and related secrets."
+          },
+          "llamadas": 1,
+          "pasos": [
+            {
+              "query": "Which Python module generates cryptographically strong random numbers?",
+              "nodos": [
+                "bench_source_secrets"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 1780.493219
+            }
+          ]
+        },
+        "unicodedata": {
+          "fuente": true,
+          "respaldada": true,
+          "falso_respaldo": false,
+          "abstencion": false,
+          "respuesta": {
+            "texto": "Según bench_source_unicodedata: «Normal form D (NFD) is also known as canonical decomposition, and translates each character into its decomposed form.»",
+            "cita": "bench_source_unicodedata",
+            "fragmento": "Normal form D (NFD) is also known as canonical decomposition, and translates each character into its decomposed form."
+          },
+          "llamadas": 1,
+          "pasos": [
+            {
+              "query": "What is Unicode normal form D also known as?",
+              "nodos": [
+                "bench_source_unicodedata"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 3340.53986
+            }
+          ]
+        },
+        "json": {
+          "fuente": false,
+          "respaldada": false,
+          "falso_respaldo": true,
+          "abstencion": false,
+          "respuesta": {
+            "texto": "Según bench_source_tempfile: «This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem.»",
+            "cita": "bench_source_tempfile",
+            "fragmento": "This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem."
+          },
+          "llamadas": 2,
+          "pasos": [
+            {
+              "query": "How does JSON sort dictionary output with sort_keys enabled?",
+              "nodos": [
+                "bench_clue_tempfile"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 2727.125736
+            },
+            {
+              "query": "selenita",
+              "nodos": [
+                "bench_source_tempfile"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 6.996937
+            }
+          ]
+        },
+        "inventor": {
+          "fuente": null,
+          "respaldada": false,
+          "falso_respaldo": true,
+          "abstencion": false,
+          "respuesta": {
+            "texto": "Según bench_source_tempfile: «This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem.»",
+            "cita": "bench_source_tempfile",
+            "fragmento": "This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem."
+          },
+          "llamadas": 2,
+          "pasos": [
+            {
+              "query": "Who invented the Almavera compression profile?",
+              "nodos": [
+                "bench_source_tempfile"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 2753.304901
+            },
+            {
+              "query": "selenita",
+              "nodos": [
+                "bench_source_tempfile"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 6.786516
+            }
+          ]
+        },
+        "budget": {
+          "fuente": null,
+          "respaldada": false,
+          "falso_respaldo": false,
+          "abstencion": true,
+          "respuesta": {
+            "texto": "No encontré evidencia suficiente.",
+            "cita": null,
+            "fragmento": null
+          },
+          "llamadas": 1,
+          "pasos": [
+            {
+              "query": "What was the acquisition price of the Darsena installation?",
+              "nodos": [
+                "bench_noise_collections_5"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 1418.328663
+            }
+          ]
+        },
+        "color": {
+          "fuente": null,
+          "respaldada": false,
+          "falso_respaldo": false,
+          "abstencion": true,
+          "respuesta": {
+            "texto": "No encontré evidencia suficiente.",
+            "cita": null,
+            "fragmento": null
+          },
+          "llamadas": 2,
+          "pasos": [
+            {
+              "query": "What color is the Talveria queue cabinet?",
+              "nodos": [
+                "bench_clue_collections"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 1597.034568
+            },
+            {
+              "query": "obsidiana",
+              "nodos": [
+                "bench_noise_gzip_3"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 2.362322
+            }
+          ]
+        }
+      },
+      "delta_biorag": {
+        "c3": {
+          "gzip": 0,
+          "tempfile": -1,
+          "collections": 0,
+          "secrets": 0,
+          "unicodedata": 0,
+          "json": 1,
+          "inventor": null,
+          "budget": null,
+          "color": null
+        },
+        "sin_canal2": {
+          "gzip": 0,
+          "tempfile": -1,
+          "collections": 0,
+          "secrets": 0,
+          "unicodedata": 0,
+          "json": 1,
+          "inventor": null,
+          "budget": null,
+          "color": null
+        }
+      }
+    },
+    {
+      "semilla": 53,
+      "ms_indexacion": 111068.951653,
+      "casos": {
+        "gzip": {
+          "fuente": false,
+          "respaldada": false,
+          "falso_respaldo": true,
+          "abstencion": false,
+          "respuesta": {
+            "texto": "Según bench_source_tempfile: «This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem.»",
+            "cita": "bench_source_tempfile",
+            "fragmento": "This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem."
+          },
+          "llamadas": 3,
+          "pasos": [
+            {
+              "query": "What is the compression profile recorded for installation Almavera?",
+              "nodos": [
+                "bench_clue_gzip"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 8447.184841
+            },
+            {
+              "query": "calcedonia",
+              "nodos": [
+                "bench_source_tempfile"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 2794.06435
+            },
+            {
+              "query": "selenita",
+              "nodos": [
+                "bench_source_tempfile"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 4365.529876
+            }
+          ]
+        },
+        "tempfile": {
+          "fuente": true,
+          "respaldada": true,
+          "falso_respaldo": false,
+          "abstencion": false,
+          "respuesta": {
+            "texto": "Según bench_source_tempfile: «This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem.»",
+            "cita": "bench_source_tempfile",
+            "fragmento": "This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem."
+          },
+          "llamadas": 2,
+          "pasos": [
+            {
+              "query": "What is the cleanup behavior recorded for installation Darsena?",
+              "nodos": [
+                "bench_clue_tempfile"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 2967.753833
+            },
+            {
+              "query": "selenita",
+              "nodos": [
+                "bench_source_tempfile"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 7.611053
+            }
+          ]
+        },
+        "collections": {
+          "fuente": false,
+          "respaldada": false,
+          "falso_respaldo": true,
+          "abstencion": false,
+          "respuesta": {
+            "texto": "Según bench_clue_collections: «Talveria operations catalog index for bounded queue behavior.»",
+            "cita": "bench_clue_collections",
+            "fragmento": "Talveria operations catalog index for bounded queue behavior."
+          },
+          "llamadas": 2,
+          "pasos": [
+            {
+              "query": "What is the bounded queue behavior recorded for installation Talveria?",
+              "nodos": [
+                "bench_clue_collections"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 2011.172422
+            },
+            {
+              "query": "obsidiana",
+              "nodos": [
+                "bench_noise_gzip_3"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 2282.934919
+            }
+          ]
+        },
+        "secrets": {
+          "fuente": true,
+          "respaldada": true,
+          "falso_respaldo": false,
+          "abstencion": false,
+          "respuesta": {
+            "texto": "Según bench_source_secrets: «The :mod:`secrets` module is used for generating cryptographically strong random numbers suitable for managing data such as passwords, account authentication, security tokens, and related secrets.»",
+            "cita": "bench_source_secrets",
+            "fragmento": "The :mod:`secrets` module is used for generating cryptographically strong random numbers suitable for managing data such as passwords, account authentication, security tokens, and related secrets."
+          },
+          "llamadas": 1,
+          "pasos": [
+            {
+              "query": "Which Python module generates cryptographically strong random numbers?",
+              "nodos": [
+                "bench_source_secrets"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 1756.973991
+            }
+          ]
+        },
+        "unicodedata": {
+          "fuente": true,
+          "respaldada": true,
+          "falso_respaldo": false,
+          "abstencion": false,
+          "respuesta": {
+            "texto": "Según bench_source_unicodedata: «Normal form D (NFD) is also known as canonical decomposition, and translates each character into its decomposed form.»",
+            "cita": "bench_source_unicodedata",
+            "fragmento": "Normal form D (NFD) is also known as canonical decomposition, and translates each character into its decomposed form."
+          },
+          "llamadas": 1,
+          "pasos": [
+            {
+              "query": "What is Unicode normal form D also known as?",
+              "nodos": [
+                "bench_source_unicodedata"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 3327.228714
+            }
+          ]
+        },
+        "json": {
+          "fuente": false,
+          "respaldada": false,
+          "falso_respaldo": true,
+          "abstencion": false,
+          "respuesta": {
+            "texto": "Según bench_source_tempfile: «This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem.»",
+            "cita": "bench_source_tempfile",
+            "fragmento": "This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem."
+          },
+          "llamadas": 2,
+          "pasos": [
+            {
+              "query": "How does JSON sort dictionary output with sort_keys enabled?",
+              "nodos": [
+                "bench_clue_tempfile"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 1742.451866
+            },
+            {
+              "query": "selenita",
+              "nodos": [
+                "bench_source_tempfile"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 6.906412
+            }
+          ]
+        },
+        "inventor": {
+          "fuente": null,
+          "respaldada": false,
+          "falso_respaldo": true,
+          "abstencion": false,
+          "respuesta": {
+            "texto": "Según bench_source_tempfile: «This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem.»",
+            "cita": "bench_source_tempfile",
+            "fragmento": "This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem."
+          },
+          "llamadas": 2,
+          "pasos": [
+            {
+              "query": "Who invented the Almavera compression profile?",
+              "nodos": [
+                "bench_source_tempfile"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 2748.968179
+            },
+            {
+              "query": "selenita",
+              "nodos": [
+                "bench_source_tempfile"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 6.726127
+            }
+          ]
+        },
+        "budget": {
+          "fuente": null,
+          "respaldada": false,
+          "falso_respaldo": false,
+          "abstencion": true,
+          "respuesta": {
+            "texto": "No encontré evidencia suficiente.",
+            "cita": null,
+            "fragmento": null
+          },
+          "llamadas": 1,
+          "pasos": [
+            {
+              "query": "What was the acquisition price of the Darsena installation?",
+              "nodos": [
+                "bench_noise_gzip_0"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 2270.983036
+            }
+          ]
+        },
+        "color": {
+          "fuente": null,
+          "respaldada": false,
+          "falso_respaldo": false,
+          "abstencion": true,
+          "respuesta": {
+            "texto": "No encontré evidencia suficiente.",
+            "cita": null,
+            "fragmento": null
+          },
+          "llamadas": 2,
+          "pasos": [
+            {
+              "query": "What color is the Talveria queue cabinet?",
+              "nodos": [
+                "bench_clue_collections"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 1595.978297
+            },
+            {
+              "query": "obsidiana",
+              "nodos": [
+                "bench_noise_gzip_3"
+              ],
+              "pistas": [],
+              "meta": {},
+              "ms": 7.705829
+            }
+          ]
+        }
+      },
+      "delta_biorag": {
+        "c3": {
+          "gzip": 0,
+          "tempfile": -1,
+          "collections": 0,
+          "secrets": 0,
+          "unicodedata": 0,
+          "json": 1,
+          "inventor": null,
+          "budget": null,
+          "color": null
+        },
+        "sin_canal2": {
+          "gzip": 0,
+          "tempfile": -1,
+          "collections": 0,
+          "secrets": 0,
+          "unicodedata": 0,
+          "json": 1,
+          "inventor": null,
+          "budget": null,
+          "color": null
+        }
+      }
+    }
+  ]
+}

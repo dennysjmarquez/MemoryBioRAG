@@ -57,7 +57,8 @@ async def run(args):
                 db.close()
                 proposal=await call('registrar_correccion',dict(id='core-e2e',
                     mensaje='Actualizo: la versión del proyecto en DEV pasa de 32.4 a 36.1.',
-                    nodo_anterior=old,nodo_sucesor=new,observado_en=3,efectivo_desde=2,anterior_desde=1))
+                    nodo_anterior=old,nodo_sucesor=new,observado_en=3,efectivo_desde=2,anterior_desde=1,
+                    contexto=dict(entity='proyecto',attribute='versión',scope='dev'),valor_anterior='32.4',valor_nuevo='36.1'))
                 assert proposal['confirmed'] is False
                 db=sqlite3.connect(dbpath)
                 assert db.execute('SELECT count(*) FROM ctx_claims').fetchone()[0]==0

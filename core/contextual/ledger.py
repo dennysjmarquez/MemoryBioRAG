@@ -35,26 +35,13 @@ def instant(value):
 
 
 class Ledger:
-    def __init__(self, connection):
+    def __init__(self, connection, *, initialize=True):
         self.db = connection
+        if not initialize:
+            return
         self.db.execute('PRAGMA foreign_keys=ON')
-        self.db.executescript('''
-            CREATE TABLE IF NOT EXISTS ctx_claims (
-                id TEXT PRIMARY KEY, node TEXT NOT NULL, entity TEXT NOT NULL,
-                attribute TEXT NOT NULL, scope TEXT NOT NULL, value TEXT NOT NULL,
-                source TEXT NOT NULL, valid_from REAL NOT NULL, valid_until REAL,
-                confirmed INTEGER NOT NULL CHECK(confirmed IN (0,1))
-            );
-            CREATE INDEX IF NOT EXISTS ctx_claims_context
-              ON ctx_claims(entity,attribute,scope,valid_from);
-            CREATE TABLE IF NOT EXISTS ctx_revisions (
-                successor TEXT NOT NULL REFERENCES ctx_claims(id),
-                predecessor TEXT NOT NULL REFERENCES ctx_claims(id),
-                source TEXT NOT NULL,
-                PRIMARY KEY(successor,predecessor),
-                CHECK(successor<>predecessor)
-            );
-        ''')
+        from .schema import ensure_contextual_schema
+        ensure_contextual_schema(self.db)
 
     def add(self, c):
         for value in (c.id, c.node, c.entity, c.attribute, c.scope, c.value, c.source):

@@ -1,0 +1,17 @@
+{
+  "historica": {
+    "verificado": true,
+    "llamadas": 1,
+    "recuperacion": "contexto"
+  },
+  "opcional": {
+    "verificado": true,
+    "llamadas": 1,
+    "recuperacion": "contexto"
+  },
+  "negativo": {
+    "verificado": false,
+    "llamadas": 1,
+    "recuperacion": "contexto"
+  }
+}

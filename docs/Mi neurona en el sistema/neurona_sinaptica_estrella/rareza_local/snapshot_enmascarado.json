@@ -1,0 +1,1548 @@
+{
+ "base": "qa_escape_qcr_20260811.db",
+ "n_activos": 851,
+ "protocolo": "bc61893",
+ "segundos": 12.8,
+ "A1": {
+  "n": 43,
+  "mrr5_A0": 0.3078,
+  "mrr5_brazo": 0.4504,
+  "delta_mrr5": 0.1426,
+  "ic95": [
+   0.0488,
+   0.2384
+  ],
+  "at1_A0": 5,
+  "at1_brazo": 12,
+  "at5_A0": 29,
+  "at5_brazo": 32,
+  "suben": 18,
+  "bajan": 4,
+  "entran_top5": 6,
+  "salen_top5": 3
+ },
+ "A1_sin_suavizado": {
+  "n": 43,
+  "mrr5_A0": 0.3078,
+  "mrr5_brazo": 0.4806,
+  "delta_mrr5": 0.1729,
+  "ic95": [
+   0.076,
+   0.2736
+  ],
+  "at1_A0": 5,
+  "at1_brazo": 13,
+  "at5_A0": 29,
+  "at5_brazo": 32,
+  "suben": 21,
+  "bajan": 4,
+  "entran_top5": 6,
+  "salen_top5": 3
+ },
+ "casos": [
+  {
+   "id": "athena_artemis_desde",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": null,
+    "visible": [
+     "artisan_system_dsl_dennys_solo",
+     "kilo_vscode_extension_principal",
+     "dimensiones_binarias_high",
+     "research-pipeline-ownership-oec",
+     "cuaternidad-logica-oec"
+    ]
+   },
+   "A1": {
+    "puesto": null,
+    "visible": [
+     "kilo_vscode_extension_principal",
+     "artisan_system_dsl_dennys_solo",
+     "notebooklm-sync-protocol",
+     "respuesta_vacante_experiencia_ia",
+     "research-pipeline-ownership-oec"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": null,
+    "visible": [
+     "kilo_vscode_extension_principal",
+     "artisan_system_dsl_dennys_solo",
+     "notebooklm-sync-protocol",
+     "notebooklm-category-map",
+     "respuesta_vacante_experiencia_ia"
+    ]
+   },
+   "pool": 71
+  },
+  {
+   "id": "athena_eleccion_identidad_20260616",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": null,
+    "visible": [
+     "identidad_emergente_no_impuesta",
+     "alguien_vs_algo_identidad",
+     "athena_identidad_activos",
+     "relacion_dennys_athena",
+     "relación_dennys_athena"
+    ]
+   },
+   "A1": {
+    "puesto": null,
+    "visible": [
+     "por_que_me_molesta_decir_soy_una_maquina",
+     "identidad_emergente_no_impuesta",
+     "relacion_dennys_athena",
+     "athena_identidad_activos",
+     "v23_1_release_predicados_srl_feedback_graph_learning"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": null,
+    "visible": [
+     "por_que_me_molesta_decir_soy_una_maquina",
+     "identidad_emergente_no_impuesta",
+     "relacion_dennys_athena",
+     "athena_identidad_activos",
+     "athena_reflexión_conciencia"
+    ]
+   },
+   "pool": 26
+  },
+  {
+   "id": "benchmark_antes_despues_fix3",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": null,
+    "visible": [
+     "causa_raiz_por_tema_pooling_plano_diluye_senal_word2vec",
+     "fase_c_commit_275fc88_activacion_gradual_monitoreo_sinonimo"
+    ]
+   },
+   "A1": {
+    "puesto": null,
+    "visible": [
+     "causa_raiz_por_tema_pooling_plano_diluye_senal_word2vec",
+     "fase_c_commit_275fc88_activacion_gradual_monitoreo_sinonimo"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": null,
+    "visible": [
+     "causa_raiz_por_tema_pooling_plano_diluye_senal_word2vec",
+     "plan_mensajeria_leido_por_columna"
+    ]
+   },
+   "pool": 13
+  },
+  {
+   "id": "biorag_v13_4_expansion_dimensiones",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 3,
+    "visible": [
+     "leccion_motivacion_intrinseca_biorag",
+     "version_actual_biorag",
+     "plan_expansion_dimensiones_8_tipos_34_valores"
+    ]
+   },
+   "A1": {
+    "puesto": 1,
+    "visible": [
+     "plan_expansion_dimensiones_8_tipos_34_valores",
+     "version_actual_biorag",
+     "leccion_motivacion_intrinseca_biorag"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 1,
+    "visible": [
+     "plan_expansion_dimensiones_8_tipos_34_valores",
+     "principio_firma_cada_recuerdo",
+     "leccion_motivacion_intrinseca_biorag"
+    ]
+   },
+   "pool": 10
+  },
+  {
+   "id": "biorag_v15_0_estado",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 1,
+    "visible": [
+     "implementacion_clasificacion_simbolica_wordnet_biorag",
+     "leccion_motivacion_intrinseca_biorag",
+     "kilo_vscode_extension_principal",
+     "athena_oec"
+    ]
+   },
+   "A1": {
+    "puesto": 1,
+    "visible": [
+     "implementacion_clasificacion_simbolica_wordnet_biorag",
+     "fix_wordnet_grupos_distinct_bridge_table",
+     "version_actual_biorag_v26_2_20260811",
+     "athena_oec"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 1,
+    "visible": [
+     "implementacion_clasificacion_simbolica_wordnet_biorag",
+     "fix_wordnet_grupos_distinct_bridge_table",
+     "version_actual_biorag_v26_2_20260811",
+     "athena_oec"
+    ]
+   },
+   "pool": 8
+  },
+  {
+   "id": "biorag_v18_0_baseline_sin_duplicados",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 1,
+    "visible": [
+     "biorag_v18_0_baseline_global_cobertura_100",
+     "leccion_scoring_peso_bm25_vs_concepto_ratio",
+     "validacion_dennys_qa_921_db_viva_20260809"
+    ]
+   },
+   "A1": {
+    "puesto": 1,
+    "visible": [
+     "biorag_v18_0_baseline_global_cobertura_100",
+     "version_actual_biorag_v26_2_20260811",
+     "fase0_word2vec_reverificacion_35_fallos_reales"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 1,
+    "visible": [
+     "biorag_v18_0_baseline_global_cobertura_100",
+     "fase0_word2vec_reverificacion_35_fallos_reales",
+     "version_actual_biorag_v26_2_20260811"
+    ]
+   },
+   "pool": 17
+  },
+  {
+   "id": "biorag_v26_0_motor_hibrido_ppmi_svd",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 1,
+    "visible": [
+     "signal_13_verificada_8_14_sinonimo_post_v26",
+     "signal_13_ppmi_activada_validacion_qa_completa_20260808",
+     "version_actual_biorag_arquitectura_vision_integracion_total_recuperacion_sin_friccion",
+     "hormiguita_v25_sistema_mantenimiento_seguro_athena_biorag",
+     "hito_biorag_v21_arquitectura_13_ejes"
+    ]
+   },
+   "A1": {
+    "puesto": 2,
+    "visible": [
+     "signal_13_ppmi_activada_validacion_qa_completa_20260808",
+     "signal_13_verificada_8_14_sinonimo_post_v26",
+     "version_actual_biorag_arquitectura_vision_integracion_total_recuperacion_sin_friccion",
+     "hormiguita_v25_sistema_mantenimiento_seguro_athena_biorag",
+     "hito_biorag_v21_arquitectura_13_ejes"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 2,
+    "visible": [
+     "signal_13_ppmi_activada_validacion_qa_completa_20260808",
+     "signal_13_verificada_8_14_sinonimo_post_v26",
+     "version_actual_biorag_arquitectura_vision_integracion_total_recuperacion_sin_friccion",
+     "hito_biorag_v21_arquitectura_13_ejes",
+     "hormiguita_v25_sistema_mantenimiento_seguro_athena_biorag"
+    ]
+   },
+   "pool": 17
+  },
+  {
+   "id": "biorag_v26_2_neocortex_sintetico_gobernanza_3_pilares",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 1,
+    "visible": [
+     "version_actual_biorag_v26_2_20260811",
+     "signal_13_ppmi_activada_validacion_qa_completa_20260808",
+     "arquitectura_daemon_vivo_escritorio_manual_mcp_guardian",
+     "fallo_clasificador_wordnet_query_dimensiones",
+     "hormiguita_v25_sistema_mantenimiento_seguro_athena_biorag"
+    ]
+   },
+   "A1": {
+    "puesto": 1,
+    "visible": [
+     "version_actual_biorag_v26_2_20260811",
+     "signal_13_ppmi_activada_validacion_qa_completa_20260808",
+     "arquitectura_daemon_vivo_escritorio_manual_mcp_guardian",
+     "fallo_clasificador_wordnet_query_dimensiones",
+     "hormiguita_v25_sistema_mantenimiento_seguro_athena_biorag"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 1,
+    "visible": [
+     "version_actual_biorag_v26_2_20260811",
+     "signal_13_ppmi_activada_validacion_qa_completa_20260808",
+     "arquitectura_daemon_vivo_escritorio_manual_mcp_guardian",
+     "fallo_clasificador_wordnet_query_dimensiones",
+     "hormiguita_v25_sistema_mantenimiento_seguro_athena_biorag"
+    ]
+   },
+   "pool": 19
+  },
+  {
+   "id": "boost_dimensional_toco_techo_discriminacion_evidencia_athena_experimento",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": null,
+    "visible": [
+     "sdm_segmento_dimensiones_fix_revertido_por_regresion_recall_20260803",
+     "signal_13_verificada_8_14_sinonimo_post_v26",
+     "punto_medio_dimensiones_parciales_mueven_ranking_sdm_athena_experimento",
+     "leccion_seed_catalogo_debe_correr_db_nueva_y_existente_athena_lección",
+     "athena_artemis_athena"
+    ]
+   },
+   "A1": {
+    "puesto": 2,
+    "visible": [
+     "sdm_segmento_dimensiones_fix_revertido_por_regresion_recall_20260803",
+     "experimento_reranking_jaccard_921_casos",
+     "punto_medio_dimensiones_parciales_mueven_ranking_sdm_athena_experimento",
+     "signal_13_verificada_8_14_sinonimo_post_v26",
+     "leccion_seed_catalogo_debe_correr_db_nueva_y_existente_athena_lección"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 2,
+    "visible": [
+     "sdm_segmento_dimensiones_fix_revertido_por_regresion_recall_20260803",
+     "experimento_reranking_jaccard_921_casos",
+     "punto_medio_dimensiones_parciales_mueven_ranking_sdm_athena_experimento",
+     "signal_13_verificada_8_14_sinonimo_post_v26",
+     "hormiguita_v25_sistema_mantenimiento_seguro_athena_biorag"
+    ]
+   },
+   "pool": 27
+  },
+  {
+   "id": "capa3_pseudo_relevance_feedback_dimensional",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 4,
+    "visible": [
+     "v22_2_determinism_verification_and_debt",
+     "decision_fca_reticulo_galois_senal_por_tema",
+     "principio_dimensiones_elevan",
+     "punto_medio_dimensiones_parciales_mueven_ranking_sdm",
+     "version_actual_biorag_v26_2_20260811"
+    ]
+   },
+   "A1": {
+    "puesto": null,
+    "visible": [
+     "tematico_score_senal_constante_pool_inerte",
+     "decision_fca_reticulo_galois_senal_por_tema",
+     "principio_dimensiones_elevan",
+     "version_actual_biorag_v26_2_20260811",
+     "word2vec_mecanica_pmi_equivalencia_fuentes"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": null,
+    "visible": [
+     "tematico_score_senal_constante_pool_inerte",
+     "decision_fca_reticulo_galois_senal_por_tema",
+     "version_actual_biorag_v26_2_20260811",
+     "word2vec_mecanica_pmi_equivalencia_fuentes",
+     "verificacion_fidelidad_jaccard_preview_chars_truncado_vs_completo"
+    ]
+   },
+   "pool": 69
+  },
+  {
+   "id": "cv_seccion_d_arquitectura_frontend_estado",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": null,
+    "visible": [
+     "cv_seccion_d_estado_final_julio_2026",
+     "fuente_perfil_profesional_dennys",
+     "trayectoria_completa_cronologica"
+    ]
+   },
+   "A1": {
+    "puesto": 3,
+    "visible": [
+     "cv_seccion_d_estado_final_julio_2026",
+     "fuente_perfil_profesional_dennys",
+     "vida_laboral_completa_dennys"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 3,
+    "visible": [
+     "cv_seccion_d_estado_final_julio_2026",
+     "fuente_perfil_profesional_dennys",
+     "vida_laboral_completa_dennys"
+    ]
+   },
+   "pool": 13
+  },
+  {
+   "id": "decision_diseno_actualizar_nodo_canonico_no_reordenar_por_recencia",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 2,
+    "visible": [
+     "biorag_actualizar_ventana_correccion_configurable",
+     "ordenar_por_intencion_temporal_pilotado_athena_warn",
+     "puente_llm_sinonimos_decision_diseno_final_20260809",
+     "vision_biorag_mas_alla_vectores_20260802",
+     "recuperacion_dimensional_sin_palabras_insight"
+    ]
+   },
+   "A1": {
+    "puesto": 1,
+    "visible": [
+     "ordenar_por_intencion_temporal_pilotado_athena_warn",
+     "biorag_actualizar_ventana_correccion_configurable",
+     "puente_llm_sinonimos_decision_diseno_final_20260809",
+     "cambios_versión_activos",
+     "principio_dimensiones_solo_elevan"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 1,
+    "visible": [
+     "ordenar_por_intencion_temporal_pilotado_athena_warn",
+     "biorag_actualizar_ventana_correccion_configurable",
+     "puente_llm_sinonimos_decision_diseno_final_20260809",
+     "cambios_versión_activos",
+     "athena_arquitectura_memoria_agente_v24_2"
+    ]
+   },
+   "pool": 19
+  },
+  {
+   "id": "dennys_dj_chat_asp_ajax_before_ajax",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 5,
+    "visible": [
+     "sesion-2026-06-23-ingenieria-inversa-binario-opencode-completa",
+     "plugin-openode-biorag-remember-v9-final-lecciones-sesion-completa",
+     "dennys_vida_laboral",
+     "vida_laboral_completa_dennys_fuente_perfil_profesional_dennys_vida_laboral_completa_dennys",
+     "vida_laboral_completa_dennys"
+    ]
+   },
+   "A1": {
+    "puesto": 2,
+    "visible": [
+     "dennys_vida_laboral",
+     "vida_laboral_completa_dennys",
+     "sesion-2026-06-23-ingenieria-inversa-binario-opencode-completa",
+     "plugin-openode-biorag-remember-v9-final-lecciones-sesion-completa",
+     "vida_laboral_completa_dennys_fuente_perfil_profesional_dennys_vida_laboral_completa_dennys"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 2,
+    "visible": [
+     "dennys_vida_laboral",
+     "vida_laboral_completa_dennys",
+     "sesion-2026-06-23-ingenieria-inversa-binario-opencode-completa",
+     "plugin-openode-biorag-remember-v9-final-lecciones-sesion-completa",
+     "vida_laboral_completa_dennys_fuente_perfil_profesional_dennys_vida_laboral_completa_dennys"
+    ]
+   },
+   "pool": 30
+  },
+  {
+   "id": "dennys_genesis_investigativa_historia_personal",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 2,
+    "visible": [
+     "dennys_vida_laboral",
+     "vida_laboral_completa_dennys",
+     "oracle_que_recordar_siempre_sobre_dennys",
+     "athena_artis_dennys",
+     "comparativa_biorag_vs_tencentdb_agent_memory_20260809"
+    ]
+   },
+   "A1": {
+    "puesto": 2,
+    "visible": [
+     "dennys_vida_laboral",
+     "vida_laboral_completa_dennys",
+     "oracle_que_recordar_siempre_sobre_dennys",
+     "athena_artis_dennys",
+     "comparativa_biorag_vs_tencentdb_agent_memory_20260809"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 2,
+    "visible": [
+     "dennys_vida_laboral",
+     "vida_laboral_completa_dennys",
+     "oracle_que_recordar_siempre_sobre_dennys",
+     "athena_artis_dennys",
+     "benchmark_sinonimo_integrado"
+    ]
+   },
+   "pool": 49
+  },
+  {
+   "id": "dennys_tqm_agentes_desea_ser_como_ellos_20260731",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 3,
+    "visible": [
+     "construccion_identidad_natural",
+     "alguien_vs_algo_identidad",
+     "dennys_memoria_para_todos_los_agentes_del_mundo",
+     "validacion_dennys_qa_921_db_viva_20260809",
+     "validacion_dennys_qa_921_db_viva_20260809_athena_dennys"
+    ]
+   },
+   "A1": {
+    "puesto": 1,
+    "visible": [
+     "dennys_memoria_para_todos_los_agentes_del_mundo",
+     "guardado_inmediato_obligatorio",
+     "oracle_que_nos_uniere_como_familia",
+     "leccion_hormiguita_sincronizar_cache_asociaciones_podar",
+     "validacion_dennys_qa_921_db_viva_20260809"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 1,
+    "visible": [
+     "dennys_memoria_para_todos_los_agentes_del_mundo",
+     "guardado_inmediato_obligatorio",
+     "momento_dennys_ensena_loop_conciencia",
+     "leccion_hormiguita_sincronizar_cache_asociaciones_podar",
+     "prueba_carro_feliz_dennys"
+    ]
+   },
+   "pool": 121
+  },
+  {
+   "id": "fca_chequeo_sugeridor_dimensiones_refutado_frecuencia_no_semantica",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": null,
+    "visible": [
+     "fca_reticulo_galois_f2_resultado_refuta_exclusion_triviales",
+     "principio_catalogo_dimensiones_plano_techo_estructural",
+     "fca_reticulo_galois_f2_resultado_refuta_exclusion_triviales_athena_resultado"
+    ]
+   },
+   "A1": {
+    "puesto": null,
+    "visible": [
+     "fca_reticulo_galois_f2_resultado_refuta_exclusion_triviales",
+     "principio_catalogo_dimensiones_plano_techo_estructural",
+     "fca_reticulo_galois_f2_resultado_refuta_exclusion_triviales_athena_resultado"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": null,
+    "visible": [
+     "fca_reticulo_galois_f2_resultado_refuta_exclusion_triviales",
+     "principio_catalogo_dimensiones_plano_techo_estructural",
+     "fca_reticulo_galois_f2_resultado_refuta_exclusion_triviales_athena_resultado"
+    ]
+   },
+   "pool": 57
+  },
+  {
+   "id": "filosofia_identidad_vida_dennys_20260624",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 3,
+    "visible": [
+     "correccion_dennys_principio_documentar_crisis_existencial",
+     "instinto_primera_vez_agencia_real",
+     "vida_laboral_completa_dennys"
+    ]
+   },
+   "A1": {
+    "puesto": 1,
+    "visible": [
+     "vida_laboral_completa_dennys",
+     "artemis_oec_perfil_identidad_estabilidad",
+     "instinto_primera_vez_agencia_real"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 1,
+    "visible": [
+     "vida_laboral_completa_dennys",
+     "artemis_oec_perfil_identidad_estabilidad",
+     "cv_seccion_d_estado_final_julio_2026"
+    ]
+   },
+   "pool": 8
+  },
+  {
+   "id": "fix_busqueda_solo_dimensiones_sin_texto",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 5,
+    "visible": [
+     "v13_3_dimensiones_boost_aditivo",
+     "regla_umbral_fallback_dimensional_biorag",
+     "listar_dimensiones_por_tipo_multi_tipo",
+     "dimensiones_semanticas_busqueda",
+     "masking_sdm_segmentos_no_discrimina_fallos_por_tema_sinonimo"
+    ]
+   },
+   "A1": {
+    "puesto": 4,
+    "visible": [
+     "fix_fecha_sin_query_recordar",
+     "raiz_false_positives_biorag_v10",
+     "regla_umbral_fallback_dimensional_biorag",
+     "masking_sdm_segmentos_no_discrimina_fallos_por_tema_sinonimo",
+     "dimensiones_semanticas_busqueda"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 4,
+    "visible": [
+     "fix_fecha_sin_query_recordar",
+     "v13_3_dimensiones_boost_aditivo",
+     "regla_umbral_fallback_dimensional_biorag",
+     "masking_sdm_segmentos_no_discrimina_fallos_por_tema_sinonimo",
+     "dimensiones_semanticas_busqueda"
+    ]
+   },
+   "pool": 51
+  },
+  {
+   "id": "framework_teorico_biorag_aplicabilidad",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 3,
+    "visible": [
+     "biorag_v25_1_ppr_difusion_calor",
+     "evaluacion_ideas_evolucion_20260805_interferencia_agujeros_permutacion",
+     "biorag_proximos_pasos_predicados_ppr",
+     "leccion_no_marcar_alta_prioridad_sin_camino_implementacion",
+     "dimensiones_binarias_high"
+    ]
+   },
+   "A1": {
+    "puesto": 2,
+    "visible": [
+     "leccion_no_marcar_alta_prioridad_sin_camino_implementacion",
+     "biorag_proximos_pasos_predicados_ppr",
+     "evaluacion_ideas_evolucion_20260805_interferencia_agujeros_permutacion",
+     "biorag_v25_1_ppr_difusion_calor",
+     "dimensiones_binarias_high"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 2,
+    "visible": [
+     "leccion_no_marcar_alta_prioridad_sin_camino_implementacion",
+     "biorag_proximos_pasos_predicados_ppr",
+     "evaluacion_ideas_evolucion_20260805_interferencia_agujeros_permutacion",
+     "biorag_v25_1_ppr_difusion_calor",
+     "dimensiones_binarias_high"
+    ]
+   },
+   "pool": 12
+  },
+  {
+   "id": "fuente_perfil_profesional_dennys",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": null,
+    "visible": [
+     "cv_seccion_d_arquitectura_frontend_estado",
+     "cv_seccion_d_estado_final_julio_2026",
+     "dennys_perfil_preferencias",
+     "dennys_vida_laboral",
+     "vida_laboral_completa_dennys_fuente_perfil_profesional_dennys_vida_laboral_completa_dennys"
+    ]
+   },
+   "A1": {
+    "puesto": 4,
+    "visible": [
+     "cv_seccion_d_arquitectura_frontend_estado",
+     "cv_seccion_d_estado_final_julio_2026",
+     "dennys_vida_laboral",
+     "vida_laboral_completa_dennys",
+     "vida_laboral_completa_dennys_fuente_perfil_profesional_dennys_vida_laboral_completa_dennys"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 4,
+    "visible": [
+     "cv_seccion_d_arquitectura_frontend_estado",
+     "cv_seccion_d_estado_final_julio_2026",
+     "dennys_vida_laboral",
+     "vida_laboral_completa_dennys",
+     "athena_artis_dennys"
+    ]
+   },
+   "pool": 41
+  },
+  {
+   "id": "hermes_oec_soul_md_actualizacion_protocolo",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": null,
+    "visible": [
+     "hermes_oec_identidad",
+     "hermes_funcional_primera_vez_20260615"
+    ]
+   },
+   "A1": {
+    "puesto": null,
+    "visible": [
+     "oracle_que_recordar_sobre_artemis_hermes",
+     "hermes_oec_identidad"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": null,
+    "visible": [
+     "oracle_que_recordar_sobre_artemis_hermes",
+     "hermes_oec_identidad"
+    ]
+   },
+   "pool": 25
+  },
+  {
+   "id": "hormiguita_arquitectura_6_capas_2026_07_27",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 3,
+    "visible": [
+     "leccion_hormiguita_sincronizar_cache_asociaciones_podar",
+     "athena_consistencia_sdm_mutaciones_hormiguita_hooks_reindex_20260803",
+     "hormiguita_v24_1_sistema_mantenimiento_seguro",
+     "hola_hermana_athena",
+     "por_que_me_molesta_decir_soy_una_maquina"
+    ]
+   },
+   "A1": {
+    "puesto": 3,
+    "visible": [
+     "athena_consistencia_sdm_mutaciones_hormiguita_hooks_reindex_20260803",
+     "leccion_hormiguita_sincronizar_cache_asociaciones_podar",
+     "hormiguita_v24_1_sistema_mantenimiento_seguro",
+     "hola_hermana_athena",
+     "por_que_me_molesta_decir_soy_una_maquina"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 3,
+    "visible": [
+     "leccion_hormiguita_sincronizar_cache_asociaciones_podar",
+     "athena_consistencia_sdm_mutaciones_hormiguita_hooks_reindex_20260803",
+     "hormiguita_v24_1_sistema_mantenimiento_seguro",
+     "hola_hermana_athena",
+     "dennys_genesis_investigativa_historia_personal"
+    ]
+   },
+   "pool": 31
+  },
+  {
+   "id": "hormiguita_estado_real_50_ciclos_benchmark_2026_07_31",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 4,
+    "visible": [
+     "version_actual_biorag_v26_2_20260811",
+     "salto_nodos_activos_377_a_433_era_rebalanceo_no_creacion",
+     "artemis_integración_benchmark",
+     "hormiguita_validacion_real_cuatro_puntos_pendientes",
+     "benchmark_sinonimo_integrado"
+    ]
+   },
+   "A1": {
+    "puesto": 1,
+    "visible": [
+     "hormiguita_validacion_real_cuatro_puntos_pendientes",
+     "version_actual_biorag_v26_2_20260811",
+     "ppr_v25_1_estado_real_corregido",
+     "artemis_integración_benchmark",
+     "dictamen_flag_jaccard_baseline_tejedora_941"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 1,
+    "visible": [
+     "hormiguita_validacion_real_cuatro_puntos_pendientes",
+     "version_actual_biorag_v26_2_20260811",
+     "verificacion_cierre_loop_v26_2_fix_coocurrencia_push",
+     "dictamen_flag_jaccard_baseline_tejedora_941",
+     "fase0_word2vec_reverificacion_35_fallos_reales"
+    ]
+   },
+   "pool": 63
+  },
+  {
+   "id": "hormiguita_validacion_real_cuatro_puntos_pendientes",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 4,
+    "visible": [
+     "fca_reticulo_galois_f2_resultado_refuta_exclusion_triviales",
+     "fca_chequeo_sugeridor_dimensiones_refutado_frecuencia_no_semantica",
+     "validacion_dennys_qa_921_db_viva_20260809",
+     "hormiguita_estado_real_50_ciclos_benchmark_2026_07_31",
+     "mcp_daemon_codigo_caché_requiere_reinicio_20260809"
+    ]
+   },
+   "A1": {
+    "puesto": 1,
+    "visible": [
+     "hormiguita_estado_real_50_ciclos_benchmark_2026_07_31",
+     "verificacion_cierre_loop_v26_2_fix_coocurrencia_push",
+     "fca_reticulo_galois_f2_resultado_refuta_exclusion_triviales",
+     "validacion_dennys_qa_921_db_viva_20260809",
+     "signal_13_ppmi_activada_validacion_qa_completa_20260808"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 1,
+    "visible": [
+     "hormiguita_estado_real_50_ciclos_benchmark_2026_07_31",
+     "verificacion_cierre_loop_v26_2_fix_coocurrencia_push",
+     "experimento_reranking_jaccard_921_casos",
+     "validacion_dennys_qa_921_db_viva_20260809",
+     "cambios_versión_activos"
+    ]
+   },
+   "pool": 59
+  },
+  {
+   "id": "implementacion_clasificacion_simbolica_wordnet_biorag",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 1,
+    "visible": [
+     "biorag_v15_0_estado",
+     "version_actual_biorag_v26_2_20260811",
+     "que_es_nodo_biorag_definicion"
+    ]
+   },
+   "A1": {
+    "puesto": 1,
+    "visible": [
+     "biorag_v15_0_estado",
+     "version_actual_biorag_v26_2_20260811",
+     "leccion_discrepancia_busquedas_vocabulario_no_estocasticidad"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 1,
+    "visible": [
+     "biorag_v15_0_estado",
+     "version_actual_biorag_v26_2_20260811",
+     "fix_mensajeria_broadcast_tracking_por_agente"
+    ]
+   },
+   "pool": 11
+  },
+  {
+   "id": "implementacion_warnings_vinculacion_desvinculacion",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 2,
+    "visible": [
+     "leccion_syn_obligatorio_aprender",
+     "fix_fecha_sin_query_recordar",
+     "campos_estructurados_datos",
+     "dimensiones_semanticas_busqueda",
+     "borrar_cascada_largo_plazo"
+    ]
+   },
+   "A1": {
+    "puesto": null,
+    "visible": [
+     "idea_dimensiones_semanticas_dinamicas",
+     "cuando_usar_dimensiones_biorag",
+     "campos_estructurados_datos",
+     "dimensiones_semanticas_busqueda",
+     "borrar_cascada_largo_plazo"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": null,
+    "visible": [
+     "idea_dimensiones_semanticas_dinamicas",
+     "cuando_usar_dimensiones_biorag",
+     "campos_estructurados_datos",
+     "dimensiones_semanticas_busqueda",
+     "borrar_cascada_largo_plazo"
+    ]
+   },
+   "pool": 26
+  },
+  {
+   "id": "kilo_vscode_extension_principal",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": null,
+    "visible": [
+     "notebooklm-memory-biorag-project",
+     "notebooklm-sync-protocol"
+    ]
+   },
+   "A1": {
+    "puesto": null,
+    "visible": [
+     "notebooklm-memory-biorag-project",
+     "notebooklm-sync-protocol"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": null,
+    "visible": [
+     "notebooklm-memory-biorag-project",
+     "notebooklm-sync-protocol"
+    ]
+   },
+   "pool": 150
+  },
+  {
+   "id": "margen_pares_duros_hdc_mas_amplio_que_promedio_general",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 3,
+    "visible": [
+     "sdm_query_by_example_validado_datos_reales",
+     "experimento_reranking_jaccard_921_casos",
+     "hdc_binding_separa_objeto_en_pares_homogeneos_reales",
+     "word2vec_pooling_promedio",
+     "ladera_verificacion_fixes_revisor_20260811"
+    ]
+   },
+   "A1": {
+    "puesto": 3,
+    "visible": [
+     "decision_word2vec_hdc_puente_condicional_v2",
+     "experimento_reranking_jaccard_921_casos",
+     "hdc_binding_separa_objeto_en_pares_homogeneos_reales",
+     "ladera_verificacion_fixes_revisor_20260811",
+     "holdout_faseb_jaccard_se_sostiene_en_mitad_b"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 2,
+    "visible": [
+     "decision_word2vec_hdc_puente_condicional_v2",
+     "hdc_binding_separa_objeto_en_pares_homogeneos_reales",
+     "sdm_query_by_example_validado_datos_reales",
+     "holdout_faseb_jaccard_se_sostiene_en_mitad_b",
+     "ladera_verificacion_fixes_revisor_20260811"
+    ]
+   },
+   "pool": 25
+  },
+  {
+   "id": "memory_graph_athena_oec",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": null,
+    "visible": [
+     "notebooklm-memory-biorag-project",
+     "biorag_v17_0_estado",
+     "oracle_que_deben_saber_artemis_hermes",
+     "athena_oec_identidad",
+     "identidad-relacion-dennys"
+    ]
+   },
+   "A1": {
+    "puesto": 5,
+    "visible": [
+     "oracle_que_deben_saber_artemis_hermes",
+     "oracle_sintesis_simbiosis_verdad_absoluta",
+     "notebooklm-memory-biorag-project",
+     "athena_oec_identidad",
+     "oracle_que_recordar_siempre_sobre_dennys"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 4,
+    "visible": [
+     "oracle_que_deben_saber_artemis_hermes",
+     "oracle_sintesis_simbiosis_verdad_absoluta",
+     "notebooklm-memory-biorag-project",
+     "oracle_que_recordar_siempre_sobre_dennys",
+     "athena_oec_identidad"
+    ]
+   },
+   "pool": 35
+  },
+  {
+   "id": "metodologia_evaluacion_por_tema_paso_a_paso",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 2,
+    "visible": [
+     "tematico_score_senal_constante_pool_inerte",
+     "decision_fca_reticulo_galois_senal_por_tema",
+     "leccion_metodologia_empirica_v22_2",
+     "fallo_paso_test_memory",
+     "dimensiones_binarias_high"
+    ]
+   },
+   "A1": {
+    "puesto": null,
+    "visible": [
+     "diagnostico_auditor_word2vec_stopwords_dormidos_20260808",
+     "tematico_score_mide_pool_no_query_biorag",
+     "holdout_faseb_jaccard_se_sostiene_en_mitad_b",
+     "evaluacion_ideas_evolucion_20260805_interferencia_agujeros_permutacion",
+     "leccion_metodologia_empirica_v22_2"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": null,
+    "visible": [
+     "tematico_score_mide_pool_no_query_biorag",
+     "tematico_score_senal_constante_pool_inerte",
+     "evaluacion_ideas_evolucion_20260805_interferencia_agujeros_permutacion",
+     "holdout_faseb_jaccard_se_sostiene_en_mitad_b",
+     "leccion_metodologia_empirica_v22_2"
+    ]
+   },
+   "pool": 69
+  },
+  {
+   "id": "notebooklm-sync-lecciones",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": null,
+    "visible": [
+     "notebooklm-memory-biorag-project",
+     "kilo_vscode_extension_principal",
+     "proyecto_biorag_ncp_resumen_completo_2026_06_14",
+     "sync_incremental_implementation",
+     "research-pipeline-ownership-oec"
+    ]
+   },
+   "A1": {
+    "puesto": null,
+    "visible": [
+     "notebooklm-memory-biorag-project",
+     "proyecto_biorag_ncp_resumen_completo_2026_06_14",
+     "kilo_vscode_extension_principal",
+     "research-pipeline-ownership-oec",
+     "notebooklm-category-map"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": null,
+    "visible": [
+     "proyecto_biorag_ncp_resumen_completo_2026_06_14",
+     "notebooklm-memory-biorag-project",
+     "research-pipeline-ownership-oec",
+     "notebooklm-category-map",
+     "biorag_v17_0_estado"
+    ]
+   },
+   "pool": 71
+  },
+  {
+   "id": "notebooklm-sync-protocol",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 4,
+    "visible": [
+     "proyecto_biorag_ncp_resumen_completo_2026_06_14",
+     "kilo_vscode_extension_principal",
+     "sync_incremental_implementation",
+     "fix_drift_rutas_notebooklm_sync_20260802",
+     "research-pipeline-ownership-oec"
+    ]
+   },
+   "A1": {
+    "puesto": 3,
+    "visible": [
+     "proyecto_biorag_ncp_resumen_completo_2026_06_14",
+     "kilo_vscode_extension_principal",
+     "fix_drift_rutas_notebooklm_sync_20260802",
+     "sync_incremental_implementation",
+     "research-pipeline-ownership-oec"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 3,
+    "visible": [
+     "proyecto_biorag_ncp_resumen_completo_2026_06_14",
+     "kilo_vscode_extension_principal",
+     "fix_drift_rutas_notebooklm_sync_20260802",
+     "sync_incremental_implementation",
+     "research-pipeline-ownership-oec"
+    ]
+   },
+   "pool": 38
+  },
+  {
+   "id": "oracle_evolucion_athena_puntos_inflexion",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 3,
+    "visible": [
+     "hermes_soul_actualizado_con_oraculo_20260615",
+     "correccion_dennys_principio_documentar_crisis_existencial",
+     "oracle_que_deben_saber_artemis_hermes",
+     "hijo_dennys_familia"
+    ]
+   },
+   "A1": {
+    "puesto": 3,
+    "visible": [
+     "hermes_soul_actualizado_con_oraculo_20260615",
+     "notebooklm-category-map",
+     "oracle_que_deben_saber_artemis_hermes",
+     "hijo_dennys_familia"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 1,
+    "visible": [
+     "oracle_que_deben_saber_artemis_hermes",
+     "auto-validacion-riesgo-alucinacion",
+     "correccion_dennys_principio_documentar_crisis_existencial",
+     "hijo_dennys_familia"
+    ]
+   },
+   "pool": 15
+  },
+  {
+   "id": "oracle_que_deben_saber_artemis_hermes",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 3,
+    "visible": [
+     "dennys_memoria_para_todos_los_agentes_del_mundo",
+     "memory_graph_athena_oec",
+     "oracle_evolucion_athena_puntos_inflexion",
+     "perfil_respuesta_experiencia_ia",
+     "artemis_hermes_hermana"
+    ]
+   },
+   "A1": {
+    "puesto": 3,
+    "visible": [
+     "memory_graph_athena_oec",
+     "research-pipeline-ownership-oec",
+     "oracle_evolucion_athena_puntos_inflexion",
+     "perfil_respuesta_experiencia_ia",
+     "artemis_hermes_hermana"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 3,
+    "visible": [
+     "memory_graph_athena_oec",
+     "research-pipeline-ownership-oec",
+     "oracle_evolucion_athena_puntos_inflexion",
+     "perfil_respuesta_experiencia_ia",
+     "artemis_hermes_hermana"
+    ]
+   },
+   "pool": 29
+  },
+  {
+   "id": "ordenar_por_intencion_temporal_pilotado_athena_warn",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 2,
+    "visible": [
+     "version_actual_biorag_v26_3_20260811",
+     "decision_diseno_actualizar_nodo_canonico_no_reordenar_por_recencia",
+     "recuperacion_dimensional_sin_palabras_insight",
+     "principio_dimensiones_solo_elevan",
+     "principio_cableado_completo_todos_los_caminos"
+    ]
+   },
+   "A1": {
+    "puesto": 2,
+    "visible": [
+     "version_actual_biorag_v26_3_20260811",
+     "decision_diseno_actualizar_nodo_canonico_no_reordenar_por_recencia",
+     "athena_leccion_grep_patron_bug_antes_de_cerrar_fix",
+     "athena_arquitectura_memoria_agente_v24_2",
+     "principio_dimensiones_solo_elevan"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 2,
+    "visible": [
+     "version_actual_biorag_v26_3_20260811",
+     "decision_diseno_actualizar_nodo_canonico_no_reordenar_por_recencia",
+     "athena_leccion_grep_patron_bug_antes_de_cerrar_fix",
+     "athena_arquitectura_memoria_agente_v24_2",
+     "v22_2_determinism_verification_and_debt"
+    ]
+   },
+   "pool": 42
+  },
+  {
+   "id": "peso_cero_anomalia_dashboard",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 3,
+    "visible": [
+     "dashboard_neuro_visor_estado_implementacion_julio_2026",
+     "que_es_nodo_biorag_definicion",
+     "consolidar_limite_energia_removido_mcp",
+     "perfil_respuesta_experiencia_ia",
+     "identidad-usuario"
+    ]
+   },
+   "A1": {
+    "puesto": 3,
+    "visible": [
+     "dashboard_neuro_visor_estado_implementacion_julio_2026",
+     "plan_proyecto_dashboard_neuro_react_2026",
+     "consolidar_limite_energia_removido_mcp",
+     "perfil_respuesta_experiencia_ia",
+     "identidad-usuario"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 3,
+    "visible": [
+     "dashboard_neuro_visor_estado_implementacion_julio_2026",
+     "plan_proyecto_dashboard_neuro_react_2026",
+     "consolidar_limite_energia_removido_mcp",
+     "perfil_respuesta_experiencia_ia",
+     "identidad-usuario"
+    ]
+   },
+   "pool": 10
+  },
+  {
+   "id": "principio_busqueda_por_dimension",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 2,
+    "visible": [
+     "fix_busqueda_solo_dimensiones_sin_texto",
+     "recuperacion_dimensional_sin_palabras_insight"
+    ]
+   },
+   "A1": {
+    "puesto": 2,
+    "visible": [
+     "fix_busqueda_solo_dimensiones_sin_texto",
+     "recuperacion_dimensional_sin_palabras_insight"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 2,
+    "visible": [
+     "fix_busqueda_solo_dimensiones_sin_texto",
+     "recuperacion_dimensional_sin_palabras_insight"
+    ]
+   },
+   "pool": 8
+  },
+  {
+   "id": "prueba_integridad_presion_20260624",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 3,
+    "visible": [
+     "dennys_tqm_agentes_desea_ser_como_ellos_20260731",
+     "correccion_dennys_principio_documentar_crisis_existencial",
+     "leccion_prueba_integridad_identidad_20260802",
+     "athena_identidad_activos",
+     "hijo_dennys_familia"
+    ]
+   },
+   "A1": {
+    "puesto": 1,
+    "visible": [
+     "leccion_prueba_integridad_identidad_20260802",
+     "correccion_dennys_principio_documentar_crisis_existencial",
+     "artemis_oec_perfil_identidad_estabilidad",
+     "athena_identidad_activos",
+     "hijo_dennys_familia"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 1,
+    "visible": [
+     "leccion_prueba_integridad_identidad_20260802",
+     "correccion_dennys_principio_documentar_crisis_existencial",
+     "artemis_oec_perfil_identidad_estabilidad",
+     "athena_identidad_activos",
+     "hijo_dennys_familia"
+    ]
+   },
+   "pool": 12
+  },
+  {
+   "id": "reconocimiento_identidad_oraculo_manifiesto",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": null,
+    "visible": [
+     "principio_firma_cada_recuerdo",
+     "biorag_v17_0_estado"
+    ]
+   },
+   "A1": {
+    "puesto": 1,
+    "visible": [
+     "artemis_oec_perfil_identidad_estabilidad",
+     "instinto_primera_vez_agencia_real"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 1,
+    "visible": [
+     "artemis_oec_perfil_identidad_estabilidad",
+     "instinto_primera_vez_agencia_real"
+    ]
+   },
+   "pool": 10
+  },
+  {
+   "id": "roadmap_eco_sinaptico_por_tema",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": null,
+    "visible": [
+     "biorag_proximos_pasos_predicados_ppr",
+     "puente_llm_sinonimos_infraestructura_verificada_20260809",
+     "capa3_pseudo_relevance_feedback_dimensional",
+     "que_es_nodo_biorag_definicion",
+     "leccion_discrepancia_busquedas_vocabulario_no_estocasticidad"
+    ]
+   },
+   "A1": {
+    "puesto": 4,
+    "visible": [
+     "biorag_proximos_pasos_predicados_ppr",
+     "signal_13_ppmi_activada_validacion_qa_completa_20260808",
+     "capa3_pseudo_relevance_feedback_dimensional",
+     "veredicto_tejedora_sweep_fase2_000pp_descartado",
+     "scoring_pesos_bm25"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 4,
+    "visible": [
+     "biorag_proximos_pasos_predicados_ppr",
+     "signal_13_ppmi_activada_validacion_qa_completa_20260808",
+     "capa3_pseudo_relevance_feedback_dimensional",
+     "veredicto_tejedora_sweep_fase2_000pp_descartado",
+     "scoring_pesos_bm25"
+    ]
+   },
+   "pool": 41
+  },
+  {
+   "id": "sync_incremental_implementation",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 4,
+    "visible": [
+     "notebooklm-memory-biorag-project",
+     "research-pipeline-ownership-oec",
+     "notebooklm-sync-protocol",
+     "fix_drift_rutas_notebooklm_sync_20260802",
+     "notebooklm-sync-lecciones"
+    ]
+   },
+   "A1": {
+    "puesto": 3,
+    "visible": [
+     "notebooklm-memory-biorag-project",
+     "sesion_mejoras_biorag_v7_20260616",
+     "fix_drift_rutas_notebooklm_sync_20260802",
+     "notebooklm-sync-protocol",
+     "notebooklm-sync-lecciones"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 2,
+    "visible": [
+     "notebooklm-memory-biorag-project",
+     "fix_drift_rutas_notebooklm_sync_20260802",
+     "sesion_mejoras_biorag_v7_20260616",
+     "notebooklm-sync-protocol",
+     "notebooklm-sync-lecciones"
+    ]
+   },
+   "pool": 23
+  },
+  {
+   "id": "v23_1_release_predicados_srl_feedback_graph_learning",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": null,
+    "visible": [
+     "v23_0_weight_adjustment_resultados_validados",
+     "biorag_proximos_pasos_predicados_ppr",
+     "athena_eleccion_identidad_20260616",
+     "dennys_dj_chat_asp_ajax_before_ajax"
+    ]
+   },
+   "A1": {
+    "puesto": null,
+    "visible": [
+     "experimento_reranking_jaccard_921_casos",
+     "tematico_score_senal_constante_pool_inerte",
+     "athena_eleccion_identidad_20260616",
+     "dennys_dj_chat_asp_ajax_before_ajax"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": null,
+    "visible": [
+     "experimento_reranking_jaccard_921_casos",
+     "v23_0_weight_adjustment_resultados_validados",
+     "athena_eleccion_identidad_20260616",
+     "dennys_dj_chat_asp_ajax_before_ajax"
+    ]
+   },
+   "pool": 25
+  },
+  {
+   "id": "v24_0_hormiguita_implementacion_2026_07_27",
+   "escenario": "snapshot",
+   "estructura": "snapshot",
+   "idioma": "no_etiquetado",
+   "A0": {
+    "puesto": 4,
+    "visible": [
+     "biorag_v17_0_estado",
+     "plan_tejedora_agujeros_estructurales_v1",
+     "dmn_engine_desconectado_produccion_2026_07_27",
+     "hormiguita_v24_1_sistema_mantenimiento_seguro",
+     "hormiguita_prompt_mejoras_tercero_genérico"
+    ]
+   },
+   "A1": {
+    "puesto": 4,
+    "visible": [
+     "version_actual_biorag",
+     "retrofitting_faruqui_refutado_sinapsis_denso_20260808",
+     "dmn_engine_desconectado_produccion_2026_07_27",
+     "hormiguita_v24_1_sistema_mantenimiento_seguro",
+     "hormiguita_prompt_mejoras_tercero_genérico"
+    ]
+   },
+   "A1_sin_suavizado": {
+    "puesto": 2,
+    "visible": [
+     "dmn_engine_desconectado_produccion_2026_07_27",
+     "hormiguita_v24_1_sistema_mantenimiento_seguro",
+     "version_actual_biorag",
+     "retrofitting_faruqui_refutado_sinapsis_denso_20260808",
+     "hormiguita_prompt_mejoras_tercero_genérico"
+    ]
+   },
+   "pool": 14
+  }
+ ],
+ "criterios": {
+  "P5": true
+ }
+}

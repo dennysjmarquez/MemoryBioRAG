@@ -1,0 +1,28 @@
+[
+  {
+    "id": "bruma",
+    "evidencia": [
+      {
+        "fuente": "qa_breve_evidencia_0",
+        "fragmento": "Relative humidity remained at twelve percent."
+      }
+    ],
+    "pistas": [
+      "qa_breve_pista_0"
+    ],
+    "abstencion": false
+  },
+  {
+    "id": "trayecto",
+    "evidencia": [
+      {
+        "fuente": "qa_breve_evidencia_1",
+        "fragmento": "The wagon travelled fourteen kilometres."
+      }
+    ],
+    "pistas": [
+      "qa_breve_pista_1"
+    ],
+    "abstencion": false
+  }
+]

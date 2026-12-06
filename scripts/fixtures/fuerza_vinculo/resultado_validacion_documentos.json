@@ -1,0 +1,455 @@
+{
+  "sha256": "c05f53efb179ee3f389fe4120da616cd9a2287cab0334d8dc8451d91c1a8c82a",
+  "casos": {
+    "duplicado": {
+      "comunicaciones": {
+        "historico": {
+          "nacimiento": {
+            "origen": "qa_anden_nocedra",
+            "destino": "qa_indice_nocedra",
+            "tipo": "co_ocurrencia",
+            "peso": 0.4,
+            "ms_nacimiento": 3.808936,
+            "agujas": [
+              1.0,
+              1.0,
+              0.569323441926607,
+              0.0,
+              0.0
+            ],
+            "elegible": false,
+            "tope": false,
+            "visible": false
+          },
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 1,
+            "posicion_pista": null,
+            "raiz": "qa_anden_nocedra",
+            "vecinos": [
+              "qa_nota_nocedra"
+            ],
+            "consultas_extra": [],
+            "seguimientos": []
+          }
+        },
+        "neuronal": {
+          "nacimiento": {
+            "origen": "qa_anden_nocedra",
+            "destino": "qa_indice_nocedra",
+            "tipo": "co_ocurrencia",
+            "peso": 0.9,
+            "ms_nacimiento": 2.854999,
+            "agujas": [
+              1.0,
+              1.0,
+              0.569323441926607,
+              0.0,
+              0.0
+            ],
+            "elegible": true,
+            "tope": true,
+            "visible": true
+          },
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 1,
+            "posicion_pista": null,
+            "raiz": "qa_anden_nocedra",
+            "vecinos": [
+              "qa_indice_nocedra",
+              "qa_nota_nocedra"
+            ],
+            "consultas_extra": [],
+            "seguimientos": []
+          }
+        },
+        "fuente_esperada": "qa_fuente_nocedra",
+        "evidencia_esperada": "El cierre requiere una clavija de cobre.",
+        "pista_gold": "qa_indice_nocedra",
+        "rank_gold": [
+          null,
+          1
+        ],
+        "entradas": [
+          "qa_indice_nocedra"
+        ],
+        "salidas": [],
+        "perdida_top5_protegida": false,
+        "delta_llamadas": 0,
+        "ms_catalogo_fixture": 1.7577,
+        "enlace_a_enlace": {
+          "pasos": [
+            {
+              "brazo": "neuronal",
+              "peso": 0.9,
+              "propuestas": {
+                "historico": {
+                  "origen": "qa_anden_nocedra",
+                  "destino": "qa_indice_nocedra",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.4,
+                  "ms_nacimiento": 2.651243,
+                  "agujas": [
+                    1.0,
+                    1.0,
+                    0.569323441926607,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": false,
+                  "tope": false
+                },
+                "neuronal": {
+                  "origen": "qa_anden_nocedra",
+                  "destino": "qa_indice_nocedra",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.9,
+                  "ms_nacimiento": 2.808833,
+                  "agujas": [
+                    1.0,
+                    1.0,
+                    0.569323441926607,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": true,
+                  "tope": true
+                }
+              },
+              "salidas_evitadas": {
+                "qa_anden_nocedra": [],
+                "qa_indice_nocedra": []
+              },
+              "seguimientos_fuera_de_presupuesto": {
+                "qa_anden_nocedra": [],
+                "qa_indice_nocedra": []
+              },
+              "ms_simulacion_copias": 129.207087
+            }
+          ],
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 1,
+            "posicion_pista": null,
+            "raiz": "qa_anden_nocedra",
+            "vecinos": [
+              "qa_indice_nocedra",
+              "qa_nota_nocedra"
+            ],
+            "consultas_extra": [],
+            "seguimientos": []
+          }
+        }
+      }
+    },
+    "formato_alterno": {
+      "comunicaciones": {
+        "historico": {
+          "nacimiento": {
+            "origen": "qa_anden_lusmera",
+            "destino": "qa_indice_lusmera",
+            "tipo": "co_ocurrencia",
+            "peso": 0.4,
+            "ms_nacimiento": 2.571199,
+            "agujas": [
+              0.5773502691896257,
+              0.5773502482741507,
+              0.5,
+              0.0,
+              0.0
+            ],
+            "elegible": false,
+            "tope": false,
+            "visible": false
+          },
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 1,
+            "posicion_pista": null,
+            "raiz": "qa_anden_lusmera",
+            "vecinos": [
+              "qa_nota_lusmera"
+            ],
+            "consultas_extra": [],
+            "seguimientos": []
+          }
+        },
+        "neuronal": {
+          "nacimiento": {
+            "origen": "qa_anden_lusmera",
+            "destino": "qa_indice_lusmera",
+            "tipo": "co_ocurrencia",
+            "peso": 0.887,
+            "ms_nacimiento": 2.900152,
+            "agujas": [
+              0.5773502691896257,
+              0.5773502482741507,
+              0.5,
+              0.0,
+              0.0
+            ],
+            "elegible": true,
+            "tope": false,
+            "visible": true
+          },
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 1,
+            "raiz": "qa_anden_lusmera",
+            "vecinos": [
+              "qa_indice_lusmera",
+              "qa_nota_lusmera"
+            ],
+            "consultas_extra": [
+              "selenita"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_indice_lusmera",
+                "consulta": "selenita",
+                "devueltos": [
+                  "qa_fuente_lusmera",
+                  "qa_indice_lusmera"
+                ],
+                "fuente_verificada": "qa_fuente_lusmera"
+              }
+            ]
+          }
+        },
+        "fuente_esperada": "qa_fuente_lusmera",
+        "evidencia_esperada": "El cierre requiere una clavija de cobre.",
+        "pista_gold": "qa_indice_lusmera",
+        "rank_gold": [
+          null,
+          1
+        ],
+        "entradas": [
+          "qa_indice_lusmera"
+        ],
+        "salidas": [],
+        "perdida_top5_protegida": false,
+        "delta_llamadas": 1,
+        "ms_catalogo_fixture": 1.373755,
+        "enlace_a_enlace": {
+          "pasos": [
+            {
+              "brazo": "neuronal",
+              "peso": 0.887,
+              "propuestas": {
+                "historico": {
+                  "origen": "qa_anden_lusmera",
+                  "destino": "qa_indice_lusmera",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.4,
+                  "ms_nacimiento": 1.964254,
+                  "agujas": [
+                    0.5773502691896257,
+                    0.5773502482741507,
+                    0.5,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": false,
+                  "tope": false
+                },
+                "neuronal": {
+                  "origen": "qa_anden_lusmera",
+                  "destino": "qa_indice_lusmera",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.887,
+                  "ms_nacimiento": 2.569943,
+                  "agujas": [
+                    0.5773502691896257,
+                    0.5773502482741507,
+                    0.5,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": true,
+                  "tope": false
+                }
+              },
+              "salidas_evitadas": {
+                "qa_anden_lusmera": [],
+                "qa_indice_lusmera": []
+              },
+              "seguimientos_fuera_de_presupuesto": {
+                "qa_anden_lusmera": [],
+                "qa_indice_lusmera": []
+              },
+              "ms_simulacion_copias": 18.548011
+            }
+          ],
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 1,
+            "raiz": "qa_anden_lusmera",
+            "vecinos": [
+              "qa_indice_lusmera",
+              "qa_nota_lusmera"
+            ],
+            "consultas_extra": [
+              "selenita"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_indice_lusmera",
+                "consulta": "selenita",
+                "devueltos": [
+                  "qa_fuente_lusmera",
+                  "qa_indice_lusmera"
+                ],
+                "fuente_verificada": "qa_fuente_lusmera"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "formato_fuera": {
+      "comunicaciones": {
+        "historico": {
+          "nacimiento": {
+            "origen": "qa_anden_mavenda",
+            "destino": "qa_indice_mavenda",
+            "tipo": "co_ocurrencia",
+            "peso": 0.4,
+            "ms_nacimiento": 1.953643,
+            "agujas": [
+              0.5773502691896257,
+              0.5773502482741507,
+              0.5,
+              0.0,
+              0.0
+            ],
+            "elegible": false,
+            "tope": false,
+            "visible": false
+          },
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 1,
+            "posicion_pista": null,
+            "raiz": "qa_anden_mavenda",
+            "vecinos": [
+              "qa_nota_mavenda"
+            ],
+            "consultas_extra": [],
+            "seguimientos": []
+          }
+        },
+        "neuronal": {
+          "nacimiento": {
+            "origen": "qa_anden_mavenda",
+            "destino": "qa_indice_mavenda",
+            "tipo": "co_ocurrencia",
+            "peso": 0.887,
+            "ms_nacimiento": 2.620177,
+            "agujas": [
+              0.5773502691896257,
+              0.5773502482741507,
+              0.5,
+              0.0,
+              0.0
+            ],
+            "elegible": true,
+            "tope": false,
+            "visible": true
+          },
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 1,
+            "posicion_pista": null,
+            "raiz": "qa_anden_mavenda",
+            "vecinos": [
+              "qa_indice_mavenda",
+              "qa_nota_mavenda"
+            ],
+            "consultas_extra": [],
+            "seguimientos": []
+          }
+        },
+        "fuente_esperada": "qa_fuente_mavenda",
+        "evidencia_esperada": "El cierre requiere una clavija de cobre.",
+        "pista_gold": "qa_indice_mavenda",
+        "rank_gold": [
+          null,
+          1
+        ],
+        "entradas": [
+          "qa_indice_mavenda"
+        ],
+        "salidas": [],
+        "perdida_top5_protegida": false,
+        "delta_llamadas": 0,
+        "ms_catalogo_fixture": 0.782493,
+        "enlace_a_enlace": {
+          "pasos": [
+            {
+              "brazo": "neuronal",
+              "peso": 0.887,
+              "propuestas": {
+                "historico": {
+                  "origen": "qa_anden_mavenda",
+                  "destino": "qa_indice_mavenda",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.4,
+                  "ms_nacimiento": 2.474565,
+                  "agujas": [
+                    0.5773502691896257,
+                    0.5773502482741507,
+                    0.5,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": false,
+                  "tope": false
+                },
+                "neuronal": {
+                  "origen": "qa_anden_mavenda",
+                  "destino": "qa_indice_mavenda",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.887,
+                  "ms_nacimiento": 2.970293,
+                  "agujas": [
+                    0.5773502691896257,
+                    0.5773502482741507,
+                    0.5,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": true,
+                  "tope": false
+                }
+              },
+              "salidas_evitadas": {
+                "qa_anden_mavenda": [],
+                "qa_indice_mavenda": []
+              },
+              "seguimientos_fuera_de_presupuesto": {
+                "qa_anden_mavenda": [],
+                "qa_indice_mavenda": []
+              },
+              "ms_simulacion_copias": 22.391324
+            }
+          ],
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 1,
+            "posicion_pista": null,
+            "raiz": "qa_anden_mavenda",
+            "vecinos": [
+              "qa_indice_mavenda",
+              "qa_nota_mavenda"
+            ],
+            "consultas_extra": [],
+            "seguimientos": []
+          }
+        }
+      }
+    }
+  }
+}

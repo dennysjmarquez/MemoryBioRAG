@@ -1,0 +1,121 @@
+{
+ "por_idioma": {
+  "es": {
+   "pasa": true,
+   "primaria": {
+    "nodos": 98,
+    "documentos": 37,
+    "dif": 0.217687,
+    "IC95": [
+     0.146739,
+     0.28876
+    ],
+    "medible": true,
+    "cumple": true
+   },
+   "MRR5": {
+    "piso": 0.736395,
+    "modelo": 0.954082
+   },
+   "ampliada": {
+    "nodos": 113,
+    "documentos": 41,
+    "dif": 0.443953,
+    "IC95": [
+     0.355856,
+     0.539216
+    ],
+    "medible": true,
+    "cumple": true
+   }
+  },
+  "en": {
+   "pasa": true,
+   "primaria": {
+    "nodos": 180,
+    "documentos": 39,
+    "dif": 0.335185,
+    "IC95": [
+     0.271762,
+     0.401412
+    ],
+    "medible": true,
+    "cumple": true
+   },
+   "MRR5": {
+    "piso": 0.436944,
+    "modelo": 0.77213
+   },
+   "ampliada": {
+    "nodos": 180,
+    "documentos": 39,
+    "dif": 0.338426,
+    "IC95": [
+     0.274772,
+     0.405617
+    ],
+    "medible": true,
+    "cumple": true
+   }
+  },
+  "zh": {
+   "pasa": false,
+   "primaria": {
+    "nodos": 24,
+    "documentos": 13,
+    "dif": 0.131944,
+    "IC95": [
+     0.0,
+     0.333333
+    ],
+    "medible": false,
+    "cumple": false
+   },
+   "MRR5": {
+    "piso": 0.702778,
+    "modelo": 0.834722
+   },
+   "ampliada": {
+    "nodos": 26,
+    "documentos": 14,
+    "dif": 0.237179,
+    "IC95": [
+     0.076389,
+     0.425926
+    ],
+    "medible": false,
+    "cumple": false
+   }
+  },
+  "ja": {
+   "pasa": true,
+   "primaria": {
+    "nodos": 168,
+    "documentos": 40,
+    "dif": 0.201389,
+    "IC95": [
+     0.142857,
+     0.264368
+    ],
+    "medible": true,
+    "cumple": true
+   },
+   "MRR5": {
+    "piso": 0.771825,
+    "modelo": 0.973214
+   },
+   "ampliada": {
+    "nodos": 191,
+    "documentos": 40,
+    "dif": 0.325044,
+    "IC95": [
+     0.258333,
+     0.395509
+    ],
+    "medible": true,
+    "cumple": true
+   }
+  }
+ },
+ "pasa_en_los_4": false
+}

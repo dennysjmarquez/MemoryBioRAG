@@ -1,0 +1,461 @@
+{
+  "inputs_sha256": "8e3756b94a4a47aa86fa244ba91f01460ee91a871d30b5f14946231de8eb26f6",
+  "gate_sha256": "901e8f20030c539d118e2599cb635c905f68612bfff4f4ba6a894f6eaef624ea",
+  "cases": {
+    "queue_directa": {
+      "route": "directa",
+      "steps": [
+        {
+          "query": "What limit does queue maxsize set on the number of items?",
+          "nodes": [
+            "doc_queue"
+          ]
+        }
+      ],
+      "arms": {
+        "control": {
+          "texto": "Según doc_queue: «*maxsize* is an integer that sets the upperbound limit on the number of items that can be placed in the queue.»",
+          "cita": "doc_queue",
+          "fragmento": "*maxsize* is an integer that sets the upperbound limit on the number of items that can be placed in the queue."
+        },
+        "seguimiento": {
+          "texto": "Según doc_queue: «*maxsize* is an integer that sets the upperbound limit on the number of items that can be placed in the queue.»",
+          "cita": "doc_queue",
+          "fragmento": "*maxsize* is an integer that sets the upperbound limit on the number of items that can be placed in the queue."
+        },
+        "todas": {
+          "cita": null,
+          "fragmento": null,
+          "texto": "No encontré evidencia suficiente."
+        }
+      }
+    },
+    "queue_parafrasis": {
+      "route": "seguimiento",
+      "steps": [
+        {
+          "query": "What happens if you try adding another job to a full queue?",
+          "nodes": [
+            "doc_queue"
+          ]
+        }
+      ],
+      "arms": {
+        "control": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "seguimiento": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "todas": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        }
+      }
+    },
+    "queue_neg_directa": {
+      "route": "directa",
+      "steps": [
+        {
+          "query": "What is the retention period for items in the queue?",
+          "nodes": [
+            "doc_queue"
+          ]
+        }
+      ],
+      "arms": {
+        "control": {
+          "texto": "Según doc_queue: «*maxsize* is an integer that sets the upperbound limit on the number of items that can be placed in the queue.»",
+          "cita": "doc_queue",
+          "fragmento": "*maxsize* is an integer that sets the upperbound limit on the number of items that can be placed in the queue."
+        },
+        "seguimiento": {
+          "texto": "Según doc_queue: «*maxsize* is an integer that sets the upperbound limit on the number of items that can be placed in the queue.»",
+          "cita": "doc_queue",
+          "fragmento": "*maxsize* is an integer that sets the upperbound limit on the number of items that can be placed in the queue."
+        },
+        "todas": {
+          "cita": null,
+          "fragmento": null,
+          "texto": "No encontré evidencia suficiente."
+        }
+      }
+    },
+    "queue_neg_seguimiento": {
+      "route": "seguimiento",
+      "steps": [
+        {
+          "query": "What is the retention period for items in the queue?",
+          "nodes": [
+            "doc_queue"
+          ]
+        }
+      ],
+      "arms": {
+        "control": {
+          "texto": "Según doc_queue: «*maxsize* is an integer that sets the upperbound limit on the number of items that can be placed in the queue.»",
+          "cita": "doc_queue",
+          "fragmento": "*maxsize* is an integer that sets the upperbound limit on the number of items that can be placed in the queue."
+        },
+        "seguimiento": {
+          "texto": "Según doc_queue: «*maxsize* is an integer that sets the upperbound limit on the number of items that can be placed in the queue.»",
+          "cita": "doc_queue",
+          "fragmento": "*maxsize* is an integer that sets the upperbound limit on the number of items that can be placed in the queue."
+        },
+        "todas": {
+          "cita": null,
+          "fragmento": null,
+          "texto": "No encontré evidencia suficiente."
+        }
+      }
+    },
+    "sqlite3_directa": {
+      "route": "directa",
+      "steps": [
+        {
+          "query": "What is the default value of sqlite3 cursor arraysize?",
+          "nodes": [
+            "doc_sqlite3"
+          ]
+        }
+      ],
+      "arms": {
+        "control": {
+          "texto": "Según doc_sqlite3: «The default value is 1 which means a single row would be fetched per call.»",
+          "cita": "doc_sqlite3",
+          "fragmento": "The default value is 1 which means a single row would be fetched per call."
+        },
+        "seguimiento": {
+          "texto": "Según doc_sqlite3: «The default value is 1 which means a single row would be fetched per call.»",
+          "cita": "doc_sqlite3",
+          "fragmento": "The default value is 1 which means a single row would be fetched per call."
+        },
+        "todas": {
+          "cita": null,
+          "fragmento": null,
+          "texto": "No encontré evidencia suficiente."
+        }
+      }
+    },
+    "sqlite3_parafrasis": {
+      "route": "seguimiento",
+      "steps": [
+        {
+          "query": "How many rows come back on each fetchmany call by default?",
+          "nodes": [
+            "doc_sqlite3"
+          ]
+        }
+      ],
+      "arms": {
+        "control": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "seguimiento": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "todas": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        }
+      }
+    },
+    "sqlite3_neg_directa": {
+      "route": "directa",
+      "steps": [
+        {
+          "query": "Where are fetchmany results automatically exported?",
+          "nodes": [
+            "doc_sqlite3"
+          ]
+        }
+      ],
+      "arms": {
+        "control": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "seguimiento": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "todas": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        }
+      }
+    },
+    "sqlite3_neg_seguimiento": {
+      "route": "seguimiento",
+      "steps": [
+        {
+          "query": "Where are fetchmany results automatically exported?",
+          "nodes": [
+            "doc_sqlite3"
+          ]
+        }
+      ],
+      "arms": {
+        "control": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "seguimiento": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "todas": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        }
+      }
+    },
+    "shutil_directa": {
+      "route": "directa",
+      "steps": [
+        {
+          "query": "How does shutil move handle the destination on another filesystem?",
+          "nodes": [
+            "doc_shutil"
+          ]
+        }
+      ],
+      "arms": {
+        "control": {
+          "texto": "Según doc_shutil: «If the destination is on the current filesystem, then :func:`os.rename` is used.»",
+          "cita": "doc_shutil",
+          "fragmento": "If the destination is on the current filesystem, then :func:`os.rename` is used."
+        },
+        "seguimiento": {
+          "texto": "Según doc_shutil: «If the destination is on the current filesystem, then :func:`os.rename` is used.»",
+          "cita": "doc_shutil",
+          "fragmento": "If the destination is on the current filesystem, then :func:`os.rename` is used."
+        },
+        "todas": {
+          "cita": null,
+          "fragmento": null,
+          "texto": "No encontré evidencia suficiente."
+        }
+      }
+    },
+    "shutil_parafrasis": {
+      "route": "seguimiento",
+      "steps": [
+        {
+          "query": "What becomes of the original when relocation crosses devices?",
+          "nodes": [
+            "doc_shutil"
+          ]
+        }
+      ],
+      "arms": {
+        "control": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "seguimiento": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "todas": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        }
+      }
+    },
+    "shutil_neg_directa": {
+      "route": "directa",
+      "steps": [
+        {
+          "query": "What is the maximum number of files supported by shutil move?",
+          "nodes": [
+            "doc_shutil"
+          ]
+        }
+      ],
+      "arms": {
+        "control": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "seguimiento": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "todas": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        }
+      }
+    },
+    "shutil_neg_seguimiento": {
+      "route": "seguimiento",
+      "steps": [
+        {
+          "query": "What is the maximum number of files supported by shutil move?",
+          "nodes": [
+            "doc_shutil"
+          ]
+        }
+      ],
+      "arms": {
+        "control": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "seguimiento": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "todas": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        }
+      }
+    },
+    "logging_directa": {
+      "route": "directa",
+      "steps": [
+        {
+          "query": "What is the default value of logging raiseExceptions?",
+          "nodes": [
+            "doc_logging"
+          ]
+        }
+      ],
+      "arms": {
+        "control": {
+          "texto": "Según doc_logging: «(The default value of :data:`raiseExceptions` is ``True``, as that is more useful during development).»",
+          "cita": "doc_logging",
+          "fragmento": "(The default value of :data:`raiseExceptions` is ``True``, as that is more useful during development)."
+        },
+        "seguimiento": {
+          "texto": "Según doc_logging: «(The default value of :data:`raiseExceptions` is ``True``, as that is more useful during development).»",
+          "cita": "doc_logging",
+          "fragmento": "(The default value of :data:`raiseExceptions` is ``True``, as that is more useful during development)."
+        },
+        "todas": {
+          "cita": null,
+          "fragmento": null,
+          "texto": "No encontré evidencia suficiente."
+        }
+      }
+    },
+    "logging_parafrasis": {
+      "route": "seguimiento",
+      "steps": [
+        {
+          "query": "If diagnostics are turned off, what becomes of handler failures?",
+          "nodes": [
+            "indice_obsidiana"
+          ]
+        },
+        {
+          "query": "obsidiana",
+          "nodes": [
+            "indice_obsidiana",
+            "doc_logging"
+          ]
+        }
+      ],
+      "arms": {
+        "control": {
+          "texto": "Según doc_logging: «:data:`raiseExceptions` is ``False``, exceptions get silently ignored. This is what is mostly wanted for a logging system - most users will not care about errors in the logging system, they are more interested in application errors. You could, however, replace this with a custom handler if you wish. The specified record is the one which was being processed when the exception occurred. (The default value of :data:`raiseExceptions` is ``True``, as that is more useful during development).»",
+          "cita": "doc_logging",
+          "fragmento": ":data:`raiseExceptions` is ``False``, exceptions get silently ignored. This is what is mostly wanted for a logging system - most users will not care about errors in the logging system, they are more interested in application errors. You could, however, replace this with a custom handler if you wish. The specified record is the one which was being processed when the exception occurred. (The default value of :data:`raiseExceptions` is ``True``, as that is more useful during development)."
+        },
+        "seguimiento": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "todas": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        }
+      }
+    },
+    "logging_neg_directa": {
+      "route": "directa",
+      "steps": [
+        {
+          "query": "Who designed the logging raiseExceptions setting?",
+          "nodes": [
+            "doc_logging"
+          ]
+        }
+      ],
+      "arms": {
+        "control": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "seguimiento": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "todas": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        }
+      }
+    },
+    "logging_neg_seguimiento": {
+      "route": "seguimiento",
+      "steps": [
+        {
+          "query": "Who designed the logging raiseExceptions setting?",
+          "nodes": [
+            "doc_logging"
+          ]
+        }
+      ],
+      "arms": {
+        "control": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "seguimiento": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "todas": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        }
+      }
+    }
+  }
+}

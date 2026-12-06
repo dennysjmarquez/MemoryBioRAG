@@ -14,6 +14,26 @@ if [ -f "$PARENT_DIR/.env.local" ]; then
     set +a
 fi
 
+# QA exploratoria de canal 2: usa una fixture sintética temporal, no el snapshot
+# canónico ni BIORAG_PATH. No altera los criterios de la suite de 921 casos.
+if [ "${1:-}" = "--canal2" ]; then
+    shift
+    if [ "$#" -ne 0 ]; then
+        echo "Uso: ./scripts/run_qa_suite.sh --canal2" >&2
+        exit 2
+    fi
+    exec python3 "$PARENT_DIR/scripts/qa_transferencia_pistas_c2.py"
+fi
+
+if [ "${1:-}" = "--fuerza-vinculo" ]; then
+    shift
+    if [ "$#" -ne 0 ]; then
+        echo "Uso: ./scripts/run_qa_suite.sh --fuerza-vinculo" >&2
+        exit 2
+    fi
+    exec python3 "$PARENT_DIR/scripts/qa_fuerza_vinculo.py"
+fi
+
 # 2. Resolver DB origen: BIORAG_PATH explícito > Snapshot oficial > DB viva del repo
 DEFAULT_SNAPSHOT="$PARENT_DIR/snapshots/qa_escape_qcr_20260811.db"
 if [ -n "$BIORAG_PATH" ]; then
@@ -139,6 +159,30 @@ if [ "$RUN_UNIT" = true ]; then
     copia_fresca  # R3: clon nuevo para esta fase
     echo "─── [4/5] SUITE ABISMO LÉXICO (EXP-Q Rescate por Grafo Sináptico) ──────────────"
     python3 "$PARENT_DIR/scripts/test_abismo_lexico.py"
+fi
+
+if [ "$RUN_UNIT" = true ]; then
+    echo ""
+    echo "─── 🧠 ESTRELLA C3 — NEURONA DE ORDENAMIENTO DE ASOCIACIONES ──────────────────────────────────"
+    echo "Ejecutando búsquedas de prueba por MCP; el resumen aparece al terminar."
+    # El resumen no necesita trazas rutinarias de las bases temporales.
+    # Capturar ambos flujos y mostrar todo si falla el piloto.
+    if piloto_log=$(mktemp); then
+        if python3 "$PARENT_DIR/scripts/qa_transferencia_pistas_c2.py" --resumen >"$piloto_log" 2>&1; then
+            awk '!/^\[PMI\] Corpus recalculado: 0 nodos, 0 pares, 0\.0ms$/ && !/^\[TRACE\] 1\.8 Snap: /' "$piloto_log"
+        else
+            cat "$piloto_log" >&2
+            echo "Piloto C3 sin resultado; el gate canónico se ejecutará por separado." >&2
+        fi
+        rm -f "$piloto_log"
+    else
+        echo "Piloto C3 sin resultado: no se pudo crear el log temporal." >&2
+    fi
+    echo ""
+    echo "─── PRUEBA EXTRA: ¿DAR MÁS PESO A UN ENLACE AYUDA A MOSTRARLO? ──────────────────────"
+    if ! python3 "$PARENT_DIR/scripts/qa_fuerza_vinculo.py"; then
+        echo "Sonda Fuerza sin resultado; el gate canónico se ejecutará por separado." >&2
+    fi
 fi
 
 if [ "$RUN_QA_921" = true ]; then

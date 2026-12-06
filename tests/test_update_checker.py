@@ -11,7 +11,7 @@ from core.mcp_server import update_checker
 from core.mcp_server.update_checker import UpdateChecker
 
 
-TAG_URL = "https://github.com/dennysjmarquez/MemoryBioRAG/tree/v36.2.0"
+TAG_URL = f"{update_checker._TAGS_PAGE}v36.2.0"
 DEFAULT_TAGS = ["v4.0", "v36.0", "v36.1", "v36.2.0", "v36.10.0"]
 _UNSET = object()
 
@@ -32,6 +32,8 @@ def _checker(
     tags=None,
     fetch_policy=None,
     fetch_tags=None,
+    channel="stable",
+    db_path=":memory:",
 ):
     if fetch_policy is None:
         value = _policy() if policy is _UNSET else policy
@@ -43,6 +45,8 @@ def _checker(
         enabled=True,
         fetch_policy=fetch_policy,
         fetch_tags=fetch_tags,
+        channel=channel,
+        db_path=db_path,
     )
 
 
@@ -75,7 +79,7 @@ def test_solo_anuncia_la_version_aprobada_no_el_tag_mas_nuevo():
     assert status["url_tag"] == TAG_URL
     assert notice and "v36.2.0" in notice
     assert "v36.10.0" not in notice
-    assert "no es automática" in notice
+    assert "biorag update" in notice
 
 
 def test_una_notificacion_por_tag_y_se_conserva_hasta_consumirla():
@@ -237,6 +241,7 @@ def test_chequeo_deshabilitado_no_consulta_red(monkeypatch):
         current_version="36.1.0",
         fetch_policy=fail,
         fetch_tags=fail,
+        channel="stable",
     )
 
     assert checker.check_once()["estado"] == "deshabilitado"
@@ -382,6 +387,68 @@ def test_fastmcp_compatible_usa_version_biorag_y_notifica_antes_de_la_herramient
     assert server.order == ["aviso", "herramienta"]
 
 
+def test_banner_inyectado_en_text_content_para_visibilidad_del_agente():
+    from mcp.types import TextContent
+
+    checker = _checker(current="v36.1")
+    checker.check_once()
+
+    class FakeContext:
+        async def warning(self, _message):
+            pass
+
+    class FakeFastMCP:
+        def __init__(self, *_args, **_kwargs):
+            self._mcp_server = type("LowLevel", (), {"version": None})()
+            self.context = FakeContext()
+
+        def get_context(self):
+            return self.context
+
+        async def call_tool(self, _name, _arguments):
+            return [TextContent(type="text", text='{"recuerdos": ["usuario_dennys"]}')]
+
+    aware_class = update_checker.version_aware_server_class(FakeFastMCP, checker)
+    server = aware_class("biorag")
+
+    result = asyncio.run(server.call_tool("recordar", {}))
+    assert isinstance(result, list) and len(result) > 0
+    assert "BIORAG UPDATE AVAILABLE" in result[0].text
+    assert "v36.2.0" in result[0].text
+    assert '{"recuerdos": ["usuario_dennys"]}' in result[0].text
+
+
+def test_banner_inyectado_en_fastmcp_tuple_real():
+    """FastMCP real devuelve tuple (content_list, extra_dict) en call_tool."""
+    from mcp.types import TextContent
+
+    checker = _checker(current="v36.1")
+    checker.check_once()
+
+    class FakeRealFastMCP:
+        def __init__(self, *_args, **_kwargs):
+            self._mcp_server = type("LowLevel", (), {"version": None})()
+
+        def get_context(self):
+            return type("C", (), {"warning": lambda self, msg: None})()
+
+        async def call_tool(self, _name, _arguments):
+            return (
+                [TextContent(type="text", text="salida normal de recordar")],
+                {"result": "salida normal de recordar"},
+            )
+
+    aware_class = update_checker.version_aware_server_class(FakeRealFastMCP, checker)
+    server = aware_class("biorag")
+
+    result = asyncio.run(server.call_tool("recordar", {}))
+    assert isinstance(result, tuple)
+    content_list, extra_dict = result
+    assert "BIORAG UPDATE AVAILABLE" in content_list[0].text
+    assert "BIORAG UPDATE AVAILABLE" in extra_dict["result"]
+    assert "salida normal de recordar" in content_list[0].text
+
+
 def test_recurso_version_expone_estado_404_sin_otra_peticion():
     class FakeMCP:
         resource_options = None
@@ -406,3 +473,304 @@ def test_recurso_version_expone_estado_404_sin_otra_peticion():
     assert result["estado"] == "sin_politica"
     assert "update_policy.json" in result["detalle"]
     assert result["version_remota"] is None
+
+
+# ── DEV channel tests ──────────────────────────────────────────────────────
+
+
+def test_dev_channel_detecta_commits_nuevos(monkeypatch):
+    """DEV checker detects new upstream commits via git rev-list."""
+    monkeypatch.setattr(
+        update_checker, "_check_database_update_status",
+        lambda db, root: None,
+    )
+    monkeypatch.setattr(
+        update_checker, "_dev_upstream_status",
+        lambda root: {"behind": 5, "upstream_ref": "abc123def456"},
+    )
+    checker = UpdateChecker(
+        current_version="36.2.0",
+        enabled=True,
+        channel="dev",
+        db_path=":memory:",
+    )
+    status = checker.check_once()
+
+    assert status["estado"] == "actualizacion_disponible"
+    assert status["actualizacion_disponible"] is True
+    assert status["canal"] == "dev"
+    assert "5" in status["detalle"]
+
+    notice = checker.take_notice()
+    assert notice is not None
+    assert "5 new commits" in notice
+    assert "biorag update" in notice
+    # No re-notification for same upstream ref
+    checker.check_once()
+    assert checker.take_notice() is None
+
+
+def test_dev_channel_actualizado_no_notifica(monkeypatch):
+    """DEV checker: 0 commits behind = no notification."""
+    monkeypatch.setattr(
+        update_checker, "_check_database_update_status",
+        lambda db, root: None,
+    )
+    monkeypatch.setattr(
+        update_checker, "_dev_upstream_status",
+        lambda root: {"behind": 0, "upstream_ref": "abc123def456"},
+    )
+    checker = UpdateChecker(
+        current_version="36.2.0",
+        enabled=True,
+        channel="dev",
+        db_path=":memory:",
+    )
+    status = checker.check_once()
+
+    assert status["estado"] == "actualizado"
+    assert status["actualizacion_disponible"] is False
+    assert checker.take_notice() is None
+
+
+def test_dev_channel_re_notifica_si_upstream_cambia(monkeypatch):
+    """DEV checker re-notifies when upstream ref changes (new push)."""
+    monkeypatch.setattr(
+        update_checker, "_check_database_update_status",
+        lambda db, root: None,
+    )
+    refs = iter(["aaa111bbb222", "ccc333ddd444"])
+    monkeypatch.setattr(
+        update_checker, "_dev_upstream_status",
+        lambda root: {"behind": 3, "upstream_ref": next(refs)},
+    )
+    checker = UpdateChecker(
+        current_version="36.2.0",
+        enabled=True,
+        channel="dev",
+        db_path=":memory:",
+    )
+    checker.check_once()
+    notice1 = checker.take_notice()
+    assert notice1 is not None
+
+    checker.check_once()
+    notice2 = checker.take_notice()
+    assert notice2 is not None  # Different upstream ref → re-notify
+
+
+def test_dev_channel_error_de_red_no_rompe(monkeypatch):
+    """DEV checker handles fetch failures gracefully."""
+    monkeypatch.setattr(
+        update_checker, "_check_database_update_status",
+        lambda db, root: None,
+    )
+    monkeypatch.setattr(
+        update_checker, "_dev_upstream_status",
+        lambda root: {"error": "fetch_failed"},
+    )
+    checker = UpdateChecker(
+        current_version="36.2.0",
+        enabled=True,
+        channel="dev",
+        db_path=":memory:",
+    )
+    status = checker.check_once()
+
+    assert status["estado"] == "sin_respuesta"
+    assert checker.take_notice() is None
+
+
+def test_detect_channel_stable(monkeypatch):
+    """_detect_channel returns 'stable' when remote URL contains MemoryBioRAG-Stable."""
+    monkeypatch.setattr(
+        update_checker.subprocess, "run",
+        lambda *a, **kw: type("R", (), {
+            "returncode": 0,
+            "stdout": "git@github.com:dennysjmarquez/MemoryBioRAG-Stable.git\n",
+        })(),
+    )
+    assert update_checker._detect_channel(Path("/fake")) == "stable"
+
+
+def test_detect_channel_dev(monkeypatch):
+    """_detect_channel returns 'dev' for the main dev repo."""
+    monkeypatch.setattr(
+        update_checker.subprocess, "run",
+        lambda *a, **kw: type("R", (), {
+            "returncode": 0,
+            "stdout": "git@github.com:dennysjmarquez/MemoryBioRAG.git\n",
+        })(),
+    )
+    assert update_checker._detect_channel(Path("/fake")) == "dev"
+
+
+def test_database_sin_update_id_dispara_aviso_actualizacion(monkeypatch):
+    """Si la DB no tiene registrado el update_id en la tabla data, se avisa inmediatamente."""
+    monkeypatch.setattr(
+        update_checker, "_check_database_update_status",
+        lambda db, root: {
+            "motivo": "db_no_actualizada",
+            "detalle": "La base de datos no tiene registrado el sello de actualización.",
+            "mensaje": "BioRAG database is not synchronized with installed code (missing update marker in data table). Run: biorag update",
+        },
+    )
+    checker = UpdateChecker(current_version="36.2.0", enabled=True, channel="dev")
+    status = checker.check_once()
+
+    assert status["estado"] == "actualizacion_disponible"
+    assert status["version_remota"] == "db_sync_required"
+    assert status["actualizacion_disponible"] is True
+    notice = checker.take_notice()
+    assert notice is not None
+    assert "missing update marker in data table" in notice
+    assert "biorag update" in notice
+
+
+def test_database_commit_desfasado_dispara_aviso_actualizacion(monkeypatch):
+    """Si la DB tiene un commit anterior al instalado, se avisa para sincronizar."""
+    monkeypatch.setattr(
+        update_checker, "_check_database_update_status",
+        lambda db, root: {
+            "motivo": "db_commit_desfasado",
+            "detalle": "La base de datos está en commit abc12345 pero el código está en def67890.",
+            "mensaje": "BioRAG database update marker differs from installed code. To synchronize, run: biorag update",
+        },
+    )
+    checker = UpdateChecker(current_version="36.2.0", enabled=True, channel="dev")
+    status = checker.check_once()
+
+    assert status["estado"] == "actualizacion_disponible"
+    notice = checker.take_notice()
+    assert notice is not None
+    assert "differs from installed code" in notice
+
+
+# ── Aviso de DB persistente (no se consume) ─────────────────────────────────
+
+
+def _db_issue(motivo="db_no_actualizada"):
+    return {
+        "motivo": motivo,
+        "detalle": "The database has no update marker recorded.",
+        "mensaje": (
+            "BioRAG database is not synchronized with installed code "
+            "(missing update marker in data table). Run: biorag update"
+        ),
+    }
+
+
+def test_aviso_db_persistente_no_se_consume_y_respeta_intervalo(monkeypatch):
+    """El aviso de DB no se agota en la primera tool: vence el intervalo y sale otra vez."""
+    monkeypatch.setattr(
+        update_checker, "_check_database_update_status",
+        lambda db, root: _db_issue(),
+    )
+    checker = UpdateChecker(current_version="36.2.0", enabled=True, channel="dev")
+
+    first = checker.take_notice()
+    assert first is not None and "biorag update" in first
+
+    # Tool inmediata siguiente, mismo día: silenciada por el intervalo (sin spam).
+    assert checker.take_notice() is None
+
+    # Vencido el intervalo el aviso sigue vivo: no fue consumido.
+    checker._notice_interval_seconds = 0.0
+    assert checker.take_notice() == first
+
+
+def test_aviso_db_vuelve_al_cambiar_el_dia_local(monkeypatch):
+    """Un día nuevo re-emite el aviso aunque el intervalo de 4h no haya vencido."""
+    monkeypatch.setattr(
+        update_checker, "_check_database_update_status",
+        lambda db, root: _db_issue(),
+    )
+    checker = UpdateChecker(current_version="36.2.0", enabled=True, channel="dev")
+
+    assert checker.take_notice() is not None
+    assert checker.take_notice() is None
+
+    monkeypatch.setattr(update_checker, "_local_date", lambda: "2999-01-01")
+    assert checker.take_notice() is not None
+
+
+def test_aviso_db_desaparece_cuando_la_base_queda_sincronizada(monkeypatch):
+    """Tras `biorag update` el aviso se desarma y deja de emitirse."""
+    state = {"issue": _db_issue()}
+    monkeypatch.setattr(
+        update_checker, "_check_database_update_status",
+        lambda db, root: state["issue"],
+    )
+    monkeypatch.setattr(
+        update_checker, "_dev_upstream_status",
+        lambda root: {"behind": 0, "upstream_ref": None},
+    )
+    checker = UpdateChecker(current_version="36.2.0", enabled=True, channel="dev")
+    checker._notice_interval_seconds = 0.0
+
+    assert checker.take_notice() is not None
+
+    state["issue"] = None
+    checker.check_once()
+    assert checker.take_notice() is None
+
+
+def test_check_once_rearma_el_aviso_de_db_mientras_la_condicion_exista(monkeypatch):
+    """El chequeo periódico no vuelve a silenciar el aviso de DB (era el bug original)."""
+    calls = {"n": 0}
+
+    def issue(db, root):
+        calls["n"] += 1
+        return _db_issue()
+
+    monkeypatch.setattr(update_checker, "_check_database_update_status", issue)
+    checker = UpdateChecker(current_version="36.2.0", enabled=True, channel="dev")
+
+    checker.check_once()
+    checker._notice_interval_seconds = 0.0
+    assert checker.take_notice() is not None
+    assert checker.take_notice() is not None
+    assert calls["n"] >= 2
+
+
+def test_banner_de_db_sale_en_la_primera_tool_y_vuelve_tras_el_intervalo(monkeypatch):
+    """End-to-end por call_tool: primera tool del proceso avisa, no spamea, y vuelve."""
+    from mcp.types import TextContent
+
+    monkeypatch.setattr(
+        update_checker, "_check_database_update_status",
+        lambda db, root: _db_issue(),
+    )
+    checker = UpdateChecker(current_version="36.2.0", enabled=True, channel="dev")
+
+    class FakeContext:
+        async def warning(self, _message):
+            pass
+
+    class FakeFastMCP:
+        def __init__(self, *_args, **_kwargs):
+            self._mcp_server = type("LowLevel", (), {"version": None})()
+            self.context = FakeContext()
+
+        def get_context(self):
+            return self.context
+
+        async def call_tool(self, _name, _arguments):
+            return [TextContent(type="text", text='{"recuerdos": []}')]
+
+    aware_class = update_checker.version_aware_server_class(FakeFastMCP, checker)
+    server = aware_class("biorag")
+
+    first = asyncio.run(server.call_tool("recordar", {}))
+    second = asyncio.run(server.call_tool("recordar", {}))
+
+    # Primera tool de la vida del proceso: sí avisa (aunque nadie llame al oráculo).
+    assert "BIORAG UPDATE AVAILABLE" in first[0].text
+    assert "biorag update" in first[0].text
+    # Tool inmediata siguiente, mismo día: no repite (sin spam).
+    assert "BIORAG UPDATE AVAILABLE" not in second[0].text
+
+    # Vencido el intervalo, el aviso sigue vivo y vuelve a salir en cualquier tool.
+    checker._notice_interval_seconds = 0.0
+    third = asyncio.run(server.call_tool("recordar", {}))
+    assert "BIORAG UPDATE AVAILABLE" in third[0].text

@@ -1,4 +1,4 @@
-"""BioRAG MCP Server v34.0 — Memoria compartida OEC via Model Context Protocol.
+"""BioRAG MCP Server — Memoria compartida OEC via Model Context Protocol.
 
 Expone la corteza biologica de BioRAG como herramientas MCP para que
 cualquier IDE/CLI (OpenCode, VS Code, Cursor, Cline) se conecte a la
@@ -78,6 +78,7 @@ def _build_server(*, corrections_stdio=False):
         ) from exc
 
     update_checker = _mcp_updates.UpdateChecker()
+
     VersionAwareFastMCP = _mcp_updates.version_aware_server_class(
         FastMCP,
         update_checker,
@@ -87,9 +88,19 @@ def _build_server(*, corrections_stdio=False):
     # ORACLE_PROMPT va aquí como `instructions`: es el contexto base del agente.
     # FastMCP lo inyecta como system-level context — NO usar como descripción de tool.
     update_instructions = (
-        ORACLE_PROMPT
-        + "\n\nSi recibes una notificación MCP de nueva versión de BioRAG, "
-        "comunícasela al usuario; no actualices ni instales automáticamente."
+        "📢 UPDATE PROTOCOL:\n"
+        "If a tool response contains '[BIORAG UPDATE AVAILABLE]', "
+        "it is MANDATORY to relay that notice to the user in your reply so they know they must run 'biorag update'. "
+        "Notify the user, then handle their request as usual. "
+        "The notice repeats on later tool calls while the database stays out of sync — "
+        "do not treat it as already reported after the first time.\n\n"
+        + ORACLE_PROMPT
+        + "\n\nWhen you receive a BioRAG stable-update notice, tell the user and ask for "
+        "explicit authorization before applying it. Use planificar_actualizacion_sistema "
+        "to inspect the plan, then run its returned CLI command in a separate terminal "
+        "process only after approval. Do not report success until the CLI receipt confirms "
+        "status=ok and the database update ID is verified. If the MCP transport closes, "
+        "inspect the receipt and wait for the host to reconnect; never replace the database."
     )
     mcp = VersionAwareFastMCP(
         "biorag",
@@ -115,6 +126,8 @@ def _build_server(*, corrections_stdio=False):
     _mcp_search.register(mcp)
     from core.mcp_server import corrections as _mcp_corrections
     _mcp_corrections.register(mcp, stdio=corrections_stdio)
+    from core.mcp_server import maintenance as _mcp_maintenance
+    _mcp_maintenance.register(mcp, stdio=corrections_stdio)
 
     return mcp
 
@@ -179,6 +192,18 @@ def main(argv: Optional[list[str]] = None) -> int:
                 port = int(argv[i + 1])
             except ValueError:
                 pass
+
+    # Fail closed until the prior update's exact code/database contract is verified.
+    from core.paths import resolve_db_path
+    from core.update_barrier import runtime_status
+    barrier = runtime_status(resolve_db_path())
+    if not barrier.get("allowed"):
+        sys.stderr.write(
+            "BioRAG MCP startup blocked: an update is incomplete or its safety marker "
+            f"is unreadable ({barrier.get('status')}; {barrier.get('path')}). "
+            "Run the authorized CLI update/recovery procedure and verify its receipt before reconnecting.\n"
+        )
+        return 3
 
     try:
         server = _build_server(corrections_stdio=not use_sse)

@@ -1,5 +1,6 @@
 import os
 import sqlite3
+from core.database_access import connect as managed_connect
 import re
 import logging
 from collections import deque
@@ -91,9 +92,15 @@ class SQLiteMemoryBioRAG:
             os.makedirs(os.path.dirname(self.db_path), exist_ok=True)
         # Conectar a SQLite
         # check_same_thread=False: MCP/WAL reutiliza la instancia entre tools.
-        self.conn = sqlite3.connect(self.db_path, timeout=60, check_same_thread=False)
+        self.conn = managed_connect(self.db_path, timeout=60, check_same_thread=False)
         self._persistente = False
         try:
+            from core.schema_status import check_schema_version
+            try:
+                check_schema_version(self.conn)
+            except Exception:
+                self.conn.close()
+                raise
             self.conn.execute("PRAGMA journal_mode=WAL")
             self.conn.execute("PRAGMA synchronous=NORMAL")
             self.conn.execute("PRAGMA busy_timeout=30000")
@@ -543,8 +550,15 @@ class SQLiteMemoryBioRAG:
         return scoring._rerank_jaccard_protect_r0(self, resultados=resultados, frase_limpia=frase_limpia, preview_chars=preview_chars)
 
 
-    def obtener_asociaciones_enriquecidas(self, conceptos_top, top_vecinos=5, peso_min=0.50):
-        return synapses.obtener_asociaciones_enriquecidas(self, conceptos_top, top_vecinos=top_vecinos, peso_min=peso_min)
+    def obtener_asociaciones_enriquecidas(self, conceptos_top, top_vecinos=5, peso_min=0.50, *, estable_por_raiz=False, ancla_c3=False):
+        def ordenar(raiz, pool):
+            from core.memory.anchor_c2 import rank
+            return rank(self.cursor, raiz, pool)
+
+        return synapses.obtener_asociaciones_enriquecidas(
+            self, conceptos_top, top_vecinos=top_vecinos, peso_min=peso_min,
+            estable_por_raiz=estable_por_raiz, ordenar_candidatos=ordenar if ancla_c3 else None,
+        )
 
     # OPT-NUEVA-5: constates de evaluacion epistemica (Ce). Umbrales = HIPOTESIS
     # inicial documentada (sin set calibrado); ranking intacto por construccion.

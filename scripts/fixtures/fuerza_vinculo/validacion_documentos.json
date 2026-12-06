@@ -1,0 +1,127 @@
+{
+  "duplicado": {
+    "natural": "documentos",
+    "nodes": [
+      [
+        "qa_anden_nocedra",
+        "Andén Nocedra: cierre ferroviario en revisión.",
+        "andén,nocedra,cierre"
+      ],
+      [
+        "qa_indice_nocedra",
+        "El cierre ferroviario remite a informe almandino.",
+        "índice,cierre"
+      ],
+      [
+        "qa_fuente_nocedra",
+        "Informe almandino. El cierre requiere una clavija de cobre.",
+        "informe,almandino,clavija"
+      ],
+      [
+        "qa_nota_nocedra",
+        "Hay repuestos en el armario.",
+        "nota,armario"
+      ],
+      [
+        "qa_otro_informe",
+        "Informe almandino. El almacén cierra los lunes.",
+        "informe,almandino,almacén"
+      ]
+    ],
+    "args": {
+      "query": "¿Qué se sabe del cierre ferroviario del andén Nocedra?",
+      "sustantivos_clave": "andén,nocedra,cierre"
+    },
+    "evidence": "El cierre requiere una clavija de cobre.",
+    "routes": [
+      "comunicaciones"
+    ],
+    "message": "cierre ferroviario",
+    "competidores": [
+      [
+        "qa_nota_nocedra",
+        "co_semantica"
+      ]
+    ]
+  },
+  "formato_alterno": {
+    "natural": "documentos",
+    "nodes": [
+      [
+        "qa_anden_lusmera",
+        "Andén Lusmera: cierre ferroviario en revisión.",
+        "andén,lusmera,cierre"
+      ],
+      [
+        "qa_indice_lusmera",
+        "El cierre ferroviario remite a ficha selenita.",
+        "índice,cierre"
+      ],
+      [
+        "qa_fuente_lusmera",
+        "Ficha selenita. El cierre requiere una clavija de cobre.",
+        "ficha,selenita,clavija"
+      ],
+      [
+        "qa_nota_lusmera",
+        "Hay repuestos en el armario.",
+        "nota,armario"
+      ]
+    ],
+    "args": {
+      "query": "¿Qué se sabe del cierre ferroviario del andén Lusmera?",
+      "sustantivos_clave": "andén,lusmera,cierre"
+    },
+    "evidence": "El cierre requiere una clavija de cobre.",
+    "routes": [
+      "comunicaciones"
+    ],
+    "message": "cierre ferroviario",
+    "competidores": [
+      [
+        "qa_nota_lusmera",
+        "co_semantica"
+      ]
+    ]
+  },
+  "formato_fuera": {
+    "natural": "documentos",
+    "nodes": [
+      [
+        "qa_anden_mavenda",
+        "Andén Mavenda: cierre ferroviario en revisión.",
+        "andén,mavenda,cierre"
+      ],
+      [
+        "qa_indice_mavenda",
+        "El cierre ferroviario remite a cuaderno rodonita.",
+        "índice,cierre"
+      ],
+      [
+        "qa_fuente_mavenda",
+        "Cuaderno rodonita. El cierre requiere una clavija de cobre.",
+        "cuaderno,rodonita,clavija"
+      ],
+      [
+        "qa_nota_mavenda",
+        "Hay repuestos en el armario.",
+        "nota,armario"
+      ]
+    ],
+    "args": {
+      "query": "¿Qué se sabe del cierre ferroviario del andén Mavenda?",
+      "sustantivos_clave": "andén,mavenda,cierre"
+    },
+    "evidence": "El cierre requiere una clavija de cobre.",
+    "routes": [
+      "comunicaciones"
+    ],
+    "message": "cierre ferroviario",
+    "competidores": [
+      [
+        "qa_nota_mavenda",
+        "co_semantica"
+      ]
+    ]
+  }
+}

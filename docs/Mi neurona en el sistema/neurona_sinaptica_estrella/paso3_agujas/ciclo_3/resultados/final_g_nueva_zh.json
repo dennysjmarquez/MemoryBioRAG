@@ -1,0 +1,591 @@
+{
+ "idioma": "zh",
+ "pesos": {
+  "commit": "0356cb441c42d5b99a9de779fcd302c781b1a74a",
+  "sha256": "92a5caf9b4f35bd27dfa888f04c9661f7a743533d827176f6ee5a12a61dcaf3a"
+ },
+ "manifiesto_g_nueva": "bf2863d05f1071ff900e86cf0bb045f596525e3f",
+ "huellas": {
+  "sha_corpus": "2170aabaabdc42d549c91be5590e59a037f1d0261b269888d7fd9d74490d6e57",
+  "sha_ciego": "93d885d940d1413c2f48b16678902417b0479241f1f05cf4f013b17352020d4f",
+  "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+  "sha_corpus_gn": "c8172a58f1a88f5e2d6319b84e50c289ade471562033bde45889979beb8d5e83",
+  "sha_ciego_gn": "df4714582dad34521653f461187907bc3a88405d3ec536328e8c3b873f9e80f5",
+  "sha_prueba_final": "20250011cbd83be92ba9d4f0a2a547cc29977e4aeae35a93788faec85ea6cc56",
+  "modo": "final"
+ },
+ "verificacion_base": {
+  "esperados": 1694,
+  "largo_plazo": 1694,
+  "distintas": 1694,
+  "conjunto_exacto": true,
+  "corto_plazo_ajenas": 0,
+  "guardia_vieja_en_base": 0,
+  "g_nueva_en_base": 350,
+  "claves_info_coinciden": true,
+  "ok": true
+ },
+ "recuerdos_g_nueva": 350,
+ "documentos_g_nueva": 57,
+ "primaria_G_nueva": {
+  "truncadas_K_C": {
+   "truncadas": 0,
+   "listas": 274
+  },
+  "dif_MRR5": {
+   "es": {
+    "medible": false
+   },
+   "en": {
+    "medible": false
+   },
+   "zh": {
+    "nodos": 24,
+    "documentos": 13,
+    "dif": 0.131944,
+    "IC95": [
+     0.0,
+     0.333333
+    ],
+    "medible": false,
+    "cumple": false
+   },
+   "ja": {
+    "medible": false
+   }
+  },
+  "MRR5": {
+   "es": null,
+   "en": null,
+   "zh": {
+    "piso": 0.702778,
+    "modelo": 0.834722
+   },
+   "ja": null
+  },
+  "Recall5": {
+   "es": null,
+   "en": null,
+   "zh": {
+    "piso": 0.833333,
+    "modelo": 0.958333
+   },
+   "ja": null
+  },
+  "nDCG5": {
+   "es": null,
+   "en": null,
+   "zh": {
+    "piso": 0.735363,
+    "modelo": 0.865818
+   },
+   "ja": null
+  }
+ },
+ "ampliada_E_V_G_nueva": {
+  "truncadas_K_C": {
+   "truncadas": 0,
+   "listas": 274
+  },
+  "dif_MRR5": {
+   "es": {
+    "medible": false
+   },
+   "en": {
+    "medible": false
+   },
+   "zh": {
+    "nodos": 26,
+    "documentos": 14,
+    "dif": 0.237179,
+    "IC95": [
+     0.076389,
+     0.425926
+    ],
+    "medible": false,
+    "cumple": false
+   },
+   "ja": {
+    "medible": false
+   }
+  },
+  "MRR5": {
+   "es": null,
+   "en": null,
+   "zh": {
+    "piso": 0.554487,
+    "modelo": 0.791667
+   },
+   "ja": null
+  },
+  "Recall5": {
+   "es": null,
+   "en": null,
+   "zh": {
+    "piso": 0.692308,
+    "modelo": 0.923077
+   },
+   "ja": null
+  },
+  "nDCG5": {
+   "es": null,
+   "en": null,
+   "zh": {
+    "piso": 0.589364,
+    "modelo": 0.825169
+   },
+   "ja": null
+  }
+ },
+ "por_tipo_del_verdadero": {
+  "co_ocurrencia": {
+   "nodos": 22,
+   "dif": 0.143939
+  },
+  "sinonimo_explicito": {
+   "nodos": 2,
+   "dif": 0.0
+  }
+ },
+ "nodos_primaria": [
+  {
+   "A": "交通混合语_大众语雏形_多语教育_zh32834aa8",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/答曹聚仁先生信",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 5
+  },
+  {
+   "A": "儒林假侠_猪头骗局_愚弄取利_zh8c7b584b",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/真假堂吉诃德",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 2
+  },
+  {
+   "A": "厨司出味_食客置评_麻辣各嗜_zhc9b5b69c",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/看书琐记(三)",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 2
+  },
+  {
+   "A": "宗教壁画_连环叙事_高低艺术偏见_zh1bad1164",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/“连环图画”辩护",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 8
+  },
+  {
+   "A": "强力先行_理论追认_威权正当化_zh510071fc",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/同意和解释",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 5
+  },
+  {
+   "A": "强权政府_巨力国家_保守专权_zhcfa4dc6f",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/同意和解释",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 5
+  },
+  {
+   "A": "戏谑污名_围观嗤笑_后果_zh5c3eebad",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/玩笑只当它玩笑(下)",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 3
+  },
+  {
+   "A": "战后悲愤未消_慰安文学_服务联合_zh2f2b00c4",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/止哭文学",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 8
+  },
+  {
+   "A": "救国招牌_装傻者_不可轻信_zh4e4c64f7",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/真假堂吉诃德",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 2
+  },
+  {
+   "A": "敬慕作家渐老_初读呐喊_惊惶_zhd4f39715",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/答杨邨人先生公开信的公开信",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 3
+  },
+  {
+   "A": "文化列车公开信_要求答复_公众才是对象_zh6ad4fb6e",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/答杨邨人先生公开信的公开信",
+   "piso": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 8
+  },
+  {
+   "A": "方言入对白_叙事宜通用_理解差异_zhd3b2f610",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/答曹聚仁先生信",
+   "piso": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 4
+  },
+  {
+   "A": "杜衡谦退判断_群众理性感情_恐得罪论者_zh44cd03d4",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文/“以眼还眼”",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 2
+  },
+  {
+   "A": "校长家务隐喻_自治会六人被逐_尊长不放手_zhdbba8493",
+   "idioma": "zh",
+   "doc": "luxun/华盖集/“碰壁”之后.md",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 3
+  },
+  {
+   "A": "格罗斯插图_踏踏左转_制版失真_zhe31cd817",
+   "idioma": "zh",
+   "doc": "luxun/三闲集/《小彼得》译本序.md",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    0.3333333333333333,
+    1.0,
+    0.5
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 12
+  },
+  {
+   "A": "电影教学设想_筵席哄笑_影片内容条件_zh3299f72c",
+   "idioma": "zh",
+   "doc": "luxunworks/南腔北调集/“连环图画”辩护",
+   "piso": [
+    0.2,
+    1.0,
+    0.38685280723454163
+   ],
+   "modelo": [
+    0.2,
+    1.0,
+    0.38685280723454163
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 5
+  },
+  {
+   "A": "登龙有术_富女为阶_女诗人造_zh4b3062ef",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/登龙术拾遗",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 6
+  },
+  {
+   "A": "登龙解为乘龙_成名术广告_名文反讽_zh857b25a4",
+   "idioma": "zh",
+   "doc": "luxunworks/准风月谈/登龙术拾遗",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 7
+  },
+  {
+   "A": "自治会函_校务停顿_邀师维持_zh9b1b23b8",
+   "idioma": "zh",
+   "doc": "luxun/华盖集/“碰壁”之后.md",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 3
+  },
+  {
+   "A": "讨油灰字条_多文体嘲谑_口信收场_zh3468e2ff",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/玩笑只当它玩笑(下)",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    0.5,
+    1.0,
+    0.6309297535714575
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 5
+  },
+  {
+   "A": "诗人空想_作者恨评_厨司食客_zhc18df361",
+   "idioma": "zh",
+   "doc": "luxunworks/花边文学/看书琐记(三)",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "sinonimo_explicito",
+   "k": 5
+  },
+  {
+   "A": "转述集外集批评_选家履历_言行一致推测_zhdc2904d6",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/“题未定”草(六至九)",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 4
+  },
+  {
+   "A": "辣椒止啼喻_苦闷麻醉_救国荒诞_zh42522e0a",
+   "idioma": "zh",
+   "doc": "luxunworks/伪自由书/止哭文学",
+   "piso": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 12
+  },
+  {
+   "A": "集外集刊行_出版宽松_选本弊多_zh6056ab58",
+   "idioma": "zh",
+   "doc": "luxunworks/且介亭杂文二集/“题未定”草(六至九)",
+   "piso": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "modelo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tipo_verdadero": "co_ocurrencia",
+   "k": 5
+  }
+ ],
+ "info_construccion": {
+  "guardia_en_base": false,
+  "sha_corpus": "2170aabaabdc42d549c91be5590e59a037f1d0261b269888d7fd9d74490d6e57",
+  "sha_ciego": "93d885d940d1413c2f48b16678902417b0479241f1f05cf4f013b17352020d4f",
+  "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+  "sha_corpus_gn": "c8172a58f1a88f5e2d6319b84e50c289ade471562033bde45889979beb8d5e83",
+  "sha_ciego_gn": "df4714582dad34521653f461187907bc3a88405d3ec536328e8c3b873f9e80f5",
+  "sha_prueba_final": "20250011cbd83be92ba9d4f0a2a547cc29977e4aeae35a93788faec85ea6cc56",
+  "modo": "final",
+  "bridges_rechazados": 0,
+  "dims_inventadas": 0,
+  "dims_error": 0,
+  "t_sueno": 660.9209811480014,
+  "n_suenos": 34,
+  "sqlite_now": 1602939294.0,
+  "reloj_final": 1602939294.0,
+  "verificacion_base": {
+   "esperados": 1694,
+   "largo_plazo": 1694,
+   "distintas": 1694,
+   "conjunto_exacto": true,
+   "corto_plazo_ajenas": 0,
+   "guardia_vieja_en_base": 0,
+   "g_nueva_en_base": 350,
+   "claves_info_coinciden": true,
+   "ok": true
+  }
+ },
+ "t_total_s": 698.3,
+ "pasa": false,
+ "seco": false
+}

@@ -112,7 +112,7 @@ def resolve_db_path(explicit: str | None = None) -> str:
     if os.path.exists(_USER_HOME_DB):
         return _USER_HOME_DB
     # Fallback legacy: solo se activa si existe físicamente (instalaciones previas a v36).
-    # No se crea nunca; es de solo lectura histórico.
+    # Resolver no crea el archivo; los consumidores pueden abrirlo para escritura.
     if os.path.exists(_LEGACY_DB):
         return _LEGACY_DB
     return DEFAULT_DB

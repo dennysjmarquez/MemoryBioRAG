@@ -6,6 +6,7 @@ Expone tools de búsqueda y recuperación en BioRAG:
 """
 
 from datetime import datetime
+from functools import lru_cache
 import json
 import logging
 import math
@@ -33,6 +34,41 @@ from core.mcp_server._shared import (
 from core.sinapsis import _tokenizar
 
 logger = logging.getLogger("mcp_server")
+
+@lru_cache(maxsize=16)
+def _opciones_canal2(modo: str) -> dict[str, bool]:
+    if modo == "ancla_c3":
+        return {"ancla_c3": True}
+    if modo == "manual_estable":
+        return {"estable_por_raiz": True}
+    if modo != "historico":
+        logger.warning(
+            "BIORAG_CANAL2_MODO inválido: %.120r. Valores admitidos: ancla_c3, "
+            "manual_estable, historico. Se usará el orden histórico.", modo,
+        )
+    return {}
+
+
+_GUIA_LECTURA_ASOCIACIONES = (
+    "CÓMO INTERPRETAR LA RESPUESTA\n"
+    "Separá lo que dice el recuerdo de las asociaciones que ofrece para seguir buscando. "
+    "Los vecinos son pistas, no evidencia: verificá su contenido antes de citarlo. "
+    "La cantidad de resultados o enlaces no prueba relevancia. "
+    "Si no encontrás lo esperado, decí «no lo recuperé con esta búsqueda», "
+    "no «ese recuerdo nunca existió». Si `sinapsis_creadas: []`, decí "
+    "«esta llamada no reportó enlaces nuevos», no «buscar nunca modifica la base».\n"
+    "Para evaluar Estrella C3, compará el mismo recuerdo raíz en dos copias idénticas: "
+    "orden histórico frente a C3. Mostrá cuáles de los hasta cinco vecinos de cada modo "
+    "ayudan a encontrar la fuente esperada. No cambies la configuración de producción "
+    "ni hagas el ensayo sobre la base viva.\n\n"
+)
+
+_PERSPECTIVE_DISABLED_DESCRIPTION = (
+    "Prototipo temporal desactivado por defecto. contexto_vigencia se ignora mientras "
+    "BIORAG_TEMPORAL_PROTOTYPE=0. Para activarlo, define BIORAG_TEMPORAL_PROTOTYPE=1 "
+    "y reinicia "
+    "el servidor; entonces recordar y buscar exigirán contexto_vigencia.mode explícito."
+)
 
 
 def _serializar_asociaciones(asociaciones, asociados, max_items) -> dict:
@@ -110,6 +146,41 @@ def _parsear_fechas(dias, desde, hasta):
     return desde_ts, hasta_ts, None
 
 
+def _leer_antiguedad_y_categoria(cursor, conceptos) -> tuple:
+    """Fecha de creación y nombre de categoría de cada concepto.
+
+    Retorna (edad_map, cat_map): {concepto: creado_en_ts} y {concepto: nombre}.
+    Busca primero en largo_plazo (``creado_en``) y luego en corto_plazo
+    (``timestamp``) para los que falten. Solo lee: no toca ranking ni datos.
+    Si la lectura falla, lo registra (antes se tragaba en silencio y dejaba
+    fecha_legible/edad_dias/stale muertos para siempre).
+    """
+    edad_map: dict = {}
+    cat_map: dict = {}
+    pendientes = list(dict.fromkeys(c for c in conceptos if c))
+    consultas = (
+        "SELECT l.concepto, l.creado_en, c.name FROM largo_plazo l "
+        "LEFT JOIN categories c ON c.id = l.categoria WHERE l.concepto IN ({ph})",
+        "SELECT cp.concepto, cp.timestamp, c.name FROM corto_plazo cp "
+        "LEFT JOIN categories c ON c.id = cp.categoria WHERE cp.concepto IN ({ph})",
+    )
+    for sql in consultas:
+        if not pendientes:
+            break
+        try:
+            for i in range(0, len(pendientes), 900):
+                lote = pendientes[i:i + 900]
+                cursor.execute(sql.format(ph=",".join("?" * len(lote))), lote)
+                for conc, creado, cat_nombre in cursor.fetchall():
+                    if conc not in edad_map:
+                        edad_map[conc] = creado if creado else 0
+                        cat_map[conc] = cat_nombre or ""
+        except sqlite3.Error as exc:
+            logger.warning("recordar: no se pudo leer la antigüedad de los resultados: %s", exc)
+        pendientes = [c for c in pendientes if c not in edad_map]
+    return edad_map, cat_map
+
+
 def _recordar_impl(
     query: Optional[str] = None,
     deep: bool = False,
@@ -143,7 +214,14 @@ def _recordar_impl(
         try:
             contexto_vigencia = validate(contexto_vigencia)
         except PerspectiveError as exc:
-            return json.dumps({'error': str(exc).split(':', 1)[0], 'instrucciones': str(exc)}, ensure_ascii=False)
+            code = str(exc).split(':', 1)[0]
+            return json.dumps({
+                'status': 'error', 'codigo': code, 'mensaje': str(exc),
+                'parametro_faltante': ('contexto_vigencia.mode' if code == 'CONTEXTO_VIGENCIA_REQUERIDO' else 'contexto_vigencia'),
+                'busqueda_ejecutada': False,
+                # Alias del prototipo anterior para consumidores ya conectados.
+                'error': code, 'instrucciones': str(exc),
+            }, ensure_ascii=False)
     if limite is None:
         limite = LIMITE_MCP
 
@@ -335,7 +413,13 @@ def _recordar_impl(
                     "⚠️ dimensiones=None — Sin boost semántico. "
                     "Usá dimensiones cuando busques por propiedades ontológicas "
                     "(emoción, entidad, acción, cualidad, coordenada, intención, dominio, cualia, epistemia, escala_abstraccion, centralidad_identitaria, textura_experiencial, modalidad). "
-                    "Ejemplo: dimensiones='intencion_aprender' o dimensiones='dominio_tecnico'"
+                    # D17: el ejemplo anterior (dimensiones='intencion_aprender') no era JSON
+                    # y el propio recordar lo rechazaba; mismo formato que exige aprender.
+                    # Sin llaves a propósito: los clientes extraen el JSON de la respuesta
+                    # desde la primera '{' y un aviso con llaves lo rompería.
+                    "Formato: objeto JSON con el eje como clave y una lista de valores. "
+                    "Ejemplo: clave \"intencion\" con [\"intencion_aprender\"], "
+                    "o clave \"dominio\" con [\"dominio_tecnico\"]"
                 )
 
         # Sin query → log cronológico puro por creado_en
@@ -689,24 +773,12 @@ def _recordar_impl(
         # Profile, Personal, Relation) no caducan.
         _CATEGORIAS_PROTEGIDAS = {"Principle", "Profile", "Personal", "Relation"}
         ahora = time.time()
-        _edad_map = {}
-        _cat_map = {}
+        # Primarios + vecinos de context_window: todos llevan su fecha real.
+        _edad_map, _cat_map = _leer_antiguedad_y_categoria(
+            cerebro.cursor,
+            [r[0] for r in resultados] + [r[0] for r in contexto_expandido],
+        )
         if resultados:
-            conceptos_stale = [r[0] for r in resultados]
-            ph = ",".join("?" * len(conceptos_stale))
-            try:
-                cerebro.cursor.execute(
-                    f"SELECT concepto, creado_en, c.nombre "
-                    f"FROM largo_plazo l "
-                    f"JOIN categorias c ON c.id = l.categoria "
-                    f"WHERE l.concepto IN ({ph})",
-                    conceptos_stale,
-                )
-                for conc, creado, cat_nombre in cerebro.cursor.fetchall():
-                    _edad_map[conc] = creado if creado else 0
-                    _cat_map[conc] = cat_nombre
-            except Exception:
-                pass
             # Hard cutoff: excluir nodos más viejos que STALE_HARD_CUTOFF_DAYS
             # a menos que estén en categoría protegida
             if STALE_HARD_CUTOFF_DAYS > 0:
@@ -743,7 +815,8 @@ def _recordar_impl(
         if asociados and resultados:
             try:
                 _asoc_enriquecidas = cerebro.obtener_asociaciones_enriquecidas(
-                    [r[0] for r in resultados]
+                    [r[0] for r in resultados],
+                    **_opciones_canal2(os.environ.get("BIORAG_CANAL2_MODO", "ancla_c3")),
                 )
             except Exception as _exc_asoc:
                 logger.warning("No se pudieron enriquecer asociaciones: %s", _exc_asoc)
@@ -1163,7 +1236,7 @@ def register(mcp: Any) -> None:
             "CAMPO ASOCIACIONES — QUÉ ES Y CUÁNDO PEDIR MÁS\n"
             "═══════════════════════════════════════════════════════\n"
             "Cada resultado trae DOS campos de asociaciones (si asociados=True):\n"
-            "- asociaciones_enriquecidas: top-5 POR PESO con fuerza_arista, tipo_sinapsis,\n"
+            "- asociaciones_enriquecidas: hasta 5 vecinos ordenados por el canal 2 (C3 por defecto, histórico configurable), con fuerza_arista, tipo_sinapsis,\n"
             "  peso_vecino y resumen. Es la navegación semántica: lo que importa para explorar.\n"
             "- asociaciones: objeto {total, items, truncada}. total es SIEMPRE el conteo real\n"
             "  de conexiones del nodo (la información nunca se pierde); items son los nombres\n"
@@ -1175,7 +1248,8 @@ def register(mcp: Any) -> None:
             "  ✅ recordar(query='kilo_vscode_extension_principal', asociaciones_max=0)\n"
             "NO dejes asociaciones_max alto en búsquedas generales: hubs con 130-167 conexiones\n"
             "inflarían el JSON y el cliente MCP trunca el output (leer el archivo consume tokens).\n\n"
-            "═══════════════════════════════════════════════════════\n"
+            + _GUIA_LECTURA_ASOCIACIONES
+            + "═══════════════════════════════════════════════════════\n"
             "ORDENAR POR FECHA — ordenar_por\n"
             "═══════════════════════════════════════════════════════\n"
             "ordenar_por controla el ORDEN de los resultados post-scoring.\n"
@@ -1440,7 +1514,7 @@ def register(mcp: Any) -> None:
             description=SUSTANTIVOS_CLAVE_BUSQUEDA_DESCRIPTION
         )] = None,
         contexto_vigencia: Annotated[Optional[dict], Field(
-            description=(PERSPECTIVE_DESCRIPTION if os.environ.get('BIORAG_TEMPORAL_PROTOTYPE', '0') == '1' else 'JSON {entity,attribute,scope,at,intent}: evidencia aprobada sin eliminar históricos. Omitir si el contexto es desconocido. No verifica verdad por recencia.')
+            description=(PERSPECTIVE_DESCRIPTION if os.environ.get('BIORAG_TEMPORAL_PROTOTYPE', '0') == '1' else _PERSPECTIVE_DISABLED_DESCRIPTION)
         )] = None,
     ) -> str:
         return _recordar_impl(
@@ -1461,6 +1535,7 @@ def register(mcp: Any) -> None:
             "limite (int), preview_chars (int), context_window (int 0-2), "
             "forzar_rafaga (bool), rafaga_palabras (str), pagina (int), parafrasis (str).\n\n"
             "Retorna: {total, pagina_actual, paginas_totales, resultados[], sinapsis_creadas[], profundidad}"
+            "\n\n" + _GUIA_LECTURA_ASOCIACIONES
         ),
     )
     def biorag_buscar(
@@ -1479,7 +1554,7 @@ def register(mcp: Any) -> None:
             description=SUSTANTIVOS_CLAVE_BUSQUEDA_DESCRIPTION
         )] = None,
         contexto_vigencia: Annotated[Optional[dict], Field(
-            description=(PERSPECTIVE_DESCRIPTION if os.environ.get('BIORAG_TEMPORAL_PROTOTYPE', '0') == '1' else 'JSON {entity,attribute,scope,at,intent}: evidencia aprobada sin eliminar históricos. Omitir si el contexto es desconocido. No verifica verdad por recencia.')
+            description=(PERSPECTIVE_DESCRIPTION if os.environ.get('BIORAG_TEMPORAL_PROTOTYPE', '0') == '1' else _PERSPECTIVE_DISABLED_DESCRIPTION)
         )] = None,
         dimensiones: Annotated[Any, Field(
             description=(

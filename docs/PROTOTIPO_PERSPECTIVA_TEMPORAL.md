@@ -10,7 +10,7 @@ Para ensayar en una **copia** con el servidor MCP real:
 BIORAG_TEMPORAL_PROTOTYPE=1 BIORAG_PATH=/ruta/a/copia.db python mcp_server.py
 ```
 
-Sin ese interruptor el contrato v36.2 sigue funcionando. Con él, `recordar` y `buscar` rechazan cualquier llamada sin `contexto_vigencia.mode` antes de abrir el cerebro, devolviendo `error` e `instrucciones`. Es validación obligatoria en ejecución; no es todavía una ruptura general del esquema de clientes estables. Migrar clientes y aceptar expresamente el cambio antes de habilitarlo globalmente. No se infiere intención por palabras clave, paráfrasis ni nombres de nodo.
+**Estado actual: opt-in; apagado por defecto (`BIORAG_TEMPORAL_PROTOTYPE=0`).** Sin variable o con valor 0, `recordar` y `buscar` conservan el contrato MCP previo v36.2; `contexto_vigencia` no activa el prototipo ni cambia el ranking. Para ensayarlo, configura explícitamente `BIORAG_TEMPORAL_PROTOTYPE=1` en el entorno del servidor MCP y reinícialo. Con valor 1, ambas herramientas rechazan cualquier llamada sin `contexto_vigencia.mode` antes de abrir el cerebro, devolviendo `status=error`, `codigo`, `mensaje`, `parametro_faltante` y `busqueda_ejecutada=false` (además de los alias anteriores). Es validación obligatoria mientras el prototipo está activado; los clientes deben enviar el modo y las llamadas antiguas sin él se rechazan. No se infiere intención por palabras clave, paráfrasis ni nombres de nodo. El valor explícito en `.env.local` o en el entorno del proceso prevalece hasta que se cambie y reinicie el servidor.
 
 ## Contrato
 
@@ -74,3 +74,21 @@ No se deben inventar sustituciones, promover cualquier fecha reciente, dormir no
 - E2E servidor MCP real: `scripts/experimentos/competencia_contextual/e2e_perspective_mcp.py`. Usa copia de snapshot suministrado, mensaje/fechas sintéticos y aprobación mediante tools; no siembra claims por SQL. Ver resultados acompañantes.
 - Suite global de copia publicable más prototipo: **924 passed, 18 skipped, 2 subtests passed**, 226.55 s, tras eliminar los permisos temáticos. Las 47 pruebas dedicadas de correcciones/perspectiva pasan (4.13 s); incluyen tres dominios, WAL/DELETE y repetición de recibos con identidad antigua. Contrato estable por defecto; pruebas dedicadas activan el contrato nuevo. No significa que clientes antiguos pasen sin migración con el interruptor activo: sus llamadas sin mode deben rechazarse por diseño.
 - QA oficial: **921 casos, gate 0 (aprobado)**. R@5=100%, R@1=93.03%, MRR=0.9566, FP=0/40. Métricas globales y categorías exactamente iguales a la corrida core anterior. Dos registros diagnósticos de fallo se conservan. No se recogió una traza nueva para afirmar igualdad exacta de scores/orden caso por caso. Evalúa motor, no 921 llamadas al MCP ni eficacia de 921 correcciones. Casos, evaluador y umbrales intactos; `resultados_qa_perspectiva.json` conserva hashes y comparación. El motor de búsqueda no cambió durante la corrida; la retirada final de permisos se verificó además con suite global y E2E MCP nuevos.
+
+## Separación respecto a `language.py`
+
+`core/contextual/language.py` es el parser conservador del mensaje de **registro de correcciones**, invocado por `Corrections.register`. No procesa consultas de recuperación ni selecciona modos. Su gramática española limitada es una restricción del registro textual, no una inferencia temporal automática. `perspective.validate` solo comprueba la decisión explícita del agente; `perspective.apply` la ejecuta. No se implementó detección de palabras como «último» o «antes» para decidir un modo.
+
+El cambio de default es una ruptura intencional de interfaz MCP. Los resultados anteriores de suite global corresponden al default anterior; no se deben atribuir sin repetirlos al nuevo default. El benchmark de motor no comprueba que clientes antiguos envíen el modo.
+
+## Registro estructurado de correcciones: contrato nuevo
+
+`registrar_correccion` ya no interpreta el mensaje. Exige `contexto` con entity,
+attribute y scope exactos y `valor_anterior`, `valor_nuevo` explícitos. Conserva
+mensaje original en cualquier idioma y nodos/fechas. No normaliza ni traduce IDs
+por su cuenta: el agente debe reutilizar identificadores existentes. La secuencia
+registrar/revisar/confirmar permanece, con digest e idempotencia. La tool llama
+`Corrections.register_structured`; el método Python `register` queda como legado
+compatible y es el único que importa el parser español al invocarse explícitamente.
+No hay detección de modo por idioma en búsqueda. Los ejemplos anteriores de
+registro textual describen el contrato inicial, no la firma MCP actual.

@@ -7,7 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 import sqlite3
-from .language import extract, normalize
+from core.database_access import connect as managed_connect
 from .ledger import Ledger, instant, text
 from .selector import Candidate, Query, select
 
@@ -17,28 +17,23 @@ def encoded(value):
 
 
 class Corrections:
-    def __init__(self, path):
+    def __init__(self, path, *, source_client='local-mcp'):
+        if source_client not in ('local-mcp', 'local-cli'):
+            raise ValueError('Procedencia técnica local desconocida')
         path = Path(path).expanduser().resolve()
         if not path.is_file():
             raise ValueError('DB existente requerida; no crear memoria por error')
-        self.principal = 'local-mcp'  # Procedencia técnica, no identidad autenticada.
-        self.db = sqlite3.connect(path.as_uri()+'?mode=rw', uri=True, timeout=10)
+        self.principal = source_client  # Procedencia técnica, no identidad ni ACL.
+        self.db = managed_connect(path.as_uri()+'?mode=rw', uri=True, timeout=10)
         if not self.db.execute("SELECT 1 FROM sqlite_master WHERE name='largo_plazo'").fetchone():
             self.db.close()
             raise ValueError('No es una DB BioRAG')
-        self.ledger = Ledger(self.db)
-        self.db.executescript('''
-            CREATE TABLE IF NOT EXISTS ctx_proposals (
-                id TEXT PRIMARY KEY, payload TEXT NOT NULL, created_by TEXT NOT NULL);
-            CREATE TABLE IF NOT EXISTS ctx_approvals (
-                request_id TEXT PRIMARY KEY, proposal_id TEXT UNIQUE NOT NULL REFERENCES ctx_proposals(id),
-                request TEXT NOT NULL, receipt TEXT NOT NULL);
-            CREATE TABLE IF NOT EXISTS ctx_synapses (
-                successor_claim TEXT PRIMARY KEY REFERENCES ctx_claims(id),
-                predecessor_claim TEXT NOT NULL REFERENCES ctx_claims(id),
-                origen TEXT NOT NULL, destino TEXT NOT NULL,
-                tipo TEXT NOT NULL CHECK(tipo='sustituye'), scope TEXT NOT NULL, source TEXT NOT NULL);
-        ''')
+        try:
+            self.ledger = Ledger(self.db)
+        except Exception:
+            self.db.close()
+            raise
+
 
     def close(self):
         self.db.close()
@@ -50,21 +45,42 @@ class Corrections:
         return list(row)
 
     def register(self, proposal_id, message, old_node, new_node, observed_at, effective_at, previous_from=None):
-        for v in (proposal_id,old_node,new_node):
-            text(v)
+        """Adaptador legado Python, no usado por MCP nuevo. No retirar sin migrar consumidores."""
+        from .language import extract
+        extraction = extract(message)
+        if extraction.status != 'proposal':
+            return dict(status='abstain', reason=extraction.reason, production_action='none')
+        return self._register(proposal_id, message, old_node, new_node, observed_at,
+                              effective_at, previous_from, extraction.fields, extraction.spans)
+
+    def register_structured(self, proposal_id, message, old_node, new_node, observed_at,
+                            effective_at, context, old_value, new_value, previous_from=None):
+        """El agente interpreta; el motor valida campos, no frases ni idiomas."""
+        if not isinstance(context, dict) or set(context) != {'entity','attribute','scope'}:
+            raise ValueError('CORRECTION_CONTEXT_REQUIRED: entity, attribute, scope exactos')
+        for value in (*context.values(), old_value, new_value, message):
+            text(value)
+            if len(value)>16384:
+                raise ValueError('CORRECTION_FIELD_TOO_LARGE')
+        if old_value == new_value:
+            raise ValueError('CORRECTION_VALUES_IDENTICAL')
+        fields = dict(context, old=old_value, new=new_value)
+        return self._register(proposal_id, message, old_node, new_node, observed_at,
+                              effective_at, previous_from, fields, None)
+
+    def _register(self, proposal_id, message, old_node, new_node, observed_at,
+                  effective_at, previous_from, f, spans):
+        for value in (proposal_id, old_node, new_node):
+            text(value)
         instant(observed_at); instant(effective_at)
         if previous_from is not None:
             instant(previous_from)
             if previous_from > effective_at:
                 raise ValueError('Fecha del antecedente posterior a la corrección')
-        extraction = extract(message)
-        if extraction.status != 'proposal':
-            return dict(status='abstain', reason=extraction.reason, production_action='none')
-        f = extraction.fields
         if old_node == new_node:
             raise ValueError('Usar nodos distintos, sin reescribir el histórico')
         self._node(old_node); self._node(new_node)
-        payload = dict(message=message, fields=f, spans=extraction.spans, old_node=old_node,
+        payload = dict(message=message, fields=f, spans=spans, old_node=old_node,
                        new_node=new_node, observed_at=observed_at, effective_at=effective_at,
                        previous_from=previous_from)
         raw = encoded(payload)
@@ -128,7 +144,7 @@ class Corrections:
                 nodes=sorted({c.node for c in ctx.values()})
                 decision=select(self.ledger,Query(f['entity'],f['attribute'],f['scope'],at),
                                 tuple(Candidate(n,0) for n in nodes))
-                matches=[ctx[k] for k in decision.claims if normalize(ctx[k].value)==f['old']
+                matches=[ctx[k] for k in decision.claims if ctx[k].value==f['old']
                          and ctx[k].node==p['old_node']]
                 if decision.status!='resolved' or len(matches)!=1:
                     raise ValueError('Antecedente no único/vigente; requiere revisión')

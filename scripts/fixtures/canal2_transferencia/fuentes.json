@@ -1,0 +1,52 @@
+{
+  "nodos": {
+    "qa_clinica_mirava": "Registro Mirava del vivero: se trasplantaron orquídeas. Consulta los índices del vivero para detalles.",
+    "qa_indice_agua": "El riego de las orquídeas consta en el registro azahar.",
+    "qa_indice_nombres": "La taxonomía de las orquídeas está en el catálogo madroño.",
+    "qa_indice_precios": "El precio de las orquídeas consta en el inventario lentisco.",
+    "qa_ficha_azahar": "Registro azahar. Se usa una taza de agua cada cuatro días.",
+    "qa_archivo_terven": "Terven kiln archive: ceramic tiles were processed. The archive references several production indexes.",
+    "qa_index_firing": "The heat cycle and peak setting are filed under cobalt in the archive.",
+    "qa_index_tiles": "The tile dimensions are filed under copper in the archive.",
+    "qa_index_storage": "The storage crate codes are filed under tin in the archive.",
+    "qa_record_cobalt": "Cobalt production record. The kiln reached 920 degrees Celsius."
+  },
+  "aristas": [
+    [
+      "qa_clinica_mirava",
+      "qa_indice_agua",
+      "co_semantica",
+      0.68
+    ],
+    [
+      "qa_clinica_mirava",
+      "qa_indice_nombres",
+      "co_semantica",
+      0.8
+    ],
+    [
+      "qa_clinica_mirava",
+      "qa_indice_precios",
+      "co_semantica",
+      0.75
+    ],
+    [
+      "qa_archivo_terven",
+      "qa_index_firing",
+      "co_semantica",
+      0.68
+    ],
+    [
+      "qa_archivo_terven",
+      "qa_index_tiles",
+      "co_semantica",
+      0.8
+    ],
+    [
+      "qa_archivo_terven",
+      "qa_index_storage",
+      "co_semantica",
+      0.75
+    ]
+  ]
+}

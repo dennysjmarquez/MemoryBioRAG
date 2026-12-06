@@ -1,0 +1,736 @@
+{
+  "sha256": "b922cd1fec3af143ce5b07c2baa56790e63faf964294965df4340c37734f4c1b",
+  "casos": {
+    "valdoria": {
+      "comunicaciones": {
+        "historico": {
+          "nacimiento": {
+            "origen": "qa_taller_valdoria",
+            "destino": "qa_indice_valdoria",
+            "tipo": "co_ocurrencia",
+            "peso": 0.4,
+            "ms_nacimiento": 3.523712,
+            "agujas": [
+              0.9999999999999998,
+              1.0,
+              0.569323441926607,
+              0.0,
+              0.0
+            ],
+            "elegible": false,
+            "tope": false,
+            "visible": false
+          },
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 3,
+            "posicion_pista": 2,
+            "raiz": "qa_taller_valdoria",
+            "vecinos": [
+              "qa_bitacora_valdoria",
+              "qa_acta_valdoria"
+            ],
+            "consultas_extra": [
+              "muscovita",
+              "zircón"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_bitacora_valdoria",
+                "consulta": "muscovita",
+                "devueltos": [
+                  "qa_bitacora_valdoria"
+                ],
+                "fuente_verificada": null
+              },
+              {
+                "pista": "qa_acta_valdoria",
+                "consulta": "zircón",
+                "devueltos": [
+                  "qa_acta_valdoria",
+                  "qa_registro_valdoria"
+                ],
+                "fuente_verificada": "qa_registro_valdoria"
+              }
+            ]
+          }
+        },
+        "neuronal": {
+          "nacimiento": {
+            "origen": "qa_taller_valdoria",
+            "destino": "qa_indice_valdoria",
+            "tipo": "co_ocurrencia",
+            "peso": 0.9,
+            "ms_nacimiento": 2.673642,
+            "agujas": [
+              0.9999999999999998,
+              1.0,
+              0.569323441926607,
+              0.0,
+              0.0
+            ],
+            "elegible": true,
+            "tope": true,
+            "visible": true
+          },
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 3,
+            "posicion_pista": null,
+            "raiz": "qa_taller_valdoria",
+            "vecinos": [
+              "qa_bitacora_valdoria",
+              "qa_indice_valdoria",
+              "qa_acta_valdoria"
+            ],
+            "consultas_extra": [
+              "muscovita",
+              "topacio"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_bitacora_valdoria",
+                "consulta": "muscovita",
+                "devueltos": [
+                  "qa_bitacora_valdoria"
+                ],
+                "fuente_verificada": null
+              },
+              {
+                "pista": "qa_indice_valdoria",
+                "consulta": "topacio",
+                "devueltos": [
+                  "qa_indice_valdoria"
+                ],
+                "fuente_verificada": null
+              }
+            ]
+          }
+        },
+        "fuente_esperada": "qa_registro_valdoria",
+        "evidencia_esperada": "El contrapeso correcto es de siete kilos.",
+        "pista_gold": "qa_acta_valdoria",
+        "rank_gold": [
+          2,
+          3
+        ],
+        "entradas": [
+          "qa_indice_valdoria"
+        ],
+        "salidas": [],
+        "perdida_top5_protegida": false,
+        "delta_llamadas": 0,
+        "enlace_a_enlace": {
+          "pasos": [
+            {
+              "brazo": "historico",
+              "peso": 0.4,
+              "propuestas": {
+                "historico": {
+                  "origen": "qa_taller_valdoria",
+                  "destino": "qa_indice_valdoria",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.4,
+                  "ms_nacimiento": 2.283305,
+                  "agujas": [
+                    0.9999999999999998,
+                    1.0,
+                    0.569323441926607,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": false,
+                  "tope": false
+                },
+                "neuronal": {
+                  "origen": "qa_taller_valdoria",
+                  "destino": "qa_indice_valdoria",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.9,
+                  "ms_nacimiento": 2.853272,
+                  "agujas": [
+                    0.9999999999999998,
+                    1.0,
+                    0.569323441926607,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": true,
+                  "tope": true
+                }
+              },
+              "salidas_evitadas": {
+                "qa_taller_valdoria": [],
+                "qa_indice_valdoria": []
+              },
+              "seguimientos_fuera_de_presupuesto": {
+                "qa_taller_valdoria": [
+                  [
+                    "qa_acta_valdoria",
+                    "zircón"
+                  ]
+                ],
+                "qa_indice_valdoria": []
+              },
+              "ms_simulacion_copias": 115.194329
+            }
+          ],
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 3,
+            "posicion_pista": 2,
+            "raiz": "qa_taller_valdoria",
+            "vecinos": [
+              "qa_bitacora_valdoria",
+              "qa_acta_valdoria"
+            ],
+            "consultas_extra": [
+              "muscovita",
+              "zircón"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_bitacora_valdoria",
+                "consulta": "muscovita",
+                "devueltos": [
+                  "qa_bitacora_valdoria"
+                ],
+                "fuente_verificada": null
+              },
+              {
+                "pista": "qa_acta_valdoria",
+                "consulta": "zircón",
+                "devueltos": [
+                  "qa_acta_valdoria",
+                  "qa_registro_valdoria"
+                ],
+                "fuente_verificada": "qa_registro_valdoria"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "caldruna": {
+      "comunicaciones": {
+        "historico": {
+          "nacimiento": {
+            "origen": "qa_taller_caldruna",
+            "destino": "qa_indice_caldruna",
+            "tipo": "co_ocurrencia",
+            "peso": 0.4,
+            "ms_nacimiento": 2.477372,
+            "agujas": [
+              0.408248290463863,
+              0.4082482793621609,
+              0.6666666666666667,
+              0.0,
+              0.0
+            ],
+            "elegible": false,
+            "tope": false,
+            "visible": false
+          },
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 3,
+            "posicion_pista": null,
+            "raiz": "qa_taller_caldruna",
+            "vecinos": [
+              "qa_bitacora_caldruna",
+              "qa_acta_caldruna"
+            ],
+            "consultas_extra": [
+              "auxiliar",
+              "independiente"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_bitacora_caldruna",
+                "consulta": "auxiliar",
+                "devueltos": [
+                  "qa_bitacora_caldruna"
+                ],
+                "fuente_verificada": null
+              },
+              {
+                "pista": "qa_acta_caldruna",
+                "consulta": "independiente",
+                "devueltos": [
+                  "qa_acta_caldruna"
+                ],
+                "fuente_verificada": null
+              }
+            ]
+          },
+          "secuencia": [
+            {
+              "origen": "qa_taller_caldruna",
+              "destino": "qa_indice_caldruna",
+              "tipo": "co_ocurrencia",
+              "peso": 0.4,
+              "ms_nacimiento": 2.477372,
+              "agujas": [
+                0.408248290463863,
+                0.4082482793621609,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": false,
+              "tope": false,
+              "visible": false
+            },
+            {
+              "origen": "qa_taller_caldruna",
+              "destino": "qa_anexo_0",
+              "tipo": "co_ocurrencia",
+              "peso": 0.4,
+              "ms_nacimiento": 2.165358,
+              "agujas": [
+                0.5000000000000001,
+                0.500000009946782,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": false,
+              "tope": false
+            },
+            {
+              "origen": "qa_taller_caldruna",
+              "destino": "qa_anexo_1",
+              "tipo": "co_ocurrencia",
+              "peso": 0.4,
+              "ms_nacimiento": 2.165659,
+              "agujas": [
+                0.5000000000000001,
+                0.5000000243054225,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": false,
+              "tope": false
+            },
+            {
+              "origen": "qa_taller_caldruna",
+              "destino": "qa_anexo_2",
+              "tipo": "co_ocurrencia",
+              "peso": 0.4,
+              "ms_nacimiento": 1.988851,
+              "agujas": [
+                0.5000000000000001,
+                0.5000000141542762,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": false,
+              "tope": false
+            }
+          ]
+        },
+        "neuronal": {
+          "nacimiento": {
+            "origen": "qa_taller_caldruna",
+            "destino": "qa_indice_caldruna",
+            "tipo": "co_ocurrencia",
+            "peso": 0.855,
+            "ms_nacimiento": 2.807288,
+            "agujas": [
+              0.408248290463863,
+              0.4082482793621609,
+              0.6666666666666667,
+              0.0,
+              0.0
+            ],
+            "elegible": true,
+            "tope": false,
+            "visible": true
+          },
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 1,
+            "raiz": "qa_taller_caldruna",
+            "vecinos": [
+              "qa_indice_caldruna",
+              "qa_anexo_2",
+              "qa_anexo_1",
+              "qa_anexo_0",
+              "qa_bitacora_caldruna"
+            ],
+            "consultas_extra": [
+              "ónice"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_indice_caldruna",
+                "consulta": "ónice",
+                "devueltos": [
+                  "qa_registro_caldruna",
+                  "qa_indice_caldruna"
+                ],
+                "fuente_verificada": "qa_registro_caldruna"
+              }
+            ]
+          },
+          "secuencia": [
+            {
+              "origen": "qa_taller_caldruna",
+              "destino": "qa_indice_caldruna",
+              "tipo": "co_ocurrencia",
+              "peso": 0.855,
+              "ms_nacimiento": 2.807288,
+              "agujas": [
+                0.408248290463863,
+                0.4082482793621609,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": true,
+              "tope": false,
+              "visible": true
+            },
+            {
+              "origen": "qa_taller_caldruna",
+              "destino": "qa_anexo_0",
+              "tipo": "co_ocurrencia",
+              "peso": 0.881,
+              "ms_nacimiento": 2.061704,
+              "agujas": [
+                0.5000000000000001,
+                0.500000009946782,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": true,
+              "tope": false
+            },
+            {
+              "origen": "qa_taller_caldruna",
+              "destino": "qa_anexo_1",
+              "tipo": "co_ocurrencia",
+              "peso": 0.881,
+              "ms_nacimiento": 2.054515,
+              "agujas": [
+                0.5000000000000001,
+                0.5000000243054225,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": true,
+              "tope": false
+            },
+            {
+              "origen": "qa_taller_caldruna",
+              "destino": "qa_anexo_2",
+              "tipo": "co_ocurrencia",
+              "peso": 0.881,
+              "ms_nacimiento": 2.069979,
+              "agujas": [
+                0.5000000000000001,
+                0.5000000141542762,
+                0.6666666666666667,
+                0.0,
+                0.0
+              ],
+              "elegible": true,
+              "tope": false
+            }
+          ]
+        },
+        "fuente_esperada": "qa_registro_caldruna",
+        "evidencia_esperada": "El contrapeso correcto es de siete kilos.",
+        "pista_gold": "qa_indice_caldruna",
+        "rank_gold": [
+          null,
+          1
+        ],
+        "entradas": [
+          "qa_indice_caldruna",
+          "qa_anexo_2",
+          "qa_anexo_1",
+          "qa_anexo_0"
+        ],
+        "salidas": [
+          "qa_acta_caldruna"
+        ],
+        "perdida_top5_protegida": false,
+        "delta_llamadas": -1,
+        "enlace_a_enlace": {
+          "pasos": [
+            {
+              "brazo": "historico",
+              "peso": 0.4,
+              "propuestas": {
+                "historico": {
+                  "origen": "qa_taller_caldruna",
+                  "destino": "qa_indice_caldruna",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.4,
+                  "ms_nacimiento": 2.194819,
+                  "agujas": [
+                    0.408248290463863,
+                    0.4082482793621609,
+                    0.6666666666666667,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": false,
+                  "tope": false
+                },
+                "neuronal": {
+                  "origen": "qa_taller_caldruna",
+                  "destino": "qa_indice_caldruna",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.855,
+                  "ms_nacimiento": 2.829323,
+                  "agujas": [
+                    0.408248290463863,
+                    0.4082482793621609,
+                    0.6666666666666667,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": true,
+                  "tope": false
+                }
+              },
+              "salidas_evitadas": {
+                "qa_taller_caldruna": [],
+                "qa_indice_caldruna": [],
+                "qa_anexo_0": [],
+                "qa_anexo_1": [],
+                "qa_anexo_2": []
+              },
+              "seguimientos_fuera_de_presupuesto": {
+                "qa_taller_caldruna": [
+                  [
+                    "qa_acta_caldruna",
+                    "independiente"
+                  ]
+                ],
+                "qa_indice_caldruna": [],
+                "qa_anexo_0": [],
+                "qa_anexo_1": [],
+                "qa_anexo_2": []
+              },
+              "ms_simulacion_copias": 20.698479
+            },
+            {
+              "brazo": "historico",
+              "peso": 0.4,
+              "propuestas": {
+                "historico": {
+                  "origen": "qa_taller_caldruna",
+                  "destino": "qa_anexo_0",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.4,
+                  "ms_nacimiento": 2.179934,
+                  "agujas": [
+                    0.5000000000000001,
+                    0.500000009946782,
+                    0.6666666666666667,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": false,
+                  "tope": false
+                },
+                "neuronal": {
+                  "origen": "qa_taller_caldruna",
+                  "destino": "qa_anexo_0",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.881,
+                  "ms_nacimiento": 2.708938,
+                  "agujas": [
+                    0.5000000000000001,
+                    0.500000009946782,
+                    0.6666666666666667,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": true,
+                  "tope": false
+                }
+              },
+              "salidas_evitadas": {
+                "qa_taller_caldruna": [],
+                "qa_indice_caldruna": [],
+                "qa_anexo_0": [],
+                "qa_anexo_1": [],
+                "qa_anexo_2": []
+              },
+              "seguimientos_fuera_de_presupuesto": {
+                "qa_taller_caldruna": [
+                  [
+                    "qa_acta_caldruna",
+                    "independiente"
+                  ]
+                ],
+                "qa_indice_caldruna": [],
+                "qa_anexo_0": [],
+                "qa_anexo_1": [],
+                "qa_anexo_2": []
+              },
+              "ms_simulacion_copias": 19.895546
+            },
+            {
+              "brazo": "historico",
+              "peso": 0.4,
+              "propuestas": {
+                "historico": {
+                  "origen": "qa_taller_caldruna",
+                  "destino": "qa_anexo_1",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.4,
+                  "ms_nacimiento": 2.090667,
+                  "agujas": [
+                    0.5000000000000001,
+                    0.5000000243054225,
+                    0.6666666666666667,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": false,
+                  "tope": false
+                },
+                "neuronal": {
+                  "origen": "qa_taller_caldruna",
+                  "destino": "qa_anexo_1",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.881,
+                  "ms_nacimiento": 2.96321,
+                  "agujas": [
+                    0.5000000000000001,
+                    0.5000000243054225,
+                    0.6666666666666667,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": true,
+                  "tope": false
+                }
+              },
+              "salidas_evitadas": {
+                "qa_taller_caldruna": [],
+                "qa_indice_caldruna": [],
+                "qa_anexo_0": [],
+                "qa_anexo_1": [],
+                "qa_anexo_2": []
+              },
+              "seguimientos_fuera_de_presupuesto": {
+                "qa_taller_caldruna": [
+                  [
+                    "qa_acta_caldruna",
+                    "independiente"
+                  ]
+                ],
+                "qa_indice_caldruna": [],
+                "qa_anexo_0": [],
+                "qa_anexo_1": [],
+                "qa_anexo_2": []
+              },
+              "ms_simulacion_copias": 20.464583
+            },
+            {
+              "brazo": "historico",
+              "peso": 0.4,
+              "propuestas": {
+                "historico": {
+                  "origen": "qa_taller_caldruna",
+                  "destino": "qa_anexo_2",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.4,
+                  "ms_nacimiento": 1.988979,
+                  "agujas": [
+                    0.5000000000000001,
+                    0.5000000141542762,
+                    0.6666666666666667,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": false,
+                  "tope": false
+                },
+                "neuronal": {
+                  "origen": "qa_taller_caldruna",
+                  "destino": "qa_anexo_2",
+                  "tipo": "co_ocurrencia",
+                  "peso": 0.881,
+                  "ms_nacimiento": 3.048044,
+                  "agujas": [
+                    0.5000000000000001,
+                    0.5000000141542762,
+                    0.6666666666666667,
+                    0.0,
+                    0.0
+                  ],
+                  "elegible": true,
+                  "tope": false
+                }
+              },
+              "salidas_evitadas": {
+                "qa_taller_caldruna": [],
+                "qa_indice_caldruna": [],
+                "qa_anexo_0": [],
+                "qa_anexo_1": [],
+                "qa_anexo_2": []
+              },
+              "seguimientos_fuera_de_presupuesto": {
+                "qa_taller_caldruna": [
+                  [
+                    "qa_acta_caldruna",
+                    "independiente"
+                  ]
+                ],
+                "qa_indice_caldruna": [],
+                "qa_anexo_0": [],
+                "qa_anexo_1": [],
+                "qa_anexo_2": []
+              },
+              "ms_simulacion_copias": 33.979923
+            }
+          ],
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 3,
+            "posicion_pista": null,
+            "raiz": "qa_taller_caldruna",
+            "vecinos": [
+              "qa_bitacora_caldruna",
+              "qa_acta_caldruna"
+            ],
+            "consultas_extra": [
+              "auxiliar",
+              "independiente"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_bitacora_caldruna",
+                "consulta": "auxiliar",
+                "devueltos": [
+                  "qa_bitacora_caldruna"
+                ],
+                "fuente_verificada": null
+              },
+              {
+                "pista": "qa_acta_caldruna",
+                "consulta": "independiente",
+                "devueltos": [
+                  "qa_acta_caldruna"
+                ],
+                "fuente_verificada": null
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

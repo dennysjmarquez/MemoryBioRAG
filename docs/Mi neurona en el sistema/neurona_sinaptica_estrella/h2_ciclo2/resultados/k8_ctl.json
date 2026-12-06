@@ -1,0 +1,501 @@
+{
+ "s7|T": {
+  "ciclos": 80,
+  "excepciones_no_capturadas": 0,
+  "excepciones_capturadas_en_sueno": {
+   "D": {
+    "GeneratorExit @ stemmer_es.py:56": 8521,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 4874,
+    "ValueError @ ppmi_vectorizer.py:153": 1
+   },
+   "DI0": {
+    "GeneratorExit @ stemmer_es.py:56": 8664,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 6628,
+    "ValueError @ ppmi_vectorizer.py:153": 1
+   }
+  },
+  "sin_excepciones": false,
+  "recuerdos_dormidos_mas_de_una_vez": 0,
+  "dormidos_por_H2_o_H2loc": 5,
+  "dormidos_por_peso_propio": 345,
+  "K1_cambios_estado_D": 0,
+  "K1_cambios_importancia_D": 16,
+  "suma_abs_delta_importancia_D": 0.62,
+  "activos_final_DI0": 50,
+  "neurona": {
+   "D": {
+    "tabla": false
+   },
+   "DI0": {
+    "tabla": false
+   }
+  }
+ },
+ "s7|-H2-4b": {
+  "ciclos": 80,
+  "excepciones_no_capturadas": 0,
+  "excepciones_capturadas_en_sueno": {
+   "D": {
+    "GeneratorExit @ stemmer_es.py:56": 8762,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 4874,
+    "ValueError @ ppmi_vectorizer.py:153": 1
+   },
+   "DI0": {
+    "GeneratorExit @ stemmer_es.py:56": 8930,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 6628,
+    "ValueError @ ppmi_vectorizer.py:153": 1
+   }
+  },
+  "sin_excepciones": false,
+  "recuerdos_dormidos_mas_de_una_vez": 0,
+  "dormidos_por_H2_o_H2loc": 0,
+  "dormidos_por_peso_propio": 350,
+  "K1_cambios_estado_D": 0,
+  "K1_cambios_importancia_D": 0,
+  "suma_abs_delta_importancia_D": 0.0,
+  "activos_final_DI0": 50,
+  "neurona": {
+   "D": {
+    "tabla": false
+   },
+   "DI0": {
+    "tabla": false
+   }
+  }
+ },
+ "s7|H2loc": {
+  "ciclos": 80,
+  "excepciones_no_capturadas": 0,
+  "excepciones_capturadas_en_sueno": {
+   "D": {
+    "GeneratorExit @ stemmer_es.py:56": 5750,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 3762
+   },
+   "DI0": {
+    "GeneratorExit @ stemmer_es.py:56": 5918,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 5058
+   }
+  },
+  "sin_excepciones": false,
+  "recuerdos_dormidos_mas_de_una_vez": 0,
+  "dormidos_por_H2_o_H2loc": 184,
+  "dormidos_por_peso_propio": 190,
+  "K1_cambios_estado_D": 0,
+  "K1_cambios_importancia_D": 0,
+  "suma_abs_delta_importancia_D": 0.0,
+  "activos_final_DI0": 26,
+  "neurona": {
+   "D": {
+    "tabla": false
+   },
+   "DI0": {
+    "tabla": false
+   }
+  }
+ },
+ "s7|4bp": {
+  "ciclos": 80,
+  "excepciones_no_capturadas": 0,
+  "excepciones_capturadas_en_sueno": {
+   "D": {
+    "GeneratorExit @ stemmer_es.py:56": 8064,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 4518,
+    "ValueError @ ppmi_vectorizer.py:153": 1
+   },
+   "DI0": {
+    "GeneratorExit @ stemmer_es.py:56": 8207,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 6258,
+    "ValueError @ ppmi_vectorizer.py:153": 1
+   }
+  },
+  "sin_excepciones": false,
+  "recuerdos_dormidos_mas_de_una_vez": 0,
+  "dormidos_por_H2_o_H2loc": 5,
+  "dormidos_por_peso_propio": 350,
+  "K1_cambios_estado_D": 0,
+  "K1_cambios_importancia_D": 1,
+  "suma_abs_delta_importancia_D": 0.45,
+  "activos_final_DI0": 45,
+  "neurona": {
+   "D": {
+    "tabla": false
+   },
+   "DI0": {
+    "tabla": false
+   }
+  }
+ },
+ "s7|H2loc+4bp": {
+  "ciclos": 80,
+  "excepciones_no_capturadas": 0,
+  "excepciones_capturadas_en_sueno": {
+   "D": {
+    "GeneratorExit @ stemmer_es.py:56": 5573,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 3482
+   },
+   "DI0": {
+    "GeneratorExit @ stemmer_es.py:56": 5741,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 4756
+   }
+  },
+  "sin_excepciones": false,
+  "recuerdos_dormidos_mas_de_una_vez": 0,
+  "dormidos_por_H2_o_H2loc": 184,
+  "dormidos_por_peso_propio": 193,
+  "K1_cambios_estado_D": 0,
+  "K1_cambios_importancia_D": 0,
+  "suma_abs_delta_importancia_D": 0.0,
+  "activos_final_DI0": 23,
+  "neurona": {
+   "D": {
+    "tabla": false
+   },
+   "DI0": {
+    "tabla": false
+   }
+  }
+ },
+ "s11|T": {
+  "ciclos": 80,
+  "excepciones_no_capturadas": 0,
+  "excepciones_capturadas_en_sueno": {
+   "D": {
+    "GeneratorExit @ stemmer_es.py:56": 8973,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 4016,
+    "ValueError @ ppmi_vectorizer.py:153": 2
+   },
+   "DI0": {
+    "GeneratorExit @ stemmer_es.py:56": 9061,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 6159
+   }
+  },
+  "sin_excepciones": false,
+  "recuerdos_dormidos_mas_de_una_vez": 0,
+  "dormidos_por_H2_o_H2loc": 5,
+  "dormidos_por_peso_propio": 345,
+  "K1_cambios_estado_D": 0,
+  "K1_cambios_importancia_D": 16,
+  "suma_abs_delta_importancia_D": 0.62,
+  "activos_final_DI0": 50,
+  "neurona": {
+   "D": {
+    "tabla": false
+   },
+   "DI0": {
+    "tabla": false
+   }
+  }
+ },
+ "s11|-H2-4b": {
+  "ciclos": 80,
+  "excepciones_no_capturadas": 0,
+  "excepciones_capturadas_en_sueno": {
+   "D": {
+    "GeneratorExit @ stemmer_es.py:56": 9145,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 3978,
+    "ValueError @ ppmi_vectorizer.py:153": 2
+   },
+   "DI0": {
+    "GeneratorExit @ stemmer_es.py:56": 9233,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 6151
+   }
+  },
+  "sin_excepciones": false,
+  "recuerdos_dormidos_mas_de_una_vez": 0,
+  "dormidos_por_H2_o_H2loc": 0,
+  "dormidos_por_peso_propio": 350,
+  "K1_cambios_estado_D": 0,
+  "K1_cambios_importancia_D": 0,
+  "suma_abs_delta_importancia_D": 0.0,
+  "activos_final_DI0": 50,
+  "neurona": {
+   "D": {
+    "tabla": false
+   },
+   "DI0": {
+    "tabla": false
+   }
+  }
+ },
+ "s11|H2loc": {
+  "ciclos": 80,
+  "excepciones_no_capturadas": 0,
+  "excepciones_capturadas_en_sueno": {
+   "D": {
+    "GeneratorExit @ stemmer_es.py:56": 6151,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 3086
+   },
+   "DI0": {
+    "GeneratorExit @ stemmer_es.py:56": 6227,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 4493
+   }
+  },
+  "sin_excepciones": false,
+  "recuerdos_dormidos_mas_de_una_vez": 0,
+  "dormidos_por_H2_o_H2loc": 184,
+  "dormidos_por_peso_propio": 192,
+  "K1_cambios_estado_D": 0,
+  "K1_cambios_importancia_D": 11,
+  "suma_abs_delta_importancia_D": 0.29,
+  "activos_final_DI0": 24,
+  "neurona": {
+   "D": {
+    "tabla": false
+   },
+   "DI0": {
+    "tabla": false
+   }
+  }
+ },
+ "s11|4bp": {
+  "ciclos": 80,
+  "excepciones_no_capturadas": 0,
+  "excepciones_capturadas_en_sueno": {
+   "D": {
+    "GeneratorExit @ stemmer_es.py:56": 8454,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 3800,
+    "ValueError @ ppmi_vectorizer.py:153": 2
+   },
+   "DI0": {
+    "GeneratorExit @ stemmer_es.py:56": 8542,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 5851
+   }
+  },
+  "sin_excepciones": false,
+  "recuerdos_dormidos_mas_de_una_vez": 0,
+  "dormidos_por_H2_o_H2loc": 5,
+  "dormidos_por_peso_propio": 350,
+  "K1_cambios_estado_D": 0,
+  "K1_cambios_importancia_D": 1,
+  "suma_abs_delta_importancia_D": 0.45,
+  "activos_final_DI0": 45,
+  "neurona": {
+   "D": {
+    "tabla": false
+   },
+   "DI0": {
+    "tabla": false
+   }
+  }
+ },
+ "s11|H2loc+4bp": {
+  "ciclos": 80,
+  "excepciones_no_capturadas": 0,
+  "excepciones_capturadas_en_sueno": {
+   "D": {
+    "GeneratorExit @ stemmer_es.py:56": 5843,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 2940
+   },
+   "DI0": {
+    "GeneratorExit @ stemmer_es.py:56": 5931,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 4283
+   }
+  },
+  "sin_excepciones": false,
+  "recuerdos_dormidos_mas_de_una_vez": 0,
+  "dormidos_por_H2_o_H2loc": 185,
+  "dormidos_por_peso_propio": 193,
+  "K1_cambios_estado_D": 0,
+  "K1_cambios_importancia_D": 0,
+  "suma_abs_delta_importancia_D": 0.0,
+  "activos_final_DI0": 22,
+  "neurona": {
+   "D": {
+    "tabla": false
+   },
+   "DI0": {
+    "tabla": false
+   }
+  }
+ },
+ "s23|T": {
+  "ciclos": 80,
+  "excepciones_no_capturadas": 0,
+  "excepciones_capturadas_en_sueno": {
+   "D": {
+    "GeneratorExit @ stemmer_es.py:56": 7749,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 3731,
+    "ValueError @ ppmi_vectorizer.py:153": 2
+   },
+   "DI0": {
+    "GeneratorExit @ stemmer_es.py:56": 7820,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 4778,
+    "ValueError @ ppmi_vectorizer.py:153": 2
+   }
+  },
+  "sin_excepciones": false,
+  "recuerdos_dormidos_mas_de_una_vez": 0,
+  "dormidos_por_H2_o_H2loc": 5,
+  "dormidos_por_peso_propio": 345,
+  "K1_cambios_estado_D": 0,
+  "K1_cambios_importancia_D": 16,
+  "suma_abs_delta_importancia_D": 0.62,
+  "activos_final_DI0": 50,
+  "neurona": {
+   "D": {
+    "tabla": false
+   },
+   "DI0": {
+    "tabla": false
+   }
+  }
+ },
+ "s23|-H2-4b": {
+  "ciclos": 80,
+  "excepciones_no_capturadas": 0,
+  "excepciones_capturadas_en_sueno": {
+   "D": {
+    "GeneratorExit @ stemmer_es.py:56": 7798,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 3743,
+    "ValueError @ ppmi_vectorizer.py:153": 2
+   },
+   "DI0": {
+    "GeneratorExit @ stemmer_es.py:56": 7874,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 4790,
+    "ValueError @ ppmi_vectorizer.py:153": 2
+   }
+  },
+  "sin_excepciones": false,
+  "recuerdos_dormidos_mas_de_una_vez": 0,
+  "dormidos_por_H2_o_H2loc": 0,
+  "dormidos_por_peso_propio": 350,
+  "K1_cambios_estado_D": 0,
+  "K1_cambios_importancia_D": 0,
+  "suma_abs_delta_importancia_D": 0.0,
+  "activos_final_DI0": 50,
+  "neurona": {
+   "D": {
+    "tabla": false
+   },
+   "DI0": {
+    "tabla": false
+   }
+  }
+ },
+ "s23|H2loc": {
+  "ciclos": 80,
+  "excepciones_no_capturadas": 0,
+  "excepciones_capturadas_en_sueno": {
+   "D": {
+    "GeneratorExit @ stemmer_es.py:56": 5088,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 2921,
+    "ValueError @ ppmi_vectorizer.py:153": 3
+   },
+   "DI0": {
+    "GeneratorExit @ stemmer_es.py:56": 5163,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 3632,
+    "ValueError @ ppmi_vectorizer.py:153": 3
+   }
+  },
+  "sin_excepciones": false,
+  "recuerdos_dormidos_mas_de_una_vez": 0,
+  "dormidos_por_H2_o_H2loc": 193,
+  "dormidos_por_peso_propio": 181,
+  "K1_cambios_estado_D": 0,
+  "K1_cambios_importancia_D": 11,
+  "suma_abs_delta_importancia_D": 0.17,
+  "activos_final_DI0": 26,
+  "neurona": {
+   "D": {
+    "tabla": false
+   },
+   "DI0": {
+    "tabla": false
+   }
+  }
+ },
+ "s23|4bp": {
+  "ciclos": 80,
+  "excepciones_no_capturadas": 0,
+  "excepciones_capturadas_en_sueno": {
+   "D": {
+    "GeneratorExit @ stemmer_es.py:56": 7259,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 3517,
+    "ValueError @ ppmi_vectorizer.py:153": 2
+   },
+   "DI0": {
+    "GeneratorExit @ stemmer_es.py:56": 7330,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 4534,
+    "ValueError @ ppmi_vectorizer.py:153": 2
+   }
+  },
+  "sin_excepciones": false,
+  "recuerdos_dormidos_mas_de_una_vez": 0,
+  "dormidos_por_H2_o_H2loc": 5,
+  "dormidos_por_peso_propio": 350,
+  "K1_cambios_estado_D": 0,
+  "K1_cambios_importancia_D": 1,
+  "suma_abs_delta_importancia_D": 0.45,
+  "activos_final_DI0": 45,
+  "neurona": {
+   "D": {
+    "tabla": false
+   },
+   "DI0": {
+    "tabla": false
+   }
+  }
+ },
+ "s23|H2loc+4bp": {
+  "ciclos": 80,
+  "excepciones_no_capturadas": 0,
+  "excepciones_capturadas_en_sueno": {
+   "D": {
+    "GeneratorExit @ stemmer_es.py:56": 4864,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 2795,
+    "ValueError @ ppmi_vectorizer.py:153": 3
+   },
+   "DI0": {
+    "GeneratorExit @ stemmer_es.py:56": 4940,
+    "OperationalError @ ppmi_vectorizer.py:196": 1,
+    "GeneratorExit @ cjk_unidades.py:49": 3494,
+    "ValueError @ ppmi_vectorizer.py:153": 3
+   }
+  },
+  "sin_excepciones": false,
+  "recuerdos_dormidos_mas_de_una_vez": 0,
+  "dormidos_por_H2_o_H2loc": 193,
+  "dormidos_por_peso_propio": 184,
+  "K1_cambios_estado_D": 0,
+  "K1_cambios_importancia_D": 0,
+  "suma_abs_delta_importancia_D": 0.0,
+  "activos_final_DI0": 23,
+  "neurona": {
+   "D": {
+    "tabla": false
+   },
+   "DI0": {
+    "tabla": false
+   }
+  }
+ }
+}

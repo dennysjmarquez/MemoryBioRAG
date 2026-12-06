@@ -546,7 +546,7 @@ async def build_fixture(db_path: Path, temp_root: Path, episodes: list[dict]) ->
                 raw, learned = await mcp.call("aprender", {
                     "concepto": node["concepto"], "contenido": node["contenido"],
                     "bridges": bridges, "sustantivos_clave": node["sustantivos_clave"],
-                    "cat": "General", "busqueda_previa": True,
+                    "cat": "General", "busqueda_previa": True, "dimensiones": {},
                 })
                 if learned.get("status") != "ok" or learned.get("concepto") != node["concepto"]:
                     raise RuntimeError(f"aprender MCP no confirmó {node['concepto']}: {learned}")

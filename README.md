@@ -1,23 +1,27 @@
 # BioRAG — Memoria Cognitiva Biomimética y Simbólica para Agentes de IA
 
-> **Versión de trabajo en esta rama:** v36.2 — correcciones contextuales aprobadas integradas en core/MCP, activación explícita por propietario. Candidata hasta completar los gates de integración; sin tag ni publicación.
+> **Versión de trabajo: v36.3 (`36.3.0`) — DEV.** Cierre del corte operativo Producción v1 sobre la base validada v36.2, con C3 y Fuerza de vínculo activos y experimentos de pertinencia fuera del motor. [Bitácora v36.3](#v363--corte-operativo-y-bitácora-de-validación) · [Informe completo](docs/CIERRE_VERSION_36_3.md). Este es el repositorio de desarrollo; el canal publicado es [MemoryBioRAG-Stable](https://github.com/dennysjmarquez/MemoryBioRAG-Stable). Sin tag ni publicación Stable para este corte.
 
-## Correcciones contextuales — v36.2
+> **CLI help:** run `python3 biorag.py --help` or `biorag --help`. Help prose is
+> English; existing Spanish command/flag identifiers are unchanged. Runtime output
+> and MCP descriptions retain their existing language. Save with `guardar`, then
+> consolidate with `sueno` before retrieving through CLI `buscar`. For safe testing,
+> select a disposable database copy with `BIORAG_PATH`. See the
+> [CLI help audit](docs/cli_help_audit/COMPLETION.md) and
+> [language/compatibility review](docs/cli_help_audit/LANGUAGE_REVIEW.md).
 
-El MCP real incorpora `registrar_correccion`, `revisar_correccion` y `confirmar_correccion`. `recordar` y `buscar` aceptan `contexto_vigencia` explícito: priorizan evidencia aprobada sin quitar históricos ni alterar scores. La escritura está deshabilitada por defecto y requiere delegación del host stdio; no se habilita sobre SSE. Ledger y aristas `ctx_*` se confirman en una transacción de la misma DB (compatible con WAL), sin sobrescribir `largo_plazo` ni `sinapsis`.
 
-Configuración, seguridad, bootstrap sin fixtures y límites: [Guía v36.2](docs/CORE_V36_2.md). No se infiere intención libre ni se aprueba por mera lectura. La QA del laboratorio es antecedente, no una certificación automática de esta integración.
+> **Paradigma:** Motor Python + SQLite FTS5. **Sin embeddings densos, GPU ni llamadas a APIs externas** en el path de búsqueda.
+> **Motor:** Arquitectura modularizada (18 submódulos `core/memory/` + 15 submódulos `core/mcp_server/` + fachada delgada) + SQLite FTS5 WAL + PPMI-SVD (100 dimensiones) + espacio semántico de 13 ejes + grafo sináptico Hebbiano + SDM (2048 bits) + calibración conforme + activación ACT-R + Concept Hubs + validación simétrica fail-fast de sustantivos clave + **neurona de reordenamiento que aprende sola** (29 señales → 6 ocultas → 1 corrección, con piso en la fórmula a mano) + **[Fuerza de vínculo](#fuerza-de-vínculo--estado-actual)** (neurona asociativa de cinco señales, activa solo para asignar el peso inicial de nuevas co-ocurrencias) + enlaces del agente intocables + **destino canónico del córtex en `~/.biorag/`** + **instalador de configuración MCP para clientes compatibles**.
 
-> [!IMPORTANT]
-> **Repositorio de desarrollo (DEV):** `MemoryBioRAG` es el repositorio principal de desarrollo activo. La versión de trabajo y sus características vigentes pueden incluir cambios aún en curso y no constituyen por sí solos una publicación estable.  
-> Para consultar o descargar la distribución estable, visita el **[repositorio MemoryBioRAG-Stable ↗](https://github.com/dennysjmarquez/MemoryBioRAG-Stable)**.
+**Canal 2:** [Neurona Sináptica Estrella C3 — anatomía, entrenamiento y operación](docs/Mi%20neurona%20en%20el%20sistema/neurona_sinaptica_estrella/README.md).
+> **Idiomas:** Español e inglés (stemming bilingüe, expansión simbólica con WordNet, Concept Hubs de 5 ángulos y Domain Dict).
+>
+> **Perspectiva temporal MCP (experimental):** desactivada por defecto; `recordar` y `buscar` conservan el contrato previo y no exigen `contexto_vigencia`. Para probar el prototipo de seis modos, configura `BIORAG_TEMPORAL_PROTOTYPE=1` en el entorno del servidor MCP y reinícialo. Al activarlo, ambas herramientas requieren un `contexto_vigencia.mode` explícito; no infieren intención. Consulta el [contrato y sus límites](docs/PROTOTIPO_PERSPECTIVA_TEMPORAL.md).
 
 **BioRAG** es una memoria simbólica persistente para agentes de IA que aborda la pérdida de contexto entre sesiones mediante recuperación híbrida. “Biomimética” describe una inspiración de diseño; no significa que el motor simule literalmente un cerebro humano. Los resultados de rendimiento se limitan a los benchmarks y snapshots indicados.
 
-> **Versión del código:** v36.2 (candidata en desarrollo: correcciones contextuales aprobadas integradas en core/MCP; tag `v36.1` en canal Stable). La publicación a `MemoryBioRAG-Stable` se gestiona mediante el pipeline de staging y release.
-> **Paradigma:** Motor Python + SQLite FTS5. **Sin embeddings densos, GPU ni llamadas a APIs externas** en el path de búsqueda.
-> **Motor:** Arquitectura modularizada (18 submódulos `core/memory/` + 15 submódulos `core/mcp_server/` + fachada delgada) + SQLite FTS5 WAL + PPMI-SVD (100 dimensiones) + espacio semántico de 13 ejes + grafo sináptico Hebbiano + SDM (2048 bits) + calibración conforme + activación ACT-R + Concept Hubs + validación simétrica fail-fast de sustantivos clave + **neurona de reordenamiento que aprende sola** (29 señales → 6 ocultas → 1 corrección, con piso en la fórmula a mano) + **neurona asociativa cerrada de fábrica** (5 agujas → fuerza 0–1: ¿dos recuerdos tienen que ver?; examinada, aún no decide en el motor) + enlaces del agente intocables + **destino canónico del córtex en `~/.biorag/`** + **instalador de configuración MCP para clientes compatibles**.
-> **Idiomas:** Español e inglés (stemming bilingüe, expansión simbólica con WordNet, Concept Hubs de 5 ángulos y Domain Dict).
+> **Repositorio de desarrollo (DEV):** `MemoryBioRAG` es el repositorio principal de desarrollo. La versión de trabajo y sus características vigentes se resumen al inicio de este README; pueden incluir cambios aún en curso y no constituyen por sí solos una publicación estable. Para consultar o descargar la distribución estable, visita el [repositorio MemoryBioRAG-Stable](https://github.com/dennysjmarquez/MemoryBioRAG-Stable). El flujo de preparación y publicación está en [Publicar en MemoryBioRAG-Stable](#publicar-en-memorybiorag-stable).
 
 ---
 
@@ -62,6 +66,38 @@ Evaluación sobre el snapshot congelado oficial canónico (**921 casos totales e
 > - **Recall@1 (91.77%)** y **MRR (0.9497)** son métricas complementarias observadas en el benchmark sobre este corpus congelado, no umbrales que el gate imponga ni garantías universales para cualquier consulta arbitraria.
 > - **R@5 = 100.00% (875/875):** Demuestra empíricamente que el conjunto híbrido (FTS5 BM25 + Sustantivos Clave + Grafo Sináptico Hebbiano + PPMI-SVD + Concept Hubs + Reranker Multicampo) logra **cobertura completa (875/875) dentro de la ventana Top-5 de trabajo del agente en este corpus evaluado**.
 > - **R@1 = 91.77% (803/875):** Refleja la precisión exacta del primer candidato. En tareas con solapamiento léxico directo (`literal`, `pregunta_natural`), R@1 supera el 95%–99%. En tareas donde el vocabulario difiere radicalmente (`sinonimo` 56.36%, `por_tema` 63.08%), el sistema ubica el recuerdo dentro del Top-5 pero no siempre en Top-1. R@1 representa el área de optimización continua para el desempate fino sin embeddings densos.
+
+---
+
+## v36.3 — Corte operativo y bitácora de validación
+
+**Producción v1** congela la base `0e403a7` (v36.2) como referencia operativa;
+**v36.3** registra el cierre en DEV, no cambia la fórmula ni publica Stable.
+La [nota de producción](docs/releases/PRODUCCION-v1.md) fija
+`BIORAG_CANAL2_MODO=ancla_c3` y `BIORAG_NEURONA_ASOCIATIVA=1`. C3 ordena
+Canal 2 con un modelo lineal congelado de 17 entradas (ver
+[Estrella C3](#-estrella-c3--neurona-de-ordenamiento-de-asociaciones)); Fuerza solo decide el peso inicial
+cuando las reglas ya decidieron que nace una co-ocurrencia. No altera tipo,
+creación ni refuerzo. Los controles y reversión están en [`.env.example`](.env.example).
+
+| Frente | Resultado que queda en la bitácora |
+|---|---|
+| Gate canónico | En v36.2, 921 cargados, 875 de recuperación: R@5 100 %, R@1 93,03 %, MRR .9566, 0/40 falsos positivos canónicos; C3 y Fuerza activos, sin campeón de re-ranqueo entrenado. También pasaron 27 pruebas dirigidas del cierre. |
+| Comunicaciones y fuentes | En Tevrana la puerta de capacidad en sombra conservó las plazas y recuperó el fragmento en dos llamadas. La validación amplia de nacimientos, el seguimiento de fuentes etiquetadas y los efectos de refuerzos quedan separados. |
+| Dormidos | La búsqueda profunda despertó 11/15 dormidos en el control; 4 de 103 raíces mostraron un recién despertado en C3 y 1 perdió un vecino no manual. No equivale a pérdida de evidencia demostrada. |
+| Pista opcional y dos saltos | Una pista fuera de un top‑5 lleno llegó al fragmento por MCP sin desplazar vecinos en una sonda. Si el contexto de dos saltos ya devuelve el fragmento, no se cuenta como rescate adicional. Presupuesto de QA: hasta tres llamadas. |
+| Pertinencia | El piloto mixto ganó `tempfile` pero introdujo falso respaldo en `budget`. Ni el filtro léxico ni la corroboración por score superaron el criterio en el conjunto CPython nuevo. Se quedan en QA, igual que la pista opcional; no se entrenó una neurona para este fin. |
+| Comparación | Piloto con BM25, denso, grafo aleatorio e HippoRAG oficial, con victorias y derrotas por caso. La comparación completa misma máquina 1×/10×/100× y el tramo pendiente de comunicaciones se difieren a Producción v1.1. |
+
+[Informe integral, trazas, cifras y procedimiento para un futuro paquete Stable](docs/CIERRE_VERSION_36_3.md).
+`biorag update` actualiza una instalación desde su canal; **no construye ni
+publica** el paquete Stable. `stage_stable.py` aplica el manifiesto, no copia
+la memoria viva ni todo el checkout; `release_stable.py` empaqueta únicamente
+el árbol revisado. Los recursos de inferencia de C3 ya viven en el producto:
+`core/memory/c3_data/*.json` (verificados por SHA-256 al cargarse), declarados en
+`pyproject.toml` (`package-data`) y en `release_manifest.toml`, junto con
+`core/memory/anchor_c2.py`, `c3_inference.py` y `c3_units.py`. Ya no dependen de
+`docs/` (`ebcfa31`). Este corte no publicó Stable ni ejecutó su ensayo de instalación.
 
 ---
 
@@ -157,6 +193,17 @@ En lugar de parsear la salida de texto de `opencode --version` (que puede cambia
 
 ---
 
+## Correcciones contextuales — v36.2
+
+También desde terminal: `biorag correcciones registrar`, `revisar` y `confirmar`,
+con el mismo servicio del MCP. Empieza con `biorag correcciones --help` y la
+[guía CLI paso a paso](docs/CORRECCIONES_CLI.md). Registrar no aprueba: revisa evidencia
+y confirma explícitamente con digest y request-id.
+
+El MCP real incorpora `registrar_correccion`, `revisar_correccion` y `confirmar_correccion`. `recordar` y `buscar` aceptan `contexto_vigencia` explícito: priorizan evidencia aprobada sin quitar históricos ni alterar scores. Las correcciones están habilitadas por defecto únicamente en stdio local confiable (`BIORAG_CORRECTIONS=0` las desactiva); no se habilitan sobre SSE. El agente suministra contexto, valores y fechas explícitos; el motor no interpreta el idioma del mensaje. Ledger y aristas `ctx_*` se confirman en una transacción de la misma DB (compatible con WAL), sin sobrescribir `largo_plazo` ni `sinapsis`.
+
+Configuración, seguridad, bootstrap sin fixtures y límites: [Guía v36.2](docs/CORE_V36_2.md). No se infiere intención libre ni se aprueba por mera lectura. La QA del laboratorio es antecedente, no una certificación automática de esta integración.
+
 ## 🧭 Recorrido de mejora y numeración vigente
 
 El README conserva más abajo el detalle histórico de cada etapa. Este resumen ubica la versión que se cierra y separa lo ya implementado de lo que sigue como plan:
@@ -166,21 +213,44 @@ El README conserva más abajo el detalle histórico de cada etapa. Este resumen 
 | **v34.0–v34.1** | Se incorporó la neurona que reordena resultados con un piso en la fórmula manual; después se aceleró su aprendizaje en memorias nuevas. | Implementado y descrito en la sección v34. |
 | **v35.0** | Se construyó y evaluó por separado la neurona asociativa; no se conectó al ranking. También se protegieron los enlaces hechos por el agente. | Cerrado con los límites y experimentos descritos en la sección v35. |
 | **v36.0** | Cierre técnico declarado: correcciones acotadas de escala en búsqueda y Concept Hubs, diagnósticos y QA, ruta de datos de usuario, instalador MCP, control explícito del daemon y compatibilidad Python `>=3.11`. La evidencia se separa por benchmark y se obtuvo en copias aisladas. | **Base previa a v37/v38.** E3 sigue abierta; E4 y modularización fase 2 no están verificadas. Estos pendientes no se presentan como completados. El usuario hará el match y gestionará el tag; no se hizo merge ni publicación en `master`. |
-| **v36.1** | Canal Stable: pipeline de staging/release/publicación a `MemoryBioRAG-Stable` (releases v1.0–v1.2), update checker no bloqueante, validación de existencia en `vincular`, guarda `fcntl` para Windows y resolución canónica de `estado_hormiga.json` en `~/.biorag/`. Sin cambios de ranking respecto a v36.0. | **Línea Stable publicada.** E3, E4 y modularización fase 2 siguen pendientes para v37/v38. |
-| **v36.2** | Correcciones contextuales aprobadas integradas en core/MCP (`registrar_correccion`, `revisar_correccion`, `confirmar_correccion` y `contexto_vigencia` en `recordar`/`buscar`). Ledger transaccional en tablas `ctx_*` dentro de la misma DB (compatible con WAL), aristas de sustitución en grafo, 912 pruebas en verde y 0 regresiones en los 921 casos oficiales. | **Candidata integrada.** Escritura desactivada por defecto (`BIORAG_CORRECTIONS=0`). |
+| **v36.1** | Canal Stable y estabilización de empaquetado/instalación multiplataforma: pipeline de staging/release a `MemoryBioRAG-Stable`, wheel con paquetes de runtime, paridad `pyproject.toml`/`requirements.txt`, WordNet en `~/.biorag/nltk_data`, update checker MCP no bloqueante y CI en Linux/macOS/Windows. Sin cambios de ranking respecto a v36.0. | **Candidata en esta rama** (ver `CHANGELOG.md`); validación local aislada en verde, ejecución real en Windows/macOS pendiente de CI. E3, E4 y modularización fase 2 siguen pendientes para v37/v38. |
+| **v36.2** | Correcciones contextuales en core y MCP: propuesta, revisión, aprobación atómica y búsqueda con contexto explícito. | Candidata: herramientas protegidas por delegación local; validar integración en copias, sin DB viva ni publicación automática. |
+| **v36.3** | Cierre documental, switches de producción y evidencia reproducible de memoria asociativa. | DEV; corte operativo v1 sobre v36.2, sin publicación Stable. |
 | **v37 — plan** | Memoria episódica + recuperación por intención (el plan que antes llevaba el número v36). | Propuesta futura, no parte de v36 ni una capacidad ya implementada como episodios persistentes. BioRAG ya tiene señales y heurísticas temporales; la propuesta debe demostrar qué mejora adicional aporta y preservar el ranking en consultas sin intención temporal. |
 | **v38 — etapa posterior** | Trabajo neuronal que anteriormente se había rotulado v37. | Etapa posterior; no forma parte del cierre v36 ni se presenta aquí como implementada. |
 
-**En resumen:** la numeración vigente es **v36.0 (cierre) → v36.1 (canal Stable) → v36.2 (correcciones contextuales) → v37 (plan episódico/intencional) → v38 (trabajo neuronal posterior)**. Los números y planes no equivalen por sí solos a una publicación ni a implementación.
+**En resumen:** la numeración vigente es **v36.0 (cierre) → v36.1 (canal Stable, candidata) → v36.2 (correcciones contextuales, candidata) → v36.3 (bitácora y corte operativo DEV) → v37 (plan episódico/intencional) → v38 (trabajo neuronal posterior)**. Los números y planes no equivalen por sí solos a una publicación ni a implementación.
 
 ---
 
+### Comandos de QA: suite, gate y sondas
+
+| Comando | Qué ejecuta |
+|---|---|
+| `./scripts/run_qa_suite.sh` | Suite normal: incluye el resumen del piloto C3 y la sonda de Fuerza antes del gate canónico. |
+| `./scripts/run_qa_suite.sh --qa-only` | Solo el evaluador canónico de 921 casos; omite ambos bloques exploratorios. |
+| `./scripts/run_qa_suite.sh --canal2` | Solo el piloto sintético de Estrella C3 por MCP; emite trazas JSON y no ejecuta el gate. |
+| `./scripts/run_qa_suite.sh --fuerza-vinculo` | Solo la sonda sintética de peso inicial y visibilidad en C3; no evalúa recuperación de fuentes ni ejecuta el gate. |
+
+`--canal2` y `--fuerza-vinculo` se usan solos. Las sondas no cambian el veredicto del gate ni prueban protección en producción.
+
+## Fuerza de vínculo — estado actual
+
+**Activa por defecto. Su única función es poner el peso de nacimiento de nuevas sinapsis `co_ocurrencia`**, tanto de sesión como de comunicaciones. El motor decide primero si el enlace nace, sus extremos y su tipo; solo entonces le pide a Fuerza un peso. Esto no se aplica a los enlaces existentes, los manuales ni los demás tipos de enlace.
+
+- **Peso inicial:** cinco señales producen una fuerza `f`; el peso neuronal es `0,50 + 0,50 × f`, redondeado y limitado a `0,90`. Si el cálculo no está disponible o falla, se usa el peso histórico de esa ruta.
+- **Fuera de su función:** no decide qué enlazar, no poda, no reescribe pesos antiguos, no modifica el refuerzo posterior y no reordena resultados ni vecinos directamente. Un peso de nacimiento sí puede cambiar qué vecinos alcanzan el umbral de visibilidad de Estrella C3. C3 es una pieza distinta.
+- **Configuración:** `BIORAG_NEURONA_ASOCIATIVA=0` y reinicio recuperan el cálculo histórico para nacimientos futuros, sin cambiar pesos ya guardados.
+- **Evidencia:** el [piloto pareado por MCP](docs/PILOTO_FUERZA_VINCULO_MCP.md) observó rescates y una pérdida protegida. La protección enlace por enlace se probó en sombra y **no está integrada**. La sonda rápida aparece en `./scripts/run_qa_suite.sh`; aislarla con `./scripts/run_qa_suite.sh --fuerza-vinculo`. No sustituye el gate de 921 casos.
+
 ## 🧬 Novedades de la Versión v35.0 — La Neurona Asociativa (sináptica)
+
+> **Archivo histórico.** La ilustración, el estado y las propuestas de esta sección corresponden al cierre de v35.0. Para el comportamiento vigente, ver [Fuerza de vínculo — estado actual](#fuerza-de-vínculo--estado-actual).
 
 <p align="center">
   <img src="docs/Mi%20neurona%20en%20el%20sistema/imagenes/neurona_asociativa_biorag.jpg" alt="La neurona asociativa de BioRAG: un cuerpo dentro de la silueta de un hipocampo, cinco dendritas que tocan dos recuerdos y un puente de luz que nace entre ellos" width="100%">
 </p>
-<p align="center"><em>La neurona asociativa de BioRAG (ilustración). El cuerpo vive dentro de la silueta de un hipocampo, la parte del cerebro que decide qué se une con qué. Sus cinco dendritas (oro: el texto; celeste: el tiempo; verde: las etiquetas) tocan dos recuerdos. Arriba nace la sinapsis entre ellos. Los hilos grises del fondo son las conexiones con ruido que la neurona sabe reconocer.</em></p>
+<p align="center"><em>La neurona asociativa de BioRAG (ilustración). El cuerpo vive dentro de la silueta de un hipocampo, la parte del cerebro que decide qué se une con qué. Sus cinco dendritas representan señales de texto, tiempo y etiquetas. El puente de luz simboliza el enlace: la imagen no describe quién decide el nacimiento ni garantiza distinguir el ruido.</em></p>
 
 > **En una frase:** BioRAG ya tiene su **segunda neurona**. Mira dos recuerdos y responde una sola pregunta: **¿de verdad tienen que ver?** Nace calibrada de fábrica, no aprende de tu memoria, decide en tiempo constante y **ya está examinada**, también por una persona a mano.
 
@@ -243,8 +313,8 @@ BioRAG ya tenía la entrada (las señales) y la red (el grafo y la SDM). **Le fa
 | **Qué sí mide de cada memoria** | Solo lo necesario para leerla: la rareza de cada raíz, un espacio semántico de 100 dimensiones y **dos llaves**. Las llaves dicen si en *esa* memoria el tiempo y las etiquetas coinciden con el texto. Todo se mide solo, sin respuestas correctas. |
 | **Idiomas** | Cualquiera. Usa raíces de 7 letras y no tiene listas de palabras de ningún idioma. |
 | **Cuánto cuesta** | Cada decisión entre dos recuerdos es de **tiempo constante**: no depende del tamaño de la memoria. El estado se arma una vez sobre un máximo de **2,000 recuerdos** y se rehace cuando la memoria crece un 10 %. Solo usa numpy, sin GPU ni APIs. |
-| **Dónde vive** | `core/neurona_asociativa.py` (versión `asoc-1`). Si algún día la llama el motor, guarda su estado en dos tablas propias: `neurona_asociativa_estado` y `neurona_asociativa_raices`. |
-| **Interruptor** | `BIORAG_NEURONA_ASOCIATIVA=0` la apaga. En v35 el motor no la llama, así que hoy no cambia nada. |
+| **Dónde vive** | `core/neurona_asociativa.py` (versión `asoc-1`). El artefacto se guarda en dos tablas propias: `neurona_asociativa_estado` y `neurona_asociativa_raices`. |
+| **Interruptor** | `BIORAG_NEURONA_ASOCIATIVA=0` la apaga. Al cierre de v35 el motor no la llamaba. Para el efecto vigente, ver el estado actual arriba. |
 
 ![La neurona asociativa del motor: cómo decide](docs/Mi%20neurona%20en%20el%20sistema/experimento_13_enlaces_del_agente_y_ruido/figuras/01_neurona_del_motor.png)
 
@@ -382,7 +452,7 @@ La muestra es chica (10 a 13 pares) y parte del examen se eligió con la fuerza 
 
 ### 6. Por qué debe existir
 
-El mapa muestra lo que funciona hoy (línea llena) y los tres lugares donde la neurona puede entrar (línea punteada violeta). Ninguno está hecho todavía; irán de a uno. El ranking no se toca.
+El mapa histórico muestra lo que funcionaba en v35 (línea llena) y los tres lugares donde la neurona puede entrar (línea punteada violeta). Eran propuestas de esa etapa, no funciones de la implementación actual.
 
 ![Dónde va la neurona asociativa en el motor](docs/Mi%20neurona%20en%20el%20sistema/experimento_13_enlaces_del_agente_y_ruido/figuras/05_donde_va_en_el_motor.png)
 
@@ -487,6 +557,56 @@ La diferencia es 1 caso de 875, el ruido normal entre dos entrenamientos. Ningun
 Todo el detalle, con las salidas textuales: [Experimento 09 — Que aprenda sola de verdad](docs/Mi%20neurona%20en%20el%20sistema/experimento_09_aprende_sola_de_verdad/). Pruebas nuevas en `tests/test_neurona.py`: preferencia por el grupo que falta, recién consolidados primero y nunca dormidos, costo fijo al elegir (DB de 50 o 50 000 recuerdos) y preguntas a lo ancho.
 
 ---
+
+## 🧠 Estrella C3 — neurona de ordenamiento de asociaciones
+
+**Qué hace.** En cada respuesta de `recordar`, el campo `asociaciones_enriquecidas` (Canal 2) muestra, para cada
+recuerdo del top, algunos vecinos ya enlazados en el grafo. C3 decide **en qué orden** aparecen esos vecinos antes
+del corte. No crea ni borra enlaces, no cambia los resultados principales (Canal 1), no recibe la pregunta y no
+decide qué respuesta es verdadera: solo intenta que una pista útil no quede fuera de la lista por culpa de un
+enlace fuerte pero poco informativo. El agente toma la pista, reformula y verifica contra la fuente.
+
+**Cómo puntúa.** Es un **modelo lineal congelado de 17 entradas**: los coeficientes están fijos; las entradas se
+calculan para cada candidato.
+- 9 entradas *one-hot* del tipo de enlace y 1 con el peso crudo de la arista;
+- 7 «agujas» de texto entre la raíz y el vecino: `C_tfidf`, `R_max`, `R_pistas`, `X_r0_max`, `X_r0_min`,
+  `S_tem_idf` y `B_r0`. Usan una tabla de rareza congelada (`rareza_EV.json`), no las frecuencias de tu base;
+- puntaje = `w · ((x − μ) / σ)`, sin capa oculta, sin bono posicional (ε = 0) y sin reentrenamiento en servicio.
+
+Los pesos (`pesos_congelados_ciclo3.json`) se entrenaron en el laboratorio con bases de control públicas en
+es/en/zh/ja, sin usar la base privada. Su huella SHA-256 se comprueba al cargarlos.
+
+**Topes que conserva.**
+- Los enlaces `manual` y `manual_v7` quedan arriba de todo y fuera del modelo.
+- Se muestran hasta 5 vecinos por raíz, con un máximo de 2 `sinonimo_explicito`.
+- Solo entran vecinos activos con peso de arista ≥ 0,50.
+
+**Si algo falla.** Si C3 no puede hidratar o puntuar cualquiera de las raíces, **toda** la respuesta de Canal 2
+vuelve al orden histórico; nunca se mezclan órdenes. C3 solo lee la base (consultas `SELECT` en lotes de 400).
+
+**Configuración.** `BIORAG_CANAL2_MODO=ancla_c3` (por defecto en el MCP), `historico` (sin C3) o
+`manual_estable` (control sin inferencia). Reiniciar el servidor MCP tras cambiarlo. La llamada Python
+`obtener_asociaciones_enriquecidas(...)` conserva `ancla_c3=False` por defecto: el modo de entorno lo aplica el
+servidor MCP.
+
+**Lo demostrado y sus límites.**
+- En la prueba sellada del laboratorio, el modelo mejoró el MRR@5 sobre el orden histórico en los 4 idiomas
+  (Ciclo 3). Es evidencia de laboratorio en bases de control, no una certificación sobre tu memoria.
+- En el Paso 4 ningún retador con capa oculta superó a este modelo en Validación (4A.3); por eso se sirve el
+  lineal congelado. La prueba final 4A.4 queda sellada y sin ejecutar.
+- La rareza es la del corpus de laboratorio: un término muy frecuente en tu base pero ausente de esa tabla
+  cuenta como raro. Su efecto real se está midiendo como experimento, sin activar nada.
+- El gate canónico de 921 casos mide Canal 1; no valida por sí solo el orden de Canal 2.
+
+Detalle técnico, anatomía y evidencia: [Neurona Sináptica Estrella](docs/Mi%20neurona%20en%20el%20sistema/neurona_sinaptica_estrella/README.md).
+
+### Canal 2: ordenar pistas, no resultados principales
+
+La [neurona C3](docs/Mi%20neurona%20en%20el%20sistema/neurona_sinaptica_estrella/README.md) ordena los vecinos de cada recuerdo en `asociaciones_enriquecidas`. BioRAG ya recorría su grafo sin ella; C3 existe para evitar que un vínculo fuerte pero poco útil desplace la pista con la que el agente podría reformular y verificar su respuesta. Sus **17 entradas y pesos congelados** son distintos de la neurona de 29 entradas y seis unidades ocultas del canal 1, descrita abajo.
+
+![Anatomía de C3](docs/Mi%20neurona%20en%20el%20sistema/imagenes/anatomia_c3_canal2.svg)
+
+**Comparación por MCP, con y sin C3:** `./scripts/run_qa_suite.sh --canal2` usa copias equivalentes de un episodio sintético. Emite JSON con las pistas que vio cada brazo, las consultas adicionales y si verificó la respuesta. En el episodio del telescopio, el histórico verificó **1/2 con 6 llamadas** y C3 **2/2 con 5**; la variante con selector no mejoró ese resultado. El comando no sustituye el gate canónico de 921 casos ni prueba superioridad general. El histórico sigue disponible con `BIORAG_CANAL2_MODO=historico`; C3 está activa por defecto en esta rama.
 
 ## 🧠 Novedades de la Versión v34.0 — La Neurona de BioRAG
 
@@ -789,7 +909,7 @@ Todo se midió sobre **copias** del snapshot canónico (nunca sobre el original 
 | 10 | [Neuronas del motor](docs/Mi%20neurona%20en%20el%20sistema/experimento_10_neuronas_del_motor/) | v35: el molde de las neuronas modulares y el mapa de dónde nacen las sinapsis; se estudió la hormiguita (Gemini) |
 | 11 | [La neurona asociativa](docs/Mi%20neurona%20en%20el%20sistema/experimento_11_neurona_asociativa/) | v35: 5 agujas calibradas de fábrica en 7 memorias; AUC 0.88–0.997 en memorias nunca vistas; examen a mano de Dennys AUC 0.73; la parte que aprende queda apagada |
 | 12 | [La neurona en el motor](docs/Mi%20neurona%20en%20el%20sistema/experimento_12_neurona_en_el_motor/) | v35: poner el peso de nacimiento deja la QA idéntica → revertido |
-| 13 | [Enlaces del agente y ruido](docs/Mi%20neurona%20en%20el%20sistema/experimento_13_enlaces_del_agente_y_ruido/) | v35: los enlaces del agente, intocables; el ruido ayuda a buscar; cortar al nacer baja el recall; su lugar es lo que ve el agente. Cierre de la neurona asociativa |
+| 13 | [Enlaces del agente y ruido](docs/Mi%20neurona%20en%20el%20sistema/experimento_13_enlaces_del_agente_y_ruido/) | v35: los enlaces del agente, intocables; el ruido ayuda a buscar; cortar al nacer baja el recall; se investigó qué asociaciones podría ver el agente. Cierre histórico de v35 |
 
 Las figuras se regeneran con `python "docs/Mi neurona en el sistema/imagenes/generar_figuras.py"`: los nombres de las señales salen del código y las curvas de los resultados versionados.
 
@@ -1538,82 +1658,146 @@ El Recall@1 revela la frontera real del sistema sin embeddings neuronales densos
 > Todo número que afirma este README fue producido por un script que puedes ejecutar tú mismo.
 > Esta sección es la garantía de veracidad del proyecto — sin argumentos, solo comandos y resultados esperados.
 
-### Instalación Rápida (Zero-Touch)
+### Instalación recomendada (Windows, macOS y Linux)
 
-El método oficial y recomendado para instalar BioRAG y conectarlo automáticamente a tus agentes de IA sin configuración manual:
+Se requiere Python 3.11 o 3.12. Usa un entorno virtual para aislar dependencias y ejecutar el instalador con el mismo Python que quedará configurado para MCP.
 
-```bash
-# 1. Clonar el repositorio
-git clone <url> MemoryBioRAG && cd MemoryBioRAG
-
-# 2. Ejecutar el instalador automático
-python3 install.py
-```
-
-`install.py` automatiza varios pasos de una instalación compatible; la detección y el handshake deben verificarse en el entorno concreto:
-* Usa `~/.biorag/memory_biorag.db` como destino canónico y ofrece migrar una base legacy, con los límites descritos arriba.
-* Instala dependencias y datos de WordNet/OMW cuando la etapa correspondiente se completa correctamente.
-* Detecta rutas de configuración de clientes compatibles y genera entradas MCP; escribir la configuración no demuestra que el cliente haya establecido conexión.
-* No instala en esta versión un servicio SSE de `systemd --user`. El daemon de mantenimiento es opcional y se controla mediante `BIORAG_DAEMON_ENABLED`.
-
-### Instalación Manual de Dependencias
-
-```bash
-# Alternativa: instalación manual de paquetes
-pip install numpy nltk fastapi uvicorn pytest mcp
-python3 -c "import nltk; nltk.download('wordnet'); nltk.download('omw-1.4')"
-```
-
-### Avisos de versiones estables en MCP
-
-El servidor consulta en segundo plano la política `update_policy.json` del canal estable. Solo anuncia una versión recomendada después de comprobar que el tag es estable, existe en el repositorio de código y no está bloqueado; no escoge automáticamente el tag más reciente. Si la política no está publicada (HTTP 404), `biorag://version` informa `sin_politica` sin recomendar ninguna versión. `update_policy.example.json` es una plantilla sin tag recomendado: la aprobación debe hacerse explícitamente en el repositorio Stable.
-
-La consulta se repite cada 24 horas, no transmite recuerdos ni bloquea el uso de memoria, y nunca instala automáticamente. Define `BIORAG_UPDATE_CHECK=0` para desactivarla.
-
-### Para publicar en MemoryBioRAG-Stable
-
-> **Leer antes de cada publicación.** Estos pasos son la secuencia completa y en orden estricto.  
-> **No se salta ninguno. El agente prepara y verifica localmente; solo el dueño autoriza y ejecuta el push.**
+Clona el repositorio y entra en él:
 
 ```text
-Paso 1 — Semáforo de Calidad y Regresión Biológica (Innegociable)
-  ./scripts/run_qa_suite.sh
-  → Ejecuta la batería de verificación integral en 5 fases sobre copia aislada en memoria:
-      [1/5] Tests Unitarios (Pytest: contratos de interfaz, excepciones y schemas)
-      [2/5] Invariantes de Scoring Híbrido (Monotonía y normalización de pesos)
-      [3/5] Suite Concept Hub (Recuperación semántica pura sin overlap léxico)
-      [4/5] Suite Abismo Léxico (EXP-Q: Rescate topológico por grafo sináptico y PPMI)
-      [5/5] Evaluación Global QA (921 casos canónicos de regresión contra snapshot congelado)
-  → Criterio de aceptación: «SUITE DE EVALUACIÓN BIORAG FINALIZADA CON ÉXITO» (Recall@5 >= 97.0%, <= 24 fallos, <= 15% FP).
-  → Si algo falla, el release queda BLOQUEADO: se corrige el motor en DEV; jamás el test o el caso QA.
-  → Durante desarrollo iterativo rápido en DEV: usar «./scripts/run_qa_suite.sh --unit» para validar fases [1/5] a [4/5].
-
-Paso 2 — Staging local (generar el espejo limpio desacoplado)
-  python3 scripts/stage_stable.py --version v1.0
-  → La versión indicada en --version es la versión pública oficial que tú eliges para MemoryBioRAG-Stable (desacoplada del ciclo interno de DEV).
-  → Debe terminar con «Stage status: READY» y «Blockers: 0».
-  → Genera en .staging/stable/preview/tree/ el árbol limpio con VERSION=v1.0, pyproject.toml=1.0.0 y update_policy.json apuntando a v1.0.
-
-Paso 3 — Preparar el archivo de release
-  Crear: docs/releases/RELEASE-v1.0.md   (en inglés pulcro; título, resumen y qué cambió, sin jergas de DEV)
-
-Paso 4 — Verificación en seco (Dry-run de publicación con blindaje de autor)
-  python3 scripts/publish_stable.py --version v1.0 --message-file docs/releases/RELEASE-v1.0.md --dry-run
-  → Audita que el autor sea ÚNICAMENTE Dennys José Márquez Reyes, sin co-autores ni firmas de bots o agentes.
-  → Debe terminar con «✓ [DRY RUN OK]».
-
-Paso 5 — Publicar en el repositorio público (MemoryBioRAG-Stable)
-  python3 scripts/publish_stable.py --version v1.0 --message-file docs/releases/RELEASE-v1.0.md
-  → Este paso NUNCA lo ejecuta un agente en automático sin tu confirmación.
-  → Sincroniza el código fuente limpio (cero .zips), crea el commit firmado por ti, crea el tag anotado v1.0, hace el push atómico a origin main y crea automáticamente la GitHub Release oficial en un solo comando integrado.
-
-Paso de emergencia — Retirar o corregir una versión con fallo crítico
-  1. Inmutabilidad de tags: Nunca borres ni reescribas tags públicos ya publicados.
-  2. Si hubo un error funcional en el código:
-     Corrige el bug en DEV, incrementa a v36.0.1 y publica el parche correctivo de inmediato.
-  3. Si hubo exposición accidental de una credencial privada:
-     Revoca la credencial de inmediato en el proveedor y contacta soporte para purga de commit.
+git clone https://github.com/dennysjmarquez/MemoryBioRAG.git
+cd MemoryBioRAG
 ```
+
+**Windows (PowerShell):**
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install .
+.\.venv\Scripts\python.exe install.py
+```
+
+**macOS / Linux:**
+
+```bash
+python3.11 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install .
+.venv/bin/python install.py
+```
+
+Si el comando `py -3.11` o `python3.11` no existe, usa el lanzador de Python 3.11/3.12 disponible en el sistema. `requirements.txt` fija el entorno probado y sus pins coinciden con los de `pyproject.toml`; `pip install .` comprueba también el empaquetado y sus metadatos. El instalador configura clientes MCP compatibles, pero la conexión debe verificarse en cada cliente. La base de datos y los datos de WordNet se guardan en el directorio del usuario (`~/.biorag`; en Windows, dentro del perfil del usuario); `BIORAG_PATH` y `BIORAG_NLTK_DATA` permiten indicar rutas alternativas.
+
+El workflow puede ejecutarse manualmente y está configurado para la suite en Linux con Python 3.11/3.12 y el smoke de instalación MCP con Python 3.11 en Windows, macOS y Linux. La ejecución real del smoke de Windows/macOS aún está pendiente; esto tampoco garantiza compatibilidad con todos los clientes MCP ni con versiones de Python no probadas.
+
+El daemon de mantenimiento sigue siendo opcional y se controla mediante `BIORAG_DAEMON_ENABLED`.
+
+#### Avisos de nuevas versiones en MCP
+
+El MCP consulta en segundo plano la política pública `update_policy.json` del repositorio `MemoryBioRAG-Stable` (rama `main`) y solo anuncia el tag indicado en `recommended_tag`, si es estable, existe en el repositorio de código `MemoryBioRAG` y no figura en `blocked_tags`. Así, publicar un tag por sí solo no lo promociona. `update_policy.example.json` es la plantilla para copiar al repositorio Stable con el nombre `update_policy.json`; cuando aún falta, `biorag://version` informa `sin_politica` en vez de filtrar un error 404. El chequeo se ejecuta en segundo plano al iniciar y cada 24 horas, no envía datos de memoria, no interrumpe su uso y nunca instala automáticamente. Usa `BIORAG_UPDATE_CHECK=0` para desactivarlo.
+
+### Publicar en MemoryBioRAG-Stable
+
+El historial remoto incorpora `scripts/publish_stable.py` para publicar el preview
+revisado con las notas en `docs/releases/`. Consultar el protocolo de aprobación en
+`AGENTS.md` §11. No ejecutarlo para probar este update DEV. El tag Stable se elige
+explícitamente y puede diferir de la versión DEV; se transforma solo el candidato,
+no las fuentes DEV. La publicación sigue requiriendo autorización separada.
+
+> **Flujo manual y con aprobación explícita.** `MemoryBioRAG` es el repositorio DEV; no se publica directamente como Stable. Los comandos `stage_stable.py` y `release_stable.py` solo preparan candidatos locales: no hacen `git push`, no crean tags y no suben archivos. Un agente puede ejecutar QA y preparar artefactos, pero debe detenerse antes de cualquier publicación remota hasta recibir autorización explícita del dueño del proyecto.
+>
+> **Estado del destino:** la última publicación verificada al cierre de este ciclo es `v1.2`. Comprueba el estado y la política vigentes antes de preparar una publicación futura; la versión DEV no elige el siguiente tag Stable.
+
+1. **Confirmar versión y QA.** Usa únicamente un tag Stable aprobado en formato `vX.Y`. Las fuentes DEV deben tener `VERSION` y `pyproject.toml` coherentes entre sí; la versión Stable elegida se escribe solo en el candidato. No elijas ni incrementes versiones sin autorización. Ejecuta las pruebas y la QA oficial en copias temporales del snapshot, nunca sobre la base viva. Si una prueba o gate falla, detén el proceso y corrige el código fuente; no cambies pruebas ni saltes verificaciones para obtener un resultado verde.
+
+2. **Crear y revisar la vista previa local.** Usa Python 3.11 o posterior y un entorno aislado con `setuptools>=77` y `wheel`. Elige explícitamente un tag Stable admitido (vX.X); la versión de las fuentes DEV permanece alineada entre `VERSION` y `pyproject.toml`:
+
+   ```bash
+   python -m pip install --upgrade "setuptools>=77" wheel
+   python scripts/stage_stable.py --version v36.1
+   ```
+
+   **Corte formal:** para fijar los archivos en Git y compararlos con Stable, usa
+   `--source-commit <SHA-DEV> --stable-repo <clon-local-Stable> --base-tag <tag-publicado>`
+   junto a `--version`. No requiere limpiar ni cambiar el checkout, porque lee el
+   commit. El diff compara árboles de producto, no listas escritas por el agente.
+   [Contrato y límites](docs/REQUISITOS_CORTES_STABLE.md#primera-implementación-corte-inmutable-y-diff-local).
+
+   Para consultar las opciones sin iniciar una ejecución, usa `python scripts/stage_stable.py --help` o `python scripts/release_stable.py --help`.
+
+   `--version` es obligatorio: el script no elige el tag; la versión solicitada se aplica al candidato Stable, no a las fuentes DEV. La vista previa se genera desde el árbol de trabajo actual, aplicando la allowlist y las transformaciones Stable; no es una copia de todo el repositorio DEV. No modifica las fuentes, el índice de Git ni la base de datos, y no publica nada. El resumen imprime el estado, la ruta, el SHA-256, los conteos y los bloqueos/avisos. `READY` termina con código 0; `BLOCKED` o un error, con código 2. No continúes si hay bloqueos y revisa también todos los avisos: `READY` no equivale a aprobación para publicar.
+
+   Revisa estos elementos del candidato:
+
+   - `.staging/stable/preview/report.md`: resumen de gates, bloqueos, avisos y decisiones de inclusión/exclusión.
+   - `.staging/stable/preview/manifest.json`: versión, inventario, procedencia y hashes.
+   - `.staging/stable/preview/TREE_SHA256`: SHA-256 que confirma el árbol candidato.
+   - `.staging/stable/preview/tree/`: contenido completo que se empaquetaría. Confirma, entre otras cosas, el README Stable, los plugins OpenCode y sus hooks, la ausencia del dashboard y la exclusión de bases de datos, credenciales y datos privados.
+
+   **Dónde va cada README:** el `README.md` de la raíz de este checkout documenta el repositorio DEV. No se copia como README de Stable. La fuente del README Stable es `release/README.template.md`; el empaquetador la renderiza como `README.md` en la raíz del candidato, es decir, `.staging/stable/preview/tree/README.md`. En los artefactos, queda como `.stable-release/stable/releases/<candidato>/tree/README.md` y en la raíz del ZIP como `MemoryBioRAG-Stable-v36.1/README.md`. Para cambiar el README de Stable, edita la plantilla, vuelve a generar la vista previa y revisa el nuevo resultado; no reemplaces el README DEV.
+
+   **`tree/` es el candidato autoritativo y completo para Stable.** Solo se conserva una vista previa en `.staging/stable/preview/`; cada ejecución completa la reemplaza y no mantiene historial. Las stages antiguas solo se eliminan si sus manifiestos y SHA-256 se verifican; los releases locales antiguos verificados se trasladan intactos fuera de `.staging/`. Si aparece contenido no reconocible, el empaquetador se detiene para inspección manual en vez de borrarlo o moverlo a ciegas. Si cambias código o la plantilla después de revisar, vuelve a crear y revisar la vista previa: cambiará el árbol/hash vigente.
+
+3. **Preparar artefactos locales desde esa misma vista previa.** Hazlo solo después de revisar el `tree/`; usa la misma versión, la ruta fija de la vista previa y el SHA-256 vigente. En Bash, macOS o Linux, pásalo directamente desde el archivo generado:
+
+   ```bash
+   python scripts/release_stable.py \
+     --version v36.1 \
+     --stage-dir .staging/stable/preview \
+     --confirm-tree-sha256 "$(cat .staging/stable/preview/TREE_SHA256)"
+   ```
+
+   En PowerShell, lee el mismo SHA-256 y elimina el salto de línea final:
+
+   ```powershell
+   $sha = (Get-Content .staging/stable/preview/TREE_SHA256 -Raw).Trim()
+   python scripts/release_stable.py --version v36.1 --stage-dir .staging/stable/preview --confirm-tree-sha256 $sha
+   ```
+
+   `--version` debe ser el mismo tag usado para crear la vista previa; `--stage-dir` solo admite `.staging/stable/preview`; y `--confirm-tree-sha256` debe ser el hash exacto revisado. El script vuelve a comprobar la integridad y las validaciones, pero no vuelve a seleccionar ni leer archivos del árbol DEV. Si la vista previa cambió o se regeneró, el hash anterior no sirve: inspecciona el nuevo candidato antes de continuar.
+
+   Una ejecución correcta termina con código 0 e informa la carpeta de salida bajo `.stable-release/stable/releases/<versión>-<fecha>-<id>/`. Allí quedan `tree/`, el ZIP fuente, el wheel, `release-manifest.json` con hashes y un informe. El ZIP fuente contiene el candidato completo, incluida la skill y los plugins OpenCode V1/V2. El wheel actual no incluye esos recursos; no lo presentes como instalador completo ni lo subas a PyPI hasta resolverlo y volver a validar la instalación. Un error termina con código 2. El comando prepara archivos locales únicamente: no crea commits ni tags, no hace push, no sube archivos y no publica.
+
+4. **Inicializar o actualizar el repositorio Stable.** En un clon limpio de `MemoryBioRAG-Stable`, coloca únicamente el contenido del `tree/` revisado y elimina archivos de producto que ya no pertenezcan al candidato; no copies el repositorio DEV, `.staging/`, snapshots, bases de datos ni otros artefactos locales. Si sigue vacío, crea la rama inicial `main`; para versiones posteriores, parte de la rama `main` existente. Nunca ejecutes estos comandos desde el checkout DEV:
+
+   ```bash
+   git remote -v
+   git status --short
+   git add --all
+   git diff --cached --check
+   git diff --cached --stat
+   git commit -m "release: MemoryBioRAG-Stable v36.1"
+   ```
+
+   `git add --all` es válido aquí solo porque el clon Stable debe contener exclusivamente el candidato revisado. Revisa el diff y pide aprobación explícita del dueño antes de publicar la rama:
+
+   ```bash
+   git push -u origin main
+   ```
+
+5. **Crear el tag y el GitHub Release, solo después de aprobar el commit de `main`.** Usa el mismo tag `vX.Y` y no reutilices tags publicados. Desde el clon Stable:
+
+   ```bash
+   git tag -a v36.1 -m "MemoryBioRAG-Stable v36.1"
+   git push origin v36.1
+   ```
+
+   Luego, con las notas en inglés ya revisadas y las rutas reales de los artefactos:
+
+   ```bash
+   gh release create v36.1 --verify-tag \
+     --repo dennysjmarquez/MemoryBioRAG-Stable \
+     --title "MemoryBioRAG-Stable v36.1" \
+     --notes-file "<notas-aprobadas.md>" \
+     "<ruta-al-ZIP-fuente>" "<ruta-al-wheel>"
+   ```
+
+   Verifica el resultado con `gh release view v36.1 --repo dennysjmarquez/MemoryBioRAG-Stable` y coteja el tag, los adjuntos y sus SHA-256 con el manifiesto local. Confirma también que `update_policy.json` recomienda ese mismo tag. `--verify-tag` evita que `gh` cree un tag implícitamente.
+
+**Versiones con defectos.** No borres ni muevas un tag o release publicado para corregir un fallo ordinario; prepara una nueva versión aprobada y enlázala como corrección. Ante una exposición crítica de credenciales o un artefacto inutilizable, detén el proceso, avisa al dueño y sigue su decisión explícita de respuesta. Esta guía no autoriza a un agente a ejecutar ninguna acción remota.
 
 ### Snapshot de Base de Datos para Pruebas
 
@@ -2403,7 +2587,7 @@ Para la versión v15.0 de BioRAG, diseñamos e implementamos una extensión onto
 
 * **Superación de la limitación léxica**: En sistemas de búsqueda basados puramente en texto, buscar `"decodificar jerga"` no arroja resultados para un nodo guardado como `"traducir lenguaje críptico"`. WordNet resuelve esto asociando ambas acciones al mismo grupo léxico ontológico (`verb.communication`).
 * **Eficiencia extrema y 0 GPU**: Las bases de datos vectoriales tradicionales requieren cientos de megabytes de RAM, GPU para inferencia rápida, y dependencias pesadas como PyTorch o `sentence-transformers`. BioRAG mantiene su huella en ~20 MB de RAM y corre con latencia de ~2.8 ms en cualquier CPU.
-* **Autonomía y aislamiento local**: Para garantizar que la herramienta funcione en cualquier laptop o servidor sin requerir conexión a internet, empaquetamos y aislamos `nltk_data/corpora/wordnet` localmente en la ruta del proyecto (`MemoryBioRAG_Data/nltk_data`).
+* **Autonomía y aislamiento local**: WordNet se busca primero en el directorio del usuario (`~/.biorag/nltk_data`, configurable con `BIORAG_NLTK_DATA`) para que un paquete instalado en un `site-packages` de solo lectura pueda funcionar. Se conserva `MemoryBioRAG_Data/nltk_data` como ruta legacy. Una vez descargado, el corpus se consulta localmente.
 
 ### Arquitectura de Base de Datos y Cascada
 
@@ -3334,8 +3518,8 @@ MemoryBioRAG/
   ├── snapshots/                 # Snapshots históricos congelados (pre-migración, pre-fix)
   │    └── (backups automáticos antes de cada migración mayor)
   ├── MemoryBioRAG_Data/         # Directorio de datos (auto-creado en instalación)
-  │    ├── memory_biorag.db      # Base de datos principal de producción (SQLite WAL)
-  │    └── nltk_data/            # WordNet local offline (descargado una sola vez)
+  │    ├── memory_biorag.db      # Base de datos principal de producción (SQLite WAL, legacy)
+  │    └── nltk_data/            # Datos NLTK legacy; el destino actual es ~/.biorag/nltk_data
   ├── dashboard-neuro-visor/     # Dashboard de inspección visual del grafo (React + FastAPI)
   │    ├── backend/server.py     # API REST: /health, /api/nodes, /api/corteza
   │    └── src/                  # Páginas: Corteza, Explorar, Salud, DMN
@@ -3558,6 +3742,91 @@ Ejecuta `python3 benchmark.py` para comparar BioRAG con LangChain+Chroma en tu m
 | LangChain+Chroma | 2.10 ms | 128.7 MB |
 
 BioRAG usa **6x menos memoria**, latencia comparable, **0 dependencias ML de peso (WordNet local)**, corre en Raspberry Pi.
+
+---
+
+# 🏁 Benchmark BioRAG vs NotebookLM — 9 Pruebas + 2 Verificaciones
+
+> **Fecha**: 2026-11-28  
+> **Evaluador**: Dennys J. Márquez Reyes  
+> **Sistemas**: BioRAG v36.2 (memoria local, SQLite FTS5 + grafo + PPMI/SVD + SDM + calibración conforme) vs NotebookLM (Google, corpus completo en contexto)  
+> **Documento completo**: [`docs/BENCHMARK_BIORAG_VS_NOTEBOOKLM.md`](docs/BENCHMARK_BIORAG_VS_NOTEBOOKLM.md)
+
+### Resumen Ejecutivo / Score Global: **BioRAG 8 – 2 – 0** (9 pruebas + 2 verificaciones)
+
+| # | Prueba / Tema | Ganador | Margen | Hallazgo Clave |
+|---|---------------|---------|--------|----------------|
+| 1 | Formularios anidados Angular (tabs/sub-tabs) | **BioRAG** | Claro | Nodo exacto `ngx_nested_forms_dennys_solo` + código real + arquitectura 2 servicios |
+| 2 | Artisan DSL 7 capas (gobernanza neurosimbólica) | **BioRAG** | Amplio | Nodo `artisan_system_dsl_dennys_solo` con arquitectura completa, veto atómico, FSM |
+| 3 | Biografía: semillas girasol + Ubiquiti NanoStation | **BioRAG** | Claro | Nodos `historia_familiar_dennys_angela` + `esposa_dennys_esposa` con detalle operativo |
+| 4 | Correcciones familiares (hijo/hijastra/boda) | **BioRAG** | Claro | Nodos quirúrgicos `hijo_dennys_familia`, `boda_civil_maracay_dennys`, `hijastra_barbara_angela` |
+| 5 | OWASP Top 10 / Frontend Security-by-Design | **BioRAG** | Ajustado | Proyectos reales + arquitectura nativa; NotebookLM error técnico (`X-XSS-Protection` deprecado) |
+| 6 | Calibración epistémica (autoauditoría) | **BioRAG** | Categórico | BioRAG marcó sus propias inferencias; NotebookLM no distingue dato/inferencia |
+| 7 | Liderazgo bajo presión (caso real + referentes) | **Complementarios** | — | BioRAG = relato vivo + principios operativos; NotebookLM = marco teórico transversal |
+| 8 | Métricas de refactorización | **BioRAG** | 3 discrepancias | NotebookLM: 2 alucinaciones + 1 atribución errónea |
+| 9 | Verificación cruzada (cierre Prueba 8) | **BioRAG** | Categórico | 3 alucinaciones de NotebookLM expuestas con cita textual |
+
+**Balance global**: **BioRAG 8 – 2 – 0** (con la prueba 7 como única de fortalezas complementarias, no derrota).
+
+### Hallazgos Sistémicos / Clave
+
+#### 1. Recuperación por Foco Semántico vs Contexto Completo
+| BioRAG | NotebookLM |
+|--------|------------|
+| Prioriza nodos que matchean **intención de la query** | Tiene **corpus completo en contexto** |
+| Query focalizada → caso vivo + principios operativos | Puede traer referentes teóricos transversales sin pedirlos |
+| Query amplia → referentes teóricos (si matchean) | Narrativa pedagógica consistente |
+
+#### 2. Asimetría de Errores: Silencioso vs Recuperable
+| Sistema | Perfil de error | Peligro | Recuperable |
+|---------|----------------|---------|-------------|
+| NotebookLM | Fusión + atribución errónea (silencioso) | Alto (usuario no lo detecta) | No, sin fuente externa |
+| BioRAG | Omisión por foco (visible) | Bajo (recuperable con query amplia) | Sí, con query amplia |
+
+**La asimetría es la clave**: el error de NotebookLM es **silencioso e invisible**; el de BioRAG es **visible y corregible**. En un sistema de memoria de producción, eso no es un matiz: es la diferencia entre confiable y no confiable.
+
+#### 3. Autoauditoría Honesta
+BioRAG certifica que NotebookLM tenía razón en self-metrics y que él omitió por foco.
+
+#### 4. Trazabilidad Forense
+BioRAG cita nodo + fragmento textual; NotebookLM no cita fuentes.
+
+### Patrones de Error Confirmados
+
+| Sistema | Patrón | Descripción | Evidencia |
+|---------|--------|-------------|-----------|
+| NotebookLM | **A. Fusión por agregación** | Atribuye métricas de un proyecto a otro por similitud semántica | Prueba 5: `X-XSS-Protection`; Prueba 8: FCP/LCP/TTI a Credit Agile (son de Portafolio V1); Cache Hit 85% (no existe) |
+| NotebookLM | **B. Atribución errónea** | Asigna incidente real a proyecto equivocado | Prueba 8: Error 501 → BONDAREA (es de Portafolio Firestore) |
+| BioRAG | **C. Omisión por foco** | Excluye nodos que no matchean intención de query | Prueba 7: Procusto/Follett/Hexagonal; Prueba 8: BONDAREA, self-metrics MemoryBioRAG (recuperable con query amplia) |
+
+### Veredicto
+
+**BioRAG superior como sistema de memoria de producción** (trazabilidad + calibración + autoauditoría). **NotebookLM competitivo como motor de síntesis teórica.**
+
+### Score Final del Benchmark
+
+| # | Prueba | Ganador | Nota |
+|---|--------|---------|------|
+| 1 | Frontend tabs anidadas | **BioRAG** | Claro |
+| 2 | Artisan 7 capas | **BioRAG** | Amplio |
+| 3 | Biografía semillas/Ubiquiti | **BioRAG** | Claro |
+| 4 | Correcciones familiares | **BioRAG** | Claro |
+| 5 | OWASP Frontend | **BioRAG** | NotebookLM metió `X-XSS-Protection` |
+| 6 | Calibración epistémica | **BioRAG** | Categórico |
+| 7 | Liderazgo bajo presión | **Complementarios** | Falso positivo corregido por BioRAG |
+| 8 | Métricas de refactorización | **BioRAG** | 3 alucinaciones de NotebookLM expuestas |
+| 9 | Verificación cruzada | **BioRAG** | Categórico — cierre con cita textual |
+
+**Global: BioRAG 8 – 2 – 0** (con la prueba 7 como única de fortalezas complementarias, no derrota).
+
+### Documento Completo
+
+Ver [`docs/BENCHMARK_BIORAG_VS_NOTEBOOKLM.md`](docs/BENCHMARK_BIORAG_VS_NOTEBOOKLM.md) para:
+- Metodología completa
+- Detalle de cada prueba con citas textuales
+- Hallazgos meta (memoria de 2º orden, foco semántico, asimetría de errores, autoauditoría)
+- Benchmark reproducible y auditable
+- Próximos pasos documentados
 
 ---
 
@@ -3853,7 +4122,7 @@ Release de **un flag por paso** sobre el snapshot 921. Default ON: E1, E3, E6, E
 - **`dmn_engine.py` (variante modificada):** DMN evolucionada con escaneo de gaps y curiosidad teleológica en reposo.
 - **`auto_clustering.py`, `clasificador_wordnet.py`, `stemmer_es.py`, `ppmi_hybrid_search.py`, `dmn_reflexion.py`:** módulos de apoyo (copias o variantes) para autosuficiencia del experimento.
 - **Demos y tests:** `demo_vivo_neocortex.py`, `run_adn_test.py`, `run_neocortex_test.py`, `run_teleology_test.py`, `test_neocortex_teleologico.py`, `test_sdm_completo.py`.
-- **Documentación:** 4 documentos de arquitectura/briefing, `info.md`, `teoria_de_ejes_semanticos.md`, `slide_content.md` y la presentación `Neocórtex de Sangre: La Evolución Genética de BioRAG.pptx`.
+- **Documentación:** 4 documentos de arquitectura/briefing, `info.md`, `teoria_de_ejes_semanticos.md`, `slide_content.md` y la presentación `Neocórtex de Sangre - La Evolución Genética de BioRAG.pptx`.
 
 **Concepto central:** *"razonar por esencia, no por palabras"* — dos conceptos se relacionan si comparten genes mecánicos/abstractos (p.ej. "un error de código" y "frustración" o "entropía"), sin que nadie se lo haya explicado, solo porque sus firmas de ADN coinciden. Añade **honestidad epistémica** (filtro de incertidumbre: si el ADN no encaja, lanza error en vez de adivinar) y **evolución proactiva** (la memoria "sueña" y marca los huecos que debería buscar).
 

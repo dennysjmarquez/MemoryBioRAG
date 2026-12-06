@@ -18,6 +18,28 @@ from core.identidad_unicode import _recortar_sin_perder_espacio_ideografico
 from core.memory import constants
 
 
+def fraccion_de_noche(self, ahora: float = None) -> float:
+    """Qué parte de una "noche" de olvido pasó desde el ciclo de sueño anterior (0..1).
+
+    D15: el decaimiento del sueño se escala por el tiempo real transcurrido, no por el
+    número de llamadas a consolidar. Lee la hora del último ciclo de
+    ``metricas_cognitivas`` (se escribe al FINAL de cada ciclo, así que al empezar el
+    actual contiene el anterior). Sin historial, tabla ausente o flag apagado → 1.0,
+    es decir, exactamente el comportamiento previo.
+    """
+    if not constants.LTD_POR_TIEMPO:
+        return 1.0
+    ahora = time.time() if ahora is None else ahora
+    try:
+        ultimo = self.cursor.execute("SELECT MAX(timestamp) FROM metricas_cognitivas").fetchone()
+    except sqlite3.Error:
+        return 1.0
+    if not ultimo or not ultimo[0]:
+        return 1.0
+    transcurrido = max(0.0, float(ahora) - float(ultimo[0]))
+    return min(1.0, transcurrido / constants.LTD_NOCHE_SEG)
+
+
 def _calcular_base_level_actr(self, concepto: str, ahora: float = None):
     r"""Calcula la activación de nivel base de la arquitectura cognitiva ACT-R:
     
@@ -56,19 +78,38 @@ def _auto_generar_co_ocurrencia(self, recuerdos_sesion):
     """
     import re
     from itertools import combinations
+    from core import cjk_unidades
     
     # Reindex SDM selectivo: extremos de sinapsis NUEVAS creadas aquí
     dirty = set()
     
     # Mapa de concepto → tokens de contenido (para matching)
     concepto_tokens = {}
-    
+    jueces = {}
+
+    def peso_nacimiento(origen, destino, historico):
+        if os.getenv("BIORAG_NEURONA_ASOCIATIVA", "1") == "0":
+            return historico
+        try:
+            from core.neurona_asociativa import Juez
+            if origen not in jueces:
+                jueces[origen] = Juez(self.cursor, origen)
+            peso = jueces[origen].peso(destino, peso_mano=historico)
+            # Preserve the existing ceiling: the next +0.1/+0.05 must
+            # not lower a weight born above the reinforcement cap.
+            return min(0.9, peso) if math.isfinite(peso) and 0 <= peso <= 1 else historico
+        except Exception:
+            return historico
+
     # 1. Co-ocurrencia en corto_plazo (conceptos de la misma sesión)
     if len(recuerdos_sesion) >= 2:
         for item in recuerdos_sesion:
             c1, contenido1 = item[0], item[1]
             if c1 not in concepto_tokens:
-                concepto_tokens[c1] = set(re.findall(r'\w{4,}', (contenido1 or "").lower()))
+                # H1: las corridas CJK se cuentan por bigramas (core/cjk_unidades.py) y no
+                # como una sola «palabra» de \w{4,}. Sin escritura CJK, idéntico a antes.
+                concepto_tokens[c1] = (set(re.findall(r'\w{4,}', cjk_unidades.sin_cjk(contenido1 or "").lower()))
+                                       | cjk_unidades.unidades(contenido1 or ""))
         
         # Para cada par de conceptos consolidados juntos
         for item1, item2 in combinations(recuerdos_sesion, 2):
@@ -99,11 +140,14 @@ def _auto_generar_co_ocurrencia(self, recuerdos_sesion):
                     (c1, c2)
                 )
                 es_nueva = self.cursor.fetchone() is None
+                if es_nueva:
+                    peso = peso_nacimiento(c1, c2, peso)
                 self.cursor.execute(
                     "INSERT INTO sinapsis (origen, destino, peso, tipo, creado_en) "
                     "VALUES (?, ?, ?, 'co_ocurrencia', ?) "
                     "ON CONFLICT(origen, destino) DO UPDATE SET "
-                    "peso = MIN(0.9, peso + 0.1), ultimo_uso = ?",
+                    "peso = MIN(0.9, peso + 0.1), ultimo_uso = ? "
+                    "WHERE " + constants.SQL_UPSERT_NO_ES_DEL_AGENTE,
                     (c1, c2, peso, time.time(), time.time())
                 )
                 if es_nueva:
@@ -123,10 +167,14 @@ def _auto_generar_co_ocurrencia(self, recuerdos_sesion):
                 "SELECT concepto, contenido FROM largo_plazo WHERE estado = 'activo' LIMIT 200"
             )
             nodos_activos = self.cursor.fetchall()
-            nodo_tokens = {c: set(re.findall(r'\w{4,}', (cont or "").lower())) for c, cont in nodos_activos}
+            # H1: misma regla que arriba (bigramas CJK; idéntico sin escritura CJK)
+            def _tok_msg(t):
+                return (set(re.findall(r'\w{4,}', cjk_unidades.sin_cjk(t or "").lower()))
+                        | cjk_unidades.unidades(t or ""))
+            nodo_tokens = {c: _tok_msg(cont) for c, cont in nodos_activos}
             
             for (msg_contenido,) in mensajes:
-                msg_tokens = set(re.findall(r'\w{4,}', (msg_contenido or "").lower()))
+                msg_tokens = _tok_msg(msg_contenido)
                 
                 # Encontrar qué conceptos aparecen en este mensaje
                 conceptos_en_msg = []
@@ -156,12 +204,14 @@ def _auto_generar_co_ocurrencia(self, recuerdos_sesion):
                         (c1, c2)
                     )
                     es_nueva = self.cursor.fetchone() is None
+                    peso = peso_nacimiento(c1, c2, 0.4) if es_nueva else 0.4
                     self.cursor.execute(
                         "INSERT INTO sinapsis (origen, destino, peso, tipo, creado_en) "
-                        "VALUES (?, ?, 0.4, 'co_ocurrencia', ?) "
+                        "VALUES (?, ?, ?, 'co_ocurrencia', ?) "
                         "ON CONFLICT(origen, destino) DO UPDATE SET "
-                        "peso = MIN(0.9, peso + 0.05), ultimo_uso = ?",
-                        (c1, c2, time.time(), time.time())
+                        "peso = MIN(0.9, peso + 0.05), ultimo_uso = ? "
+                        "WHERE " + constants.SQL_UPSERT_NO_ES_DEL_AGENTE,
+                        (c1, c2, peso, time.time(), time.time())
                     )
                     if es_nueva:
                         dirty.add(c1)
@@ -430,6 +480,14 @@ def ciclo_sueno_consolidacion(self):
     """)
     candidatos_ltd = self.cursor.fetchall()
     ahora_sueno = time.time()
+    # D15: escalar el olvido por el tiempo real desde el ciclo anterior (1.0 = una noche
+    # completa = comportamiento previo, con la misma precisión de redondeo). Con fracción
+    # parcial se guarda con más decimales: si no, round(0.20 - 0.004, 2) volvería a 0.20
+    # y el olvido de los ciclos cortos se perdería en el redondeo.
+    _fraccion_noche = fraccion_de_noche(self, ahora_sueno)
+    _dec_peso = 2 if _fraccion_noche >= 1.0 else 4
+    _dec_sinapsis = 3 if _fraccion_noche >= 1.0 else 6
+    print(f"[LTD] fracción de noche aplicada: {_fraccion_noche:.3f}")
     for concepto_ltd, peso_act, dec_cat, mult_prio in candidatos_ltd:
         b_i = self._calcular_base_level_actr(concepto_ltd, ahora=ahora_sueno)
         # Modulación ACT-R (Ley de Potencia de Práctica/Olvido de Anderson & Lebiere):
@@ -441,7 +499,9 @@ def ciclo_sueno_consolidacion(self):
             decay_base = max(0.01, min(0.10, 0.05 * math.exp(-0.5 * b_i)))
         else:
             decay_base = 0.05
-        nuevo_peso = round(max(0.0, peso_act - decay_base * dec_cat * mult_prio), 2)
+        nuevo_peso = round(
+            max(0.0, peso_act - decay_base * dec_cat * mult_prio * _fraccion_noche), _dec_peso
+        )
         self.cursor.execute(
             "UPDATE largo_plazo SET peso_sinaptico = ? WHERE concepto = ?",
             (nuevo_peso, concepto_ltd)
@@ -450,10 +510,10 @@ def ciclo_sueno_consolidacion(self):
     # 2b. Decay Sináptico: reducir peso de conexiones no usadas en 7+ días
     self.cursor.execute("""
         UPDATE sinapsis
-        SET peso = ROUND(MAX(0.0, peso * 0.95), 3)
+        SET peso = ROUND(MAX(0.0, peso * ?), ?)
         WHERE ultimo_uso IS NOT NULL
           AND ultimo_uso < strftime('%s', 'now') - 604800
-          AND """ + constants.SQL_NO_ES_DEL_AGENTE)
+          AND """ + constants.SQL_NO_ES_DEL_AGENTE, (0.95 ** _fraccion_noche, _dec_sinapsis))
     # Podar sinapsis muertas (F4: guiado termodinamico si flag ON).
     try:
         from core.dmn_engine import TERMODINAMICA_DMN, podar_ltd_guiado

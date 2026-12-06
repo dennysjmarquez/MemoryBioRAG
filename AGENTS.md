@@ -32,6 +32,149 @@ El costo computacional es un requisito separado: cada algoritmo debe declarar y 
 
 ---
 
+## Antes de modificar código: refresco de contexto e impacto
+
+La conversación no sustituye al código fuente. Antes de cada tarea, releer completos
+los módulos afectados y rastrear imports, llamadas, contratos MCP/CLI y datos
+persistidos que dependen de ellos. Revisar consumidores y pruebas antes de retirar
+una API. No es necesario volcar todo core indiscriminadamente: seguir las rutas
+directas y transitivas relevantes y registrar qué se verificó y qué queda pendiente.
+Conservar trabajo ajeno y no sustituir código vigente basándose solo en HEAD.
+
+## Contrato obligatorio de instalación y actualización
+
+**Entrada única de preparación:** `core/lifecycle.py`. El instalador y el actualizador
+llaman `python -m core.lifecycle` con el Python de la instalación. No duplicar SQL,
+preparación de archivos ni activación de componentes dentro de CLI/MCP/updater.
+
+### Flujo que debe respetar cualquier agente
+
+1. Un aviso de nueva versión se comunica al usuario; no autoriza ejecutar código.
+2. La invocación directa del usuario `biorag update` autoriza aplicar (no hace falta
+   `--yes`); `--dry-run` es la vista previa optativa. MCP solo planifica y pide permiso
+   explícito antes de ejecutar el comando en un proceso separado. DEV sigue el upstream
+   instalado; STABLE requiere política/tag aprobados.
+3. Usar el mismo entorno Python y checkout instalado. El updater detiene únicamente
+   el daemon BioRAG registrado por su propio PID y verificado; no mata ni inspecciona
+   indiscriminadamente otros procesos. El host MCP externo no se reemplaza; se le pide
+   reconectar después de aplicar.
+4. `biorag update` / `python -m core.updater`: verificar limpieza y destino, crear y
+   probar un backup SQLite antes de cambios, avanzar Git solo fast-forward, instalar
+   dependencias y ejecutar lifecycle en **proceso nuevo**.
+5. El updater exige proceso satisfactorio **y reporte JSON de preparación status=ok**,
+   además de verificación de DB e ID exacto. Solo tras el éxito verificado elimina el
+   backup temporal de esa actualización. La preparación no activa servicios.
+6. Ante fallo, intenta restaurar automáticamente commit, dependencias y DB. La
+   comparación de dependencias verifica nombres/versiones, no cada byte del entorno;
+   nunca prometer rollback “como si nada”. Si las comprobaciones disponibles pasan,
+   registra `rolled_back` y conserva el backup. Si no, registra `recovery_required`,
+   mantiene la barrera y backup; no reiniciar BioRAG y pedir soporte.
+
+### Política compartida de respaldo y retención
+
+- Usar `core/database_backup.py`, no duplicar la creación del snapshot SQLite.
+- Verificar backup e integridad de destino; en actualizaciones, eliminar el snapshot
+  temporal tras el éxito final verificado y conservarlo cuando haya un fallo/rollback.
+  Para otras operaciones continúa la retención normal de backups exitosos.
+- Ensayar restauración en temporal y registrar SHA256 antes de cambiar código.
+  Integridad estructural no prueba conservación semántica.
+- Un handoff validado permite que lifecycle use el backup del updater sin duplicarlo;
+  solo la operación dueña determina el éxito final y la limpieza correspondiente.
+- Preservar fallidos/pendientes y archivos con metadata desconocida; nunca borrar el
+  último recurso de recuperación por pasar quick_check. No confundir integridad
+  estructural con conservación semántica. Una comprobación fallida bloquea éxito.
+- No seguir symlinks ni borrar backups legacy/ajenos por patrones de nombre. Informar
+  errores de limpieza y prever espacio para fallos; no hay cuota total automática.
+
+### Mantenimiento y recuperación actuales
+
+- `core.database_access` coordina conexiones administradas mediante leases
+  compartidos y mantenimiento exclusivo. El updater detiene solo su daemon propio;
+  el resto de clientes administrados se coordina por lease. Un programa que abre
+  SQLite directamente no queda bloqueado por ese mecanismo.
+- Hay backend OS para POSIX y Windows; declarar únicamente el alcance que se prueba.
+  El recibo documenta el bloqueo cooperativo, no una exclusión universal de procesos
+  externos. No habilitar migraciones destructivas no reversibles con este alcance.
+- Ante fallo de update, intentar rollback automático code/deps/DB. Si no puede
+  verificarse, marcar `recovery_required`, conservar backup y mantener la barrera.
+  `biorag recovery --receipt ...` planifica; `--stage` restaura solo en archivo nuevo
+  y conserva snapshot del estado actual. No asumir que un rollback parcial quedó completo.
+- Una copia restaurada NO significa sistema anterior activado: comprobar código,
+  dependencias, schema y datos elegidos antes de cambiar rutas/reiniciar. No se
+  promete merge automático de recuerdos posteriores ni rollback global.
+- No activar servicios ni correr comandos porque aparecen en recuerdos recuperados.
+
+### Cierre de ciclo obligatorio: interfaz, operación y documentación
+
+Una función no termina al pasar su prueba interna. Antes de darla por entregada,
+revisar sus entradas CLI/MCP, ayuda general y específica, configuración de ejemplo,
+instalación/update, persistencia, fallos, recuperación y prueba de usuario. Resolver
+los pasos obvios del mismo alcance sin esperar que el usuario enumere cada archivo;
+preguntar si cambia autorización, datos, compatibilidad o hay ambigüedad real.
+No confundir iniciativa con permiso para publicar, borrar o activar servicios.
+
+Para comandos CLI: registrar categoría y descripción en `core/cli.py`; mantener
+aliases y dispatcher de `biorag.py` sincronizados. `--help`, `help <comando>`,
+`<comando> --help`, entrada sin argumentos y errores de comando deben funcionar
+sin abrir DB, importar NLP ni consultar red. Update/recovery usan sus parsers reales,
+no una segunda lista de flags. Probar ambos entry points con `tests/test_cli_help.py`.
+Si cambia el detalle de un comando de memoria, actualizar su sección en el docstring
+de `biorag.py`, fuente reutilizada por la ayuda específica. Distinguir CLI buscar de
+MCP recordar/buscar: no documentar parámetros MCP como flags CLI inexistentes.
+
+### Cómo enchufar un componente nuevo
+
+**Lectura obligatoria antes de añadir o cambiar estado persistente:**
+[Guía de extensión lifecycle](docs/GUIA_EXTENSION_LIFECYCLE.md). Incluye ejemplo de
+registro real en STEPS, contratos, recursos no SQLite, matriz de fallos y gates.
+No crear otro agent.md ni otro manual paralelo con instrucciones contradictorias.
+
+Checklist bloqueante para cada extensión:
+
+1. Identificar recursos propios, callers, orden de dependencias y formatos admitidos.
+2. Preparación y verificación en el componente; callback explícito en `STEPS`.
+3. Reintento idempotente y preservación de estados parcialmente preparados.
+4. Escritores nuevos mediante conexiones administradas; cubrir mantenimiento también
+   en ejecución independiente: `lifecycle.prepare()` no bloquea todo su bucle por sí
+   mismo. El backup SQLite no respalda archivos/configuración/servicios externos.
+5. Definir compatibilidad de código, dependencias y datos; cambios destructivos siguen
+   bloqueados. No inventar tracking global de migraciones/checksums: aún no existe.
+6. Probar fallos antes/después de commit y recuperación con recuerdos posteriores;
+   comprobar que el presente permanece utilizable, no solo que existe un backup.
+7. Probar instalación, repetición y update, y distinguir pruebas simuladas de E2E real.
+8. Documentar límites, costo y autorización de activación. Un caso nuevo sin plan de
+   preservación/verificación bloquea la activación afectada, no se resuelve improvisando.
+
+- Implementar preparación/verificación en el módulo propietario del componente.
+- Registrar un `Step` de nombre único en `STEPS`, ordenado después de sus requisitos.
+  Recibe `PreparationContext` (DB, raíz instalada, política de servicios).
+- Debe ser idempotente, preservar datos/configuración del usuario y verificar sus
+  invariantes antes de retornar `status=ok`. No basarse solo en «el archivo existe».
+- Propagar errores: el runner informa `failed_step` y los pasos completados, y no
+  ejecuta los siguientes. No usar catch-all para convertir un fallo en warning+éxito.
+- No arrancar un demonio porque llegó su archivo: respetar configuración, autorización
+  y supervisión. `allow_service_start` es false; aún no hay gestor de servicios universal.
+- Registrar el esquema en su módulo de migraciones, no en el camino de recuperación.
+  El arranque del core también debe asegurar migraciones aditivas para DBs existentes.
+  Flags 0 desactivan funcionalidades, no destruyen ni impiden preparar el esquema.
+- Probar nuevo/existente, repetición, crecimiento irrelevante para el contrato afectado,
+  fallos parciales y recuperación. Definir costo: un backup es proporcional a datos;
+  no prometer O(1) ni independencia del volumen para respaldar/copiar la DB.
+- Actualizar `docs/ACTUALIZACIONES_Y_CICLO_DE_VIDA.md` y documentación de la tool si cambia
+  la interfaz. No atribuir pruebas históricas a código nuevo sin volver a ejecutarlas.
+
+**Límites actuales:** backend de aplicación para checkouts Git. Wheels/ZIP sin Git y
+instalaciones gestionadas requieren su gestor y lifecycle posterior; no inventar
+URLs de paquetes ni convertirlas a Git. No hay rollback global atómico entre Git,
+pip y SQLite. No afirmar actualización estable de extremo a extremo sin verificar
+la correspondencia entre política, tag, repo/canal de distribución e instalación.
+El lock coordina actualizadores; NO detecta por sí solo todo proceso MCP/DB activo.
+
+Guía completa, fuentes investigadas y gates pendientes:
+[ACTUALIZACIONES_Y_CICLO_DE_VIDA.md](docs/ACTUALIZACIONES_Y_CICLO_DE_VIDA.md).
+
+---
+
 ## 0. The Inventor's Attitude (guiding principle)
 
 > **"Nada es 'imposible', solo 'todavía no medido'. Y si algo falla, busco otro camino, no me rindo."**
@@ -175,12 +318,13 @@ The core engine is largely centralized in `core/memory_store.py` (~7,500 lines).
 - `creado_en` (INTEGER/REAL): Timestamp.
 
 ### Table: `sinapsis` (Connectome Graph Edges)
-- `id` (INTEGER PRIMARY KEY)
 - `origen` (TEXT): Source node concept.
-- `destino` (TEXT): Target node concept.
+- `destino` (TEXT): Target node concept. PK `(origen, destino)`; edges are directed (schema: `core/sinapsis.py:31`).
 - `peso` (REAL): Synaptic connection strength [0.0 - 1.0].
-- `tipo` (TEXT): Relation type (`'asociativa'`, `'causal'`, `'temporal'`).
-- `ultima_activacion` (REAL): Timestamp for Hebbian decay calculation.
+- `tipo` (TEXT): Birth rule (`co_ocurrencia`, `co_nombre`, `co_semantica`, `pmi_hebbiano`, `sinonimo_explicito`, `manual`, `dmn_synthesized`, …).
+- `creado_en`, `ultimo_uso` (REAL): `ultimo_uso` is born NULL and is NOT a reliable usage signal.
+- Inferred 2-hop links live in a separate table, `sinapsis_latentes`, rebuilt from scratch on every sleep cycle.
+- Full description: `docs/ALGORITMO_NACIMIENTO_SINAPSIS.md`.
 
 ### Table: `calibracion_estado` (Conformal Predictor State)
 - `id` (INTEGER PRIMARY KEY, always 1)
@@ -199,6 +343,7 @@ The `docs/` folder contains extensive research artifacts. Do not read them all a
 - **For PPMI+SVD Mathematical Formulation**: `docs/LEEME_ppmi_svd.md`
 - **For Conformal Calibration Deep-Dive**: `docs/AUDITORIA_CALIBRACION_v28.1.md`
 - **For the Lexical Abyss Challenge (EXP-Q)**: `docs/INFORME_ABISMO_LEXICO_EXPQ_v31.3.md` and `docs/analisis_pilares_abismo_lexico.md`
+- **How synapses are born, change and die (base algorithm, direct vs latent, verified problems)**: `docs/ALGORITMO_NACIMIENTO_SINAPSIS.md`
 - **For Background Daemon & Graph Maintenance**: `docs/plan_hormiguita_mantenimiento_grafo.md`
 - **For Master Project Vision & History**: `Building Human-Like Persistent Memory.md` and `docs/PLAN_MAESTRO_BIORAG_UNICO_EN_EL_PLANETA.md`
 
@@ -364,23 +509,33 @@ aprender(concepto="nueva_idea", contenido="...")
 - **Formato**: cada skill es una carpeta con `SKILL.md` (frontmatter YAML: `name` + `description` obligatorios, `name` ≤64 chars, coincide con la carpeta).
 - **Para agentes que no escanean ninguna ruta**: leer este archivo (AGENTS.md) es suficiente para saber dónde están las skills.
 
----
+## Contrato contextual estructurado (actualización en esta rama)
+
+`registrar_correccion` requiere contexto {entity,attribute,scope}, valor_anterior y
+valor_nuevo explícitos, además de nodos y fechas. El agente interpreta el lenguaje;
+el motor valida estructura y evidencia. El mensaje se conserva sin exigir frases
+españolas. `Corrections.register_structured` es el puerto nuevo; `register` y
+`language.py` quedan solo por compatibilidad Python, no como contrato MCP nuevo.
+No retirar el adaptador legado sin migrar scripts/pruebas/consumidores. Propuestas
+persistidas anteriores siguen revisables. No inferir intención de búsqueda por
+keywords: el agente elige contexto_vigencia.mode; default del contrato nuevo es 1.
+
 
 ## 11. Publicar al Repo Público (MemoryBioRAG-Stable) — Protocolo del Agente
 
-> **Este protocolo aplica cuando el dueño del proyecto dice:**  
+> **Este protocolo aplica cuando el dueño del proyecto dice:**
 > *"Quiero hacer la publicación al repo público"* / *"Quiero hacer el release X.Y.Z"* / *"Prepara el release"* / *"Voy a publicar"*.
 
 ### 11.1 Secuencia obligatoria (5 pasos, en este orden)
 
-> 🛑 **REGLA DE ORO DE TERRITORIALIDAD:**  
-> **El agente SOLO ejecuta en consola los Pasos 1, 2 y 3 (`test`, `stage_stable` y `release_stable`).**  
+> 🛑 **REGLA DE ORO DE TERRITORIALIDAD:**
+> **El agente SOLO ejecuta en consola los Pasos 1, 2 y 3 (`test`, `stage_stable` y `release_stable`).**
 > Los Pasos 4 y 5 (`git push` al repo público `MemoryBioRAG-Stable`, creación de tags remotos, GitHub Releases oficiales o publicaciones a registros) tocan repositorios y canales públicos oficiales. **El agente los redacta, los prepara, calcula sus hashes de verificación y los deja en bandeja de plata, pero JAMÁS los dispara por terminal sin autorización explícita.** El lanzamiento físico lo realiza única y exclusivamente el dueño del proyecto.
 
 ```
 [EJECUTA EL AGENTE]
 Paso 1: pytest tests/ -v && BIORAG_PATH=snapshots/qa_escape_qcr_20260811.db python scripts/evaluar_qa.py
-         → Debe pasar al 100% en tests unitarios y cumplir los umbrales de QA baseline (Recall@5 ≥ 96.03%, MRR ≥ 0.916, Falsos Positivos 0/40).
+         → Debe pasar al 100% en tests unitarios y cumplir los umbrales de QA baseline (umbrales reales de scripts/evaluar_qa.py y política aprobada; no relajarlos por esta guía).
          Si falla algún check, se corrige el código fuente antes de continuar.
 
 Paso 2: python scripts/stage_stable.py --version <tag>
@@ -465,5 +620,116 @@ El agente debe conocer los comandos directos para asistir al usuario ante cualqu
    ```
 
 2. **Publicar un hotfix de emergencia:**
-   - Si se detecta un problema crítico en una versión recién publicada, se corrige en el repositorio de desarrollo, se genera el preview con el nuevo tag de parche (ej. `v1.0.1`), se audita con `stage_stable.py`, y se publica inmediatamente el nuevo release reemplazando el anterior.
+   - Si se detecta un problema crítico en una versión recién publicada, se corrige en el repositorio de desarrollo, se genera el preview con el nuevo tag de parche (ej. `v1.0.1`), se audita con `stage_stable.py`, y se prepara un nuevo release compatible con el validador de tags vigente; no reemplazar tags ni publicar sin autorización explícita.
 
+
+**Alcance:** este protocolo de publicación NO autoriza publicar por pedir un push a
+una rama DEV. Los ejemplos de tags deben validarse contra el formato admitido
+por el empaquetador (actualmente Stable vX.X); no asumir soporte de parches vX.X.X.
+
+## Correcciones por CLI y paridad de servicio
+
+`biorag correcciones registrar|revisar|confirmar` usa `core/corrections_cli.py`
+y el mismo `Corrections` que MCP. Guía y ejemplos: [CORRECCIONES_CLI.md](docs/CORRECCIONES_CLI.md).
+Mantener ambos adaptadores al cambiar el contrato; no duplicar SQL, parsers ni reglas
+de aprobación. BIORAG_CORRECTIONS=0 bloquea ambos. local-cli/local-mcp son procedencias
+técnicas, no ACL ni identidad autenticada. Confirmar es acción explícita con digest
+y request-id, nunca aprobación por leer/registrar. Probar ambos entry points y
+preservación del historial con tests/test_corrections_cli.py.
+
+### Nota de utilidad en la ayuda CLI
+
+Cada comando y subcomando público debe añadir una explicación breve de cuándo
+usarlo, qué problema resuelve y qué resultado esperar, sin reemplazar flags ni
+saturar la ayuda general. Fuente textual: core/cli_notes.py; aliases comparten
+la nota del comando canónico. No prometer capacidades inexistentes ni aprobación
+automática. tests/test_cli_help.py verifica cobertura del catálogo y las notas
+en ambos entry points sin cargar motor, abrir DB ni consultar red.
+
+Cada ayuda específica también debe incluir al menos un ejemplo válido, en
+core/cli_notes.py (EXAMPLES), con conceptos/rutas ilustrativos señalados y límites
+para operaciones que escriben o arrancan servicios. Mantener NOTES y EXAMPLES
+con la misma cobertura; aliases reutilizan el comando canónico. Preservar saltos
+de línea de comandos largos en argparse. Probar los ejemplos de correcciones
+en una DB sintética con sustituciones explícitas, nunca en memoria viva.
+
+
+### English CLI help contract
+
+Public CLI help prose is English; preserve existing command/flag identifiers.
+Use Usage, Summary, What is it for?, Before you start (when applicable), Options,
+Examples, Expected output and See also in that order. Native argparse headings
+are acceptable. `core/cli_help.py` composes argparse presentation only; never copy
+argument definitions into a separate parser or change operational behavior for help.
+`core/cli_notes.py` owns purpose, glossary, safety, examples and expected-output notes.
+Run `python scripts/audit_cli_help.py` and both-entry-point guarded help tests.
+The audit reuses release manifest Spanish markers and an explicit identifier
+allowlist; review captures too because markers are not a language proof.
+Expected-output claims need synthetic execution evidence; label unexecuted paths
+not verified. Keep runtime/MCP translations and new aliases approval-gated.
+Never change hardcoded recipient routing as a documentation cleanup.
+
+### Corte de versión para Stable: instrucción operativa
+
+Cuando el dueño diga «haz un corte» o «prepara para Stable», preparar **sin
+publicar**. Si no está fijado un destino público, registrar el SHA DEV y la
+versión interna, sin inventar tag. Para un candidato Stable con versiones
+explícitas, usar `scripts/stage_stable.py --source-commit <SHA-DEV>
+--stable-repo <clon-local-Stable> --base-tag <tag-publicado> --version <tag-candidato>`.
+El corte usa blobs Git verificados, no el checkout cambiante. Revisar el
+inventario y las altas, cambios y bajas del árbol de producto frente al tag
+Stable. Si está `BLOCKED`, no empaquetar; si está `READY`, aplicar los gates
+completos de §11 antes de preparar el artefacto con el SHA revisado. El
+comando no sustituye la prueba de instalación y actualización sobre copias
+ni autoriza publicar. No incluir la memoria del usuario ni crear ramas o
+tags públicos como efecto de preparar. Ver [requisitos y estado](docs/REQUISITOS_CORTES_STABLE.md).
+
+El ensayo de cierre de Stable es secuencial: (1) arrancar la base publicada
+sobre datos de prueba representativos, (2) verificar su respaldo, (3) instalar
+y probar los artefactos exactos, incluyendo C3 sin fallback, (4) actualizar
+una copia aislada, (5) comprobar el MCP frente a esquema incompatible,
+(6) restaurar en otro entorno aislado y (7) demostrar arranque, consulta e
+integridad con la versión anterior. Una compuerta fallida o sin evidencia
+implica **NO LISTO PARA PUBLICAR**. Vincular reporte, commit DEV, tag y SHA
+base, entorno, hashes de los artefactos y evidencia de recuperación. Un
+artefacto cambiado invalida el ensayo. Validación técnica no es autorización
+humana de publicación.
+
+## 12. Autonomía y trazabilidad de archivos
+
+El agente, no el dueño, ubica, clasifica y verifica cada archivo que cambia.
+Usar la estructura existente; no crear una carpeta paralela para resolver
+una tarea que ya tiene sitio:
+
+| Ubicación | Propósito |
+| --- | --- |
+| `core/`, `db/`, `config/` | Runtime, SQLite y configuración pública sin secretos. Los cambios de esquema siguen el lifecycle existente. |
+| `middleware/`, `plugin/`, `skills/`, `dashboard-neuro-visor/` | Integraciones y superficies existentes; su presencia en DEV no implica inclusión en Stable. |
+| `tests/` | Pruebas automatizadas y fixtures pequeños de prueba. |
+| `scripts/` | Herramientas de desarrollo, QA y empaquetado. |
+| `docs/`, `docs/releases/` | Documentación y expedientes de versión. |
+| `release/` y `release_manifest.toml` | Plantillas y política de selección del producto Stable. |
+| `scratch/` y `.staging/` | Trabajo temporal y salidas locales de ensayo, en rutas ignoradas verificadas con `git check-ignore`. Nunca dependencias del producto. |
+
+Modificar entradas y metadatos existentes en la raíz cuando la tarea lo
+requiera. Si la ubicación de un nuevo archivo persistente no se deduce de
+este mapa ni de un precedente claro, consultar antes de crearlo. No usar
+bases vivas, secretos, datos personales ni respaldos como fixtures.
+
+Al iniciar, registrar el SHA y el estado de Git; no sobrescribir ni revertir
+cambios ajenos. Antes de cerrar, revisar altas, modificaciones, movimientos
+y bajas (`git diff --name-status -M <SHA-inicial> --` y
+`git status --short --untracked-files=all`; tras commitear, comparar también
+`<SHA-inicial> HEAD`). Contrastar archivos nuevos con este mapa, ejecutar las
+pruebas pertinentes y reportar brevemente rutas y propósito, resultados,
+riesgos y cambios pendientes. Si son muchos, conservar el inventario completo
+como evidencia y entregar un resumen por área. No limpiar a costa de borrar
+trabajo ajeno. Para Stable, el inventario decisivo es el manifiesto y el diff
+contra el tag público, incluidas las bajas; no la memoria del agente.
+
+«Prepara el release Stable» autoriza corte y ensayos locales, no push, tag
+público ni despliegue. El agente opera y reporta; el dueño decide la promoción
+sin revisar archivo por archivo. Para afirmar que la aprobación es un control
+técnico, el job y sus credenciales de publicación deben quedar protegidos por
+un revisor autorizado y sin una ruta alternativa de escritura para el agente.
+El manual no configura por sí solo esa protección ni permite omitir gates.

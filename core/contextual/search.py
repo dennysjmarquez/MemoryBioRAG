@@ -13,8 +13,7 @@ def reorder(connection, rows, context):
         if not connection.execute("SELECT 1 FROM sqlite_master WHERE name='ctx_claims'").fetchone():
             return original, dict(status='unknown',winner=None,reason='no_approved_context')
         # Reader sin constructor: ninguna DDL/commit en la búsqueda.
-        ledger = object.__new__(Ledger)
-        ledger.db = connection
+        ledger = Ledger(connection, initialize=False)
         decision = select(ledger,query,tuple(Candidate(r[0],r[4]) for r in original))
         by_node = {r[0]:r for r in original}
         ordered = [by_node[c.node] for c in decision.candidates]

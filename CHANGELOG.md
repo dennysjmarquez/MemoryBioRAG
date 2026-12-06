@@ -1,5 +1,12 @@
 # BioRAG Changelog
 
+## [v36.3] — Cierre operativo y bitácora de memoria asociativa (DEV)
+
+- Alinea `VERSION` y `pyproject.toml` en `v36.3` / `36.3.0`; sin cambios de fórmula ni publicación Stable.
+- Registra el corte Producción v1 sobre `0e403a7`: C3 y Fuerza activos; pista opcional y filtros de pertinencia solo en QA.
+- Archiva gate de 921, trazas MCP, auditoría de dormidos, evaluaciones negativas y el alcance diferido a v1.1.
+- Documenta la separación entre actualización de una instalación, staging local y publicación Stable. [Informe](docs/CIERRE_VERSION_36_3.md).
+
 ## [v36.2] — Correcciones contextuales en core/MCP (candidata)
 
 ### Added
@@ -12,8 +19,25 @@
 - No sobrescribe contenido, asociaciones, vectores ni pesos; claims, revisión, arista tipada y recibo comparten transacción. Digest controla cambios, no autentica identidades.
 - Guía de configuración y límites en `docs/CORE_V36_2.md`. La validación integrada se documenta por separado del laboratorio. No se declara release estable ni ejecución sobre DB viva.
 
+### Hardening de `biorag update` y concurrencia (F0–F3)
+- **Lock del updater por SO (F0):** `update_lock()` usa `fcntl.flock` / `_windows_lock` preservando el inodo (sin archivos huérfanos tras `kill -9`) y `pip install .` se ejecuta en silencio salvo error o `--verbose`, dejando el checkout limpio entre actualizaciones consecutivas (`memory_biorag.egg-info/` desversionado y `build/`/`*.egg-info/` en `.gitignore`).
+- **Esquema y restauración automática (F1):** `PRAGMA user_version` (`CURRENT_SCHEMA_VERSION = 1`) con rechazo `SCHEMA_NEWER_THAN_CODE` y restauración automática desde respaldo verificado ante fallos en `core/migrate.py`.
+- **Idle lease release y compuerta MCP (F2):** `core/memory_service.py` libera la conexión SQLite tras inactividad (`BIORAG_IDLE_TIMEOUT_SECONDS`), protege peticiones en vuelo con `active_request()`, drena vía compuerta `.maintenance.pending` por lock de SO y devuelve `CallToolResult(..., isError=True)` legible con `BioragBusy` (omitiendo validación de `outputSchema` en `mcp==1.30.0`).
+- **Diagnóstico de leases activos (F3):** `<db>.leases/<pid>.json` con lock de SO (con `RLock` + guarda de GC y solo nombre del programa, sin argumentos de `sys.argv`) y fallback a `core/process_inspection.py` para holders legacy al expirar `biorag update --wait N`.
+- **Plan y verificación:** detalle en `docs/update_hardening/PLAN.md`. Verificado en Linux POSIX (`[NO VERIFICADO EN WINDOWS NATIVO]`).
 
-## [v36.1] — Canal Stable: pipeline de empaquetado y publicación
+## [v36.1] — Empaquetado e instalación multiplataforma (candidato)
+
+- El wheel incluye los paquetes `core`, `config` y `middleware`, necesarios en tiempo de ejecución; se modernizan los metadatos de licencia de `pyproject.toml` y se limita Python a 3.11/3.12, las versiones declaradas y seleccionadas para la matriz de CI.
+- Las dependencias de runtime y el extra de desarrollo de `pyproject.toml` coinciden exactamente con los pins de `requirements.txt`; una prueba protege esa paridad y evita que `pip install .` resuelva versiones distintas.
+- WordNet usa por defecto `~/.biorag/nltk_data` (configurable con `BIORAG_NLTK_DATA`) y conserva la carpeta del repositorio como fallback. El instalador guarda el corpus en la misma ruta, evitando escribir en `site-packages`.
+- `install.py` instala el conjunto fijado de `requirements.txt`, detiene el flujo ante un fallo o archivo ausente y comprueba `pip check`; ya no informa éxito parcial.
+- MCP consulta la política de `MemoryBioRAG-Stable`; solo recomienda el tag aprobado, valida que exista en el repo de código y aplica `blocked_tags` con precedencia. El 404 por manifiesto ausente queda como estado explícito `sin_politica` en `biorag://version`, sin interrumpir memoria. Aviso MCP una vez por tag; sin auto-actualización ni envío de datos de memoria; `BIORAG_UPDATE_CHECK=0` desactiva el chequeo.
+- CI queda configurado para comprobar instalación no editable y un smoke MCP real sobre DB temporal en Linux, macOS y Windows (Python 3.11), además de la suite Linux (Python 3.11/3.12).
+
+**Validación local aislada (Linux, Python 3.11.2):** instalación limpia de `requirements.txt`, `pip install .`, `pip check` sin conflictos, smoke MCP por `stdio` con enumeración de herramientas, recurso y versión MCP, escritura, consolidación, reinicio, búsqueda y persistencia de contenido/categoría/asociación; `pip install -e .` y pruebas del instalador/empaquetado/avisos de versión: **866 passed, 18 skipped, 2 subtests passed** (230.15 s). Se usaron una copia temporal del repositorio, un entorno virtual y una DB temporal; no se tocó la DB viva. La resolución de solo wheels de `requirements.txt` también pasó para Windows x64 y macOS Intel/ARM con Python 3.11/3.12; esto verifica disponibilidad de artefactos, no ejecución en esos sistemas. La corrida QA de ranking no se repitió. La ejecución real en Windows y macOS queda pendiente de CI; esta entrada no afirma publicación ni etiqueta.
+
+## Historial remoto [v36.1] — Canal Stable: pipeline de empaquetado y publicación
 
 **Estado:** v36.1 es la versión del repositorio de desarrollo que corresponde al trabajo del canal estable (`MemoryBioRAG-Stable`, releases v1.0–v1.2). No cambia el ranking de búsqueda respecto a v36.0: es una línea de infraestructura de publicación y endurecimiento operativo. `VERSION` y `pyproject.toml` se alinean a 36.1.0 con esta entrada.
 
@@ -1103,7 +1127,7 @@ lineal como causa, y el escenario de "discriminación rota". Ver `EXPERIMENTS.md
 - `dmn_engine.py` (variante modificada) — DMN con curiosidad teleológica y escaneo de gaps en reposo.
 - Módulos de apoyo (copias o variantes): `auto_clustering.py`, `clasificador_wordnet.py`, `stemmer_es.py`, `ppmi_hybrid_search.py`, `dmn_reflexion.py`.
 - Demos y tests: `demo_vivo_neocortex.py`, `run_adn_test.py`, `run_neocortex_test.py`, `run_teleology_test.py`, `test_neocortex_teleologico.py`, `test_sdm_completo.py`.
-- Documentación: 4 documentos de arquitectura/briefing, `info.md`, `teoria_de_ejes_semanticos.md`, `slide_content.md`, `SKILL.md`, y presentación `Neocórtex de Sangre: La Evolución Genética de BioRAG.pptx`.
+- Documentación: 4 documentos de arquitectura/briefing, `info.md`, `teoria_de_ejes_semanticos.md`, `slide_content.md`, `SKILL.md`, y presentación `Neocórtex de Sangre - La Evolución Genética de BioRAG.pptx`.
 
 **Concepto central:** *"razonar por esencia, no por palabras"* — dos conceptos se relacionan si comparten genes mecánicos/abstractos (p.ej. "un error de código", "frustración" o "entropía") solo por sus firmas de ADN, sin explicación previa. Añade **honestidad epistémica** (filtro de incertidumbre: si el ADN no encaja, lanza error en vez de adivinar) y **evolución proactiva** (la memoria "sueña" y marca huecos a investigar).
 

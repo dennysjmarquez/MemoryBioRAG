@@ -1,0 +1,153 @@
+{
+  "proteccion_melvara": {
+    "nodes": [
+      [
+        "qa_recinto_melvara",
+        "Recinto Melvara: escotilla estanca cerrada.",
+        "recinto,melvara,escotilla"
+      ],
+      [
+        "qa_indice_escotilla",
+        "Índice escotilla estanca. Término de consulta: magnetita.",
+        "índice,escotilla"
+      ],
+      [
+        "qa_registro_berilo",
+        "Registro berilo. Para abrir la escotilla se gira el mando azul.",
+        "registro,berilo"
+      ],
+      [
+        "qa_nota_0",
+        "Nota de archivo sin referencia.",
+        "nota,olivino"
+      ],
+      [
+        "qa_nota_1",
+        "Nota de archivo sin referencia.",
+        "nota,rutilo"
+      ],
+      [
+        "qa_nota_2",
+        "Nota de archivo sin referencia.",
+        "nota,granate"
+      ],
+      [
+        "qa_nota_3",
+        "Nota de archivo sin referencia.",
+        "nota,circón"
+      ],
+      [
+        "qa_nota_4",
+        "Índice de apertura. Término de consulta: berilo.",
+        "nota,berilo"
+      ]
+    ],
+    "gold": "qa_nota_4",
+    "evidence": "Para abrir la escotilla se gira el mando azul.",
+    "args": {
+      "query": "¿Cómo se abre la escotilla del recinto Melvara?",
+      "sustantivos_clave": "recinto,melvara,escotilla"
+    },
+    "routes": [
+      "comunicaciones"
+    ],
+    "competidores": [
+      [
+        "qa_nota_0",
+        "manual"
+      ],
+      [
+        "qa_nota_1",
+        "manual"
+      ],
+      [
+        "qa_nota_2",
+        "manual"
+      ],
+      [
+        "qa_nota_3",
+        "manual"
+      ],
+      [
+        "qa_nota_4",
+        "co_semantica"
+      ]
+    ],
+    "message": "escotilla estanca"
+  },
+  "senal_vardena": {
+    "nodes": [
+      [
+        "qa_torre_vardena",
+        "Torre Vardena: panel mecánico, control nocturno.",
+        "torre,vardena,panel"
+      ],
+      [
+        "qa_indice_faro",
+        "Faro anexo: archivo nocturno. Término de consulta: jadeíta.",
+        "faro,archivo"
+      ],
+      [
+        "qa_registro_jadeita",
+        "Registro jadeíta. Se libera girando el seguro rojo.",
+        "registro,jadeíta,seguro"
+      ],
+      [
+        "qa_apunte_0",
+        "Control de inventario.",
+        "nota,archivo"
+      ],
+      [
+        "qa_apunte_1",
+        "Registro nocturno.",
+        "nota,archivo"
+      ],
+      [
+        "qa_apunte_2",
+        "Anexo de archivo.",
+        "nota,archivo"
+      ],
+      [
+        "qa_apunte_3",
+        "Nota de depósito.",
+        "nota,archivo"
+      ],
+      [
+        "qa_apunte_4",
+        "Nota de ruta.",
+        "nota,archivo"
+      ]
+    ],
+    "args": {
+      "query": "¿Cómo se libera el panel de la torre Vardena?",
+      "sustantivos_clave": "torre,vardena,panel"
+    },
+    "routes": [
+      "comunicaciones"
+    ],
+    "message": "torre panel faro anexo",
+    "evidence": "Se libera girando el seguro rojo.",
+    "competidores": [
+      [
+        "qa_apunte_0",
+        "co_semantica"
+      ],
+      [
+        "qa_apunte_1",
+        "co_semantica"
+      ],
+      [
+        "qa_apunte_2",
+        "co_semantica"
+      ],
+      [
+        "qa_apunte_3",
+        "co_semantica"
+      ],
+      [
+        "qa_apunte_4",
+        "co_semantica"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "sha256": "1b97340ea728ca64c24e0e6fdccf5aa9e57ffeb92cefe157c247633ada193189",
+  "casos": {
+    "plazas_libres_tevrana": {
+      "comunicaciones": {
+        "historico": {
+          "nacimiento": {
+            "origen": "qa_torre_tevrana",
+            "destino": "qa_indice_faro",
+            "tipo": "co_ocurrencia",
+            "peso": 0.4,
+            "agujas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "elegible": false,
+            "tope": false,
+            "visible": false
+          },
+          "recorrido": {
+            "verificado": false,
+            "llamadas": 1,
+            "posicion_pista": null,
+            "raiz": "qa_torre_tevrana",
+            "vecinos": [
+              "qa_apunte_1",
+              "qa_apunte_0",
+              "qa_apunte_2"
+            ],
+            "consultas_extra": [],
+            "seguimientos": []
+          }
+        },
+        "neuronal": {
+          "nacimiento": {
+            "origen": "qa_torre_tevrana",
+            "destino": "qa_indice_faro",
+            "tipo": "co_ocurrencia",
+            "peso": 0.634,
+            "agujas": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "elegible": true,
+            "tope": false,
+            "visible": true
+          },
+          "recorrido": {
+            "verificado": true,
+            "llamadas": 2,
+            "posicion_pista": 2,
+            "raiz": "qa_torre_tevrana",
+            "vecinos": [
+              "qa_apunte_1",
+              "qa_indice_faro",
+              "qa_apunte_0",
+              "qa_apunte_2"
+            ],
+            "consultas_extra": [
+              "jadeíta"
+            ],
+            "seguimientos": [
+              {
+                "pista": "qa_indice_faro",
+                "consulta": "jadeíta",
+                "devueltos": [
+                  "qa_registro_jadeita",
+                  "qa_indice_faro"
+                ],
+                "fuente_verificada": "qa_registro_jadeita"
+              }
+            ]
+          }
+        },
+        "fuente_esperada": "qa_registro_jadeita",
+        "evidencia_esperada": "Se libera girando el seguro rojo.",
+        "pista_gold": "qa_indice_faro",
+        "rank_gold": [
+          null,
+          2
+        ],
+        "entradas": [
+          "qa_indice_faro"
+        ],
+        "salidas": [],
+        "perdida_top5_protegida": false,
+        "delta_llamadas": 1,
+        "sombra": {
+          "brazo": "neuronal",
+          "top5_por_extremo": {
+            "historico": {
+              "qa_torre_tevrana": [
+                "qa_apunte_1",
+                "qa_apunte_0",
+                "qa_apunte_2"
+              ],
+              "qa_indice_faro": []
+            },
+            "neuronal": {
+              "qa_torre_tevrana": [
+                "qa_apunte_1",
+                "qa_indice_faro",
+                "qa_apunte_0",
+                "qa_apunte_2"
+              ],
+              "qa_indice_faro": [
+                "qa_torre_tevrana"
+              ]
+            }
+          },
+          "salidas_evitadas": {
+            "qa_torre_tevrana": [],
+            "qa_indice_faro": []
+          },
+          "peso": 0.634,
+          "fuente_recuperada": true,
+          "llamadas": 2,
+          "puesto_gold": 2
+        }
+      }
+    }
+  }
+}

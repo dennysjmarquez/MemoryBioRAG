@@ -66,18 +66,21 @@ def apply(connection, rows, context):
         info['status'] = 'relevance_only'
         return rows, info
     if mode in ('recientes', 'antiguos'):
-        # Una consulta por candidato evita límites SQL de variables; pool acotado.
+        # Consulta por lotes: acota variables SQL sin un SELECT por candidato.
         dates = {}
-        for row in rows:
-            result = connection.execute('SELECT creado_en FROM largo_plazo WHERE concepto=?', (row[0],)).fetchone()
-            value = result[0] if result else None
-            try:
-                instant(value)
-                if value <= 0:
-                    raise ValueError('Fecha desconocida')
-            except ValueError:
-                continue
-            dates[row[0]] = value
+        nodes = [row[0] for row in rows]
+        for start in range(0, len(nodes), 500):
+            batch = nodes[start:start+500]
+            placeholders = ','.join('?' for _ in batch)
+            for node, value in connection.execute(
+                    'SELECT concepto,creado_en FROM largo_plazo WHERE concepto IN ('+placeholders+')', batch):
+                try:
+                    instant(value)
+                    if value <= 0:
+                        raise ValueError('Fecha desconocida')
+                except ValueError:
+                    continue
+                dates[node] = value
         known = [r for r in rows if r[0] in dates]
         known.sort(key=lambda r: dates[r[0]], reverse=mode == 'recientes')
         unknown = [r for r in rows if r[0] not in dates]
@@ -87,7 +90,7 @@ def apply(connection, rows, context):
     try:
         if not connection.execute("SELECT 1 FROM sqlite_master WHERE name='ctx_claims'").fetchone():
             raise LookupError('no_approved_context')
-        ledger = object.__new__(Ledger);ledger.db = connection
+        ledger = Ledger(connection, initialize=False)
         query = Query(**{key:context[key] for key in ('entity','attribute','scope','at')})
         decision = select(ledger, query, tuple(Candidate(r[0],r[4]) for r in rows))
         claims = ledger.context(query.entity,query.attribute,query.scope,query.at)

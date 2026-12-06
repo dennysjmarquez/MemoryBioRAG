@@ -751,15 +751,23 @@ def _download_repo() -> None:
             _step("Actualizando repositorio existente...")
             _backup_database()
             try:
-                with _Spinner("Actualizando via git pull..."):
+                status = subprocess.run(
+                    ["git", "-C", str(INSTALL_DIR), "status", "--porcelain", "--untracked-files=normal"],
+                    check=True, capture_output=True, text=True,
+                )
+                if status.stdout.strip():
+                    _fail("Hay cambios locales; consérvalos antes de actualizar. No se sobrescriben.")
+                    raise SystemExit(1)
+                with _Spinner("Actualizando via git pull --ff-only..."):
                     subprocess.run(
-                        ["git", "-C", str(INSTALL_DIR), "pull"],
+                        ["git", "-C", str(INSTALL_DIR), "pull", "--ff-only"],
                         check=True, capture_output=True, text=True,
                     )
                 _ok("Repositorio actualizado")
             except subprocess.CalledProcessError as exc:
-                _warn(f"Git pull falló: {exc.stderr.strip()}")
-                _info("Continuando con la instalación local existente...")
+                _fail(f"No se pudo actualizar el código: {(exc.stderr or '').strip()}")
+                _info("Instalación detenida; no se anuncia una actualización que no se completó.")
+                raise SystemExit(1) from exc
         else:
             _step("Repositorio ya existe en destino. Verificando integridad...")
             if not _script_path().exists():
@@ -884,55 +892,57 @@ def _pip_install(args: list[str], label: str = "") -> subprocess.CompletedProces
 
 
 def _install_mcp() -> None:
-    """Install the 'mcp' and 'nltk' packages using the same Python."""
+    """Install and verify the project's pinned dependencies with this Python."""
     _step("Instalando dependencias de Python (pip)...")
     _ensure_pip_available()
 
+    req_file = INSTALL_DIR / "requirements.txt"
+    if not req_file.is_file():
+        _fail(f"No se encontró el archivo requerido: {req_file}")
+        sys.exit(1)
+
     res = _pip_install(
-        ["mcp>=1.0.0,<2", "nltk>=3.8,<3.10"],
-        label="Instalando mcp y nltk...",
+        ["-r", str(req_file)],
+        label="Instalando dependencias fijadas del proyecto...",
     )
     if res.returncode != 0:
-        _fail(f"pip install falló: {res.stderr.strip()}")
+        details = (res.stderr or res.stdout or "sin detalle de pip").strip()
+        _fail(f"pip install -r requirements.txt falló: {details[:500]}")
         sys.exit(1)
+    _ok("Dependencias fijadas del proyecto instaladas")
 
-    # Verify mcp
-    result = subprocess.run(
-        [_python(), "-m", "pip", "show", "mcp"],
+    for package in ("mcp", "nltk"):
+        result = subprocess.run(
+            [_python(), "-m", "pip", "show", package],
+            capture_output=True, text=True,
+        )
+        if result.returncode != 0:
+            _fail(f"{package} no se instaló correctamente")
+            sys.exit(1)
+        version = next(
+            (line.partition(":")[2].strip() for line in result.stdout.splitlines()
+             if line.startswith("Version:")),
+            "versión desconocida",
+        )
+        _ok(f"{package} instalado ({version})")
+
+    check = subprocess.run(
+        [_python(), "-m", "pip", "check"],
         capture_output=True, text=True,
     )
-    if result.returncode != 0:
-        _fail("mcp no se instaló correctamente")
+    if check.returncode != 0:
+        details = (check.stdout or check.stderr or "sin detalle").strip()
+        _fail(f"Las dependencias instaladas no son consistentes: {details[:500]}")
         sys.exit(1)
-    version_line = result.stdout.strip().splitlines()
-    version = version_line[1] if len(version_line) > 1 else "ok"
-    _ok(f"mcp instalado ({version})")
-
-    # Verify nltk
-    result = subprocess.run(
-        [_python(), "-m", "pip", "show", "nltk"],
-        capture_output=True, text=True,
-    )
-    if result.returncode != 0:
-        _fail("nltk no se instaló correctamente")
-        sys.exit(1)
-    _ok("nltk instalado")
-
-    # Install project requirements (fastapi, uvicorn, etc.)
-    req_file = INSTALL_DIR / "requirements.txt"
-    if req_file.exists():
-        _info("Instalando deps del proyecto (requirements.txt)...")
-        res_req = _pip_install(["-r", str(req_file)], label="Instalando dependencias del proyecto...")
-        if res_req.returncode == 0:
-            _ok("Deps del proyecto instaladas")
-        else:
-            _warn(f"pip install -r requirements.txt falló: {res_req.stderr.strip()[:200]}")
+    _ok("Dependencias verificadas con pip check")
 
 
 def _install_wordnet() -> None:
-    """Download WordNet data to local nltk_data directory."""
+    """Download WordNet data to the user-level NLTK directory."""
     _step("Descargando diccionarios semánticos WordNet + OMW (NLTK)...")
-    nltk_data_dir = INSTALL_DIR / "MemoryBioRAG_Data" / "nltk_data"
+    nltk_data_dir = Path(os.environ.get(
+        "BIORAG_NLTK_DATA", str(Path.home() / ".biorag" / "nltk_data")
+    )).expanduser()
     nltk_data_dir.mkdir(parents=True, exist_ok=True)
 
     # Build the script as a list of lines to avoid IndentationError in f-string heredocs.
@@ -1072,20 +1082,50 @@ def _install_skill() -> None:
     installed = 0
     for skill_folder in skill_folders:
         skill_name = skill_folder.name
+        source = skill_folder / "SKILL.md"
+        try:
+            source_bytes = source.read_bytes()
+        except OSError as exc:
+            _warn(f"Could not read bundled skill {source}: {exc}")
+            continue
         for target_base in target_dirs:
             dest = target_base / skill_name / "SKILL.md"
-            dest.parent.mkdir(parents=True, exist_ok=True)
+            if dest.is_symlink():
+                _warn(f"Existing symbolic-link skill was left untouched: {dest}")
+                continue
             if dest.exists():
-                _backup_file(dest)
-            shutil.copy2(skill_folder / "SKILL.md", dest)
-            _ok(f"Skill '{skill_name}' instalado en {dest.parent}")
+                try:
+                    if dest.is_file() and dest.read_bytes() == source_bytes:
+                        _ok(f"Skill '{skill_name}' is already installed in {dest.parent}")
+                        installed += 1
+                    else:
+                        _warn(f"Existing skill was left untouched to preserve local content: {dest}")
+                except OSError as exc:
+                    _warn(f"Could not inspect existing skill {dest}: {exc}")
+                continue
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, dest)
+            _ok(f"Skill '{skill_name}' installed in {dest.parent}")
             installed += 1
 
-    _info(f"{len(skill_folders)} skill(s) instalado(s) en {installed} destino(s)")
+    _info(f"{len(skill_folders)} bundled skill(s) available in {installed} destination(s)")
 
 
 def _remove_skill() -> None:
-    """Remove installed skills from agent directories during uninstall."""
+    """Remove only unchanged copies of skills bundled with this BioRAG checkout."""
+    skills_src = INSTALL_DIR / "skills"
+    if not skills_src.is_dir():
+        _info("No bundled BioRAG skills found; leaving agent skills untouched")
+        return
+    sources = {
+        folder.name: folder / "SKILL.md"
+        for folder in skills_src.iterdir()
+        if folder.is_dir() and (folder / "SKILL.md").is_file()
+    }
+    if not sources:
+        _info("No bundled BioRAG skills found; leaving agent skills untouched")
+        return
+
     skill_dirs = [
         Path.home() / ".claude" / "skills",
         Path.home() / ".config" / "opencode" / "skills",
@@ -1095,17 +1135,27 @@ def _remove_skill() -> None:
         Path.home() / ".config" / "kilo" / "skills",
     ]
     removed = 0
-    for d in skill_dirs:
-        if not d.exists():
-            continue
-        for skill_folder in d.iterdir():
-            if skill_folder.is_dir() and (skill_folder / "SKILL.md").exists():
-                skill_folder_name = skill_folder.name
-                shutil.rmtree(skill_folder)
-                _ok(f"Skill '{skill_folder_name}' eliminado de {d}")
+    for target_base in skill_dirs:
+        for skill_name, source in sources.items():
+            folder = target_base / skill_name
+            dest = folder / "SKILL.md"
+            if folder.is_symlink() or dest.is_symlink() or not dest.is_file():
+                continue
+            try:
+                if dest.read_bytes() != source.read_bytes():
+                    _warn(f"Locally edited or unrelated skill was left untouched: {dest}")
+                    continue
+                dest.unlink()
+                try:
+                    folder.rmdir()
+                except OSError:
+                    pass
+                _ok(f"BioRAG skill '{skill_name}' removed from {target_base}")
                 removed += 1
+            except OSError as exc:
+                _warn(f"Could not remove BioRAG skill {dest}: {exc}")
     if removed == 0:
-        _info("No se encontraron skills instalados para eliminar")
+        _info("No unchanged BioRAG skill copies were found; unrelated and locally edited skills were left untouched")
 
 
 def _checkpoint2() -> None:
@@ -1351,7 +1401,7 @@ def _detect_opencode_plugin_api() -> str:
             import re as _re
             schema_text = cli_json.read_text(encoding="utf-8")
             m = _re.search(r'opencode\.ai/v(\d+)/', schema_text)
-            if m:
+            if m and m.group(1) in {"1", "2"}:
                 return m.group(1)
         except Exception:
             pass
@@ -1377,35 +1427,62 @@ def _install_opencode_plugin() -> bool:
     """
     source, api = _pick_opencode_plugin_source()
 
-    if not source.exists():
-        _warn(f"Plugin no encontrado: {source}")
+    if not source.is_file():
+        _info(f"No OpenCode reminder plugin source is bundled for API v{api}; the MCP integration still works")
         return False
 
     plugins_dir = _opencode_plugins_dir()
-    # Siempre instala con el nombre canónico para que OpenCode lo encuentre
+    # Siempre instala con el nombre canónico para que OpenCode lo encuentre.
     dest = plugins_dir / f"{OPENCODE_PLUGIN_NAME}.ts"
-    plugins_dir.mkdir(parents=True, exist_ok=True)
+    if dest.is_symlink():
+        _warn(f"Existing OpenCode plugin symlink was left untouched: {dest}")
+        return False
+    if dest.exists():
+        try:
+            if dest.is_file() and dest.read_bytes() == source.read_bytes():
+                _ok(f"OpenCode reminder plugin (API v{api}) is already installed: {dest}")
+                return True
+            _warn(f"Existing OpenCode plugin was left untouched to preserve local content: {dest}")
+        except OSError as exc:
+            _warn(f"Could not inspect existing OpenCode plugin {dest}: {exc}")
+        return False
 
     try:
+        plugins_dir.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, dest)
-        _ok(f"Plugin instalado (API v{api}): {dest}")
+        _ok(f"OpenCode reminder plugin installed (API v{api}): {dest}")
     except Exception as exc:
-        _fail(f"Error copiando plugin: {exc}")
+        _fail(f"Error copying OpenCode plugin: {exc}")
         return False
 
     return True
 
 
 def _remove_opencode_plugin() -> bool:
-    """Remove opencode-biorag-remember-plugin from OpenCode plugins dir."""
-    plugins_dir = _opencode_plugins_dir()
-    plugin_file = plugins_dir / f"{OPENCODE_PLUGIN_NAME}.ts"
+    """Remove only an unchanged OpenCode plugin bundled with this checkout."""
+    source, api = _pick_opencode_plugin_source()
+    plugin_file = _opencode_plugins_dir() / f"{OPENCODE_PLUGIN_NAME}.ts"
 
-    if plugin_file.exists():
+    if plugin_file.is_symlink():
+        _warn(f"OpenCode plugin symlink was left untouched: {plugin_file}")
+        return False
+    if not plugin_file.exists():
+        _info("No OpenCode reminder plugin copy was found")
+        return True
+    if not source.is_file():
+        _info(f"No bundled source for OpenCode plugin API v{api}; leaving the installed file untouched")
+        return False
+
+    try:
+        if not plugin_file.is_file() or plugin_file.read_bytes() != source.read_bytes():
+            _warn(f"OpenCode plugin was modified locally and was left untouched: {plugin_file}")
+            return False
         plugin_file.unlink()
-        _ok(f"Plugin eliminado: {plugin_file}")
-
-    return True
+        _ok(f"Bundled OpenCode reminder plugin removed: {plugin_file}")
+        return True
+    except OSError as exc:
+        _warn(f"Could not safely remove OpenCode plugin {plugin_file}: {exc}")
+        return False
 
 
 # ── Checkpoint 4: verification ─────────────────────────────────────────────
@@ -1762,6 +1839,21 @@ def _migrate_legacy_database() -> bool:
     return True
 
 
+def _initialize_database_schema() -> None:
+    """Actualizar esquema con el Python instalado; fallar antes de anunciar éxito."""
+    _step("Inicializando/verificando esquema de la base de datos...")
+    try:
+        subprocess.run(
+            [_python(), "-m", "core.lifecycle"],
+            cwd=str(INSTALL_DIR), check=True, timeout=180,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        _fail(f"No se pudo preparar la base de datos: {exc}")
+        _info("No se completó la instalación. Conserva el backup y revisa el error anterior.")
+        raise SystemExit(1) from exc
+    _ok("Esquema de base de datos verificado; recuerdos existentes conservados")
+
+
 def _migrate_legacy_hormiguita_state() -> bool:
     """Detecta si hay estado_hormiga.json legacy dentro del repo y lo mueve a ~/.biorag/."""
     legacy = INSTALL_DIR / "estado_hormiga.json"
@@ -1805,7 +1897,7 @@ def install() -> None:
     # 1b. Detener procesos en ejecución que bloqueen la base de datos o el puerto
     _stop_running_biorag_processes()
 
-    # 1c. Migración de base de datos y estado legacy a ~/.biorag/
+    # 1c. Migración de base de datos legacy a ~/.biorag/
     _migrate_legacy_database()
     _migrate_legacy_hormiguita_state()
 
@@ -1824,6 +1916,9 @@ def install() -> None:
     # Checkpoint 2
     _step("Checkpoint 2 — verificando instalación...")
     _checkpoint2()
+
+    # La actualización del código no migra por sí sola los datos del usuario.
+    _initialize_database_schema()
 
     # 4. Detect platforms
     all_platforms = _platform_configs()

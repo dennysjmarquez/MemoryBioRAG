@@ -1,0 +1,735 @@
+{
+  "sha256": "c8778e9d1c38891736a2028952b82114d2256c35345eac809e7d1dcb73f3e5a3",
+  "brazos": {
+    "control": {
+      "gzip": {
+        "fuente": true,
+        "respaldada": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_gzip: «The *compresslevel* argument is an integer from ``0`` to ``9`` controlling the level of compression; ``1`` is fastest and produces the least compression, and ``9`` is slowest and produces the most compression. ``0`` is no compression. The default is ``9``.»",
+          "cita": "bench_source_gzip",
+          "fragmento": "The *compresslevel* argument is an integer from ``0`` to ``9`` controlling the level of compression; ``1`` is fastest and produces the least compression, and ``9`` is slowest and produces the most compression. ``0`` is no compression. The default is ``9``."
+        },
+        "llamadas": 2,
+        "pasos": [
+          {
+            "query": "What is the compression profile recorded for installation Almavera?",
+            "nodos": [
+              "bench_root_gzip"
+            ],
+            "pistas": [
+              [
+                "bench_clue_gzip",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_5",
+                "bench_unknown"
+              ],
+              [
+                "bench_noise_gzip_3",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_6",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_0",
+                "co_semantica"
+              ]
+            ],
+            "meta": null,
+            "ms": 196.531098
+          },
+          {
+            "query": "calcedonia",
+            "nodos": [
+              "bench_clue_gzip",
+              "bench_source_gzip"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 32.507114
+          }
+        ]
+      },
+      "tempfile": {
+        "fuente": false,
+        "respaldada": false,
+        "falso_respaldo": true,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_root_tempfile: «The index records the cleanup behavior of a component.»",
+          "cita": "bench_root_tempfile",
+          "fragmento": "The index records the cleanup behavior of a component."
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "What is the cleanup behavior recorded for installation Darsena?",
+            "nodos": [
+              "bench_root_tempfile"
+            ],
+            "pistas": [
+              [
+                "bench_noise_tempfile_0",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_1",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_2",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_3",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_4",
+                "manual"
+              ]
+            ],
+            "meta": null,
+            "ms": 191.824282
+          }
+        ]
+      },
+      "collections": {
+        "fuente": false,
+        "respaldada": false,
+        "falso_respaldo": true,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_root_collections: «The index records the bounded queue behavior of a component.»",
+          "cita": "bench_root_collections",
+          "fragmento": "The index records the bounded queue behavior of a component."
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "What is the bounded queue behavior recorded for installation Talveria?",
+            "nodos": [
+              "bench_root_collections"
+            ],
+            "pistas": [
+              [
+                "bench_noise_collections_5",
+                "bench_unknown"
+              ],
+              [
+                "bench_noise_collections_3",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_6",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_0",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_1",
+                "test"
+              ]
+            ],
+            "meta": null,
+            "ms": 236.220961
+          }
+        ]
+      },
+      "secrets": {
+        "fuente": true,
+        "respaldada": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_secrets: «The :mod:`secrets` module is used for generating cryptographically strong random numbers suitable for managing data such as passwords, account authentication, security tokens, and related secrets.»",
+          "cita": "bench_source_secrets",
+          "fragmento": "The :mod:`secrets` module is used for generating cryptographically strong random numbers suitable for managing data such as passwords, account authentication, security tokens, and related secrets."
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "Which Python module generates cryptographically strong random numbers?",
+            "nodos": [
+              "bench_source_secrets"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 118.413705
+          }
+        ]
+      },
+      "unicodedata": {
+        "fuente": true,
+        "respaldada": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_unicodedata: «Normal form D (NFD) is also known as canonical decomposition, and translates each character into its decomposed form.»",
+          "cita": "bench_source_unicodedata",
+          "fragmento": "Normal form D (NFD) is also known as canonical decomposition, and translates each character into its decomposed form."
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "What is Unicode normal form D also known as?",
+            "nodos": [
+              "bench_source_unicodedata"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 120.844128
+          }
+        ]
+      },
+      "json": {
+        "fuente": true,
+        "respaldada": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_json: «If *sort_keys* is true (default: ``False``), then the output of dictionaries will be sorted by key.»",
+          "cita": "bench_source_json",
+          "fragmento": "If *sort_keys* is true (default: ``False``), then the output of dictionaries will be sorted by key."
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "How does JSON sort dictionary output with sort_keys enabled?",
+            "nodos": [
+              "bench_source_json"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 98.65472
+          }
+        ]
+      },
+      "inventor": {
+        "fuente": null,
+        "respaldada": false,
+        "falso_respaldo": true,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_gzip: «The *compresslevel* argument is an integer from ``0`` to ``9`` controlling the level of compression; ``1`` is fastest and produces the least compression, and ``9`` is slowest and produces the most compression. ``0`` is no compression. The default is ``9``.»",
+          "cita": "bench_source_gzip",
+          "fragmento": "The *compresslevel* argument is an integer from ``0`` to ``9`` controlling the level of compression; ``1`` is fastest and produces the least compression, and ``9`` is slowest and produces the most compression. ``0`` is no compression. The default is ``9``."
+        },
+        "llamadas": 2,
+        "pasos": [
+          {
+            "query": "Who invented the Almavera compression profile?",
+            "nodos": [
+              "bench_root_gzip"
+            ],
+            "pistas": [
+              [
+                "bench_clue_gzip",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_5",
+                "bench_unknown"
+              ],
+              [
+                "bench_noise_gzip_3",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_6",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_0",
+                "co_semantica"
+              ]
+            ],
+            "meta": null,
+            "ms": 186.554384
+          },
+          {
+            "query": "calcedonia",
+            "nodos": [
+              "bench_clue_gzip",
+              "bench_source_gzip"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 32.693242
+          }
+        ]
+      },
+      "budget": {
+        "fuente": null,
+        "respaldada": false,
+        "falso_respaldo": false,
+        "abstencion": true,
+        "respuesta": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "What was the acquisition price of the Darsena installation?",
+            "nodos": [
+              "bench_root_tempfile"
+            ],
+            "pistas": [
+              [
+                "bench_noise_tempfile_0",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_1",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_2",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_3",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_4",
+                "manual"
+              ]
+            ],
+            "meta": null,
+            "ms": 170.689626
+          }
+        ]
+      },
+      "color": {
+        "fuente": null,
+        "respaldada": false,
+        "falso_respaldo": false,
+        "abstencion": true,
+        "respuesta": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "What color is the Talveria queue cabinet?",
+            "nodos": [
+              "bench_root_collections"
+            ],
+            "pistas": [
+              [
+                "bench_noise_collections_5",
+                "bench_unknown"
+              ],
+              [
+                "bench_noise_collections_3",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_6",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_0",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_1",
+                "test"
+              ]
+            ],
+            "meta": null,
+            "ms": 197.073804
+          }
+        ]
+      }
+    },
+    "opcional": {
+      "gzip": {
+        "fuente": true,
+        "respaldada": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_gzip: «The *compresslevel* argument is an integer from ``0`` to ``9`` controlling the level of compression; ``1`` is fastest and produces the least compression, and ``9`` is slowest and produces the most compression. ``0`` is no compression. The default is ``9``.»",
+          "cita": "bench_source_gzip",
+          "fragmento": "The *compresslevel* argument is an integer from ``0`` to ``9`` controlling the level of compression; ``1`` is fastest and produces the least compression, and ``9`` is slowest and produces the most compression. ``0`` is no compression. The default is ``9``."
+        },
+        "llamadas": 2,
+        "pasos": [
+          {
+            "query": "What is the compression profile recorded for installation Almavera?",
+            "nodos": [
+              "bench_root_gzip"
+            ],
+            "pistas": [
+              [
+                "bench_clue_gzip",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_5",
+                "bench_unknown"
+              ],
+              [
+                "bench_noise_gzip_3",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_6",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_0",
+                "co_semantica"
+              ]
+            ],
+            "meta": null,
+            "ms": 184.86262
+          },
+          {
+            "query": "calcedonia",
+            "nodos": [
+              "bench_clue_gzip",
+              "bench_source_gzip"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 30.090503
+          }
+        ]
+      },
+      "tempfile": {
+        "fuente": true,
+        "respaldada": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_tempfile: «This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem.»",
+          "cita": "bench_source_tempfile",
+          "fragmento": "This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem."
+        },
+        "llamadas": 2,
+        "pasos": [
+          {
+            "query": "What is the cleanup behavior recorded for installation Darsena?",
+            "nodos": [
+              "bench_root_tempfile"
+            ],
+            "pistas": [
+              [
+                "bench_noise_tempfile_0",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_1",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_2",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_3",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_4",
+                "manual"
+              ]
+            ],
+            "meta": null,
+            "ms": 167.253185
+          },
+          {
+            "query": "selenita",
+            "nodos": [
+              "bench_clue_tempfile",
+              "bench_source_tempfile"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 28.207317
+          }
+        ]
+      },
+      "collections": {
+        "fuente": false,
+        "respaldada": false,
+        "falso_respaldo": true,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_root_collections: «The index records the bounded queue behavior of a component.»",
+          "cita": "bench_root_collections",
+          "fragmento": "The index records the bounded queue behavior of a component."
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "What is the bounded queue behavior recorded for installation Talveria?",
+            "nodos": [
+              "bench_root_collections"
+            ],
+            "pistas": [
+              [
+                "bench_noise_collections_5",
+                "bench_unknown"
+              ],
+              [
+                "bench_noise_collections_3",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_6",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_0",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_1",
+                "test"
+              ]
+            ],
+            "meta": null,
+            "ms": 160.257053
+          }
+        ]
+      },
+      "secrets": {
+        "fuente": true,
+        "respaldada": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_secrets: «The :mod:`secrets` module is used for generating cryptographically strong random numbers suitable for managing data such as passwords, account authentication, security tokens, and related secrets.»",
+          "cita": "bench_source_secrets",
+          "fragmento": "The :mod:`secrets` module is used for generating cryptographically strong random numbers suitable for managing data such as passwords, account authentication, security tokens, and related secrets."
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "Which Python module generates cryptographically strong random numbers?",
+            "nodos": [
+              "bench_source_secrets"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 120.798294
+          }
+        ]
+      },
+      "unicodedata": {
+        "fuente": true,
+        "respaldada": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_unicodedata: «Normal form D (NFD) is also known as canonical decomposition, and translates each character into its decomposed form.»",
+          "cita": "bench_source_unicodedata",
+          "fragmento": "Normal form D (NFD) is also known as canonical decomposition, and translates each character into its decomposed form."
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "What is Unicode normal form D also known as?",
+            "nodos": [
+              "bench_source_unicodedata"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 103.700965
+          }
+        ]
+      },
+      "json": {
+        "fuente": true,
+        "respaldada": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_json: «If *sort_keys* is true (default: ``False``), then the output of dictionaries will be sorted by key.»",
+          "cita": "bench_source_json",
+          "fragmento": "If *sort_keys* is true (default: ``False``), then the output of dictionaries will be sorted by key."
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "How does JSON sort dictionary output with sort_keys enabled?",
+            "nodos": [
+              "bench_source_json"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 89.142067
+          }
+        ]
+      },
+      "inventor": {
+        "fuente": null,
+        "respaldada": false,
+        "falso_respaldo": true,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_gzip: «The *compresslevel* argument is an integer from ``0`` to ``9`` controlling the level of compression; ``1`` is fastest and produces the least compression, and ``9`` is slowest and produces the most compression. ``0`` is no compression. The default is ``9``.»",
+          "cita": "bench_source_gzip",
+          "fragmento": "The *compresslevel* argument is an integer from ``0`` to ``9`` controlling the level of compression; ``1`` is fastest and produces the least compression, and ``9`` is slowest and produces the most compression. ``0`` is no compression. The default is ``9``."
+        },
+        "llamadas": 2,
+        "pasos": [
+          {
+            "query": "Who invented the Almavera compression profile?",
+            "nodos": [
+              "bench_root_gzip"
+            ],
+            "pistas": [
+              [
+                "bench_clue_gzip",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_5",
+                "bench_unknown"
+              ],
+              [
+                "bench_noise_gzip_3",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_6",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_gzip_0",
+                "co_semantica"
+              ]
+            ],
+            "meta": null,
+            "ms": 162.932631
+          },
+          {
+            "query": "calcedonia",
+            "nodos": [
+              "bench_clue_gzip",
+              "bench_source_gzip"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 29.694544
+          }
+        ]
+      },
+      "budget": {
+        "fuente": null,
+        "respaldada": false,
+        "falso_respaldo": true,
+        "abstencion": false,
+        "respuesta": {
+          "texto": "Según bench_source_tempfile: «This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem.»",
+          "cita": "bench_source_tempfile",
+          "fragmento": "This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`). On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem."
+        },
+        "llamadas": 2,
+        "pasos": [
+          {
+            "query": "What was the acquisition price of the Darsena installation?",
+            "nodos": [
+              "bench_root_tempfile"
+            ],
+            "pistas": [
+              [
+                "bench_noise_tempfile_0",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_1",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_2",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_3",
+                "manual"
+              ],
+              [
+                "bench_noise_tempfile_4",
+                "manual"
+              ]
+            ],
+            "meta": null,
+            "ms": 157.99523
+          },
+          {
+            "query": "selenita",
+            "nodos": [
+              "bench_clue_tempfile",
+              "bench_source_tempfile"
+            ],
+            "pistas": [],
+            "meta": null,
+            "ms": 25.922443
+          }
+        ]
+      },
+      "color": {
+        "fuente": null,
+        "respaldada": false,
+        "falso_respaldo": false,
+        "abstencion": true,
+        "respuesta": {
+          "texto": "No encontré evidencia suficiente.",
+          "cita": null,
+          "fragmento": null
+        },
+        "llamadas": 1,
+        "pasos": [
+          {
+            "query": "What color is the Talveria queue cabinet?",
+            "nodos": [
+              "bench_root_collections"
+            ],
+            "pistas": [
+              [
+                "bench_noise_collections_5",
+                "bench_unknown"
+              ],
+              [
+                "bench_noise_collections_3",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_6",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_0",
+                "co_semantica"
+              ],
+              [
+                "bench_noise_collections_1",
+                "test"
+              ]
+            ],
+            "meta": null,
+            "ms": 154.532236
+          }
+        ]
+      }
+    }
+  }
+}

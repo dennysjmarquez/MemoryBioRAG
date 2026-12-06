@@ -1,0 +1,166 @@
+{
+ "modelo": {
+  "columnas": [
+   "onehot:sinonimo_explicito",
+   "onehot:co_semantica",
+   "onehot:latente_confirmada",
+   "onehot:co_ocurrencia",
+   "onehot:co_nombre",
+   "onehot:legacy_csv",
+   "onehot:test",
+   "onehot:pmi_hebbiano",
+   "onehot:_otro",
+   "peso",
+   "C_tfidf",
+   "R_max",
+   "R_pistas",
+   "X_r0_max",
+   "X_r0_min",
+   "S_tem_idf",
+   "B_r0"
+  ],
+  "tipo": "lineal",
+  "w": [
+   0.21448386232415456,
+   0.008176233622650873,
+   0.0,
+   -0.20266873619360692,
+   0.019328422286857213,
+   0.0,
+   0.0,
+   -0.15890549427621303,
+   0.0,
+   -0.08818871841438604,
+   0.06838309940506218,
+   0.37968965503221835,
+   1.5546593490214877,
+   0.11250059231625713,
+   -0.005307469213504509,
+   0.18571195248258976,
+   0.08262781631172425
+  ],
+  "mu": [
+   0.27705370180087613,
+   0.0012168081769509491,
+   0.0,
+   0.4431074576821156,
+   0.0028392190795522147,
+   0.0,
+   0.0,
+   0.27578281326050513,
+   0.0,
+   0.696247120220648,
+   0.00867644669613716,
+   0.29434969242609915,
+   0.2910895434841406,
+   0.023036905357076275,
+   0.009262659743913302,
+   0.15095809624418954,
+   0.020854963271392156
+  ],
+  "sd": [
+   0.44754323603346674,
+   0.03486154837082619,
+   1.0,
+   0.4967526936299468,
+   0.053208626317266645,
+   1.0,
+   1.0,
+   0.44690787996031855,
+   1.0,
+   0.16385747031925404,
+   0.027605637490037815,
+   0.20252496119799743,
+   0.2689769884286324,
+   0.06822957630672968,
+   0.03953749557270858,
+   0.29587839295057616,
+   0.0291470768327195
+  ],
+  "sigma": 2.173117120220151,
+  "eps": 0.0,
+  "semilla": 2711,
+  "rejilla_cv_interna": {
+   "2711|0.0": 0.889347,
+   "2711|0.05": 0.8753,
+   "2711|0.1": 0.85616,
+   "2711|0.2": 0.80795,
+   "2711|0.5": 0.705689,
+   "2711|1.0": 0.615415
+  },
+  "nodos_entrenamiento": 1507,
+  "nodos_por_idioma": {
+   "es": 375,
+   "en": 240,
+   "zh": 307,
+   "ja": 585
+  },
+  "truncadas_K_C": {
+   "truncadas": 5,
+   "listas": 4364
+  },
+  "K_C": 100,
+  "rareza": "rareza_EV.json",
+  "entrenamiento": "E ∪ V como una sola partición (raíces y vecinos de E ∪ V), bases de control",
+  "config": {
+   "lr": 0.03,
+   "l2": 0.001,
+   "pasos": 300,
+   "eps_rejilla": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.5,
+    1.0
+   ],
+   "semillas": [
+    2711
+   ],
+   "cv": "5 pliegues por sha256(idioma|doc) % 5",
+   "top": 5,
+   "max_syn": 2,
+   "peso_min": 0.5
+  }
+ },
+ "huellas": {
+  "prueba_final.py": "20250011cbd83be92ba9d4f0a2a547cc29977e4aeae35a93788faec85ea6cc56",
+  "ciclo3.py": "c8346fd20bf5305ead59899208938752f27c48b7b60a7e71b053f2639c534a82",
+  "unidades3.py": "a448dc98dbffe855814e5b21ee361ab50066dea4f8ddae48908d244406da63e4",
+  "rareza_E.json": "10ac1f2d0dfed8411d1f31f064f342affe2ed8bc95d676528ddff08edb9b9191",
+  "rareza_EV.json": "d903258848822eb195374b8c111850ce0a3a803c6470cc9adc4a6bd67ca5de0c",
+  "e_v.json": "30bb4622e7792b382ebe1785fa0d00b1090f76fd4159a97f2b3875952ae3b849"
+ },
+ "huellas_bases_control": {
+  "es": {
+   "sha_corpus": "1360a94af7d169e80dde6e9fec4735bdacbef3ef16927ac863ff861205bc8509",
+   "sha_ciego": "5de7c2a7bb651a9824fdb5676d96c3726c0e6ccd9428557ca8d066b6cf47a3c5",
+   "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+   "sha_prueba_sellada": "4ba1f91d436a15ad62b982491d7a398f3942ef4614d61341eeeec9bafbad914b",
+   "modo": "control"
+  },
+  "en": {
+   "sha_corpus": "64a96287b1934c2354e280c380725907a71bdaae1879bc552b9d36f87c5446a0",
+   "sha_ciego": "28de3ec2bf239dddb18709bec055c4b9c9e08d3c0764ce20949c4d4bae5f697d",
+   "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+   "sha_prueba_sellada": "4ba1f91d436a15ad62b982491d7a398f3942ef4614d61341eeeec9bafbad914b",
+   "modo": "control"
+  },
+  "zh": {
+   "sha_corpus": "2170aabaabdc42d549c91be5590e59a037f1d0261b269888d7fd9d74490d6e57",
+   "sha_ciego": "93d885d940d1413c2f48b16678902417b0479241f1f05cf4f013b17352020d4f",
+   "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+   "sha_prueba_sellada": "4ba1f91d436a15ad62b982491d7a398f3942ef4614d61341eeeec9bafbad914b",
+   "modo": "control"
+  },
+  "ja": {
+   "sha_corpus": "32231c5ea8fbcb6f03f14e0c5a0713590e91ade6a4295cb099678e1b98f4a5f3",
+   "sha_ciego": "0dff109eb24fafefe637d51a7966b461b2ea5164a9ca6e1311a6a62d673e59de",
+   "sha_config": "3ec14158f360f2c52fc81ff1f71aa73964c6e901721fadc8ed1ed553304bcdd7",
+   "sha_prueba_sellada": "4ba1f91d436a15ad62b982491d7a398f3942ef4614d61341eeeec9bafbad914b",
+   "modo": "control"
+  }
+ },
+ "control_seco": "resultados/control_seco_ciclo3.json",
+ "sha_control_seco": "f0b481da70673420298f88cd6f929dafb224b6cc01f6523983cff0d49e27ac1c"
+}

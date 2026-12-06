@@ -18,15 +18,23 @@ def register(mcp, *, stdio=False):
     @mcp.tool()
     def registrar_correccion(id: str, mensaje: str, nodo_anterior: str, nodo_sucesor: str,
                              observado_en: float, efectivo_desde: float,
+                             contexto: dict, valor_anterior: str, valor_nuevo: str,
                              anterior_desde: Optional[float] = None) -> dict:
-        """Proponer actualización natural sin confirmar. Fechas/nodos explícitos.
-        Si no hay ledger, anterior_desde permite proponer el antecedente; la revisión
-        mostrará que se aprobarán ambos hechos. No verifica el contenido por sí solo.
+        """Proponer sustitución estructurada: TÚ interpretas el mensaje, no el motor.
+
+        contexto exige {entity,attribute,scope} con identificadores estables exactos;
+        valor_anterior/valor_nuevo son valores explícitos, no palabras detectadas.
+        mensaje conserva evidencia original en cualquier idioma; no exige frases.
+        Nodos deben existir y ser distintos. Fechas en segundos UNIX explícitos.
+        Si falta ledger, anterior_desde propone bootstrap revisable, NO lo aprueba.
+        Luego revisar_correccion y solo confirmar si la evidencia es correcta.
+        No inferir correcciones por leer texto recordado. Registro no es aprobación.
         """
         service=configured_service(stdio=stdio)
         try:
-            return service.register(id,mensaje,nodo_anterior,nodo_sucesor,
-                                    observado_en,efectivo_desde,anterior_desde)
+            return service.register_structured(id,mensaje,nodo_anterior,nodo_sucesor,
+                                    observado_en,efectivo_desde,contexto,
+                                    valor_anterior,valor_nuevo,anterior_desde)
         finally:
             service.close()
 

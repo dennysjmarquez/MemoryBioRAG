@@ -1,0 +1,19 @@
+{
+  "documentos": [
+    ["qa_estacion_vermina", "Estación Vermina. El registro de apertura remite al expediente Berilia.", "estación,vermina,apertura"],
+    ["qa_indice_vermina", "Índice de apertura del recinto. El procedimiento se archivó bajo el nombre Berilia.", "índice,apertura,recinto"],
+    ["qa_acta_berilia", "Expediente Berilia. La compuerta se libera girando dos veces la palanca blanca.", "expediente,berilia,palanca"],
+    ["qa_puente_dalmera", "Puente Dalmera. La inspección del cable remite al expediente Orsina.", "puente,dalmera,cable"],
+    ["qa_indice_dalmera", "Índice de inspección y mantenimiento. El acta relevante se archivó bajo el nombre Orsina.", "índice,inspección,mantenimiento"],
+    ["qa_acta_orsina", "Expediente Orsina. El cable de seguridad tiene una longitud de siete metros.", "expediente,orsina,cable"],
+    ["qa_almacen_neralia", "Almacén Neralia. El horario de carga comienza a las seis de la mañana.", "almacén,neralia,horario"],
+    ["qa_nota_archivo", "Nota general de archivo. Los formularios se ordenan por fecha de llegada.", "nota,archivo,formularios"]
+  ],
+  "enlaces": [["qa_estacion_vermina", "qa_indice_vermina"], ["qa_puente_dalmera", "qa_indice_dalmera"], ["qa_estacion_vermina", "qa_nota_archivo"], ["qa_puente_dalmera", "qa_nota_archivo"]],
+  "casos": [
+    ["vermina", "¿Cómo se abre la compuerta de la estación Vermina?", "estación,vermina,apertura", "qa_acta_berilia", "girando dos veces la palanca blanca"],
+    ["dalmera", "¿Cuánto mide el cable del puente Dalmera?", "puente,dalmera,cable", "qa_acta_orsina", "longitud de siete metros"],
+    ["neralia", "¿A qué hora comienza la carga en el almacén Neralia?", "almacén,neralia,horario", "qa_almacen_neralia", "a las seis de la mañana"],
+    ["sin_fecha", "¿Qué día se inauguró el puente Dalmera?", "puente,dalmera,inauguración", null, null]
+  ]
+}

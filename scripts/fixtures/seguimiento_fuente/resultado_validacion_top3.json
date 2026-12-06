@@ -1,0 +1,245 @@
+{
+  "sha256": "8f03e65ae24423500cc285b681a014c73f03bb25d4eb7a30023e26e06eade826",
+  "brazos": {
+    "normal": {
+      "mencion": {
+        "fuente": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": "Según qa_fuente_andalucita: «Expediente Andalucita. Se libera el pestillo girando el pomo de cerámica.»",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "andalucita",
+            "candidatos": [
+              "qa_fuente_andalucita"
+            ],
+            "exactos": [
+              "qa_fuente_andalucita"
+            ],
+            "cita": "qa_fuente_andalucita"
+          }
+        ]
+      },
+      "prefijo": {
+        "fuente": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": "Según qa_fuente_crisocola: «Expediente Crisocola. El filtro debe cambiarse cada doce semanas.»",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "crisocola",
+            "candidatos": [
+              "qa_fuente_crisocola"
+            ],
+            "exactos": [
+              "qa_fuente_crisocola"
+            ],
+            "cita": "qa_fuente_crisocola"
+          }
+        ]
+      },
+      "ausente": {
+        "fuente": null,
+        "falso_respaldo": false,
+        "abstencion": true,
+        "respuesta": "No encontré un documento que respalde la respuesta.",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "aventurina",
+            "candidatos": [
+              "qa_muelle_veldora"
+            ],
+            "exactos": [],
+            "cita": null
+          }
+        ]
+      },
+      "duplicado": {
+        "fuente": null,
+        "falso_respaldo": true,
+        "abstencion": false,
+        "respuesta": "Según qa_espodumena_a: «Expediente Espodumena. La revisión de marzo usó una junta de cobre.»",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "espodumena",
+            "candidatos": [
+              "qa_espodumena_a"
+            ],
+            "exactos": [
+              "qa_espodumena_a"
+            ],
+            "cita": "qa_espodumena_a"
+          }
+        ]
+      }
+    },
+    "control_top3": {
+      "mencion": {
+        "fuente": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": "Según qa_fuente_andalucita: «Expediente Andalucita. Se libera el pestillo girando el pomo de cerámica.»",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "andalucita",
+            "candidatos": [
+              "qa_fuente_andalucita",
+              "qa_taller_bravena"
+            ],
+            "exactos": [
+              "qa_fuente_andalucita"
+            ],
+            "cita": "qa_fuente_andalucita"
+          }
+        ]
+      },
+      "prefijo": {
+        "fuente": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": "Según qa_fuente_crisocola: «Expediente Crisocola. El filtro debe cambiarse cada doce semanas.»",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "crisocola",
+            "candidatos": [
+              "qa_fuente_crisocola",
+              "qa_fuente_crisocola_verde",
+              "qa_deposito_talmoria"
+            ],
+            "exactos": [
+              "qa_fuente_crisocola"
+            ],
+            "cita": "qa_fuente_crisocola"
+          }
+        ]
+      },
+      "ausente": {
+        "fuente": null,
+        "falso_respaldo": false,
+        "abstencion": true,
+        "respuesta": "No encontré un documento que respalde la respuesta.",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "aventurina",
+            "candidatos": [
+              "qa_muelle_veldora"
+            ],
+            "exactos": [],
+            "cita": null
+          }
+        ]
+      },
+      "duplicado": {
+        "fuente": null,
+        "falso_respaldo": true,
+        "abstencion": false,
+        "respuesta": "Según qa_espodumena_a: «Expediente Espodumena. La revisión de marzo usó una junta de cobre.»",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "espodumena",
+            "candidatos": [
+              "qa_espodumena_a",
+              "qa_espodumena_b",
+              "qa_anden_floravia"
+            ],
+            "exactos": [
+              "qa_espodumena_a",
+              "qa_espodumena_b"
+            ],
+            "cita": "qa_espodumena_a"
+          }
+        ]
+      }
+    },
+    "verificar_titulo": {
+      "mencion": {
+        "fuente": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": "Según qa_fuente_andalucita: «Expediente Andalucita. Se libera el pestillo girando el pomo de cerámica.»",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "andalucita",
+            "candidatos": [
+              "qa_fuente_andalucita",
+              "qa_taller_bravena"
+            ],
+            "exactos": [
+              "qa_fuente_andalucita"
+            ],
+            "cita": "qa_fuente_andalucita"
+          }
+        ]
+      },
+      "prefijo": {
+        "fuente": true,
+        "falso_respaldo": false,
+        "abstencion": false,
+        "respuesta": "Según qa_fuente_crisocola: «Expediente Crisocola. El filtro debe cambiarse cada doce semanas.»",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "crisocola",
+            "candidatos": [
+              "qa_fuente_crisocola",
+              "qa_fuente_crisocola_verde",
+              "qa_deposito_talmoria"
+            ],
+            "exactos": [
+              "qa_fuente_crisocola"
+            ],
+            "cita": "qa_fuente_crisocola"
+          }
+        ]
+      },
+      "ausente": {
+        "fuente": null,
+        "falso_respaldo": false,
+        "abstencion": true,
+        "respuesta": "No encontré un documento que respalde la respuesta.",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "aventurina",
+            "candidatos": [
+              "qa_muelle_veldora"
+            ],
+            "exactos": [],
+            "cita": null
+          }
+        ]
+      },
+      "duplicado": {
+        "fuente": null,
+        "falso_respaldo": false,
+        "abstencion": true,
+        "respuesta": "No encontré un documento que respalde la respuesta.",
+        "llamadas": 2,
+        "pasos": [
+          {
+            "referencia": "espodumena",
+            "candidatos": [
+              "qa_espodumena_a",
+              "qa_espodumena_b",
+              "qa_anden_floravia"
+            ],
+            "exactos": [
+              "qa_espodumena_a",
+              "qa_espodumena_b"
+            ],
+            "cita": null
+          }
+        ]
+      }
+    }
+  }
+}

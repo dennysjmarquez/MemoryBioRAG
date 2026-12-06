@@ -1,0 +1,83 @@
+{
+  "indirecta": {
+    "natural": "documentos",
+    "nodes": [
+      [
+        "qa_muelle_belmora",
+        "Muelle Belmora: grúa portuaria y bisagra.",
+        "muelle,belmora,grúa"
+      ],
+      [
+        "qa_indice_belmora",
+        "La grúa portuaria se describe bajo el nombre obsidiana en el catálogo azul.",
+        "índice,grúa"
+      ],
+      [
+        "qa_fuente_belmora",
+        "Expediente obsidiana. La bisagra pesa cuatro kilos.",
+        "expediente,obsidiana,bisagra"
+      ],
+      [
+        "qa_nota_belmora",
+        "La oficina tiene mesa y estantería.",
+        "oficina,nota"
+      ]
+    ],
+    "args": {
+      "query": "¿Qué se sabe de la bisagra de la grúa del muelle Belmora?",
+      "sustantivos_clave": "muelle,belmora,grúa"
+    },
+    "evidence": "La bisagra pesa cuatro kilos.",
+    "routes": [
+      "comunicaciones"
+    ],
+    "message": "grúa portuaria",
+    "competidores": [
+      [
+        "qa_nota_belmora",
+        "co_semantica"
+      ]
+    ]
+  },
+  "ambigua": {
+    "natural": "documentos",
+    "nodes": [
+      [
+        "qa_muelle_eldavia",
+        "Muelle Eldavia: grúa portuaria y bisagra.",
+        "muelle,eldavia,grúa"
+      ],
+      [
+        "qa_indice_eldavia",
+        "La grúa portuaria remite al expediente provisional.",
+        "índice,grúa"
+      ],
+      [
+        "qa_fuente_eldavia",
+        "Expediente turmalina. La bisagra pesa cuatro kilos.",
+        "expediente,turmalina,bisagra"
+      ],
+      [
+        "qa_nota_eldavia",
+        "La oficina conserva el memorando turmalina.",
+        "oficina,nota"
+      ]
+    ],
+    "args": {
+      "query": "¿Qué se sabe de la bisagra de la grúa del muelle Eldavia?",
+      "sustantivos_clave": "muelle,eldavia,grúa"
+    },
+    "evidence": "La bisagra pesa cuatro kilos.",
+    "routes": [
+      "comunicaciones"
+    ],
+    "message": "grúa portuaria",
+    "competidores": [
+      [
+        "qa_nota_eldavia",
+        "co_semantica"
+      ]
+    ],
+    "gold": "qa_nota_eldavia"
+  }
+}
