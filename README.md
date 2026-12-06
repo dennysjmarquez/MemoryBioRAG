@@ -304,12 +304,14 @@ BioRAG ya tenía la entrada (las señales) y la red (el grafo y la SDM). **Le fa
 | **De dónde salen sus pesos** | **De fábrica**. Se calibraron a mano sobre **7 memorias públicas** muy distintas (noticias en inglés y en español, un diccionario, relatos, código Python, un chat real y la obra de Machado de Assis en portugués). Cada una trae su propia verdad, por ejemplo "mismo tema" o "misma clase". |
 | **Qué aprende de tu memoria** | **Nada.** Es **cerrada**: nace calibrada, como las neuronas con las que nacemos. No memoriza tu memoria ni la de nadie. |
 | **Qué sí mide de cada memoria** | Solo lo necesario para leerla: la rareza de cada raíz, un espacio semántico de 100 dimensiones y **dos llaves**. Las llaves dicen si en *esa* memoria el tiempo y las etiquetas coinciden con el texto. Todo se mide solo, sin respuestas correctas. |
-| **Idiomas** | Cualquiera. Usa raíces de 7 letras y no tiene listas de palabras de ningún idioma. |
+| **Idiomas** | El prototipo no usa listas por idioma. La evidencia se limita a las memorias del experimento; no garantiza igual calidad en cualquier idioma. |
 | **Cuánto cuesta** | La fórmula puntúa un par con un número fijo de señales; preparar el estado o recorrer candidatos no tiene costo constante. El estado se arma una vez sobre un máximo de **2,000 recuerdos** y se rehace cuando la memoria crece un 10 %. Solo usa numpy, sin GPU ni APIs. |
 | **Dónde vive** | `core/neurona_asociativa.py` (versión `asoc-1`). El artefacto se guarda en dos tablas propias: `neurona_asociativa_estado` y `neurona_asociativa_raices`. |
 | **Interruptor** | `BIORAG_NEURONA_ASOCIATIVA=0` la apaga. Al cierre de v35 el motor no la llamaba. Para el efecto vigente, ver el estado actual arriba. |
 
-![La neurona asociativa del motor: cómo decide](docs/Mi%20neurona%20en%20el%20sistema/experimento_13_enlaces_del_agente_y_ruido/figuras/01_neurona_del_motor.png)
+![Modelo asociativo de v35: cinco señales para puntuar un par](docs/Mi%20neurona%20en%20el%20sistema/experimento_13_enlaces_del_agente_y_ruido/figuras/01_neurona_del_motor.png)
+
+La figura presenta la puntuación del par en v35. Su marca `0,60` corresponde al examen de esa etapa: **no es un filtro de nacimiento en v36.3**. El peso inicial en el motor actual sigue la regla descrita en [Fuerza de vínculo](#fuerza-de-vínculo--estado-actual).
 
 **La inspiración biológica (es inspiración, no simulación):**
 
@@ -487,9 +489,9 @@ Total: **430/430**. La QA oficial quedó **idéntica** antes y después de todos
 - No se comparó todavía *agente + BioRAG* contra *agente + base de datos vectorial*.
 - El hipocampo es **inspiración**, no simulación.
 
-Lo que ya tiene y lo que todavía le falta, medido y no supuesto. El 69 % de los enlaces humanos la neurona los propondría sola; el 31 % restante ni siquiera llega a ser candidato de ninguna regla:
+En el corpus de ese experimento, el 69 % de los enlaces manuales tenía un par candidato automático. El 31 % restante no entraba al conjunto de candidatos. **Ser candidato no significa que el motor lo enlace ni que C3 lo muestre**:
 
-![Lo que todavía le falta](docs/Mi%20neurona%20en%20el%20sistema/experimento_11_neurona_asociativa/figuras/12_lo_que_falta.png)
+![Cobertura de candidatos y límites del prototipo de v35](docs/Mi%20neurona%20en%20el%20sistema/experimento_11_neurona_asociativa/figuras/12_lo_que_falta.png)
 
 ### Dónde está todo
 
@@ -597,7 +599,7 @@ Detalle técnico, anatomía y evidencia: [Neurona Sináptica Estrella](docs/Mi%2
 
 La [neurona C3](docs/Mi%20neurona%20en%20el%20sistema/neurona_sinaptica_estrella/README.md) ordena los vecinos de cada recuerdo en `asociaciones_enriquecidas`. BioRAG ya recorría su grafo sin ella; C3 existe para evitar que un vínculo fuerte pero poco útil desplace la pista con la que el agente podría reformular y verificar su respuesta. Sus **17 entradas y pesos congelados** son distintos de la neurona de 29 entradas y seis unidades ocultas del canal 1, descrita abajo.
 
-![Anatomía de C3](docs/Mi%20neurona%20en%20el%20sistema/imagenes/anatomia_c3_canal2.svg)
+![Estrella C3: modelo lineal de 17 entradas y límites del Canal 2](docs/Mi%20neurona%20en%20el%20sistema/imagenes/anatomia_c3_canal2.svg)
 
 **Comparación por MCP, con y sin C3:** `./scripts/run_qa_suite.sh --canal2` usa copias equivalentes de un episodio sintético. Emite JSON con las pistas que vio cada brazo, las consultas adicionales y si verificó la respuesta. En el episodio del telescopio, el histórico verificó **1/2 con 6 llamadas** y C3 **2/2 con 5**; la variante con selector no mejoró ese resultado. El comando no sustituye el gate canónico de 921 casos ni prueba superioridad general. El histórico sigue disponible con `BIORAG_CANAL2_MODO=historico`; C3 está activa por defecto en esta rama.
 
@@ -822,7 +824,9 @@ Todo se midió sobre **copias** del snapshot canónico (nunca sobre el original 
 
 <p align="center"><img src="docs/Mi%20neurona%20en%20el%20sistema/imagenes/qa_por_categoria.png" alt="QA oficial por categoría: piso de la fórmula a mano contra la neurona" width="100%"></p>
 
-**QA oficial (921 casos) sobre una copia del snapshot, después de `./scripts/despertar_neurona.sh` (500 ciclos, 17 min, 6 ascensos, 0 retiros):**
+**Cómo leer las dos figuras:** la curva muestra la ejecución de laboratorio de 500 ciclos con **7 ascensos** (guardia: 74,5 % → 83,2 %); la gráfica por categoría acompaña la corrida de QA descrita abajo. Son mediciones distintas y ninguna es el gate de v36.3.
+
+**QA oficial histórica (921 casos) sobre una copia del snapshot, después de `./scripts/despertar_neurona.sh` (500 ciclos, 17 min, 6 ascensos, 0 retiros):**
 
 | Categoría (n) | R@5 piso → neurona | R@1 piso → neurona | MRR piso → neurona |
 |---|---|---|---|
@@ -847,7 +851,7 @@ Todo se midió sobre **copias** del snapshot canónico (nunca sobre el original 
 | **Corpus nunca visto** (python-docs-es, por MCP) | Neutra: R@1 45.68 → 45.06, R@5 59.88 → 60.49 (+0 / −1 en el primer lugar) |
 | **Desfase** (lo que estudia frente a lo que sirve) | **0 de 289** (la v4 tenía 46.7 %) |
 | **Invariantes** (120 búsquedas MCP con y sin neurona) | **0 violaciones**: mismos nodos, mismos números, mismos umbrales |
-| **Costo por ciclo** | p50 1.6 s, p95 3.5 s, sin importar el tamaño de la memoria |
+| **Costo por ciclo** | p50 1,6 s y p95 3,5 s en la ejecución documentada; no establece latencia independiente del tamaño de la memoria |
 | **Pruebas** | 407 pruebas unitarias aprobadas (50 de la neurona + 6 del despertar; v34.0: 402) |
 
 **Lo que NO logra (dicho claro):**
