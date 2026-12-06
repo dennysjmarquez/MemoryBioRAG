@@ -116,3 +116,20 @@ def test_lista_publica_prioriza_operaciones_y_relega_alias(monkeypatch):
         if flag == '0':
             expected = tuple(name for name in expected if name not in {'buscar', 'guardar'})
         assert tuple(names) == expected
+
+
+def test_inicio_mcp_entrega_guia_breve_y_prompt_opcional():
+    import asyncio
+    from mcp.shared.memory import create_connected_server_and_client_session
+    from core.mcp_server.prompt import MEMORY_BRIEF
+    from core.mcp_server.server import _build_server
+
+    async def verify():
+        async with create_connected_server_and_client_session(_build_server()) as client:
+            initial = await client.initialize()
+            assert initial.instructions.startswith(MEMORY_BRIEF + '\n\n')
+            assert '[BIORAG UPDATE AVAILABLE]' in initial.instructions
+            prompt = await client.get_prompt('biorag-system-prompt')
+            assert prompt.messages[0].content.text.startswith(MEMORY_BRIEF + '\n\n')
+
+    asyncio.run(verify())
