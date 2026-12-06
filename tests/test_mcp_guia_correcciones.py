@@ -62,3 +62,21 @@ def test_catalogo_publicado_advierte_efectos_antes_de_los_detalles():
         assert signal in tools[name].description.split('\n\n', 1)[0], name
     assert 'autor' in tools['recordar'].parameters['properties']
     assert 'autor' not in tools['buscar'].parameters['properties']
+
+
+def test_catalogo_compacto_solo_retira_alias_legacy(monkeypatch):
+    from core.mcp_server.server import _build_server
+
+    for stdio in (True, False):
+        monkeypatch.delenv('BIORAG_MCP_LEGACY_ALIASES', raising=False)
+        legacy = {t.name: t.parameters for t in _build_server(
+            corrections_stdio=stdio)._tool_manager.list_tools()}
+        monkeypatch.setenv('BIORAG_MCP_LEGACY_ALIASES', '0')
+        compact = {t.name: t.parameters for t in _build_server(
+            corrections_stdio=stdio)._tool_manager.list_tools()}
+        assert legacy.keys() - compact.keys() == {'buscar', 'guardar'}
+        assert compact == {name: schema for name, schema in legacy.items()
+                           if name not in {'buscar', 'guardar'}}
+        assert {'recordar', 'aprender'} <= compact.keys()
+        assert legacy['guardar']['properties'].keys() == compact['aprender']['properties'].keys()
+        assert legacy['buscar']['properties'].keys() <= compact['recordar']['properties'].keys()

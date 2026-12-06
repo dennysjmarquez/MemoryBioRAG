@@ -4,6 +4,15 @@ Inventario de **46 herramientas** del servidor local stdio, con la configuració
 
 Las herramientas de corrección y planificación de actualizaciones también aparecen en el catálogo sin stdio local, pero su ejecución está restringida. **Estar listada no significa estar habilitada**.
 
+## Retirada gradual de alias
+
+| Operación | Nombre recomendado en MCP | Alias de compatibilidad MCP | Comando CLI (sin cambios) |
+|---|---|---|---|
+| Recuperar recuerdos | `recordar` | `buscar`: mismo motor, firma más corta; migrar argumentos por nombre | `biorag buscar` |
+| Guardar un recuerdo nuevo | `aprender` | `guardar`: delega en la misma implementación; migrar argumentos por nombre | `biorag guardar` |
+
+Con `BIORAG_MCP_LEGACY_ALIASES=0` y un reinicio, el servidor publica **44 herramientas** en vez de 46. Los alias se incluyen por defecto para no romper clientes o automatizaciones existentes. El CLI tiene un contrato distinto; no se renombra ni se elimina ningún comando. No se retiran otras herramientas solo por parecer similares.
+
 ## Dónde debe ir cada instrucción
 
 - **Descripción de la herramienta, al principio:** decisión «úsala si… / si buscas otra cosa, usa…», y si consulta o cambia algo. Debe entenderse sin que el cliente muestre el prompt global.

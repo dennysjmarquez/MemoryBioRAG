@@ -124,6 +124,10 @@ def _build_server(*, corrections_stdio=False):
     _mcp_prompt.register(mcp)
     _mcp_write.register(mcp)
     _mcp_search.register(mcp)
+    # Keep existing clients working unless the operator opts into the smaller catalog.
+    if os.environ.get("BIORAG_MCP_LEGACY_ALIASES", "1") == "0":
+        for alias in ("buscar", "guardar"):
+            mcp.remove_tool(alias)
     from core.mcp_server import corrections as _mcp_corrections
     _mcp_corrections.register(mcp, stdio=corrections_stdio)
     from core.mcp_server import maintenance as _mcp_maintenance
