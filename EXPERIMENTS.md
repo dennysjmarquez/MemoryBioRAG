@@ -205,7 +205,7 @@ Las 13 sinapsis tejidas (`tejida_estructural`, peso 0.6) **no movieron ni un sol
 - DMN evolucionada: `docs/.../dmn_engine.py` (variante modificada con curiosidad teleológica).
 - Módulos de apoyo (copias o variantes): `auto_clustering.py`, `clasificador_wordnet.py`, `stemmer_es.py`, `ppmi_hybrid_search.py`, `dmn_reflexion.py`.
 - Demos y tests: `demo_vivo_neocortex.py`, `run_adn_test.py`, `run_neocortex_test.py`, `run_teleology_test.py`, `test_neocortex_teleologico.py`, `test_sdm_completo.py`.
-- Arquitectura y narrativa: `info.md`, `teoria_de_ejes_semanticos.md`, `slide_content.md`, 4 docs de briefing/arquitectura, presentación `Neocórtex de Sangre: La Evolución Genética de BioRAG.pptx`.
+- Arquitectura y narrativa: `info.md`, `teoria_de_ejes_semanticos.md`, `slide_content.md`, 4 docs de briefing/arquitectura, presentación `Neocórtex de Sangre - La Evolución Genética de BioRAG.pptx`.
 
 **Las 3 promesas del experimento (a validar empíricamente):**
 1. **Intuición Sintética:** relacionar un error de código con una emoción de frustración o el concepto de "entropía" sin que nadie lo haya explicado, solo porque sus genes mecánicos/abstractos coinciden.
