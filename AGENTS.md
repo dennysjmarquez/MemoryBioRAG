@@ -683,3 +683,14 @@ completos de §11 antes de preparar el artefacto con el SHA revisado. El
 comando no sustituye la prueba de instalación y actualización sobre copias
 ni autoriza publicar. No incluir la memoria del usuario ni crear ramas o
 tags públicos como efecto de preparar. Ver [requisitos y estado](docs/REQUISITOS_CORTES_STABLE.md).
+
+El ensayo de cierre de Stable es secuencial: (1) arrancar la base publicada
+sobre datos de prueba representativos, (2) verificar su respaldo, (3) instalar
+y probar los artefactos exactos, incluyendo C3 sin fallback, (4) actualizar
+una copia aislada, (5) comprobar el MCP frente a esquema incompatible,
+(6) restaurar en otro entorno aislado y (7) demostrar arranque, consulta e
+integridad con la versión anterior. Una compuerta fallida o sin evidencia
+implica **NO LISTO PARA PUBLICAR**. Vincular reporte, commit DEV, tag y SHA
+base, entorno, hashes de los artefactos y evidencia de recuperación. Un
+artefacto cambiado invalida el ensayo. Validación técnica no es autorización
+humana de publicación.
