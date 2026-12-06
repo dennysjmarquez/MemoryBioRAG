@@ -6,7 +6,7 @@ Las herramientas de corrección y planificación de actualizaciones también apa
 
 ## Orden del catálogo
 
-`tools/list` muestra primero recuperación, guardado, consolidación, edición y los pasos de corrección. Los alias de compatibilidad aparecen al final. Es un orden por flujo de trabajo, no por tráfico medido. El cliente puede reordenar el catálogo; todavía no se ha medido su efecto sobre la selección de herramientas por un modelo.
+`tools/list` muestra primero recuperación, guardado, consolidación, edición, vínculos y los pasos de corrección. Después aparecen las consultas auxiliares, coordinación, puentes e integraciones; las operaciones de mantenimiento quedan cerca del final. Los alias de compatibilidad aparecen al final. Es un orden por flujo de trabajo, no por tráfico medido. El cliente puede reordenar el catálogo; todavía no se ha medido su efecto sobre la selección de herramientas por un modelo.
 
 ## Retirada gradual de alias
 

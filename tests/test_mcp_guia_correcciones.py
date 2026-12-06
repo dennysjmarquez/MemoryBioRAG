@@ -108,8 +108,11 @@ def test_lista_publica_prioriza_operaciones_y_relega_alias(monkeypatch):
         mcp = _build_server(corrections_stdio=True)
         names = asyncio.run(listed_names(mcp))
         assert names[:3] == ['recordar', 'aprender', 'consolidar']
-        assert names[4:7] == ['registrar_correccion', 'revisar_correccion', 'confirmar_correccion']
-        assert names[-5 if flag == '1' else -3:] == (
-            ['asociar', 'estado', 'corteza', 'guardar', 'buscar'] if flag == '1'
-            else ['asociar', 'estado', 'corteza'])
-        assert set(names) == {tool.name for tool in mcp._tool_manager.list_tools()}
+        assert names[5:8] == ['registrar_correccion', 'revisar_correccion', 'confirmar_correccion']
+        from core.mcp_server.server import _TOOL_PRIORITY, _LEGACY_ALIASES
+
+        expected = _TOOL_PRIORITY + _LEGACY_ALIASES
+        assert len(expected) == len(set(expected))
+        if flag == '0':
+            expected = tuple(name for name in expected if name not in {'buscar', 'guardar'})
+        assert tuple(names) == expected

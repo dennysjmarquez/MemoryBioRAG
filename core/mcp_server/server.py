@@ -68,13 +68,26 @@ from core.mcp_server import search as _mcp_search
 from core.mcp_server.prompt import ORACLE_PROMPT
 
 
-# Task order, not measured popularity. Clients may reorder the published catalog.
+# Editorial order for an agent's daily work, not measured call frequency.
 _TOOL_PRIORITY = (
-    "recordar", "aprender", "consolidar", "actualizar",
+    # Recall, save, persist, and maintain specific memories.
+    "recordar", "aprender", "consolidar", "actualizar", "vincular",
     "registrar_correccion", "revisar_correccion", "confirmar_correccion",
-    "introspeccion", "mapear", "vincular",
+    "feedback", "sustantivos", "agregar_sustantivos", "desvincular",
+    # Inspect the vocabulary and memory before making broader changes.
+    "introspeccion", "listar_categorias", "mapear", "listar_dimensiones_por_tipo",
+    "listar_tipos_dimension", "listar_dimensiones",
+    # Session and multi-agent coordination.
+    "contexto_inicio", "contexto_fin", "leer_mensajes", "comunicar", "marcar_como_leido",
+    # Specialized retrieval configuration.
+    "concept_hub_buscar", "concept_hub_listar", "concept_hub_crear",
+    "concept_hub_agregar_bridges", "concept_hub_eliminar", "concept_hub_cargar_iniciales_tool",
+    # Diagnostics, integrations, and maintenance.
+    "metricas_historial", "hormiguita_estado", "estado_dmn",
+    "sync_status", "export_sync", "export_full", "oraculo_preguntar", "oraculo_inicio",
+    "sueno", "hormiguita", "calibrar", "planificar_actualizacion_sistema",
 )
-_LEGACY_ALIASES = frozenset({"buscar", "guardar", "estado", "corteza", "asociar"})
+_LEGACY_ALIASES = ("buscar", "guardar", "asociar", "estado", "corteza")
 
 
 def _build_server(*, corrections_stdio=False):
@@ -114,10 +127,8 @@ def _build_server(*, corrections_stdio=False):
     class OrderedFastMCP(VersionAwareFastMCP):
         async def list_tools(self):
             tools = await super().list_tools()
-            priority = {name: i for i, name in enumerate(_TOOL_PRIORITY)}
-            return sorted(tools, key=lambda tool: priority.get(
-                tool.name, len(priority) + (tool.name in _LEGACY_ALIASES),
-            ))
+            priority = {name: i for i, name in enumerate(_TOOL_PRIORITY + _LEGACY_ALIASES)}
+            return sorted(tools, key=lambda tool: (priority.get(tool.name, len(priority)), tool.name))
 
     mcp = OrderedFastMCP(
         "biorag",
