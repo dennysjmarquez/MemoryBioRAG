@@ -186,3 +186,19 @@ python scripts/qa_rareza_local.py costo    --db snapshots/qa_escape_qcr_20260811
 python scripts/qa_rareza_local_mcp.py reservado --por-celda 8 --salida /tmp/mcp.json --offline <resultados_reservado.json>
 pytest tests/test_rareza_local_c3.py
 ```
+
+### Precisiones de la revisión posterior
+
+- **Caché experimental y `ROLLBACK`:** `data_version` y `total_changes` pueden
+  quedar iguales después de revertir escrituras propias. Si se llenó la caché
+  dentro de esa transacción, puede retener frecuencias de datos revertidos.
+  Reproducido con SQLite en memoria; el prototipo no cubre ese caso. Antes de
+  reutilizarlo, añadir una regresión y una estrategia que observe la reversión
+  o que no reutilice resultados calculados dentro de transacciones de escritura.
+- **«Fuente verificada por MCP»** significa aquí que el recuerdo de oro salió
+  primero en una búsqueda de seguimiento dentro del presupuesto. El arnés usa
+  el token único del vecino como palabra clave y, si falta resumen, puede usar
+  su contenido en la fixture. Las 33 ganancias no miden validez de citas ni
+  verificación autónoma sin esa ayuda.
+
+No se cambió la fórmula, no se abrió de nuevo el reservado y 4A.4 sigue sellada.
