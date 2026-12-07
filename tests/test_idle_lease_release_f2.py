@@ -446,46 +446,59 @@ class IdleLeaseReleaseTests(unittest.TestCase):
     def test_second_maintenance_timeout_does_not_clear_first_pending_gate(self):
         """A second maintenance() timing out must NOT deactivate the first updater's pending gate."""
         import tempfile
-        from core.database_access import MaintenanceError, connect as managed_connect, is_maintenance_pending, maintenance
+        from core import database_access as access
 
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             db = self._make_db(Path(tmp))
-            holder_conn = managed_connect(str(db), timeout=5)
+            holder_conn = access.connect(str(db), timeout=5)
             first_done = threading.Event()
+            first_ready = threading.Event()
+            resume_first = threading.Event()
             first_error = []
+            acquire_gate = access._try_acquire_pending_gate
 
             def run_first():
                 try:
-                    with maintenance(db, timeout=5):
+                    with access.maintenance(db, timeout=5):
                         first_done.set()
                 except Exception as exc:
                     first_error.append(exc)
 
             t1 = threading.Thread(target=run_first, daemon=True)
-            try:
-                t1.start()
-                deadline = time.monotonic() + 3.0
-                while not is_maintenance_pending(db) and time.monotonic() < deadline:
-                    time.sleep(0.05)
-                self.assertTrue(is_maintenance_pending(db))
 
-                # Second maintenance() times out while first is still waiting
-                with self.assertRaises(MaintenanceError):
-                    with maintenance(db, timeout=0.2):
-                        pass
+            def acquire_and_pause(path):
+                gate = acquire_gate(path)
+                if threading.current_thread() is t1:
+                    first_ready.set()
+                    resume_first.wait(timeout=20)
+                return gate
 
-                # First updater is still waiting -> gate MUST remain active!
-                self.assertTrue(
-                    is_maintenance_pending(db),
-                    "Second maintenance() cleared the first updater's pending gate on timeout!",
-                )
-            finally:
-                holder_conn.close()
-                t1.join(timeout=5)
+            with patch.object(access, '_try_acquire_pending_gate', side_effect=acquire_and_pause):
+                try:
+                    t1.start()
+                    self.assertTrue(first_ready.wait(timeout=10), first_error)
+                    self.assertTrue(access.is_maintenance_pending(db), first_error)
 
+                    # The first updater holds the real gate; the reader blocks
+                    # exclusive maintenance while the second updater times out.
+                    with self.assertRaises(access.MaintenanceError):
+                        with access.maintenance(db, timeout=0.2):
+                            pass
+                    self.assertTrue(
+                        access.is_maintenance_pending(db),
+                        "Second maintenance() cleared the first updater's pending gate on timeout!",
+                    )
+                finally:
+                    try:
+                        holder_conn.close()
+                    finally:
+                        resume_first.set()
+                        t1.join(timeout=10)
+
+            self.assertFalse(t1.is_alive())
             self.assertEqual(first_error, [])
             self.assertTrue(first_done.is_set())
-            self.assertFalse(is_maintenance_pending(db))
+            self.assertFalse(access.is_maintenance_pending(db))
 
 
     # ------------------------------------------------------------------
