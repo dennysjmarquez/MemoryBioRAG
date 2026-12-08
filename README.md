@@ -555,7 +555,17 @@ Todo el detalle, con las salidas textuales: [Experimento 09 — Que aprenda sola
 
 ## Neurona cortical-hipocampal — recuperación por corrección
 
-**Construida y cableada en sombra; no activa en la búsqueda normal.** En esta rama puede ejecutarse explícitamente con `biorag evidencia-sombra` sobre un respaldo aislado. No se activa para la base viva, `biorag buscar` ni MCP. No es la neurona de ranking, Estrella C3 ni Fuerza de vínculo.
+**Candidato local, apagado por defecto; no publicado.** La CLI de esta rama permite preparar el esquema, registrar una corrección confirmada y pedir sugerencias separadas. No está cableado en MCP. `evidencia-sombra` sigue siendo el comando de auditoría de pasajes sobre respaldos aislados.
+
+```sh
+python -m core.lifecycle
+biorag rutas confirmar ID_DEL_RECUERDO --fallo 'alerta de espacio' --exito 'volumen agotado' --contexto 'servidor'
+biorag rutas listar
+BIORAG_RUTAS_CORRECCION=1 biorag buscar 'volumen nuevo' --contexto-ruta 'servidor'
+biorag rutas revocar ID_DE_CONFIRMACION
+```
+
+Los comandos usan `BIORAG_PATH` o la memoria configurada. Las sugerencias aparecen solo en la primera página de la búsqueda por frase normal, incluso si la página ya está llena, sin reemplazar ni reordenar resultados. La ruta no despierta un recuerdo: si está dormido lo omite; si vuelve a activo, solo será elegible si conserva el sello original. Si una lista de pistas supera el límite o no se pueden examinar todas las rutas dentro del techo operativo, la CLI se abstiene en lugar de elegir por el orden de los IDs. El interruptor solo controla las lecturas, no el registro ni la revocación.
 
 **¿Para qué existe?** Si la consulta A no muestra el recuerdo buscado y una reformulación B permite identificarlo, la búsqueda normal no aprende por sí sola de esa corrección. La ruta guarda el episodio **confirmado** para que una tercera consulta, C, pueda recibir una propuesta independiente con su evidencia. No inventa recuerdos ni deduce que dos frases son equivalentes solo porque una precedió a la otra.
 

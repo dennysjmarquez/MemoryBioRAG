@@ -29,6 +29,7 @@ GROUPS = (
     ('Update and recover the system', (
         ('update', 'Apply an update; --dry-run previews it'),
         ('recovery', 'Plan recovery; --stage creates separate copies'),
+        ('rutas', 'Confirm, list or revoke local recovery routes'),
         ('evidencia-sombra', 'Verify local evidence on an isolated backup'),
     )),
 )
@@ -40,7 +41,7 @@ HELP_FLAGS = ('--help', '-h')
 
 def can_handle_early(argv):
     """No consumir argumentos de memoria salvo petición de ayuda explícita."""
-    return (not argv or argv[0] in ('help', *HELP_FLAGS, 'update', 'recovery', 'correcciones', 'evidencia-sombra')
+    return (not argv or argv[0] in ('help', *HELP_FLAGS, 'update', 'recovery', 'correcciones', 'evidencia-sombra', 'rutas')
             or argv[0] not in COMMANDS or any(flag in argv[1:] for flag in HELP_FLAGS))
 
 
@@ -130,6 +131,9 @@ def dispatch_early(argv):
             print('Uso: biorag help <comando>. Consulta biorag --help.', file=sys.stderr)
             return 2
         return dispatch_early([args[0], '--help'])
+    if command == 'rutas':
+        from core.local_routes_cli import main as routes_main
+        return routes_main(args)
     if command == 'evidencia-sombra':
         from core.evidence_cli import main as evidence_main
         return evidence_main(args)

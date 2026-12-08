@@ -1993,3 +1993,8 @@ Se validó el peso de la señal PPMI sobre `casos_qa_baseline_v1.jsonl` (921 cas
 - Búsqueda fuzzy: resiliencia ante garbled queries
 - Boost sináptico: nodos Profile priorizados en ORDER BY
 - Auto-vincular: pasadas co_nombre y co_semantica
+### Candidato en desarrollo — rutas de corrección locales
+
+- Preparación aditiva durante la migración estándar. CLI local `rutas confirmar`,
+  `rutas listar`, `rutas revocar`, sin JSON. Lectura separada de la página base
+  mediante `BIORAG_RUTAS_CORRECCION=1` y `buscar --contexto-ruta`; apagada por defecto.

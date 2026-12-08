@@ -1,0 +1,106 @@
+"""Operator-only correction routes for the configured local memory."""
+import argparse
+from contextlib import closing
+import os
+from pathlib import Path
+import sqlite3
+from uuid import uuid4
+
+SCOPE = 'local-cli'
+FLAG = 'BIORAG_RUTAS_CORRECCION'
+
+
+def enabled():
+    return os.environ.get(FLAG) == '1'
+
+
+def main(argv=None):
+    from core.cli_notes import help_intro, help_end
+    parser = argparse.ArgumentParser(prog='biorag rutas', formatter_class=argparse.RawDescriptionHelpFormatter,
+                                     description=help_intro('rutas', __doc__), epilog=help_end('rutas'))
+    sub = parser.add_subparsers(dest='action', required=True)
+    confirm = sub.add_parser('confirmar', help='Register an explicitly confirmed correction')
+    confirm.add_argument('recuerdo')
+    for field in ('fallo', 'exito', 'contexto'):
+        confirm.add_argument('--' + field, required=True)
+    sub.add_parser('listar', help='List local route IDs and status')
+    revoke = sub.add_parser('revocar', help='Revoke a local confirmation by ID')
+    revoke.add_argument('id')
+    args = parser.parse_args(argv)
+
+    from core.database_access import connect, connect_readonly
+    from core.memory.correction_routes import CorrectionStore, verify_route_schema, route_cues
+    from core.paths import resolve_db_path
+    from core.schema_status import check_schema_version
+
+    path = Path(resolve_db_path()).expanduser().resolve()
+    try:
+        if not path.is_file():
+            raise ValueError('No existe la memoria local configurada.')
+        opener = connect_readonly if args.action == 'listar' else connect
+        with closing(opener(path)) as conn:
+            check_schema_version(conn)
+            verify_route_schema(conn)
+            store = CorrectionStore(conn)
+            if args.action == 'listar':
+                for key, target, revoked in conn.execute('''SELECT confirmation,target,revoked FROM
+                        correction_routes_v1 WHERE scope=? ORDER BY confirmation''', (SCOPE,)):
+                    print(f'{key}\t{target}\t{"revocada" if revoked else "confirmada"}')
+                return 0
+            with conn:
+                conn.execute('BEGIN IMMEDIATE')
+                if args.action == 'confirmar':
+                    texts = (args.fallo, args.exito, args.contexto)
+                    if any(len(text) > 1024 or not route_cues(text) for text in texts):
+                        raise ValueError('Cada pista debe tener una palabra útil y hasta 1024 caracteres.')
+                    if not route_cues(args.contexto) - (route_cues(args.fallo) | route_cues(args.exito)):
+                        raise ValueError('Indica una pista de contexto que no repita las formulaciones.')
+                    key = uuid4().hex
+                    store.confirm(confirmation=key, scope=SCOPE, target=args.recuerdo,
+                                  failed=args.fallo, successful=args.exito, context=args.contexto)
+                    message = f'Confirmada: {key}'
+                else:
+                    if not store.revoke(confirmation=args.id, scope=SCOPE):
+                        raise ValueError('No hay una confirmación activa con ese ID.')
+                    message = f'Revocada: {args.id}'
+            print(message)
+        return 0
+    except (ValueError, OSError, RuntimeError, sqlite3.Error) as exc:
+        parser.exit(2, f'biorag rutas: {exc}\n')
+
+
+def show_suggestions(memory, text, context, base, category=None):
+    """Called only by the trusted local CLI, never through MCP."""
+    import sys
+    from core.memory.correction_routes import CorrectionStore, verify_route_schema
+
+    if not context:
+        return False
+    conn = memory.conn
+    store = CorrectionStore(conn)
+    try:
+        verify_route_schema(conn)
+        already_shown = {row[0] for row in base}
+
+        def authorize(node):
+            if node in already_shown:
+                return False
+            if category is None:
+                return True
+            return conn.execute('SELECT 1 FROM largo_plazo WHERE concepto=? AND categoria=?',
+                                (node, category)).fetchone() is not None
+
+        suggestions = store.suggest(scope=SCOPE, snapshot=store.snapshot(scope=SCOPE, fail_closed=True),
+                                    query=dict(text=text, context=context), enabled=True,
+                                    authorize_node=authorize)
+    except (ValueError, RuntimeError, sqlite3.Error) as exc:
+        print(f'Rutas locales no disponibles: {exc}', file=sys.stderr)
+        return False
+    if not suggestions:
+        return False
+    print('\nSugerencias por correcciones confirmadas (fuera del ranking):')
+    for item in suggestions:
+        print(f"  {item['target']}: {item['content'][:240]}")
+        for ev in item['evidence']:
+            print(f"    {ev['confirmation']} · consulta: {', '.join(ev['query_words'])} · contexto: {', '.join(ev['context_words'])}")
+    return True

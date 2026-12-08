@@ -2,6 +2,7 @@
 from textwrap import fill
 
 NOTES = {
+    'rutas': 'Manage explicit local recovery confirmations without editing JSON.',
     'evidencia-sombra': 'Verify explicit source references and coverage under an operator policy on an isolated backup. Does not change ordinary search.',
     'buscar': 'Retrieve a permanent memory before saving a duplicate. Newly saved working '
               'memories become searchable after biorag sueno. Results are not proof that a fact is current.',
@@ -78,6 +79,7 @@ def usage_note(command):
 
 
 EXAMPLES = {
+    'rutas': ('biorag rutas listar', 'biorag rutas revocar ROUTE_ID'),
     'evidencia-sombra': ('biorag evidencia-sombra --db /path/backup.db --request request.json --policy policy.json',),
     'buscar': ('biorag buscar "service configuration" --sustantivos-clave "service,config"',
                'biorag buscar service --completo --asociados'),
@@ -124,6 +126,7 @@ GLOSSARY = {
     'sustantivos': '`sustantivos clave` (key nouns: the core topic of a memory)',
 }
 EXPECTED = {
+    'rutas': 'Confirmation ID or a list of local route statuses.',
     'evidencia-sombra': 'Private JSON with verified passages and missing requirements.',
     'buscar': 'Matching concepts with content previews and scores; no match exits with code 1. Scores and ordering depend on stored data.',
     'listar': 'A page of permanent concept names and content previews.',

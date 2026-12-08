@@ -32,9 +32,11 @@ def compose_suggestions(base, lexical, routes, *, ambiguous=(), limit=5):
 
 class Routes:
     """Independent context gate, indexed by failed and (optionally) successful wording."""
-    def __init__(self, training, learned):
+    def __init__(self, training, learned, *, fail_closed=False):
         self.index = defaultdict(list)
         self.learned = learned
+        self.fail_closed = fail_closed
+        self.saturated = set()
         owners = {}
         self.ambiguous = set()
         for case in sorted(training, key=lambda c: c['target']):
@@ -56,6 +58,8 @@ class Routes:
                     posting = self.index[key]
                     if len(posting) < 8:
                         posting.append((case['target'], source, normalized, context, case.get('confirmation')))
+                    elif fail_closed:
+                        self.saturated.add(key)
 
     def search(self, query, guard=False, audit=None):
         terms = tuple(words(query['text'][:1024]))
@@ -64,13 +68,19 @@ class Routes:
         keys = sorted(query_cues, key=lambda k: (len(self.index.get(k, ())) or 9, k))[:8] if self.learned else [terms]
         votes, evidence, seen = Counter(), defaultdict(list), set()
         reads = evaluated = 0
+        if self.fail_closed and query_cues & self.saturated:
+            return [], dict(probes=0, posting_reads=0, inspected=0), {}
         ambiguous = set()
         strength = defaultdict(set)
         terms_set = query_cues
         for key in keys:
             for route in self.index.get(key, ()):
                 reads += 1
-                if route in seen or evaluated >= 16:
+                if route in seen:
+                    continue
+                if evaluated >= 16:
+                    if self.fail_closed:
+                        return [], dict(probes=len(keys), posting_reads=reads, inspected=evaluated), {}
                     continue
                 seen.add(route)
                 evaluated += 1
@@ -103,6 +113,23 @@ class Routes:
         if audit is not None:
             audit['ambiguous_routes'] = sorted(ambiguous)
         return top, dict(probes=len(keys), posting_reads=reads, inspected=evaluated), dict(evidence)
+
+
+ROUTE_SCHEMA = {
+    'correction_routes_v1': ('confirmation', 'scope', 'target', 'failed', 'successful', 'context', 'revoked', 'target_stamp'),
+    'correction_routes_identity_v1': ('singleton', 'token'),
+    'correction_routes_clock_v1': ('scope', 'generation'),
+}
+
+
+def verify_route_schema(conn):
+    for table, columns in ROUTE_SCHEMA.items():
+        actual = {row[1] for row in conn.execute(f'PRAGMA table_info({table})')}
+        if not set(columns) <= actual:
+            raise ValueError(f'Esquema incompleto ({table}); ejecuta python -m core.lifecycle primero.')
+    row = conn.execute('SELECT token FROM correction_routes_identity_v1 WHERE singleton=1').fetchone()
+    if not row or not row[0]:
+        raise ValueError('Falta la identidad de rutas; ejecuta python -m core.lifecycle primero.')
 
 
 class CorrectionStore:
@@ -175,7 +202,7 @@ class CorrectionStore:
         row = self.conn.execute('SELECT generation FROM correction_routes_clock_v1 WHERE scope=?', (scope,)).fetchone()
         return row[0] if row else 0
 
-    def snapshot(self, *, scope):
+    def snapshot(self, *, scope, fail_closed=False):
         if self.conn.in_transaction:
             raise RuntimeError("Build snapshots only after committing route changes")
         generation = self._generation(scope)
@@ -185,7 +212,7 @@ class CorrectionStore:
         for key, target, failed, success, context, stamp in rows:
             training.append(dict(confirmation=key, target=target, train=dict(text=failed, context=context), success=success))
             stamps[key] = stamp
-        return (self._identity(), scope, generation, Routes(training, True), stamps)
+        return (self._identity(), scope, generation, Routes(training, True, fail_closed=fail_closed), stamps)
 
     def suggest(self, *, scope, snapshot, query, enabled=False, authorize_node=None):
         if not enabled:

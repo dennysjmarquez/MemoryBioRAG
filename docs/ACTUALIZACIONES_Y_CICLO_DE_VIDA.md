@@ -319,3 +319,12 @@ lingüístico en el camino nuevo. Hay E2E stdio real con mensaje japonés y los 
 modos. El adaptador español Python legado no se retira porque tiene consumidores
 y propuestas persistidas compatibles. Se migraron scripts E2E activos al contrato
 MCP nuevo, sin alterar resultados históricos como si fueran nuevas mediciones.
+
+### Rutas de corrección locales (opt-in)
+
+El paso estándar de esquema prepara las tablas de rutas en la migración
+protegida y respaldada. Es aditivo, idempotente y no habilita lecturas.
+`schema_status` informa `correction_routes_schema` por separado para reconocer
+bases antiguas sin bloquear sus búsquedas normales. `--prepare-correction-shadow`
+sigue reservado a respaldos aislados y rechaza alias del archivo activo.
+`BIORAG_RUTAS_CORRECCION=0` deshabilita sugerencias, no revoca confirmaciones.
