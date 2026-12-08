@@ -23,6 +23,9 @@ from core.process_inspection import (
 )
 
 
+STABLE_REPO_URL = 'https://github.com/dennysjmarquez/MemoryBioRAG-Stable.git'
+
+
 class UpdateError(RuntimeError):
     pass
 
@@ -34,6 +37,32 @@ def git(root, *args):
 
 def installed_root():
     return Path(__file__).resolve().parents[1]
+
+
+def detect_channel(root: Path | None = None) -> str:
+    """Auto-detect update channel (dev vs stable) from env, git remote, or update_policy.json."""
+    override = os.environ.get('BIORAG_CHANNEL', '').strip().lower()
+    if override in ('dev', 'stable'):
+        return override
+    target_root = Path(root) if root is not None else installed_root()
+    try:
+        result = subprocess.run(
+            ['git', '-C', str(target_root), 'remote', 'get-url', 'origin'],
+            capture_output=True, text=True, timeout=5,
+        )
+        if result.returncode == 0:
+            return 'stable' if 'MemoryBioRAG-Stable' in result.stdout else 'dev'
+    except (OSError, subprocess.SubprocessError):
+        pass
+    policy_path = target_root / 'update_policy.json'
+    if policy_path.is_file():
+        try:
+            policy = json.loads(policy_path.read_text(encoding='utf-8'))
+            if isinstance(policy, dict) and policy.get('channel') == 'stable':
+                return 'stable'
+        except (OSError, ValueError):
+            pass
+    return 'stable'
 
 
 def preflight(root):
@@ -61,7 +90,9 @@ def preflight(root):
     return branch,gitdir
 
 
-def resolve_target(root, channel):
+def resolve_target(root, channel=None):
+    if channel is None:
+        channel = detect_channel(root)
     if channel == 'dev':
         try:
             upstream = git(root,'rev-parse','--abbrev-ref','--symbolic-full-name','@{upstream}')
@@ -76,22 +107,26 @@ def resolve_target(root, channel):
     if channel != 'stable':
         raise UpdateError('CHANNEL_INVALID: Choose dev or stable.')
     from core.mcp_server.update_checker import UpdateChecker
-    checker=UpdateChecker(enabled=True)
+    checker=UpdateChecker(enabled=True, channel='stable')
     result=checker.check_once()
     tag=result.get('version_remota')
     if result.get('estado') not in ('actualizacion_disponible','actualizado','version_local_mas_reciente') or not tag or not re.fullmatch(r'v?\d+\.\d+(?:\.\d+)?',tag):
         raise UpdateError('STABLE_NOT_APPROVED: The release policy and tag could not be validated.')
-    # Fuente oficial fija, no el origin arbitrario del checkout.
-    git(root,'fetch','--no-tags','https://github.com/dennysjmarquez/MemoryBioRAG.git','refs/tags/'+tag)
+    # Fuente oficial fija del canal estable, no el origin arbitrario del checkout.
+    git(root,'fetch','--no-tags',STABLE_REPO_URL,'refs/tags/'+tag)
     return git(root,'rev-parse','FETCH_HEAD^{commit}'),tag
 
 
-def plan(root, channel='dev', *, database=None):
+def plan(root, channel=None, *, database=None):
     root=Path(root).resolve();branch,_=preflight(root)
+    if channel is None:
+        channel = detect_channel(root)
     before=git(root,'rev-parse','HEAD')
     target,source=resolve_target(root,channel)
     try:git(root,'merge-base','--is-ancestor',before,target)
     except subprocess.CalledProcessError as exc:
+        if channel == 'stable' and detect_channel(root) == 'dev':
+            raise UpdateError('CHANNEL_MISMATCH: This installation is a DEV checkout (MemoryBioRAG). Use --channel dev or install from MemoryBioRAG-Stable to update on the stable channel.') from exc
         raise UpdateError('NON_FAST_FORWARD: The target is behind or has diverged; the current branch will not be modified.') from exc
     for required in ('pyproject.toml','core/lifecycle.py','core/migrate.py'):
         try:git(root,'cat-file','-e',target+':'+required)
@@ -272,6 +307,14 @@ def restore_database_backup(backup, database):
         temporary.unlink(missing_ok=True)
 
 
+def _pip_error_text(exc):
+    parts = []
+    for stream in (getattr(exc, 'stdout', None), getattr(exc, 'stderr', None)):
+        if stream:
+            parts.append(stream.decode('utf-8', errors='replace') if isinstance(stream, bytes) else str(stream))
+    return '\n'.join(parts)
+
+
 def _run_pip_install(root, runner, *, verbose=False):
     cmd = [sys.executable, '-m', 'pip', 'install', '.']
     kwargs = {'cwd': str(root), 'check': True, 'timeout': 900}
@@ -281,11 +324,19 @@ def _run_pip_install(root, runner, *, verbose=False):
     try:
         return runner(cmd, **kwargs)
     except subprocess.CalledProcessError as exc:
-        if not verbose:
-            for stream in (getattr(exc, 'stdout', None), getattr(exc, 'stderr', None)):
-                if stream:
-                    text = stream.decode('utf-8', errors='replace') if isinstance(stream, bytes) else str(stream)
-                    print(text, file=sys.stderr, end='' if text.endswith('\n') else '\n')
+        err_text = _pip_error_text(exc)
+        if 'externally-managed-environment' in err_text.lower():
+            # Debian/Ubuntu PEP 668 outside a virtualenv: retry like install.py.
+            retry_cmd = [sys.executable, '-m', 'pip', 'install', '--break-system-packages', '.']
+            try:
+                return runner(retry_cmd, **kwargs)
+            except subprocess.CalledProcessError as retry_exc:
+                err_text = _pip_error_text(retry_exc)
+                if not verbose and err_text:
+                    print(err_text, file=sys.stderr, end='' if err_text.endswith('\n') else '\n')
+                raise
+        if not verbose and err_text:
+            print(err_text, file=sys.stderr, end='' if err_text.endswith('\n') else '\n')
         raise
 
 
@@ -334,7 +385,9 @@ def rollback_update(root, database, report, process_stop, runner, *, verbose=Fal
             'service_restart':restarted}
 
 
-def apply(root, *, channel='dev', database, runner=subprocess.run, wait=30.0, verbose=False):
+def apply(root, *, channel=None, database, runner=subprocess.run, wait=30.0, verbose=False):
+    if channel is None:
+        channel = detect_channel(root)
     root=Path(root).resolve();_,gitdir=preflight(root)
     database=Path(database).expanduser().resolve()
     if database==root or root in database.parents:
@@ -497,7 +550,7 @@ def _public_result(result):
 
 _ACTIONABLE_CODES=('UPSTREAM_REQUIRED','DETACHED_HEAD','INSTALL_METHOD_UNSUPPORTED',
                    'INSTALL_ROOT_MISMATCH','SUBMODULES_UNSUPPORTED','GIT_OPERATION_IN_PROGRESS',
-                   'TARGET_LACKS_LIFECYCLE','STABLE_NOT_APPROVED','CHANNEL_INVALID')
+                   'TARGET_LACKS_LIFECYCLE','STABLE_NOT_APPROVED','CHANNEL_INVALID','CHANNEL_MISMATCH')
 
 
 def _actionable_reason(exc):
@@ -516,7 +569,7 @@ def main(argv=None):
         description='Apply a safe Git-based program update by default, or preview it with --dry-run.',
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=usage_note('update') + '\n\n' + command_examples('update'))
-    parser.add_argument('--channel',choices=('dev','stable'),default='dev', help='dev: upstream of the installed branch; stable: policy-approved official tag; both require fast-forward')
+    parser.add_argument('--channel',choices=('dev','stable'),default=None, help='Update channel (auto-detected from the installed repository by default)')
     parser.add_argument('--dry-run',action='store_true',help='Preview the update without applying it')
     parser.add_argument('--yes',action='store_true',help='Deprecated compatibility option; updates now apply by default')
     parser.add_argument('--db',help='Database outside the checkout; defaults to BIORAG_PATH or the canonical path')
