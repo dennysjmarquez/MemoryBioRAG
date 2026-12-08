@@ -4,7 +4,7 @@ import subprocess
 import sys
 
 from scripts.experimentos.medir_injerto_lexico import store
-from scripts.experimentos.medir_neurona_cortical import ARMS, fit, ranked, summarize
+from scripts.experimentos.medir_neurona_cortical import ARMS, fit, fuse, ranked, summarize
 import numpy as np
 
 
@@ -36,6 +36,10 @@ def test_replay(tmp_path):
     assert report['runs']['unrelated']['rows'][0]['metrics']['model_inspected'] == 35
     assert report['runs']['original']['pretrain_pairs'] == 4
     assert report['runs']['original']['finetune_pairs'] == 1
+    assert report['runs']['unrelated']['weights'] == report['runs']['original']['weights']
+    assert report['runs']['collision']['pretrain_pairs'] == 4
+    assert report['summary']['modelo']['top5_changes']['unrelated'] == 0
+    assert '0.0' in report['fusion_summary']['original']
     assert source.read_bytes() == before
 
 
@@ -48,3 +52,10 @@ def test_rescue_categories():
     metrics = summarize(data)['modelo']
     assert metrics['exclusive'] == metrics['top5_rescue'] == 1
     assert metrics['top5_changes'] == {'unrelated': 0, 'collision': 0}
+
+
+def test_fusion_preserves_base_at_zero_and_adds_bonus():
+    base = {str(i): 1-i*.1 for i in range(6)}
+    assert fuse(base, {'5': 1.}, 0.) == ['0','1','2','3','4']
+    assert '5' in fuse(base, {'5': 1., '4': -.5}, .25)
+    assert 'foreign' not in fuse(base, {'foreign': 99.}, 1.)

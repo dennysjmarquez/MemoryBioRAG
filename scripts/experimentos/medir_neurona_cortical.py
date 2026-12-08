@@ -18,6 +18,7 @@ from core.lexical_learning import ensenar_expresion
 
 ARMS = ('modelo',)
 WIDTH = 4
+ALPHAS = (0., .05, .1, .25, .5, 1.)
 
 
 def words(text):
@@ -84,6 +85,11 @@ def ranked(nodes, matrix, w, floor):
     return [nodes[i] for i in np.argsort(-scores, kind='stable') if scores[i] > floor][:5]
 
 
+def fuse(base_scores, cortical_scores, alpha):
+    """Positive bonus, ties preserve engine order. No target labels involved."""
+    return sorted(base_scores, key=lambda n: -(base_scores[n] + alpha * max(0., cortical_scores.get(n, 0.))))[:5]
+
+
 def run(source, cases, tmp, filler):
     path = tmp / 'corpus.db'
     backup(source,path)
@@ -108,7 +114,10 @@ def run(source, cases, tmp, filler):
         matrix = signals.matrix(case['train'])
         for n in case['hard_negatives']:
             pairs.append((matrix[idx[case['target']]], matrix[idx[n]]))
-    initial, pretrain_pairs = signals.pretrain({case['target'] for case in cases})
+    # Freeze the Phase A training cohort, not the rebuilt retrieval corpus.
+    with closing(sqlite3.connect(source)) as conn:
+        cohort = {n for (n,) in conn.execute("SELECT concepto FROM largo_plazo WHERE estado='activo'")}
+    initial, pretrain_pairs = signals.pretrain((set(nodes) - cohort) | {case['target'] for case in cases})
     weights = [fit(pairs, WIDTH, initial=initial)]
     overlay_path = tmp / 'overlay.db'
     backup(path, overlay_path)
@@ -140,6 +149,17 @@ def run(source, cases, tmp, filler):
                 base=[r[0] for r in top]
                 pool=set(base)|{r[1] for r in db.last_todos}
             base_path.unlink()
+            wide_path = tmp / 'wide.db'
+            backup(path, wide_path)
+            start = perf_counter_ns()
+            with store(wide_path) as db:
+                wide, _ = db.buscar_por_frase(query['text'], limite=max(5, len(pool)))
+            wide_ms = (perf_counter_ns()-start)/1e6
+            wide_path.unlink()
+            base_scores = {r[0]: float(r[4]) for r in top}
+            for r in wide:
+                if r[0] in pool:
+                    base_scores.setdefault(r[0], float(r[4]))
             start=perf_counter_ns()
             seeds,probes,inspected=overlay.search(query['text'],query.get('context',''))
             graft_ms=(perf_counter_ns()-start)/1e6
@@ -154,6 +174,13 @@ def run(source, cases, tmp, filler):
                 start=perf_counter_ns()
                 row['arms'][arm]=ranked(nodes,matrix,w,.05)
                 row['metrics'][arm+'_rank_ms']=(perf_counter_ns()-start)/1e6
+            start = perf_counter_ns()
+            cortical_scores = {n: float(matrix[idx[n]] @ weights[0]) for n in base_scores if n in idx}
+            row['fusion'] = {str(alpha): fuse(base_scores, cortical_scores, alpha) for alpha in ALPHAS}
+            row['fusion_scored_pool'] = len(base_scores)
+            row['observed_pool'] = len(pool)
+            row['fusion_target_scored'] = target in base_scores
+            row['metrics'].update(wide_replay_ms=wide_ms, fusion_ms=(perf_counter_ns()-start)/1e6)
             row['target']=target
             rows.append(row)
     return dict(build_ms=build_ms, pretrain_pairs=pretrain_pairs, finetune_pairs=len(pairs),
@@ -172,6 +199,26 @@ def summarize(results):
         top5_changes={m: sum(a['arms'][arm] != b['arms'][arm]
                              for a,b in zip(rows, results[m]['rows']))
                       for m in ('unrelated','collision')}) for arm in ARMS}
+
+
+def summarize_fusion(results):
+    summary = {}
+    for mode, report in results.items():
+        rows = report['rows']
+        summary[mode] = {}
+        for alpha in ALPHAS:
+            key = str(alpha)
+            summary[mode][key] = dict(
+                zero_bonus_drift=sum(r['base'] != r['fusion']['0.0'] for r in rows),
+                top5_rescue=sum(r['kind']=='heldout' and r['pool_hit'] and r['target'] not in r['base']
+                                and r['target'] in r['fusion'][key] for r in rows),
+                regressions=sum(r['kind']=='heldout' and r['target'] in r['base']
+                                and r['target'] not in r['fusion'][key] for r in rows),
+                target_false_positives=sum(r['kind']=='negative' and r['target'] not in r['base']
+                                           and r['target'] in r['fusion'][key] for r in rows),
+                top5_changes=sum(a['fusion'][key]!=b['fusion'][key]
+                                 for a,b in zip(results['original']['rows'], rows)))
+    return summary
 
 
 def main():
@@ -199,7 +246,7 @@ def main():
             with redirect_stdout(sys.stderr):
                 results[mode]=run(frozen,cases,tmp,None if mode=='original' else mode)
     summary = summarize(results)
-    print(json.dumps(dict(summary=summary,runs=results),ensure_ascii=False))
+    print(json.dumps(dict(summary=summary, fusion_summary=summarize_fusion(results), runs=results),ensure_ascii=False))
 
 
 if __name__=='__main__':
