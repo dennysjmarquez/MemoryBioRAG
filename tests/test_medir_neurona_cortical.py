@@ -107,7 +107,9 @@ def test_bounded_index_and_outside_raw_rescue():
 
     query = {'text': 'almacenamiento'}
     args = (query, np.array([0., 1., 0., 0.]), 1)
-    top, work = index(0).search(*args)
+    audit = {"target": "target"}
+    top, work = index(0).search(*args, audit=audit)
+    assert audit["stage"] == "top5" and audit["shortlist_rank"] == 1
     assert index(1000).search(*args) == (top, work)
     assert top == ['target'] and work['inspected'] == 1
     assert work['posting_reads'] <= 256 and work['probes'] <= 32

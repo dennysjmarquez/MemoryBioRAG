@@ -91,25 +91,81 @@ class BoundedIndex:
     def __init__(self, signals):
         self.signals = signals
         self.postings = {}
+        self.df = Counter()
         for n, body in signals.text.items():
-            for gram in body | signals.signatures[n]:
-                posting = self.postings.setdefault(gram, [])
-                if len(posting) < self.MAX_POSTING:
-                    posting.append(n)
+            for field, features in enumerate((signals.signatures[n], body)):
+                for gram in features:
+                    key = (field, gram)
+                    self.df[key] += 1
+                    self.postings.setdefault(key, []).append(n)
+        # Favour focused fields instead of sorting the hits by ID alone.
+        for (field, gram), posting in self.postings.items():
+            features = signals.signatures if field == 0 else signals.text
+            posting.sort(key=lambda n: (len(features[n]), n))
+            del posting[self.MAX_POSTING:]
 
-    def search(self, query, weights, budget):
+    def search(self, query, weights, budget, audit=None):
         probe = {key: query.get(key, '')[:self.MAX_TEXT] for key in ('text', 'context')}
-        q, c = grams(probe['text']), grams(probe['context'])
-        cues = sorted(q | c, key=lambda g: (len(self.postings.get(g, ())) or self.MAX_POSTING + 1, g))[:self.MAX_CUES]
+        inputs = tuple(grams(probe[key]) for key in ('text', 'context'))
+        priorities = Counter()
+        for i, features in enumerate(inputs):
+            for gram in sorted(features):
+                for field in range(2):
+                    key = (field, gram)
+                    weight = float(weights[2*i+field])
+                    if key in self.df and weight > 0:
+                        priorities[key] += weight / (1 + np.log2(self.df[key])) / max(1, len(features))
+        cues = sorted(priorities, key=lambda k: (-priorities[k], k))[:self.MAX_CUES]
         votes = Counter()
         reads = 0
-        for gram in cues:
-            for n in self.postings.get(gram, ()):
+        for key in cues:
+            for n in self.postings[key]:
                 reads += 1
-                votes[n] += 1 + (gram in c)
-        nodes = sorted(sorted(votes, key=lambda n: (-votes[n], n))[:budget])
+                votes[n] += priorities[key]
+        shortlist = sorted(votes, key=lambda n: (-votes[n], n))
+        nodes = sorted(shortlist[:budget])
         top = ranked(nodes, self.signals.matrix(probe, nodes), weights, .05)
-        return top, dict(probes=len(cues), posting_reads=reads, inspected=len(nodes))
+        work = dict(probes=len(cues), posting_reads=reads, inspected=len(nodes))
+        if audit is not None:
+            target = audit['target']
+            target_fields = (self.signals.signatures.get(target, set()), self.signals.text.get(target, set()))
+            eligible = [k for k in priorities if k[1] in target_fields[k[0]]]
+            selected = [k for k in cues if k[1] in target_fields[k[0]]]
+            rank = shortlist.index(target) + 1 if target in votes else None
+            audit.update(eligible_target_probes=len(eligible), selected_target_probes=len(selected),
+                         target_postings=sum(target in self.postings[k] for k in selected),
+                         selected_target_df=[self.df[k] for k in selected], shortlist_rank=rank,
+                         stage=('top5' if target in top else 'scorer' if rank and rank <= budget
+                                else 'candidate_budget' if rank else 'posting_cap' if selected
+                                else 'probe_budget' if eligible else 'no_weighted_overlap'))
+        return top, work
+
+def legacy_postings(signals):
+    postings = {}
+    for n, body in signals.text.items():
+        for gram in body | signals.signatures[n]:
+            posting = postings.setdefault(gram, [])
+            if len(posting) < 8:
+                posting.append(n)
+    return postings
+
+
+def audit_legacy(signals, postings, query, target, budget):
+    q, c = (grams(query.get(k, '')[:1024]) for k in ('text', 'context'))
+    cues = sorted(q | c, key=lambda g: (len(postings.get(g, ())) or 9, g))[:32]
+    features = signals.text[target] | signals.signatures[target]
+    selected = [g for g in cues if g in features]
+    votes = Counter()
+    for g in cues:
+        for n in postings.get(g, ()):
+            votes[n] += 1 + (g in c)
+    shortlist = sorted(votes, key=lambda n: (-votes[n], n))
+    rank = shortlist.index(target) + 1 if target in votes else None
+    return dict(overlap=len((q | c) & features), selected_target_probes=len(selected),
+                target_postings=sum(target in postings.get(g, ()) for g in selected), shortlist_rank=rank,
+                stage=('scorer' if rank and rank <= budget else 'candidate_budget' if rank
+                       else 'posting_cap' if selected else 'probe_budget' if (q | c) & features else 'no_overlap'))
+
 
 def ranked(nodes, matrix, w, floor):
     scores = matrix[:, :len(w)] @ w
@@ -138,6 +194,7 @@ def run(source, cases, tmp, filler, budget=64, bounded_only=False):
     index_start = perf_counter_ns()
     index = BoundedIndex(signals)
     index_ms = (perf_counter_ns()-index_start)/1e6
+    legacy = None if bounded_only else legacy_postings(signals)
     nodes = list(signals.text)
     idx = {n:i for i,n in enumerate(nodes)}
     pairs = []
@@ -192,8 +249,12 @@ def run(source, cases, tmp, filler, budget=64, bounded_only=False):
             start = perf_counter_ns()
             bounded, work = index.search(query, weights[0], budget)
             work['ms'] = (perf_counter_ns()-start)/1e6
+            # Separate replay: diagnostic target membership never affects selection or timing.
+            audit = {'target': target}
+            if kind == 'heldout':
+                index.search(query, weights[0], budget, audit=audit)
             row = dict(kind=kind, base=base, raw_pool_hit=target in pool,
-                       pool_hit=target in base_scores, bounded=bounded, bounded_work=work,
+                       pool_hit=target in base_scores, bounded=bounded, bounded_work=work, bounded_audit=audit if kind == 'heldout' else None,
                        union=shadow_union(base[:5], bounded))
             if not bounded_only:
                 start=perf_counter_ns()
@@ -215,6 +276,8 @@ def run(source, cases, tmp, filler, budget=64, bounded_only=False):
                 row['observed_pool'] = len(pool)
                 row['fusion_target_scored'] = target in cortical_scores
                 row['metrics'].update(fusion_ms=(perf_counter_ns()-start)/1e6)
+                if kind == 'heldout':
+                    row['legacy_bounded_audit'] = audit_legacy(signals, legacy, query, target, budget)
                 row['union_reference'] = shadow_union(base[:5], row['arms']['modelo'])
             row['target']=target
             rows.append(row)
