@@ -55,9 +55,12 @@ class Signals:
                                WHERE estado='activo' ORDER BY concepto""")
         self.text = {}
         self.signatures = {}
+        self.signature_words = {}
         for node, content, synonyms, nouns in rows:
             self.text[node] = grams(content)
-            self.signatures[node] = grams(f'{node} {synonyms} {nouns}')
+            signature = f'{node} {synonyms} {nouns}'
+            self.signatures[node] = grams(signature)
+            self.signature_words[node] = set(words(signature))
 
     def matrix(self, query, nodes=None):
         q, c = grams(query['text']), grams(query.get('context', ''))
@@ -90,8 +93,9 @@ class BoundedIndex:
     MAX_POSTING = 8
     MAX_TEXT = 1024
 
-    def __init__(self, signals):
+    def __init__(self, signals, hybrid=False):
         self.signals = signals
+        self.hybrid = hybrid
         self.postings = {}
         self.df = Counter()
         for n, body in signals.text.items():
@@ -100,9 +104,16 @@ class BoundedIndex:
                     key = (field, gram)
                     self.df[key] += 1
                     self.postings.setdefault(key, []).append(n)
+        if hybrid:
+            for node, tokens in signals.signature_words.items():
+                for token in tokens:
+                    key = (2, token)
+                    self.df[key] += 1
+                    self.postings.setdefault(key, []).append(node)
         # Favour focused fields instead of sorting the hits by ID alone.
         for (field, gram), posting in self.postings.items():
-            features = signals.signatures if field == 0 else signals.text
+            features = (signals.signatures if field == 0 else signals.text if field == 1
+                        else signals.signature_words)
             posting.sort(key=lambda n: (len(features[n]), n))
             del posting[self.MAX_POSTING:]
 
@@ -117,14 +128,31 @@ class BoundedIndex:
                     weight = float(weights[2*i+field])
                     if key in self.df and weight > 0:
                         priorities[key] += weight / (1 + np.log2(self.df[key])) / max(1, len(features))
-        cues = sorted(priorities, key=lambda k: (-priorities[k], k))[:self.MAX_CUES]
+        exact = []
+        if self.hybrid:
+            for text in probe.values():
+                for token in set(words(text)):
+                    key = (2, token)
+                    if key in self.df:
+                        priorities[key] = 1 / (1 + np.log2(self.df[key]))
+            exact = sorted((k for k in priorities if k[0] == 2), key=lambda k: (-priorities[k], k))[:8]
+        cues = exact + sorted((k for k in priorities if k[0] != 2),
+                              key=lambda k: (-priorities[k], k))[:self.MAX_CUES-len(exact)]
         votes = Counter()
+        exact_votes = Counter()
         reads = 0
         for key in cues:
             for n in self.postings[key]:
                 reads += 1
-                votes[n] += priorities[key]
+                if key[0] == 2:
+                    exact_votes[n] += priorities[key]
+                else:
+                    votes[n] += priorities[key]
         shortlist = sorted(votes, key=lambda n: (-votes[n], n))
+        if exact_votes:
+            exact_order = sorted(exact_votes, key=lambda n: (-exact_votes[n], n))
+            reserved = exact_order[:max(1, budget // 4)]
+            shortlist = list(dict.fromkeys(reserved + shortlist + exact_order))
         nodes = sorted(shortlist[:budget])
         scores = self.signals.matrix(probe, nodes) @ weights
         ranked_scores = [(nodes[i], float(scores[i])) for i in np.argsort(-scores, kind='stable')[:5]]
@@ -135,6 +163,9 @@ class BoundedIndex:
         if audit is not None:
             target = audit['target']
             target_fields = (self.signals.signatures.get(target, set()), self.signals.text.get(target, set()))
+            if self.hybrid:
+                target_fields += (self.signals.signature_words.get(target, set()),)
+                audit.update(exact_probes=len(exact), exact_target_hits=sum(target in self.postings[k] for k in exact))
             eligible = [k for k in priorities if k[1] in target_fields[k[0]]]
             selected = [k for k in cues if k[1] in target_fields[k[0]]]
             rank = shortlist.index(target) + 1 if target in votes else None
@@ -183,7 +214,7 @@ def fuse(base_scores, cortical_scores, alpha):
     return sorted(base_scores, key=lambda n: -(base_scores[n] + alpha * max(0., cortical_scores.get(n, 0.))))[:5]
 
 
-def run(source, cases, tmp, filler, budget=64, bounded_only=False, min_score=MIN_SCORE):
+def run(source, cases, tmp, filler, budget=64, bounded_only=False, min_score=MIN_SCORE, compare_hybrid=False):
     path = tmp / 'corpus.db'
     backup(source,path)
     if filler:
@@ -199,6 +230,7 @@ def run(source, cases, tmp, filler, budget=64, bounded_only=False, min_score=MIN
         signals = Signals(conn)
     index_start = perf_counter_ns()
     index = BoundedIndex(signals)
+    hybrid = BoundedIndex(signals, hybrid=True) if compare_hybrid else None
     index_ms = (perf_counter_ns()-index_start)/1e6
     legacy = None if bounded_only else legacy_postings(signals)
     nodes = list(signals.text)
@@ -264,6 +296,18 @@ def run(source, cases, tmp, filler, budget=64, bounded_only=False, min_score=MIN
             row = dict(kind=kind, base=base, raw_pool_hit=target in pool,
                        pool_hit=target in base_scores, bounded=bounded, bounded_scores=scored, bounded_work=work, bounded_audit=audit if kind == 'heldout' else None,
                        union=shadow_union(base[:5], bounded))
+            if hybrid is not None:
+                start = perf_counter_ns()
+                hybrid_scores = []
+                _, hybrid_work = hybrid.search(query, weights[0], budget, scored=hybrid_scores)
+                hybrid_work['ms'] = (perf_counter_ns()-start)/1e6
+                hybrid_top = [node for node, score in hybrid_scores if score > min_score]
+                row.update(hybrid=hybrid_top, hybrid_work=hybrid_work,
+                           hybrid_union=shadow_union(base[:5], hybrid_top))
+                if kind == 'heldout':
+                    hybrid_audit = {'target': target}
+                    hybrid.search(query, weights[0], budget, audit=hybrid_audit)
+                    row['hybrid_audit'] = hybrid_audit
             if not bounded_only:
                 start=perf_counter_ns()
                 matrix=signals.matrix(query)
@@ -435,6 +479,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--db',required=True,type=Path)
     parser.add_argument('--cases',required=True,type=Path)
+    parser.add_argument('--compare-hybrid', action='store_true')
     parser.add_argument('--min-score', type=float, default=MIN_SCORE)
     parser.add_argument('--budget', type=int, default=64)
     parser.add_argument('--bounded-only', action='store_true', help='Omitir scorer exhaustivo y fusión diagnóstica')
@@ -461,12 +506,18 @@ def main():
             tmp=root/mode
             tmp.mkdir()
             with redirect_stdout(sys.stderr):
-                results[mode]=run(frozen,cases,tmp,None if mode=='original' else mode,args.budget,args.bounded_only,args.min_score)
+                results[mode]=run(frozen,cases,tmp,None if mode=='original' else mode,args.budget,args.bounded_only,args.min_score,args.compare_hybrid)
     report = dict(budget=args.budget, min_score=args.min_score,
                   threshold_calibration=calibrate_threshold(results), bounded_summary=summarize_bounded(results),
                   union_summary=summarize_union(results), runs=results)
     if not args.bounded_only:
         report.update(summary=summarize(results), fusion_summary=summarize_fusion(results))
+    if args.compare_hybrid:
+        hybrid_results = {mode: {'rows': [dict(r, bounded=r['hybrid'], bounded_work=r['hybrid_work'],
+                                               union=r['hybrid_union']) for r in run['rows']]}
+                          for mode, run in results.items()}
+        report.update(hybrid_summary=summarize_bounded(hybrid_results),
+                      hybrid_union_summary=summarize_union(hybrid_results))
     print(json.dumps(report, ensure_ascii=False))
 
 

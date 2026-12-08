@@ -27,10 +27,15 @@ def test_replay(tmp_path):
         heldout=dict(text='agotado', context='almacenamiento', anchors=['anchor']),
         hard_negatives=['battery'], negatives=[dict(text='circuito batería')])]))
     script = Path(__file__).resolve().parents[1] / 'scripts/experimentos/medir_neurona_cortical.py'
-    result = subprocess.run([sys.executable, str(script), '--db', str(source), '--cases', str(cases)],
+    result = subprocess.run([sys.executable, str(script), '--db', str(source), '--cases', str(cases), '--compare-hybrid', '--min-score', '0.30'],
                             check=True, capture_output=True, text=True)
     report = json.loads(result.stdout)
     assert set(report['summary']) == set(ARMS)
+    assert report['min_score'] == .30
+    for mode in report['hybrid_summary'].values():
+        assert mode['max_work']['probes'] <= 32
+        assert mode['max_work']['posting_reads'] <= 256
+        assert mode['max_work']['inspected'] <= 64
     assert set(report['runs']) == {'original','unrelated','collision'}
     assert len(report['runs']['original']['rows']) == 3
     assert report['runs']['unrelated']['rows'][0]['metrics']['model_inspected'] == 35
