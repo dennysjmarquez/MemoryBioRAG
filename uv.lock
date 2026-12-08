@@ -316,7 +316,7 @@ wheels = [
 
 [[package]]
 name = "memory-biorag"
-version = "36.2.0"
+version = "36.3.0"
 source = { editable = "." }
 dependencies = [
     { name = "fastapi" },

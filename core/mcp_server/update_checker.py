@@ -77,21 +77,9 @@ def _updates_enabled_from_env() -> bool:
 
 
 def _detect_channel(root: Path | None = None) -> str:
-    """Auto-detect DEV vs STABLE from git remote URL."""
-    if root is None:
-        root = Path(__file__).resolve().parents[2]
-    try:
-        result = subprocess.run(
-            ["git", "-C", str(root), "remote", "get-url", "origin"],
-            capture_output=True, text=True, timeout=5,
-        )
-        if result.returncode == 0 and "MemoryBioRAG-Stable" in result.stdout:
-            return "stable"
-        if result.returncode == 0:
-            return "dev"
-    except Exception:
-        pass
-    return "stable"
+    """Auto-detect DEV vs STABLE via core.updater.detect_channel."""
+    from core.updater import detect_channel
+    return detect_channel(root)
 
 
 def _dev_upstream_status(root: Path) -> dict[str, Any]:
@@ -359,13 +347,13 @@ class UpdateChecker:
                     self._notified_tag = None
             return dict(self._status)
 
-    def check_once(self) -> dict[str, Any]:
+    def check_once(self, *, check_db_sync: bool = True) -> dict[str, Any]:
         """Consulta disponibilidad de actualizaciones según el canal detectado y la base de datos."""
         if not self.enabled:
             return self.status()
 
         # 1. Chequeo prioritario de la Base de Datos: ¿está sellada y sincronizada?
-        db_issue = _check_database_update_status(self._db_path, self._install_root)
+        db_issue = _check_database_update_status(self._db_path, self._install_root) if check_db_sync else None
         if db_issue is not None:
             with self._lock:
                 self._status = {
@@ -420,8 +408,9 @@ class UpdateChecker:
                 # Only re-notify if upstream changed (new push)
                 if upstream_ref and upstream_ref != self._notified_tag:
                     self._pending_notice = (
-                        f"BioRAG (dev) has {behind} new commit{s} "
-                        f"available from upstream. To update, run: biorag update"
+                        f"BioRAG (dev) has {behind} new commit{s} available from upstream. "
+                        f"Assistant: call planificar_actualizacion_sistema() (auto-detects channel) to preview, "
+                        f"explain the update simply, and ask confirmation before running apply_command or 'biorag update'."
                     )
                     self._notice_persistent = False
                     self._notified_tag = upstream_ref
@@ -542,9 +531,9 @@ class UpdateChecker:
             }
             if available and tag != self._notified_tag:
                 self._pending_notice = (
-                    f"A new BioRAG version is available: {tag} "
-                    f"(installed: v{self.current_version}). "
-                    f"To update, run: biorag update"
+                    f"A new BioRAG version is available: {tag} (installed: v{self.current_version}). "
+                    f"Assistant: call planificar_actualizacion_sistema() (auto-detects channel) to preview, "
+                    f"explain the update simply, and ask confirmation before running apply_command or 'biorag update'."
                 )
                 self._notice_persistent = False
                 self._notified_tag = tag

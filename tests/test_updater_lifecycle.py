@@ -2,6 +2,7 @@
 from contextlib import contextmanager, redirect_stderr, redirect_stdout
 import io
 import json
+import os
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -510,13 +511,56 @@ class UpdateSurfaceTests(unittest.TestCase):
                     self.assertTrue(result['requires_user_authorization'])
                     self.assertTrue(result['requires_separate_process'])
                     self.assertNotIn('--yes',result['apply_command'])
+                    self.assertIn('--dry-run',result['preview_command'])
+                    self.assertIn('agent_guidance',result)
+
+    def test_mcp_autodetects_channel_when_omitted(self):
+        from core.mcp_server.maintenance import register
+        class FakeMCP:
+            def __init__(self):self.tools={}
+            def tool(self):
+                def decorate(fn):self.tools[fn.__name__]=fn;return fn
+                return decorate
+        mcp=FakeMCP();register(mcp,stdio=True)
+        with patch.object(updater,'detect_channel',return_value='stable'),patch.object(updater,'plan',return_value={'status':'planned'}) as plan:
+            result=mcp.tools['planificar_actualizacion_sistema']()
+            self.assertEqual(result['detected_channel'],'stable')
+            self.assertEqual(plan.call_args.args[1],'stable')
+            self.assertIn('stable',result['apply_command'])
+            self.assertIn('--dry-run',result['preview_command'])
+
+    def test_detect_channel_env_git_and_policy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            with patch.dict(os.environ,{'BIORAG_CHANNEL':'dev'}):
+                self.assertEqual(updater.detect_channel(root),'dev')
+            with patch.dict(os.environ,{'BIORAG_CHANNEL':''},clear=False):
+                os.environ.pop('BIORAG_CHANNEL',None)
+                (root/'update_policy.json').write_text(json.dumps({'channel':'stable'}),encoding='utf-8')
+                self.assertEqual(updater.detect_channel(root),'stable')
+                with patch.object(subprocess,'run',return_value=subprocess.CompletedProcess(['git'],0,'https://github.com/dennysjmarquez/MemoryBioRAG.git\n','')):
+                    self.assertEqual(updater.detect_channel(root),'dev')
+                with patch.object(subprocess,'run',return_value=subprocess.CompletedProcess(['git'],0,'https://github.com/dennysjmarquez/MemoryBioRAG-Stable.git\n','')):
+                    self.assertEqual(updater.detect_channel(root),'stable')
+
+    def test_run_pip_install_retries_pep668(self):
+        calls=[]
+        def fake_runner(cmd, **kwargs):
+            calls.append(cmd)
+            if len(calls)==1:
+                raise subprocess.CalledProcessError(1,cmd,stderr='error: externally-managed-environment')
+            return subprocess.CompletedProcess(cmd,0)
+        updater._run_pip_install(Path('/tmp'),fake_runner,verbose=False)
+        self.assertEqual(len(calls),2)
+        self.assertIn('--break-system-packages',calls[1])
 
     def test_stable_requires_approved_tag_and_uses_official_source(self):
         from core.mcp_server import update_checker
-        with patch.object(update_checker.UpdateChecker,'check_once',return_value={'estado':'actualizacion_disponible','version_remota':'v36.2'}),patch.object(updater,'git',return_value='a'*40) as git:
+        with patch.object(update_checker.UpdateChecker,'check_once',return_value={'estado':'actualizacion_disponible','version_remota':'v1.4'}) as chk,patch.object(updater,'git',return_value='a'*40) as git:
             target,source=updater.resolve_target(Path('/synthetic'),'stable')
-            self.assertEqual(target,'a'*40);self.assertEqual(source,'v36.2')
-            self.assertTrue(any('https://github.com/dennysjmarquez/MemoryBioRAG.git' in call.args[1:]
+            self.assertEqual(target,'a'*40);self.assertEqual(source,'v1.4')
+            chk.assert_called_once_with(check_db_sync=False)
+            self.assertTrue(any('https://github.com/dennysjmarquez/MemoryBioRAG-Stable.git' in call.args[1:]
                                 for call in git.call_args_list))
 
 
