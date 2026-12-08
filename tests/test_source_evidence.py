@@ -43,7 +43,7 @@ def test_shadow_adapter_does_not_open_sections_when_off_and_marks_missing_when_o
         store.install()
         conn.commit()
         on = search_with_corrections(memory, 'MRR', enabled=True, scope='audit',
-                                     snapshot=store.snapshot(scope='audit'), candidate_filter=lambda _: False,
+                                     snapshot=store.snapshot(scope='audit'), authorize_node=lambda _: False, candidate_filter=lambda _: False,
                                      required_sections=['comisión'], section_filter=lambda _: False)
         assert on['base'] == off['base'] and on['total'] == off['total']
         assert not on['evidence_ready'] and on['source_evidence']['missing'] == ['comisión']

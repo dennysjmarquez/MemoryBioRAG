@@ -45,6 +45,7 @@ def replay(source, cases, root):
                         db, query['text'], context=query.get('context', ''), enabled=stage != 'off',
                         snapshot=snapshot, scope=SCOPE,
                         # This local replay authorizes only the explicitly supplied case corpus.
+                        authorize_node=taught.__contains__,
                         candidate_filter=lambda item: item['target'] in taught,
                     )
                     row[stage] = dict(base=[r[0] for r in result['base']],

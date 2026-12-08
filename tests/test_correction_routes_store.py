@@ -18,24 +18,24 @@ def test_explicit_lifecycle_backup_scope_and_revocation(tmp_path):
         assert not store.confirm(**event)
         conn.commit()
         before = store.snapshot(scope='one')
-        assert store.suggest(scope='another', snapshot=before, query=query, enabled=True) == []
+        assert store.suggest(scope='another', snapshot=before, query=query, enabled=True, authorize_node=lambda _: True) == []
         with sqlite3.connect(tmp_path / 'backup.db') as backup:
             conn.backup(backup)
         conn.execute("UPDATE largo_plazo SET estado='dormido' WHERE concepto='disk'")
-        assert store.suggest(scope='one', snapshot=before, query=query, enabled=True) == []
+        assert store.suggest(scope='one', snapshot=before, query=query, enabled=True, authorize_node=lambda _: True) == []
         conn.execute("DELETE FROM largo_plazo WHERE concepto='disk'")
-        assert store.suggest(scope='one', snapshot=before, query=query, enabled=True) == []
+        assert store.suggest(scope='one', snapshot=before, query=query, enabled=True, authorize_node=lambda _: True) == []
     with sqlite3.connect(tmp_path / 'backup.db') as conn:
         store = CorrectionStore(conn)
         snapshot = store.snapshot(scope='one')
-        hit, = store.suggest(scope='one', snapshot=snapshot, query=query, enabled=True)
+        hit, = store.suggest(scope='one', snapshot=snapshot, query=query, enabled=True, authorize_node=lambda _: True)
         assert hit['content'] == 'original' and hit['evidence'][0]['confirmation'] == 'event'
         assert not store.revoke(confirmation='event', scope='another')
         assert store.revoke(confirmation='event', scope='one')
         assert not store.confirm(**event)
-        assert store.suggest(scope='one', snapshot=snapshot, query=query, enabled=True) == []
+        assert store.suggest(scope='one', snapshot=snapshot, query=query, enabled=True, authorize_node=lambda _: True) == []
         conn.commit()
-        assert store.suggest(scope='one', snapshot=store.snapshot(scope='one'), query=query, enabled=True) == []
+        assert store.suggest(scope='one', snapshot=store.snapshot(scope='one'), query=query, enabled=True, authorize_node=lambda _: True) == []
 
 
 def test_shadow_replay_uses_engine_without_changing_public_page(tmp_path):
@@ -66,9 +66,14 @@ def test_route_rejects_changed_or_recreated_original(tmp_path):
         store.confirm(confirmation='c', scope='scope', target='disk', failed='lleno',
                       successful='volumen colmado', context='servidor')
         conn.commit()
-        args = dict(scope='scope', snapshot=store.snapshot(scope='scope'), enabled=True,
+        args = dict(scope='scope', snapshot=store.snapshot(scope='scope'), enabled=True, authorize_node=lambda _: True,
                     query=dict(text='volumen saturado', context='servidor'))
         assert store.suggest(**args)
+        statements = []
+        conn.set_trace_callback(statements.append)
+        assert store.suggest(**dict(args, authorize_node=lambda _: False)) == []
+        conn.set_trace_callback(None)
+        assert not any('FROM largo_plazo' in sql for sql in statements)
         conn.execute("UPDATE largo_plazo SET contenido='revisado' WHERE concepto='disk'")
         assert store.suggest(**args) == []
         conn.execute("DELETE FROM largo_plazo WHERE concepto='disk'")
