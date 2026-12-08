@@ -1,0 +1,175 @@
+"""Read-side contract for correction routes. No registration on normal search."""
+
+
+from collections import Counter, defaultdict
+import re
+
+
+def words(text):
+    return re.findall(r'[^\W_]+', text.casefold())
+
+
+def compose_suggestions(base, lexical, routes, *, ambiguous=(), limit=5):
+    """Keep the public page intact and apply one veto across supplemental sources."""
+    page = list(base[:limit])
+    seen = set(page) | set(ambiguous)
+    supplemental = []
+    for source in (routes, lexical):
+        for node in source:
+            if node not in seen and len(supplemental) < limit:
+                seen.add(node)
+                supplemental.append(node)
+    return {'top5': page, 'supplemental': supplemental}
+
+
+class Routes:
+    """Independent context gate, indexed by failed and (optionally) successful wording."""
+    def __init__(self, training, learned):
+        self.index = defaultdict(list)
+        self.learned = learned
+        owners = {}
+        self.ambiguous = set()
+        for case in sorted(training, key=lambda c: c['target']):
+            q = case['train']
+            context = frozenset(words(q.get('context', '')[:1024]))
+            forms = [('failed', q['text'])]
+            if learned:
+                forms.append(('confirmed_success', case['success']))
+            for source, text in forms:
+                normalized = tuple(words(text[:1024]))
+                if not normalized:
+                    continue
+                signature = (frozenset(normalized), context - set(normalized))
+                owner = owners.setdefault(signature, case['target'])
+                if owner != case['target']:
+                    self.ambiguous.add(signature)
+                keys = sorted(set(normalized)) if learned else [normalized]
+                for key in keys:
+                    posting = self.index[key]
+                    if len(posting) < 8:
+                        posting.append((case['target'], source, normalized, context, case.get('confirmation')))
+
+    def search(self, query, guard=False, audit=None):
+        terms = tuple(words(query['text'][:1024]))
+        context = set(words(query.get('context', '')[:1024])) - set(terms)
+        keys = sorted(set(terms), key=lambda k: (len(self.index.get(k, ())) or 9, k))[:8] if self.learned else [terms]
+        votes, evidence, seen = Counter(), defaultdict(list), set()
+        reads = evaluated = 0
+        ambiguous = set()
+        strength = defaultdict(set)
+        terms_set = set(terms)
+        for key in keys:
+            for route in self.index.get(key, ()):
+                reads += 1
+                if route in seen or evaluated >= 16:
+                    continue
+                seen.add(route)
+                evaluated += 1
+                target, source, form, gate, confirmation = route
+                cues = terms_set & set(form)
+                shared_context = context & gate - set(form)
+                if not shared_context or not cues:
+                    continue
+                if guard and (frozenset(form), gate - set(form)) in self.ambiguous:
+                    ambiguous.add(target)
+                    continue
+                strength[target].add((frozenset(cues), frozenset(shared_context)))
+                votes[target] += len(cues)
+                evidence[target].append(dict(source=source, query_words=sorted(cues),
+                                             context_words=sorted(shared_context), confirmation=confirmation))
+        if guard:
+            # A competing route must be separable by observed evidence, not by ID order
+            # or by adding redundant forms of the same correction.
+            signatures = defaultdict(set)
+            for node, observations in strength.items():
+                for observation in observations:
+                    signatures[observation].add(node)
+            blocked = {node for node, observations in strength.items()
+                       if all(len(signatures[obs]) > 1 for obs in observations)}
+            for node in blocked:
+                votes.pop(node, None)
+                evidence.pop(node, None)
+            ambiguous.update(blocked)
+        top = sorted(votes, key=lambda n: (-votes[n], n))[:5]
+        if audit is not None:
+            audit['ambiguous_routes'] = sorted(ambiguous)
+        return top, dict(probes=len(keys), posting_reads=reads, inspected=evaluated), dict(evidence)
+
+
+class CorrectionStore:
+    """Explicit lab lifecycle on a caller-owned SQLite connection.
+
+    Writes participate in the caller's transaction. Only `install` creates schema.
+    No supervised lexical weights are derived from these confirmations.
+    """
+    def __init__(self, connection):
+        self.conn = connection
+
+    def install(self):
+        self.conn.execute('''CREATE TABLE IF NOT EXISTS correction_routes_v1 (
+            confirmation TEXT PRIMARY KEY, scope TEXT NOT NULL, target TEXT NOT NULL,
+            failed TEXT NOT NULL, successful TEXT NOT NULL, context TEXT NOT NULL,
+            revoked INTEGER NOT NULL DEFAULT 0 CHECK (revoked IN (0,1)))''')
+        self.conn.execute('''CREATE INDEX IF NOT EXISTS correction_routes_v1_scope
+                             ON correction_routes_v1(scope, revoked)''')
+        self.conn.execute('''CREATE TABLE IF NOT EXISTS correction_routes_clock_v1 (
+                             scope TEXT PRIMARY KEY, generation INTEGER NOT NULL)''')
+
+    def _bump(self, scope):
+        self.conn.execute('''INSERT INTO correction_routes_clock_v1 VALUES (?,1)
+            ON CONFLICT(scope) DO UPDATE SET generation=generation+1''', (scope,))
+
+    def confirm(self, *, confirmation, scope, target, failed, successful, context):
+        fields = (confirmation, scope, target, failed, successful, context)
+        if not all(isinstance(x, str) and x.strip() for x in fields):
+            raise ValueError('Explicit confirmation, scope, target, formulations and context are required')
+        existing = self.conn.execute('''SELECT scope,target,failed,successful,context
+            FROM correction_routes_v1 WHERE confirmation=?''', (confirmation,)).fetchone()
+        if existing is not None:
+            if tuple(existing) != fields[1:]:
+                raise ValueError('Confirmation ID already refers to different evidence')
+            return False
+        if not self.conn.execute("SELECT 1 FROM largo_plazo WHERE concepto=? AND estado='activo'", (target,)).fetchone():
+            raise ValueError('Target is not active')
+        self.conn.execute('''INSERT INTO correction_routes_v1
+            (confirmation,scope,target,failed,successful,context) VALUES (?,?,?,?,?,?)''', fields)
+        self._bump(scope)
+        return True
+
+    def revoke(self, *, confirmation, scope):
+        changed = self.conn.execute('''UPDATE correction_routes_v1 SET revoked=1
+            WHERE confirmation=? AND scope=? AND revoked=0''', (confirmation, scope)).rowcount
+        if changed:
+            self._bump(scope)
+        return bool(changed)
+
+    def _generation(self, scope):
+        row = self.conn.execute('SELECT generation FROM correction_routes_clock_v1 WHERE scope=?', (scope,)).fetchone()
+        return row[0] if row else 0
+
+    def snapshot(self, *, scope):
+        if self.conn.in_transaction:
+            raise RuntimeError("Build snapshots only after committing route changes")
+        generation = self._generation(scope)
+        rows = self.conn.execute('''SELECT confirmation, target, failed, successful, context
+            FROM correction_routes_v1 WHERE scope=? AND revoked=0 ORDER BY confirmation''', (scope,))
+        training = [dict(confirmation=key, target=target, train=dict(text=failed, context=context), success=success)
+                    for key,target,failed,success,context in rows]
+        return (scope, generation, Routes(training, True))
+
+    def suggest(self, *, scope, snapshot, query, enabled=False):
+        if not enabled:
+            return []
+        snapshot_scope, generation, index = snapshot
+        if scope != snapshot_scope or generation != self._generation(scope):
+            return []  # Fail closed until an explicit rebuild.
+        nodes, _, evidence = index.search(query, guard=True)
+        suggestions = []
+        for node in nodes:
+            original = self.conn.execute("SELECT contenido FROM largo_plazo WHERE concepto=? AND estado='activo'",
+                                         (node,)).fetchone()
+            if original is not None:
+                suggestions.append(dict(target=node, content=original[0], evidence=evidence[node]))
+        if generation != self._generation(scope):
+            return []
+        return suggestions

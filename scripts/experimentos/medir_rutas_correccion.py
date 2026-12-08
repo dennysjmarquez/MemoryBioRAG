@@ -1,6 +1,5 @@
 """Shadow comparison of confirmed correction routes; see docs/RUTAS_CORRECCION.md."""
 import argparse
-from collections import Counter, defaultdict
 from contextlib import closing, redirect_stdout
 import json
 from pathlib import Path
@@ -11,8 +10,10 @@ from time import perf_counter_ns
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from scripts.experimentos.medir_neurona_cortical import (
-    BoundedIndex, Signals, backup, fit, grams, shadow_union, store, words,
+    BoundedIndex, Signals, backup, fit, grams, store, words,
 )
+
+from core.memory.correction_routes import Routes, compose_suggestions
 
 FLOOR = .30
 ARMS = ('hybrid', 'alias', 'learned_unguarded', 'learned')
@@ -23,82 +24,9 @@ def overlaps(a, b):
             'trigrams': sorted(grams(a) & grams(b))}
 
 
-class Routes:
-    """Independent context gate, indexed by failed and (optionally) successful wording."""
-    def __init__(self, training, learned):
-        self.index = defaultdict(list)
-        self.learned = learned
-        owners = {}
-        self.ambiguous = set()
-        for case in sorted(training, key=lambda c: c['target']):
-            q = case['train']
-            context = frozenset(words(q.get('context', '')[:1024]))
-            forms = [('failed', q['text'])]
-            if learned:
-                forms.append(('confirmed_success', case['success']))
-            for source, text in forms:
-                normalized = tuple(words(text[:1024]))
-                if not normalized:
-                    continue
-                signature = (frozenset(normalized), context - set(normalized))
-                owner = owners.setdefault(signature, case['target'])
-                if owner != case['target']:
-                    self.ambiguous.add(signature)
-                keys = sorted(set(normalized)) if learned else [normalized]
-                for key in keys:
-                    posting = self.index[key]
-                    if len(posting) < 8:
-                        posting.append((case['target'], source, normalized, context))
 
-    def search(self, query, guard=False, audit=None):
-        terms = tuple(words(query['text'][:1024]))
-        context = set(words(query.get('context', '')[:1024])) - set(terms)
-        keys = sorted(set(terms), key=lambda k: (len(self.index.get(k, ())) or 9, k))[:8] if self.learned else [terms]
-        votes, evidence, seen = Counter(), defaultdict(list), set()
-        reads = evaluated = 0
-        ambiguous = set()
-        strength = defaultdict(set)
-        terms_set = set(terms)
-        for key in keys:
-            for route in self.index.get(key, ()):
-                reads += 1
-                if route in seen or evaluated >= 16:
-                    continue
-                seen.add(route)
-                evaluated += 1
-                target, source, form, gate = route
-                cues = terms_set & set(form)
-                shared_context = context & gate - set(form)
-                if not shared_context or not cues:
-                    continue
-                if guard and (frozenset(form), gate - set(form)) in self.ambiguous:
-                    ambiguous.add(target)
-                    continue
-                strength[target].add((frozenset(cues), frozenset(shared_context)))
-                votes[target] += len(cues)
-                evidence[target].append(dict(source=source, query_words=sorted(cues),
-                                             context_words=sorted(shared_context)))
-        if guard:
-            # A competing route must be separable by observed evidence, not by ID order
-            # or by adding redundant forms of the same correction.
-            signatures = defaultdict(set)
-            for node, observations in strength.items():
-                for observation in observations:
-                    signatures[observation].add(node)
-            blocked = {node for node, observations in strength.items()
-                       if all(len(signatures[obs]) > 1 for obs in observations)}
-            for node in blocked:
-                votes.pop(node, None)
-                evidence.pop(node, None)
-            ambiguous.update(blocked)
-        top = sorted(votes, key=lambda n: (-votes[n], n))[:5]
-        if audit is not None:
-            audit['ambiguous_routes'] = sorted(ambiguous)
-        return top, dict(probes=len(keys), posting_reads=reads, inspected=evaluated), dict(evidence)
-
-
-def combine(base, lexical, route):
-    return shadow_union(base[:5], list(dict.fromkeys(route + lexical))[:5])
+def combine(base, lexical, route, ambiguous=()):
+    return compose_suggestions(base, lexical, route, ambiguous=ambiguous)
 
 
 def measure_base(path, trial, text, target):
@@ -174,7 +102,9 @@ def benchmark(source, cases, root):
                         route = routes['alias' if arm == 'alias' else 'learned']
                         extra, route_work, evidence = route.search(q, guard=arm == 'learned', audit=route_audit)
                         work = {k: work[k] + route_work[k] for k in work}
-                    row['arms'][arm] = dict(**combine(base, lexical, extra), work=work,
+                    veto = route_audit.get('ambiguous_routes', ())
+                    row['arms'][arm] = dict(**combine(base, lexical, extra, veto), work=work,
+                                            blocked_lexical=sorted(set(lexical) & set(veto)),
                                             ms=(perf_counter_ns()-start)/1e6, evidence=evidence,
                                             route_top5=extra, **route_audit)
                 rows.append(row)
@@ -211,6 +141,8 @@ def summarize(reports):
                     injected_route_proposals=sum(n.startswith('qqzxvv') for _,r in selected
                                                 for n in r['arms'][arm].get('route_top5', ()))
                     if mode.startswith('collision') else 0,
+                    reintroduced_ambiguities=sum(len(set(proposed(r)) & set(r['arms'][arm].get('ambiguous_routes', ())))
+                                                 for _,r in selected),
                     queries_with_route_abstention=sum(bool(r['arms'][arm].get('ambiguous_routes'))
                                                        for _,r in selected),
                     target_false_positives=sum(r['kind'] == 'negative' and r['target'] not in r['base']

@@ -67,6 +67,11 @@ def test_shadow_replay_bounds(tmp_path):
     assert collisions['learned_unguarded']['injected_route_proposals'] > 0
     assert collisions['learned']['injected_route_proposals'] == 0
     assert collisions['learned']['queries_with_route_abstention'] > 0
+    assert collisions['learned']['reintroduced_ambiguities'] == 0
+    for row in reports['collision_routes']:
+        guarded = row['arms']['learned']
+        assert not set(guarded['supplemental']) & set(guarded['ambiguous_routes'])
+        assert guarded['top5'] == row['base']
 
 
 def test_guard_detects_duplicate_beyond_posting_cap_and_allows_new_evidence():
@@ -79,3 +84,9 @@ def test_guard_detects_duplicate_beyond_posting_cap_and_allows_new_evidence():
     assert index.search(dict(text='volumen colmado', context='servidor'), guard=True, audit=audit)[0] == []
     assert audit['ambiguous_routes']
     assert index.search(dict(text='volumen saturado', context='oficina'), guard=True)[0] == ['real']
+
+
+def test_combined_veto_keeps_public_page_and_blocks_both_sources():
+    assert combine(['base'], ['ambiguous', 'safe'], ['route', 'ambiguous'], ['ambiguous', 'base']) == {
+        'top5': ['base'], 'supplemental': ['route', 'safe'],
+    }
