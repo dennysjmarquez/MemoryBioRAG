@@ -136,3 +136,9 @@ El adaptador encendido exige `authorize_node(ID)` además del filtro posterior. 
 ### Entrada CLI instalada
 
 El mismo verificador local también está disponible como `biorag evidencia-sombra --db /ruta/respaldo.db --request pedido.json --policy politica.json` (y admite `--confirmations`). Requiere un respaldo existente y rechaza la ruta y los enlaces al archivo de la base activa configurada. Lee el origen con un lease compartido y hace el trabajo en copias temporales. No cambia `biorag buscar`, ni expone una herramienta MCP. La política es para un operador local confiable, no para un agente remoto que pueda elegir su propio archivo de autorización.
+
+### Hardening posterior a la auditoría de `37ff8f4`
+
+`evidencia-sombra` y `core.lifecycle --prepare-correction-shadow` comparten la validación de respaldo: expanden `~`, resuelven enlaces simbólicos y comparan identidad de archivo para rechazar enlaces duros a la base activa configurada. Esto no convierte un archivo arbitrario en respaldo verificado. En la vía de rutas, una palabra vacía del conjunto existente de BioRAG o un token de uno o dos caracteres ya no abre una sonda ni satisface la pista independiente de contexto. No se añadió un diccionario de dominio. Al cambiar las señales elegibles se debe volver a medir recall y contaminación, sin dar por transferidos los resultados anteriores.
+
+No promover esta rama por reemplazo de árbol: preparar un port selectivo sobre la versión de destino y verificar sus cambios de actualizador, empaquetado y releases. El mantenedor debe fijar un checkout limpio del candidato antes de repetir QA y consolidar los informes de respaldo real. La preparación opcional sigue fuera de los pasos de instalación normales y no hay activación para la base viva. La evidencia real con política `static` valida apertura/revocación del extracto, no vigencia dinámica. Las colisiones y `outside_raw_cases=0` siguen siendo resultados abiertos, no un gate aprobado.

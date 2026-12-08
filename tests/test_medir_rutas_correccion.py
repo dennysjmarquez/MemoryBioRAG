@@ -100,3 +100,11 @@ def test_duplicate_guard_does_not_pick_arbitrary_copy():
 
     assert duplicate_content_ids([('a', 'Pestaña  uno'), ('b', 'PESTAÑA\nuno'),
                                   ('c', 'Pestaña dos'), ('empty', None)]) == {'a', 'b'}
+
+
+def test_route_gate_does_not_treat_function_words_as_evidence():
+    route = Routes([dict(target='disk', train=dict(text='error de espacio', context='en servidor'),
+                         success='volumen agotado')], True)
+    assert route.search(dict(text='volumen nuevo', context='en portátil'), guard=True)[0] == []
+    assert route.search(dict(text='parte de otra cosa', context='servidor'), guard=True)[0] == []
+    assert route.search(dict(text='volumen nuevo', context='servidor'), guard=True)[0] == ['disk']

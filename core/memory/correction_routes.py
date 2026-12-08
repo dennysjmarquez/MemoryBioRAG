@@ -12,6 +12,11 @@ def words(text):
     return re.findall(r'[^\W_]+', text.casefold())
 
 
+def route_cues(text):
+    from core.stopwords import STOPWORDS
+    return {token for token in words(text) if len(token) >= 3 and token not in STOPWORDS}
+
+
 def compose_suggestions(base, lexical, routes, *, ambiguous=(), limit=5):
     """Keep the public page intact and apply one veto across supplemental sources."""
     page = list(base[:limit])
@@ -34,7 +39,7 @@ class Routes:
         self.ambiguous = set()
         for case in sorted(training, key=lambda c: c['target']):
             q = case['train']
-            context = frozenset(words(q.get('context', '')[:1024]))
+            context = frozenset(route_cues(q.get('context', '')[:1024]))
             forms = [('failed', q['text'])]
             if learned:
                 forms.append(('confirmed_success', case['success']))
@@ -46,7 +51,7 @@ class Routes:
                 owner = owners.setdefault(signature, case['target'])
                 if owner != case['target']:
                     self.ambiguous.add(signature)
-                keys = sorted(set(normalized)) if learned else [normalized]
+                keys = sorted(route_cues(text[:1024])) if learned else [normalized]
                 for key in keys:
                     posting = self.index[key]
                     if len(posting) < 8:
@@ -54,13 +59,14 @@ class Routes:
 
     def search(self, query, guard=False, audit=None):
         terms = tuple(words(query['text'][:1024]))
-        context = set(words(query.get('context', '')[:1024])) - set(terms)
-        keys = sorted(set(terms), key=lambda k: (len(self.index.get(k, ())) or 9, k))[:8] if self.learned else [terms]
+        query_cues = route_cues(query['text'][:1024])
+        context = route_cues(query.get('context', '')[:1024]) - set(terms)
+        keys = sorted(query_cues, key=lambda k: (len(self.index.get(k, ())) or 9, k))[:8] if self.learned else [terms]
         votes, evidence, seen = Counter(), defaultdict(list), set()
         reads = evaluated = 0
         ambiguous = set()
         strength = defaultdict(set)
-        terms_set = set(terms)
+        terms_set = query_cues
         for key in keys:
             for route in self.index.get(key, ()):
                 reads += 1

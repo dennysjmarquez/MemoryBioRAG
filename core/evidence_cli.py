@@ -135,13 +135,11 @@ def main(argv=None):
     args = parser.parse_args(argv)
     from core.paths import resolve_db_path
 
-    active = Path(resolve_db_path()).expanduser().resolve()
-    source = args.db.expanduser().resolve()
-    if not source.is_file():
-        parser.error('--db must point to an existing isolated backup')
-    if source == active or (active.is_file() and source.samefile(active)):
-        parser.error('Use an isolated backup, not the configured active database')
-    args.db = source
+    from core.database_access import require_isolated_backup
+    try:
+        args.db = require_isolated_backup(args.db, resolve_db_path())
+    except (ValueError, OSError) as exc:
+        parser.error(str(exc))
     request = json.loads(args.request.read_text())
     policy = json.loads(args.policy.read_text())
     if not isinstance(policy, dict) or any(

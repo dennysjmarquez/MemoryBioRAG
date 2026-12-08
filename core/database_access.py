@@ -43,6 +43,17 @@ def _path(database):
     return Path(value).expanduser().resolve()
 
 
+def require_isolated_backup(database, active_database):
+    """Validate an explicit existing source against the configured active file."""
+    source = Path(database).expanduser().resolve()
+    active = Path(active_database).expanduser().resolve()
+    if not source.is_file():
+        raise ValueError('--db must point to an existing isolated backup')
+    if source == active or (active.is_file() and source.samefile(active)):
+        raise ValueError('Use an isolated backup, not the configured active database')
+    return source
+
+
 def _lock_path(database):
     return database.with_name(database.name + '.maintenance.lock')
 

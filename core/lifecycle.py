@@ -129,8 +129,12 @@ def main():
     from core.paths import resolve_db_path
     if args.prepare_correction_shadow and (not args.db or args.update_id or args.pre_update_backup):
         parser.error('--prepare-correction-shadow requires an explicit --db backup and no update flags')
-    if args.prepare_correction_shadow and Path(args.db).resolve() == Path(resolve_db_path()).resolve():
-        parser.error('Correction preparation is restricted to an isolated backup')
+    if args.prepare_correction_shadow:
+        from core.database_access import require_isolated_backup
+        try:
+            args.db = require_isolated_backup(args.db, resolve_db_path())
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
     steps = (CORRECTION_ROUTES_SHADOW,) if args.prepare_correction_shadow else None
     try:
         result = prepare(args.db or resolve_db_path(), steps=steps, pre_update_backup=args.pre_update_backup,
