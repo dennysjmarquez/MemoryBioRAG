@@ -1,0 +1,48 @@
+import sqlite3
+
+from core.memory.source_evidence import SectionRef, section_digest, verify_sections
+
+
+def test_opens_table_not_intro_and_checks_declared_coverage():
+    intro = 'Descripción general, ningún campo enumerado.\n'
+    table = '| campo | tipo |\n| canal | texto |'
+    rules = 'Excluir pruebas. Convertir divisas.'
+    with sqlite3.connect(':memory:') as conn:
+        conn.execute('CREATE TABLE largo_plazo(id INTEGER PRIMARY KEY, concepto, contenido, estado)')
+        conn.executemany('INSERT INTO largo_plazo VALUES (?,?,?,?)', [
+            (1, 'esquema', intro + table, 'activo'), (2, 'reglas', rules, 'activo')])
+        refs = [SectionRef('tabla', 'esquema', 1, len(intro), len(table), section_digest(table)),
+                SectionRef('trials', 'reglas', 2, 0, 16, section_digest(rules[:16])),
+                SectionRef('divisa', 'reglas', 2, 17, len(rules)-17, section_digest(rules[17:]))]
+        opened = verify_sections(conn, ['tabla'], refs[:1], authorize=lambda _: True)
+        assert opened['status'] == 'complete' and opened['verified'][0]['text'] == table
+        incomplete = verify_sections(conn, ['trials', 'divisa', 'comisión'], refs[1:], authorize=lambda _: True)
+        assert incomplete['missing'] == ['comisión'] and incomplete['source_reads'] == 2
+        denied = verify_sections(conn, ['tabla'], refs[:1], authorize=lambda _: False)
+        assert denied['verified'] == [] and denied['source_reads'] == 0
+        conn.execute("UPDATE largo_plazo SET contenido=replace(contenido,'canal','origen') WHERE id=1")
+        changed = verify_sections(conn, ['tabla'], refs[:1], authorize=lambda _: True)
+        assert changed['status'] == 'incomplete' and changed['verified'] == []
+
+
+def test_shadow_adapter_does_not_open_sections_when_off_and_marks_missing_when_on():
+    from core.memory.correction_routes import CorrectionStore, search_with_corrections
+
+    class Memory:
+        def __init__(self, conn):
+            self.conn = conn
+
+        def buscar_por_frase(self, text, limite):
+            return [('summary', 'preview', 1., 'activo', .8, '')], 1
+
+    with sqlite3.connect(':memory:') as conn:
+        memory = Memory(conn)
+        off = search_with_corrections(memory, 'MRR', required_sections=['comisión'])
+        assert 'source_evidence' not in off
+        store = CorrectionStore(conn)
+        store.install()
+        on = search_with_corrections(memory, 'MRR', enabled=True, scope='audit',
+                                     snapshot=store.snapshot(scope='audit'), candidate_filter=lambda _: False,
+                                     required_sections=['comisión'], section_filter=lambda _: False)
+        assert on['base'] == off['base'] and on['total'] == off['total']
+        assert not on['evidence_ready'] and on['source_evidence']['missing'] == ['comisión']

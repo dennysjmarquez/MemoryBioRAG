@@ -201,7 +201,8 @@ class CorrectionStore:
 
 
 def search_with_corrections(memory, text, *, context='', scope=None, snapshot=None,
-                            enabled=False, candidate_filter=None, ledger=None, contextual_query=None):
+                            enabled=False, candidate_filter=None, ledger=None, contextual_query=None,
+                            required_sections=None, section_references=(), section_filter=None):
     """Opt-in shadow adapter: the public engine result is returned unmodified.
 
     A caller must supply its own scope and candidate filter before enabling.
@@ -210,6 +211,8 @@ def search_with_corrections(memory, text, *, context='', scope=None, snapshot=No
     """
     if enabled and (scope is None or snapshot is None or candidate_filter is None):
         raise ValueError('Enabled shadow search requires scope, snapshot and candidate filter')
+    if enabled and required_sections is not None and section_filter is None:
+        raise ValueError('Explicit section authorization is required')
     base, total = memory.buscar_por_frase(text, limite=5)
     result = dict(base=base, total=total, supplemental=[])
     if enabled:
@@ -221,6 +224,14 @@ def search_with_corrections(memory, text, *, context='', scope=None, snapshot=No
         if ledger is not None and contextual_query is not None:
             result['contextual_evidence'] = check_contextual_evidence(
                 ledger, contextual_query, base, result['supplemental'])
+        if required_sections is not None:
+            from core.memory.source_evidence import verify_sections
+
+            result['source_evidence'] = verify_sections(
+                memory.conn, required_sections, section_references, authorize=section_filter)
+            decision = result.get('contextual_evidence')
+            result['evidence_ready'] = (result['source_evidence']['status'] == 'complete'
+                                        and (decision is None or decision['status'] == 'resolved'))
     return result
 
 
