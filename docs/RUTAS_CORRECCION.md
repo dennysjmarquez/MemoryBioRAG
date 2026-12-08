@@ -72,3 +72,19 @@ El adaptador en sombra admite `ledger` y `contextual_query` explícitos para una
 El adaptador opcional acepta `required_sections`, `section_references` y un `section_filter` explícito. El llamador aporta un contrato de hasta ocho requisitos no vacíos y sus referencias autorizadas (ID interno, concepto, rango de caracteres y hash del extracto esperado). Se abre la sección exacta en el original activo, no su vista previa. Una referencia no autorizada no dispara lectura; una sección desplazada o editada queda sin verificar salvo que se vuelva a declarar correctamente. Se hacen hasta ocho lecturas de fragmentos de 4096 caracteres; **esto limita llamadas y tamaño devuelto, no garantiza el costo interno de `substr` de SQLite**.
 
 `source_evidence` separa pasajes verificados de requisitos faltantes y devuelve procedencia. `evidence_ready` solo indica que el contrato declarado se cubrió y, si se pidió una decisión de vigencia, que se resolvió; no certifica que todas las reglas del mundo estén declaradas ni que las referencias sean semánticamente pertinentes. El filtro del llamador debe comprobar autorización, pertinencia y vigencia de cada referencia; la API no deduce relaciones tabla/columna ni aprueba una respuesta por sí sola. No se genera un catálogo automático ni se activa CLI/MCP. Las pruebas cubren abrir la tabla ausente de la vista previa, detectar que falta la tercera regla, denegar sin leer y no confundir un extracto editado con el previamente declarado.
+
+### Entrada local para evidencias y política del operador
+
+```sh
+python scripts/experimentos/verificar_evidencia_local.py \
+  --db /ruta/respaldo.db --request /ruta/privada/pedido.json \
+  --policy /ruta/privada/politica.json > informe-evidencia.json
+```
+
+`pedido.json` declara `scope`, `text`, `required_sections` y `sections` (lista de objetos `{"ref": {"requirement": "formula", "node": "ingresos_2026", "source_id": 42, "start": 0, "length": 100, "sha256": "…"}}`). Los offsets son de caracteres Unicode. Los extractos se incluyen en el informe privado. El archivo de política **lo controla el operador**, no el texto de consulta ni el agente:
+
+```json
+{"finanzas": {"nodes": ["ingresos_2026"], "requirements": {"formula": {"entity": "ingresos", "attribute": "formula", "at": 1780000000}, "tabla": "static"}}}
+```
+
+Una definición fechada requiere resolución explícita de vigencia en el ámbito de la política. Si solo se referencia la ficha sustituida, no se abre ese pasaje; el control devuelve `retrieval_gap`. `static` autoriza comprobar una sección como texto, **no** como afirmación vigente. No se muestran fragmentos ni IDs de fuentes fuera de la lista autorizada en el JSON del informe; la página nativa dentro del adaptador no se modifica. Esto es una entrada local para un operador confiable, no autenticación remota, no protección de logs de diagnóstico y no autorización apta para exponer por MCP. Las referencias siguen siendo explícitas: no se generan ni se curan solas. Todo se ejecuta sobre una copia temporal del respaldo.

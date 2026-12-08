@@ -47,3 +47,38 @@ def test_shadow_adapter_does_not_open_sections_when_off_and_marks_missing_when_o
                                      required_sections=['comisión'], section_filter=lambda _: False)
         assert on['base'] == off['base'] and on['total'] == off['total']
         assert not on['evidence_ready'] and on['source_evidence']['missing'] == ['comisión']
+
+
+def test_operator_policy_blocks_superseded_source_before_opening():
+    from dataclasses import asdict
+    from core.contextual.ledger import Claim, Ledger
+    from scripts.experimentos.verificar_evidencia_local import verify
+
+    class Memory:
+        def __init__(self, conn):
+            self.conn = conn
+
+        def buscar_por_frase(self, text, limite):
+            return [('old', 'not for output', 1., 'activo', .9, ''),
+                    ('private', 'secret', 1., 'activo', .8, '')], 2
+
+    with sqlite3.connect(':memory:') as conn:
+        conn.execute('CREATE TABLE largo_plazo(id INTEGER PRIMARY KEY, concepto, contenido, estado)')
+        conn.executemany('INSERT INTO largo_plazo VALUES (?,?,?,?)',
+                         [(1, 'old', 'gross', 'activo'), (2, 'new', 'net', 'activo')])
+        conn.commit()
+        ledger = Ledger(conn)
+        ledger.add(Claim('old', 'old', 'income', 'formula', 'finance', 'gross', 'wiki', 0., confirmed=True))
+        ledger.add(Claim('new', 'new', 'income', 'formula', 'finance', 'net', 'policy', 1., confirmed=True))
+        ledger.supersede('new', 'old', 'manual revision')
+        policy = {'finance': dict(nodes=['old', 'new'], requirements={
+            'formula': dict(entity='income', attribute='formula', at=2.)})}
+        q = dict(scope='finance', text='ingresos', required_sections=['formula'])
+        old = asdict(SectionRef('formula', 'old', 1, 0, 5, section_digest('gross')))
+        new = asdict(SectionRef('formula', 'new', 2, 0, 3, section_digest('net')))
+        rejected = verify(Memory(conn), dict(q, sections=[dict(ref=old)]), policy)
+        assert rejected['source_evidence']['source_reads'] == 0
+        assert rejected['section_decisions']['formula'] == 'retrieval_gap'
+        assert rejected['authorized_base'] == ['old'] and not rejected['evidence_ready']
+        resolved = verify(Memory(conn), dict(q, sections=[dict(ref=new)]), policy)
+        assert resolved['evidence_ready'] and resolved['source_evidence']['verified'][0]['text'] == 'net'
