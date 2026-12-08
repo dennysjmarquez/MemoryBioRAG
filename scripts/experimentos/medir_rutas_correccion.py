@@ -15,6 +15,7 @@ from scripts.experimentos.medir_neurona_cortical import (
 )
 
 FLOOR = .30
+ARMS = ('hybrid', 'alias', 'learned_unguarded', 'learned')
 
 
 def overlaps(a, b):
@@ -27,6 +28,8 @@ class Routes:
     def __init__(self, training, learned):
         self.index = defaultdict(list)
         self.learned = learned
+        owners = {}
+        self.ambiguous = set()
         for case in sorted(training, key=lambda c: c['target']):
             q = case['train']
             context = frozenset(words(q.get('context', '')[:1024]))
@@ -37,18 +40,25 @@ class Routes:
                 normalized = tuple(words(text[:1024]))
                 if not normalized:
                     continue
+                signature = (frozenset(normalized), context - set(normalized))
+                owner = owners.setdefault(signature, case['target'])
+                if owner != case['target']:
+                    self.ambiguous.add(signature)
                 keys = sorted(set(normalized)) if learned else [normalized]
                 for key in keys:
                     posting = self.index[key]
                     if len(posting) < 8:
                         posting.append((case['target'], source, normalized, context))
 
-    def search(self, query):
+    def search(self, query, guard=False, audit=None):
         terms = tuple(words(query['text'][:1024]))
         context = set(words(query.get('context', '')[:1024])) - set(terms)
         keys = sorted(set(terms), key=lambda k: (len(self.index.get(k, ())) or 9, k))[:8] if self.learned else [terms]
         votes, evidence, seen = Counter(), defaultdict(list), set()
         reads = evaluated = 0
+        ambiguous = set()
+        strength = defaultdict(set)
+        terms_set = set(terms)
         for key in keys:
             for route in self.index.get(key, ()):
                 reads += 1
@@ -57,14 +67,33 @@ class Routes:
                 seen.add(route)
                 evaluated += 1
                 target, source, form, gate = route
-                cues = set(terms) & set(form)
+                cues = terms_set & set(form)
                 shared_context = context & gate - set(form)
                 if not shared_context or not cues:
                     continue
+                if guard and (frozenset(form), gate - set(form)) in self.ambiguous:
+                    ambiguous.add(target)
+                    continue
+                strength[target].add((frozenset(cues), frozenset(shared_context)))
                 votes[target] += len(cues)
                 evidence[target].append(dict(source=source, query_words=sorted(cues),
                                              context_words=sorted(shared_context)))
+        if guard:
+            # A competing route must be separable by observed evidence, not by ID order
+            # or by adding redundant forms of the same correction.
+            signatures = defaultdict(set)
+            for node, observations in strength.items():
+                for observation in observations:
+                    signatures[observation].add(node)
+            blocked = {node for node, observations in strength.items()
+                       if all(len(signatures[obs]) > 1 for obs in observations)}
+            for node in blocked:
+                votes.pop(node, None)
+                evidence.pop(node, None)
+            ambiguous.update(blocked)
         top = sorted(votes, key=lambda n: (-votes[n], n))[:5]
+        if audit is not None:
+            audit['ambiguous_routes'] = sorted(ambiguous)
         return top, dict(probes=len(keys), posting_reads=reads, inspected=evaluated), dict(evidence)
 
 
@@ -133,18 +162,21 @@ def benchmark(source, cases, root):
                     row['overlap'] = {key: overlaps(q['text'], text) for key, text in (
                         ('failed', case['train']['text']), ('confirmed_success', case['success']))}
                     row['overlap']['context'] = overlaps(q.get('context', ''), case['train'].get('context', ''))
-                for arm in ('hybrid', 'alias', 'learned'):
+                for arm in ARMS:
                     start = perf_counter_ns()
                     scores = []
                     _, work = (hybrid if arm == 'hybrid' else reduced).search(
                         q, weights, 64 if arm == 'hybrid' else 48, scored=scores)
                     lexical = [n for n,s in scores if s > FLOOR]
                     extra, evidence = [], {}
-                    if arm in routes:
-                        extra, route_work, evidence = routes[arm].search(q)
+                    route_audit = {}
+                    if arm != 'hybrid':
+                        route = routes['alias' if arm == 'alias' else 'learned']
+                        extra, route_work, evidence = route.search(q, guard=arm == 'learned', audit=route_audit)
                         work = {k: work[k] + route_work[k] for k in work}
                     row['arms'][arm] = dict(**combine(base, lexical, extra), work=work,
-                                            ms=(perf_counter_ns()-start)/1e6, evidence=evidence)
+                                            ms=(perf_counter_ns()-start)/1e6, evidence=evidence,
+                                            route_top5=extra, **route_audit)
                 rows.append(row)
         reports[mode] = rows
     return reports
@@ -164,7 +196,9 @@ def summarize(reports):
                                                for _,r in selected),
                 ordered_changes=sum(r['base'] != reports['original'][i]['base']
                                                        for i,r in selected))
-            for arm in ('hybrid', 'alias', 'learned'):
+            for arm in ARMS:
+                if selected and arm not in selected[0][1]['arms']:
+                    continue
                 def proposed(r):
                     return r['arms'][arm]['supplemental']
                 outside = [r for _,r in selected if r['kind'] == 'heldout' and not r['raw_pool_hit']]
@@ -174,6 +208,11 @@ def summarize(reports):
                                                   for _,r in selected if r['kind'] == 'heldout'),
                     injected_suggestions=sum(n.startswith('qqzxvv') for _,r in selected for n in proposed(r))
                     if mode.startswith('collision') else 0,
+                    injected_route_proposals=sum(n.startswith('qqzxvv') for _,r in selected
+                                                for n in r['arms'][arm].get('route_top5', ()))
+                    if mode.startswith('collision') else 0,
+                    queries_with_route_abstention=sum(bool(r['arms'][arm].get('ambiguous_routes'))
+                                                       for _,r in selected),
                     target_false_positives=sum(r['kind'] == 'negative' and r['target'] not in r['base']
                                                and r['target'] in proposed(r) for _,r in selected),
                     regressions=sum(r['kind'] == 'heldout' and r['target'] in r['base']

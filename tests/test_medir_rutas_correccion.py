@@ -47,8 +47,9 @@ def test_shadow_replay_bounds(tmp_path):
                 heldout=dict(text='zedvol saturado', context='servidor'),
                 negatives=[dict(text='zedvol recarga', context='batería')])
     reports = benchmark(source, [case], tmp_path)
-    for rows in reports.values():
-        assert rows[0]['arms']['learned']['evidence']['disk']
+    for mode, rows in reports.items():
+        if mode != 'collision_routes':
+            assert rows[0]['arms']['learned']['evidence']['disk']
         assert not rows[1]['arms']['learned']['evidence']
         for row in rows:
             for arm in row['arms'].values():
@@ -62,4 +63,19 @@ def test_shadow_replay_bounds(tmp_path):
     assert unrelated['ordered_changes'] == unrelated['work_changes'] == 0
     assert set(reports) == {'original', 'unrelated', 'collision_corpus', 'collision_routes'}
     assert 'raw_pool_hit' in reports['original'][0]['base_with_context']
-    assert summarize(reports)['collision_routes']['taught']['learned']['injected_suggestions'] > 0
+    collisions = summarize(reports)['collision_routes']['taught']
+    assert collisions['learned_unguarded']['injected_route_proposals'] > 0
+    assert collisions['learned']['injected_route_proposals'] == 0
+    assert collisions['learned']['queries_with_route_abstention'] > 0
+
+
+def test_guard_detects_duplicate_beyond_posting_cap_and_allows_new_evidence():
+    training = [dict(target=f'a{i}', train=dict(text='volumen colmado', context='servidor'),
+                     success='volumen colmado') for i in range(10)]
+    training.append(dict(target='real', train=dict(text='volumen saturado', context='servidor oficina'),
+                         success='volumen saturado'))
+    index = Routes(training, True)
+    audit = {}
+    assert index.search(dict(text='volumen colmado', context='servidor'), guard=True, audit=audit)[0] == []
+    assert audit['ambiguous_routes']
+    assert index.search(dict(text='volumen saturado', context='oficina'), guard=True)[0] == ['real']
