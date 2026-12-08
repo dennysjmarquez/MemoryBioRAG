@@ -68,6 +68,9 @@ def test_shadow_replay_bounds(tmp_path):
     assert collisions['learned']['injected_route_proposals'] == 0
     assert collisions['learned']['queries_with_route_abstention'] > 0
     assert collisions['learned']['reintroduced_ambiguities'] == 0
+    corpus = summarize(reports)['collision_corpus']['taught']
+    assert corpus['learned_duplicate_guard']['injected_suggestions'] == 0
+    assert corpus['learned_duplicate_guard']['supplemental_rescues'] == 1
     for row in reports['collision_routes']:
         guarded = row['arms']['learned']
         assert not set(guarded['supplemental']) & set(guarded['ambiguous_routes'])
@@ -90,3 +93,10 @@ def test_combined_veto_keeps_public_page_and_blocks_both_sources():
     assert combine(['base'], ['ambiguous', 'safe'], ['route', 'ambiguous'], ['ambiguous', 'base']) == {
         'top5': ['base'], 'supplemental': ['route', 'safe'],
     }
+
+
+def test_duplicate_guard_does_not_pick_arbitrary_copy():
+    from scripts.experimentos.medir_rutas_correccion import duplicate_content_ids
+
+    assert duplicate_content_ids([('a', 'Pestaña  uno'), ('b', 'PESTAÑA\nuno'),
+                                  ('c', 'Pestaña dos'), ('empty', None)]) == {'a', 'b'}

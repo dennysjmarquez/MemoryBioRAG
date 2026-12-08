@@ -1,5 +1,8 @@
 """Shadow comparison of confirmed correction routes; see docs/RUTAS_CORRECCION.md."""
 import argparse
+from collections import Counter
+import hashlib
+import unicodedata
 from contextlib import closing, redirect_stdout
 import json
 from pathlib import Path
@@ -16,7 +19,7 @@ from scripts.experimentos.medir_neurona_cortical import (
 from core.memory.correction_routes import Routes, compose_suggestions
 
 FLOOR = .30
-ARMS = ('hybrid', 'alias', 'learned_unguarded', 'learned')
+ARMS = ('hybrid', 'alias', 'learned_unguarded', 'learned', 'learned_duplicate_guard')
 
 
 def overlaps(a, b):
@@ -43,6 +46,17 @@ def measure_base(path, trial, text, target):
         trial.unlink()
 
 
+def duplicate_content_ids(rows):
+    """Index exact normalized copies offline; never pick a winner by ID."""
+    fingerprints = {}
+    for node, content in rows:
+        normalized = ' '.join(unicodedata.normalize('NFC', content or '').split()).casefold()
+        if normalized:
+            fingerprints[node] = hashlib.sha256(normalized.encode()).digest()
+    counts = Counter(fingerprints.values())
+    return {node for node, digest in fingerprints.items() if counts[digest] > 1}
+
+
 def benchmark(source, cases, root):
     reports = {}
     taught = [c for c in cases if c['split'] == 'taught']
@@ -63,6 +77,8 @@ def benchmark(source, cases, root):
                             injected_routes.append(dict(target=node, train=template['train'], success=text))
                     conn.execute("INSERT INTO largo_plazo(concepto,contenido,estado) VALUES (?,?,'activo')", (node,text))
             signals = Signals(conn)
+            duplicates = duplicate_content_ids(conn.execute(
+                "SELECT concepto, contenido FROM largo_plazo WHERE estado='activo'"))
         excluded = (set(signals.text) - cohort) | {c['target'] for c in cases}
         initial, _ = signals.pretrain(excluded)
         pairs = []
@@ -100,10 +116,16 @@ def benchmark(source, cases, root):
                     route_audit = {}
                     if arm != 'hybrid':
                         route = routes['alias' if arm == 'alias' else 'learned']
-                        extra, route_work, evidence = route.search(q, guard=arm == 'learned', audit=route_audit)
+                        extra, route_work, evidence = route.search(q, guard=arm in ('learned', 'learned_duplicate_guard'), audit=route_audit)
                         work = {k: work[k] + route_work[k] for k in work}
                     veto = route_audit.get('ambiguous_routes', ())
+                    duplicate_veto = set()
+                    if arm == 'learned_duplicate_guard':
+                        work['duplicate_checks'] = len(lexical)
+                        duplicate_veto = (set(lexical) & duplicates) - set(extra)
+                    lexical = [n for n in lexical if n not in duplicate_veto]
                     row['arms'][arm] = dict(**combine(base, lexical, extra, veto), work=work,
+                                            blocked_duplicates=sorted(duplicate_veto),
                                             blocked_lexical=sorted(set(lexical) & set(veto)),
                                             ms=(perf_counter_ns()-start)/1e6, evidence=evidence,
                                             route_top5=extra, **route_audit)
@@ -133,6 +155,11 @@ def summarize(reports):
                     return r['arms'][arm]['supplemental']
                 outside = [r for _,r in selected if r['kind'] == 'heldout' and not r['raw_pool_hit']]
                 summary[mode][split][arm] = dict(outside_raw_cases=len(outside),
+                    supplemental_rescues=sum(r['kind'] == 'heldout' and r['target'] not in r['base']
+                                             and r['target'] in proposed(r) for _,r in selected),
+                    supplemental_rank1=sum(r['kind'] == 'heldout' and proposed(r)[:1] == [r['target']]
+                                           for _,r in selected),
+                    duplicate_vetoes=sum(len(r['arms'][arm].get('blocked_duplicates', ())) for _,r in selected),
                     outside_raw_pool=sum(r['target'] in proposed(r) for r in outside),
                     outside_with_context_pool=sum(r['target'] in proposed(r) and not r.get('base_with_context', r)['raw_pool_hit']
                                                   for _,r in selected if r['kind'] == 'heldout'),
