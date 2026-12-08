@@ -23,9 +23,11 @@ def main(argv=None):
     confirm.add_argument('recuerdo')
     for field in ('fallo', 'exito', 'contexto'):
         confirm.add_argument('--' + field, required=True)
-    sub.add_parser('listar', help='List local route IDs and status')
+    listing = sub.add_parser('listar', help='List local route IDs and status')
     revoke = sub.add_parser('revocar', help='Revoke a local confirmation by ID')
     revoke.add_argument('id')
+    for command in (confirm, listing, revoke):
+        command.add_argument('--db', help='Existing prepared local SQLite file; defaults to the configured memory')
     args = parser.parse_args(argv)
 
     from core.database_access import connect, connect_readonly
@@ -33,7 +35,7 @@ def main(argv=None):
     from core.paths import resolve_db_path
     from core.schema_status import check_schema_version
 
-    path = Path(resolve_db_path()).expanduser().resolve()
+    path = Path(args.db if args.db is not None else resolve_db_path()).expanduser().resolve()
     try:
         if not path.is_file():
             raise ValueError('No existe la memoria local configurada.')

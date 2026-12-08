@@ -11,7 +11,8 @@ def test_cli_confirm_suggest_revoke(tmp_path, monkeypatch, capsys):
     from biorag import cmd_buscar
 
     path = tmp_path / 'memory.db'
-    monkeypatch.setenv('BIORAG_PATH', str(path))
+    configured = tmp_path / 'configured.db'
+    monkeypatch.setenv('BIORAG_PATH', str(configured))
     conn = sqlite3.connect(path)
     try:
         conn.execute('CREATE TABLE largo_plazo (id INTEGER, concepto, creado_en, categoria, contenido, estado)')
@@ -19,14 +20,19 @@ def test_cli_confirm_suggest_revoke(tmp_path, monkeypatch, capsys):
         conn.execute('ALTER TABLE largo_plazo ADD COLUMN sustantivos_clave TEXT')
         CorrectionStore(conn).install()
         conn.commit()
-        assert main(['confirmar', 'objetivo', '--fallo', 'alerta espacio', '--exito', 'volumen agotado', '--contexto', 'servidor']) == 0
+        assert main(['confirmar', 'objetivo', '--fallo', 'alerta espacio', '--exito', 'volumen agotado', '--contexto', 'servidor', '--db', str(path)]) == 0
         key = capsys.readouterr().out.strip().split()[-1]
-        assert main(['listar']) == 0
+        assert not configured.exists()
+        assert main(['listar', '--db', str(path)]) == 0
         assert key in capsys.readouterr().out
         memory = SimpleNamespace(conn=conn, cursor=conn.cursor(), buscar_por_frase=lambda *a, **k: ([], 0))
         args = ['volumen nuevo', '--contexto-ruta', 'servidor']
         monkeypatch.setenv('BIORAG_RUTAS_CORRECCION', '0')
+        statements = []
+        conn.set_trace_callback(statements.append)
         assert cmd_buscar(memory, args) == 1
+        conn.set_trace_callback(None)
+        assert not any('correction_routes' in sql.lower() for sql in statements)
         assert 'objetivo' not in capsys.readouterr().out
         monkeypatch.setenv('BIORAG_RUTAS_CORRECCION', '1')
         assert cmd_buscar(memory, args) == 0
@@ -48,7 +54,7 @@ def test_cli_confirm_suggest_revoke(tmp_path, monkeypatch, capsys):
         assert cmd_buscar(memory, args) == 1
         with conn:
             conn.execute("UPDATE largo_plazo SET estado='activo'")
-        assert main(['revocar', key]) == 0
+        assert main(['revocar', key, '--db', str(path)]) == 0
         capsys.readouterr()
         assert cmd_buscar(memory, args) == 1
         assert 'objetivo' not in capsys.readouterr().out
