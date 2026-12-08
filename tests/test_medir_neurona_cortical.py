@@ -4,7 +4,7 @@ import subprocess
 import sys
 
 from scripts.experimentos.medir_injerto_lexico import store
-from scripts.experimentos.medir_neurona_cortical import ARMS, fit, ranked
+from scripts.experimentos.medir_neurona_cortical import ARMS, fit, ranked, summarize
 import numpy as np
 
 
@@ -34,4 +34,17 @@ def test_replay(tmp_path):
     assert set(report['runs']) == {'original','unrelated','collision'}
     assert len(report['runs']['original']['rows']) == 3
     assert report['runs']['unrelated']['rows'][0]['metrics']['model_inspected'] == 35
+    assert report['runs']['original']['pretrain_pairs'] == 4
+    assert report['runs']['original']['finetune_pairs'] == 1
     assert source.read_bytes() == before
+
+
+def test_rescue_categories():
+    common = dict(kind='heldout', target='disk', base=[], graft_pool_hit=False,
+                  arms={'modelo': ['disk']})
+    rows = [dict(common, pool_hit=True), dict(common, pool_hit=False),
+            dict(common, pool_hit=True, base=['disk'])]
+    data = {m: {'rows': rows} for m in ('original', 'unrelated', 'collision')}
+    metrics = summarize(data)['modelo']
+    assert metrics['exclusive'] == metrics['top5_rescue'] == 1
+    assert metrics['top5_changes'] == {'unrelated': 0, 'collision': 0}

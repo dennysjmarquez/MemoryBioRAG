@@ -1,6 +1,5 @@
 """Local shadow replay. See docs/NEURONA_CORTICAL_SOMBRA.md for the case contract."""
 import argparse
-from collections import defaultdict
 from contextlib import closing, redirect_stdout
 import json
 from pathlib import Path
@@ -16,9 +15,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from scripts.experimentos.medir_injerto_lexico import backup, store
 from scripts.experimentos.piloto_injerto_contextual import ContextOverlay
 from core.lexical_learning import ensenar_expresion
-from core.ppmi_vectorizer import PPMISVD, _tokenizar
 
-ARMS = ('modelo', '+ppmi', '+ejes', '+grafo')
+ARMS = ('modelo',)
+WIDTH = 4
 
 
 def words(text):
@@ -33,10 +32,10 @@ def similarity(a, b):
     return len(a & b) / max(1, len(a | b))
 
 
-def fit(pairs, width):
+def fit(pairs, width, initial=None, epochs=40):
     """Pairwise hinge with L2; no validation examples or target IDs as features."""
-    w = np.zeros(width)
-    for _ in range(40):
+    w = np.zeros(width) if initial is None else initial.copy()
+    for _ in range(epochs):
         for positive, negative in pairs:
             delta = positive[:width] - negative[:width]
             w *= .999
@@ -47,35 +46,37 @@ def fit(pairs, width):
 
 class Signals:
     def __init__(self, conn):
-        self.text = dict(conn.execute("SELECT concepto, COALESCE(contenido,'') FROM largo_plazo WHERE estado='activo' ORDER BY concepto"))
-        self.ng = {n: grams(n + ' ' + text) for n,text in self.text.items()}
-        corpus = [_tokenizar(n+' '+t) for n,t in self.text.items()]
-        vocab = {w for doc in corpus for w in doc}
-        self.ppmi = PPMISVD(dim=min(100, len(vocab)-1, len(corpus)-1))
-        if self.ppmi.dim < 1:
-            raise ValueError('Corpus insuficiente para PPMI')
-        self.ppmi.entrenar(corpus)
-        self.vectors = {n: self.vector(' '.join([n,t])) for n,t in self.text.items()}
-        self.axes = defaultdict(set)
-        for n,d in conn.execute('SELECT concepto, dimension_id FROM largo_plazo_dimensiones'):
-            self.axes[n].add(d)
-        self.edges = defaultdict(set)
-        for a,b in conn.execute('SELECT origen,destino FROM sinapsis WHERE peso >= .8'):
-            self.edges[a].add(b)
-            self.edges[b].add(a)
-
-    def vector(self, text):
-        v, _, _ = self.ppmi.vector_documento(_tokenizar(text))
-        return v / max(1e-12, np.linalg.norm(v))
+        rows = conn.execute("""SELECT concepto, COALESCE(contenido,''), COALESCE(sinonimos,''),
+                               COALESCE(sustantivos_clave,'') FROM largo_plazo
+                               WHERE estado='activo' ORDER BY concepto""")
+        self.text = {}
+        self.signatures = {}
+        for node, content, synonyms, nouns in rows:
+            self.text[node] = grams(content)
+            self.signatures[node] = grams(f'{node} {synonyms} {nouns}')
 
     def matrix(self, query):
-        q,c = grams(query['text']),grams(query.get('context',''))
-        anchors = set(query.get('anchors', []))
-        axes = set().union(*(self.axes.get(a, set()) for a in anchors))
-        v = self.vector(query['text'])
-        return np.array([[similarity(q,g), similarity(c,g), float(v @ self.vectors[n]),
-                          similarity(axes,self.axes.get(n,set())),
-                          similarity(anchors,self.edges.get(n,set()))] for n,g in self.ng.items()])
+        q, c = grams(query['text']), grams(query.get('context', ''))
+        return np.array([[similarity(q, self.signatures[n]), similarity(q, body),
+                          similarity(c, self.signatures[n]), similarity(c, body)]
+                         for n, body in self.text.items()])
+
+    def pretrain(self, excluded):
+        # Stable, bounded negative sampling; don't train on held-out targets or probes.
+        nodes = [n for n in self.text if n not in excluded]
+        pairs = []
+        for i, node in enumerate(nodes):
+            signature, body = self.signatures[node], self.text[node]
+            if not signature or not body or len(nodes) < 2:
+                continue
+            candidates = [nodes[(i + j) % len(nodes)] for j in range(1, min(9, len(nodes)))]
+            negative = max(candidates, key=lambda n: similarity(signature, self.text[n]))
+            # Different views: no comparison of the signature with itself.
+            pairs.append((np.array([similarity(signature, body), 0., 0., 0.]),
+                          np.array([similarity(self.signatures[negative], body), 0., 0., 0.])))
+            pairs.append((np.array([0., similarity(signature, body), 0., 0.]),
+                          np.array([0., similarity(signature, self.text[negative]), 0., 0.])))
+        return fit(pairs, WIDTH, epochs=5), len(pairs)
 
 
 def ranked(nodes, matrix, w, floor):
@@ -107,7 +108,8 @@ def run(source, cases, tmp, filler):
         matrix = signals.matrix(case['train'])
         for n in case['hard_negatives']:
             pairs.append((matrix[idx[case['target']]], matrix[idx[n]]))
-    weights = [fit(pairs,i) for i in range(2,6)]
+    initial, pretrain_pairs = signals.pretrain({case['target'] for case in cases})
+    weights = [fit(pairs, WIDTH, initial=initial)]
     overlay_path = tmp / 'overlay.db'
     backup(path, overlay_path)
     with store(overlay_path) as db:
@@ -154,7 +156,22 @@ def run(source, cases, tmp, filler):
                 row['metrics'][arm+'_rank_ms']=(perf_counter_ns()-start)/1e6
             row['target']=target
             rows.append(row)
-    return dict(build_ms=build_ms,rows=rows)
+    return dict(build_ms=build_ms, pretrain_pairs=pretrain_pairs, finetune_pairs=len(pairs),
+                pretrain_weights=initial.tolist(), weights=weights[0].tolist(), rows=rows)
+
+
+def summarize(results):
+    rows = results['original']['rows']
+    return {arm: dict(
+        exclusive=sum(r['kind'] == 'heldout' and not r['pool_hit'] and not r['graft_pool_hit']
+                      and r['target'] in r['arms'][arm] for r in rows),
+        top5_rescue=sum(r['kind'] == 'heldout' and r['pool_hit'] and r['target'] not in r['base']
+                        and r['target'] in r['arms'][arm] for r in rows),
+        target_false_positives=sum(r['kind'] == 'negative' and r['target'] not in r['base']
+                                   and r['target'] in r['arms'][arm] for r in rows),
+        top5_changes={m: sum(a['arms'][arm] != b['arms'][arm]
+                             for a,b in zip(rows, results[m]['rows']))
+                      for m in ('unrelated','collision')}) for arm in ARMS}
 
 
 def main():
@@ -181,13 +198,7 @@ def main():
             tmp.mkdir()
             with redirect_stdout(sys.stderr):
                 results[mode]=run(frozen,cases,tmp,None if mode=='original' else mode)
-    rows=results['original']['rows']
-    summary={arm:dict(exclusive=sum(r['kind']=='heldout' and not r['pool_hit'] and not r['graft_pool_hit']
-                                    and r['target'] in r['arms'][arm] for r in rows),
-                      target_false_positives=sum(r['kind']=='negative' and r['target'] not in r['base']
-                                                 and r['target'] in r['arms'][arm] for r in rows),
-                      top5_changes={m:sum(a['arms'][arm]!=b['arms'][arm] for a,b in zip(rows,results[m]['rows']))
-                                    for m in ('unrelated','collision')}) for arm in ARMS}
+    summary = summarize(results)
     print(json.dumps(dict(summary=summary,runs=results),ensure_ascii=False))
 
 
