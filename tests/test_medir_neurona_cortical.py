@@ -93,3 +93,25 @@ def test_union_keeps_full_page_and_labels_filtered_rescue():
     assert report['original']['top5']['rescues']['prepage_discard'] == 0
     assert report['unrelated']['supplemental']['ordered_changes'] == 0
     assert shadow_union(['a'], ['target'])['top5'] == ['a', 'target']
+
+
+def test_bounded_index_and_outside_raw_rescue():
+    from scripts.experimentos.medir_neurona_cortical import BoundedIndex, Signals, grams, summarize_bounded
+
+    def index(size):
+        signals = Signals.__new__(Signals)
+        signals.text = {'target': grams('almacenamiento volumen')}
+        signals.text.update({f'filler{i}': grams('zzqq xxvv') for i in range(size)})
+        signals.signatures = dict.fromkeys(signals.text, set())
+        return BoundedIndex(signals)
+
+    query = {'text': 'almacenamiento'}
+    args = (query, np.array([0., 1., 0., 0.]), 1)
+    top, work = index(0).search(*args)
+    assert index(1000).search(*args) == (top, work)
+    assert top == ['target'] and work['inspected'] == 1
+    assert work['posting_reads'] <= 256 and work['probes'] <= 32
+    row = dict(kind='heldout', target='target', base=[], pool_hit=False,
+               raw_pool_hit=False, bounded=top, bounded_work=dict(work, ms=0.))
+    stats = summarize_bounded({'original': {'rows': [row]}})['original']
+    assert stats['outside_raw_cases'] == stats['rescues']['outside_raw_pool'] == 1

@@ -1,5 +1,6 @@
 """Local shadow replay. See docs/NEURONA_CORTICAL_SOMBRA.md for the case contract."""
 import argparse
+from collections import Counter
 from contextlib import closing, redirect_stdout
 import json
 from pathlib import Path
@@ -56,11 +57,12 @@ class Signals:
             self.text[node] = grams(content)
             self.signatures[node] = grams(f'{node} {synonyms} {nouns}')
 
-    def matrix(self, query):
+    def matrix(self, query, nodes=None):
         q, c = grams(query['text']), grams(query.get('context', ''))
         return np.array([[similarity(q, self.signatures[n]), similarity(q, body),
                           similarity(c, self.signatures[n]), similarity(c, body)]
-                         for n, body in self.text.items()])
+                         for n in (self.text if nodes is None else nodes)
+                         for body in [self.text[n]]], dtype=float).reshape(-1, WIDTH)
 
     def pretrain(self, excluded):
         # Stable, bounded negative sampling; don't train on held-out targets or probes.
@@ -80,6 +82,35 @@ class Signals:
         return fit(pairs, WIDTH, epochs=5), len(pairs)
 
 
+
+class BoundedIndex:
+    MAX_CUES = 32
+    MAX_POSTING = 8
+    MAX_TEXT = 1024
+
+    def __init__(self, signals):
+        self.signals = signals
+        self.postings = {}
+        for n, body in signals.text.items():
+            for gram in body | signals.signatures[n]:
+                posting = self.postings.setdefault(gram, [])
+                if len(posting) < self.MAX_POSTING:
+                    posting.append(n)
+
+    def search(self, query, weights, budget):
+        probe = {key: query.get(key, '')[:self.MAX_TEXT] for key in ('text', 'context')}
+        q, c = grams(probe['text']), grams(probe['context'])
+        cues = sorted(q | c, key=lambda g: (len(self.postings.get(g, ())) or self.MAX_POSTING + 1, g))[:self.MAX_CUES]
+        votes = Counter()
+        reads = 0
+        for gram in cues:
+            for n in self.postings.get(gram, ()):
+                reads += 1
+                votes[n] += 1 + (gram in c)
+        nodes = sorted(sorted(votes, key=lambda n: (-votes[n], n))[:budget])
+        top = ranked(nodes, self.signals.matrix(probe, nodes), weights, .05)
+        return top, dict(probes=len(cues), posting_reads=reads, inspected=len(nodes))
+
 def ranked(nodes, matrix, w, floor):
     scores = matrix[:, :len(w)] @ w
     return [nodes[i] for i in np.argsort(-scores, kind='stable') if scores[i] > floor][:5]
@@ -90,7 +121,7 @@ def fuse(base_scores, cortical_scores, alpha):
     return sorted(base_scores, key=lambda n: -(base_scores[n] + alpha * max(0., cortical_scores.get(n, 0.))))[:5]
 
 
-def run(source, cases, tmp, filler):
+def run(source, cases, tmp, filler, budget=64, bounded_only=False):
     path = tmp / 'corpus.db'
     backup(source,path)
     if filler:
@@ -104,6 +135,9 @@ def run(source, cases, tmp, filler):
     with closing(sqlite3.connect(path)) as conn:
         build_start = perf_counter_ns()
         signals = Signals(conn)
+    index_start = perf_counter_ns()
+    index = BoundedIndex(signals)
+    index_ms = (perf_counter_ns()-index_start)/1e6
     nodes = list(signals.text)
     idx = {n:i for i,n in enumerate(nodes)}
     pairs = []
@@ -111,9 +145,8 @@ def run(source, cases, tmp, filler):
         required = {case['target'], *case['hard_negatives']}
         if not required <= idx.keys():
             raise ValueError(f'IDs no encontrados entre recuerdos activos: {sorted(required - idx.keys())}')
-        matrix = signals.matrix(case['train'])
-        for n in case['hard_negatives']:
-            pairs.append((matrix[idx[case['target']]], matrix[idx[n]]))
+        matrix = signals.matrix(case['train'], [case['target'], *case['hard_negatives']])
+        pairs.extend((matrix[0], negative) for negative in matrix[1:])
     # Freeze the Phase A training cohort, not the rebuilt retrieval corpus.
     with closing(sqlite3.connect(source)) as conn:
         cohort = {n for (n,) in conn.execute("SELECT concepto FROM largo_plazo WHERE estado='activo'")}
@@ -156,29 +189,36 @@ def run(source, cases, tmp, filler):
             start=perf_counter_ns()
             seeds,probes,inspected=overlay.search(query['text'],query.get('context',''))
             graft_ms=(perf_counter_ns()-start)/1e6
-            start=perf_counter_ns()
-            matrix=signals.matrix(query)
-            feature_ms=(perf_counter_ns()-start)/1e6
-            row=dict(kind=kind, base=base, prepage_top5=prepage_top5, raw_pool_hit=target in pool,
-                     pool_hit=target in base_scores, graft=list(seeds)[:5],
-                     graft_pool_hit=target in seeds, metrics=dict(base_ms=base_ms, sql_ticks100=ticks,
-                     graft_ms=graft_ms, probes=probes, graft_inspected=inspected,
-                     model_feature_ms=feature_ms, model_inspected=len(nodes)), arms={})
-            for arm,w in zip(ARMS,weights):
-                start=perf_counter_ns()
-                row['arms'][arm]=ranked(nodes,matrix,w,.05)
-                row['metrics'][arm+'_rank_ms']=(perf_counter_ns()-start)/1e6
             start = perf_counter_ns()
-            cortical_scores = {n: float(matrix[idx[n]] @ weights[0]) for n in base_scores if n in idx}
-            row['fusion'] = {str(alpha): fuse(base_scores, cortical_scores, alpha) for alpha in ALPHAS}
-            row['fusion_scored_pool'] = len(base_scores)
-            row['observed_pool'] = len(pool)
-            row['fusion_target_scored'] = target in cortical_scores
-            row['metrics'].update(fusion_ms=(perf_counter_ns()-start)/1e6)
-            row['union'] = shadow_union(base[:5], row['arms']['modelo'])
+            bounded, work = index.search(query, weights[0], budget)
+            work['ms'] = (perf_counter_ns()-start)/1e6
+            row = dict(kind=kind, base=base, raw_pool_hit=target in pool,
+                       pool_hit=target in base_scores, bounded=bounded, bounded_work=work,
+                       union=shadow_union(base[:5], bounded))
+            if not bounded_only:
+                start=perf_counter_ns()
+                matrix=signals.matrix(query)
+                feature_ms=(perf_counter_ns()-start)/1e6
+                row.update(dict(kind=kind, base=base, prepage_top5=prepage_top5, raw_pool_hit=target in pool,
+                         pool_hit=target in base_scores, graft=list(seeds)[:5],
+                         graft_pool_hit=target in seeds, metrics=dict(base_ms=base_ms, sql_ticks100=ticks,
+                         graft_ms=graft_ms, probes=probes, graft_inspected=inspected,
+                         model_feature_ms=feature_ms, model_inspected=len(nodes)), arms={}))
+                for arm,w in zip(ARMS,weights):
+                    start=perf_counter_ns()
+                    row['arms'][arm]=ranked(nodes,matrix,w,.05)
+                    row['metrics'][arm+'_rank_ms']=(perf_counter_ns()-start)/1e6
+                start = perf_counter_ns()
+                cortical_scores = {n: float(matrix[idx[n]] @ weights[0]) for n in base_scores if n in idx}
+                row['fusion'] = {str(alpha): fuse(base_scores, cortical_scores, alpha) for alpha in ALPHAS}
+                row['fusion_scored_pool'] = len(base_scores)
+                row['observed_pool'] = len(pool)
+                row['fusion_target_scored'] = target in cortical_scores
+                row['metrics'].update(fusion_ms=(perf_counter_ns()-start)/1e6)
+                row['union_reference'] = shadow_union(base[:5], row['arms']['modelo'])
             row['target']=target
             rows.append(row)
-    return dict(build_ms=build_ms, pretrain_pairs=pretrain_pairs, finetune_pairs=len(pairs),
+    return dict(build_ms=build_ms, index_ms=index_ms, pretrain_pairs=pretrain_pairs, finetune_pairs=len(pairs),
                 pretrain_weights=initial.tolist(), weights=weights[0].tolist(), rows=rows)
 
 
@@ -264,11 +304,43 @@ def summarize_fusion(results):
     return summary
 
 
+def summarize_bounded(results):
+    original = results['original']['rows']
+    summary = {}
+    for mode, report in results.items():
+        rows = report['rows']
+        work = [r['bounded_work'] for r in rows]
+        rescues = dict.fromkeys(('ranked_pool', 'prepage_discard', 'outside_raw_pool'), 0)
+        for r in rows:
+            if r['kind'] == 'heldout' and r['target'] not in r['base'] and r['target'] in r['bounded']:
+                rescues[rescue_stage(r)] += 1
+        summary[mode] = dict(rescues=rescues,
+            outside_raw_cases=sum(r['kind'] == 'heldout' and not r['raw_pool_hit'] for r in rows),
+            target_false_positives=sum(r['kind'] == 'negative' and r['target'] not in r['base']
+                                       and r['target'] in r['bounded'] for r in rows),
+            top5_changes=sum(a['bounded'] != b['bounded'] for a,b in zip(original, rows)),
+            work_changes=sum(any(a['bounded_work'][k] != b['bounded_work'][k]
+                                 for k in ('probes', 'posting_reads', 'inspected')) for a,b in zip(original, rows)),
+            max_work={k: max(w[k] for w in work) for k in ('probes', 'posting_reads', 'inspected')},
+            latency_ms=dict(p50=float(np.percentile([w['ms'] for w in work], 50)),
+                            p95=float(np.percentile([w['ms'] for w in work], 95))))
+        if 'arms' in rows[0]:
+            ref = [r for r in rows if r['kind'] == 'heldout' and r['target'] not in r['base']
+                   and r['target'] in r['arms']['modelo']]
+            summary[mode].update(reference_rescues=len(ref),
+                                 retained_rescues=sum(r['target'] in r['bounded'] for r in ref))
+    return summary
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--db',required=True,type=Path)
     parser.add_argument('--cases',required=True,type=Path)
+    parser.add_argument('--budget', type=int, default=64)
+    parser.add_argument('--bounded-only', action='store_true', help='Omitir scorer exhaustivo y fusión diagnóstica')
     args=parser.parse_args()
+    if not 1 <= args.budget <= 256:
+        parser.error('--budget debe estar entre 1 y 256')
     cases=json.loads(args.cases.read_text())
     if not cases:
         parser.error('Se requiere al menos un caso')
@@ -287,10 +359,13 @@ def main():
             tmp=root/mode
             tmp.mkdir()
             with redirect_stdout(sys.stderr):
-                results[mode]=run(frozen,cases,tmp,None if mode=='original' else mode)
-    summary = summarize(results)
-    print(json.dumps(dict(summary=summary, fusion_summary=summarize_fusion(results),
-                          union_summary=summarize_union(results), runs=results),ensure_ascii=False))
+                results[mode]=run(frozen,cases,tmp,None if mode=='original' else mode,args.budget,args.bounded_only)
+    report = dict(budget=args.budget, bounded_summary=summarize_bounded(results),
+                  union_summary=summarize_union(results), runs=results)
+    if not args.bounded_only:
+        report.update(summary=summarize(results), fusion_summary=summarize_fusion(results))
+    print(json.dumps(report, ensure_ascii=False))
+
 
 
 if __name__=='__main__':
