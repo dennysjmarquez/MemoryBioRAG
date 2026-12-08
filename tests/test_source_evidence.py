@@ -166,7 +166,7 @@ def test_public_shadow_cli_returns_only_authorized_original(tmp_path, capsys):
     request.write_text(json.dumps(dict(scope='local', contract='schema', text='schema', sections=[dict(ref=ref)])))
     policy.write_text(json.dumps({'local': dict(nodes=['schema'], requirements={'table': 'static'},
                                                 contracts={'schema': ['table']})}))
-    assert not dispatch_early(['evidencia-sombra', '--db', str(source), '--request', str(request), '--policy', str(policy)])
+    assert dispatch_early(['evidencia-sombra', '--db', str(source), '--request', str(request), '--policy', str(policy)]) == 0
     report = json.loads(capsys.readouterr().out)
     assert report['evidence_ready'] and report['source_evidence']['verified'][0]['text'] == body
     assert source.read_bytes() == before

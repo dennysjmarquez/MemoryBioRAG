@@ -162,6 +162,7 @@ def main(argv=None):
             with store(copy) as memory:
                 report = verify(memory, request, policy)
     print(json.dumps(report, ensure_ascii=False))
+    return 0
 
 
 if __name__ == '__main__':
