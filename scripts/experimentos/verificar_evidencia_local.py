@@ -22,6 +22,13 @@ def verify(memory, request, trusted_policy, *, use_routes=True, require_retrieve
     permissions = trusted_policy[scope]
     allowed = frozenset(permissions['nodes'])
     rules = permissions['requirements']
+    if 'contracts' in permissions:
+        contract = request.get('contract')
+        if contract not in permissions['contracts']:
+            raise ValueError('An authorized evidence contract is required')
+        requirements = permissions['contracts'][contract]
+    else:
+        requirements = request['required_sections']
     contracts = request['sections']
     references, contextual = [], {}
     for entry in contracts:
@@ -51,7 +58,7 @@ def verify(memory, request, trusted_policy, *, use_routes=True, require_retrieve
         memory, request['text'], context=request.get('context', ''), enabled=True,
         scope=scope, snapshot=route_store.snapshot(scope=scope) if use_routes else None,
         candidate_filter=lambda item: use_routes and item['target'] in allowed,
-        required_sections=request['required_sections'], section_references=references,
+        required_sections=requirements, section_references=references,
         section_filter=authorize_section, require_retrieved_sections=require_retrieved,
         use_routes=use_routes,
     )

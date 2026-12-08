@@ -110,3 +110,7 @@ python scripts/experimentos/resumir_auditoria_cortical.py \
 ```
 
 El resumen exporta métricas agregadas y controles fijos, no evidencia ni identificadores del banco. `--evidence` puede omitirse: su control queda sin evaluar (`null`). `outside_raw_status=not_evaluated` no es un éxito. El resumidor no certifica que los tres insumos provengan del mismo commit, respaldo o banco; documentar esos datos para el auditor. `publication_ready` queda en falso incluso si pasan los controles medidos: siguen pendientes revisión de procedencia, autorización/integración del llamador y QA de release. Un cambio en `work_changes` u orden en colisiones no debe ocultarse detrás de cero falsos positivos del objetivo.
+
+### Cobertura fijada por el operador
+
+Para impedir que el propio pedido defina una lista incompleta y aun así obtenga `evidence_ready`, el ámbito de la política puede incluir `"contracts": {"mrr": ["trials", "divisa", "comision"]}`. En ese modo el pedido selecciona `"contract": "mrr"` y no puede reducir sus requisitos con `required_sections`; los pasajes se siguen proporcionando en `sections`. Si el contrato no está autorizado, se rechaza antes de buscar. Los ámbitos sin `contracts` conservan el modo exploratorio de cobertura declarada por el pedido. Ninguno infiere relaciones causales de una cadena de asociaciones.

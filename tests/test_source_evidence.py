@@ -110,3 +110,22 @@ def test_joint_replay_opens_evidence_only_while_route_is_active(tmp_path):
     for mode in ('baseline', 'revoked'):
         assert not stages[mode]['evidence_ready'] and stages[mode]['source_evidence']['source_reads'] == 0
     assert source.read_bytes() == before
+
+
+def test_policy_contract_prevents_request_from_omitting_a_rule(tmp_path):
+    from dataclasses import asdict
+    from scripts.experimentos.medir_injerto_lexico import store
+    from scripts.experimentos.verificar_evidencia_local import verify
+
+    with store(tmp_path / 'contracts.db') as memory:
+        memory.percibir_corto_plazo('reglas', 'Excluir trials.')
+        memory.consolidar_concepto('reglas')
+        id_, = memory.conn.execute("SELECT id FROM largo_plazo WHERE concepto='reglas'").fetchone()
+        ref = asdict(SectionRef('trials', 'reglas', id_, 0, 15, section_digest('Excluir trials.')))
+        policy = {'finance': dict(nodes=['reglas'], requirements={'trials': 'static', 'fee': 'static'},
+                                  contracts={'mrr': ['trials', 'fee']})}
+        request = dict(scope='finance', contract='mrr', text='reglas',
+                       required_sections=['trials'], sections=[dict(ref=ref)])
+        result = verify(memory, request, policy)
+        assert not result['evidence_ready'] and result['source_evidence']['missing'] == ['fee']
+        assert [r['requirement'] for r in result['source_evidence']['verified']] == ['trials']
