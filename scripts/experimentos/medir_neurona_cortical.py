@@ -137,6 +137,8 @@ def run(source, cases, tmp, filler):
             backup(path,base_path)
             with store(base_path) as db:
                 db.last_todos=[]
+                pre_page = []
+                db._capturar_ranking_pre_pagina = pre_page.extend
                 ticks=0
                 def tick():
                     nonlocal ticks
@@ -149,24 +151,16 @@ def run(source, cases, tmp, filler):
                 base=[r[0] for r in top]
                 pool=set(base)|{r[1] for r in db.last_todos}
             base_path.unlink()
-            wide_path = tmp / 'wide.db'
-            backup(path, wide_path)
-            start = perf_counter_ns()
-            with store(wide_path) as db:
-                wide, _ = db.buscar_por_frase(query['text'], limite=max(5, len(pool)))
-            wide_ms = (perf_counter_ns()-start)/1e6
-            wide_path.unlink()
-            base_scores = {r[0]: float(r[4]) for r in top}
-            for r in wide:
-                if r[0] in pool:
-                    base_scores.setdefault(r[0], float(r[4]))
+            base_scores = dict(pre_page)
+            prepage_top5 = [n for n, _ in pre_page[:5]]
             start=perf_counter_ns()
             seeds,probes,inspected=overlay.search(query['text'],query.get('context',''))
             graft_ms=(perf_counter_ns()-start)/1e6
             start=perf_counter_ns()
             matrix=signals.matrix(query)
             feature_ms=(perf_counter_ns()-start)/1e6
-            row=dict(kind=kind, base=base, pool_hit=target in pool, graft=list(seeds)[:5],
+            row=dict(kind=kind, base=base, prepage_top5=prepage_top5, raw_pool_hit=target in pool,
+                     pool_hit=target in base_scores, graft=list(seeds)[:5],
                      graft_pool_hit=target in seeds, metrics=dict(base_ms=base_ms, sql_ticks100=ticks,
                      graft_ms=graft_ms, probes=probes, graft_inspected=inspected,
                      model_feature_ms=feature_ms, model_inspected=len(nodes)), arms={})
@@ -179,8 +173,8 @@ def run(source, cases, tmp, filler):
             row['fusion'] = {str(alpha): fuse(base_scores, cortical_scores, alpha) for alpha in ALPHAS}
             row['fusion_scored_pool'] = len(base_scores)
             row['observed_pool'] = len(pool)
-            row['fusion_target_scored'] = target in base_scores
-            row['metrics'].update(wide_replay_ms=wide_ms, fusion_ms=(perf_counter_ns()-start)/1e6)
+            row['fusion_target_scored'] = target in cortical_scores
+            row['metrics'].update(fusion_ms=(perf_counter_ns()-start)/1e6)
             row['target']=target
             rows.append(row)
     return dict(build_ms=build_ms, pretrain_pairs=pretrain_pairs, finetune_pairs=len(pairs),
@@ -190,7 +184,7 @@ def run(source, cases, tmp, filler):
 def summarize(results):
     rows = results['original']['rows']
     return {arm: dict(
-        exclusive=sum(r['kind'] == 'heldout' and not r['pool_hit'] and not r['graft_pool_hit']
+        exclusive=sum(r['kind'] == 'heldout' and not r.get('raw_pool_hit', r['pool_hit']) and not r['graft_pool_hit']
                       and r['target'] in r['arms'][arm] for r in rows),
         top5_rescue=sum(r['kind'] == 'heldout' and r['pool_hit'] and r['target'] not in r['base']
                         and r['target'] in r['arms'][arm] for r in rows),
@@ -209,7 +203,8 @@ def summarize_fusion(results):
         for alpha in ALPHAS:
             key = str(alpha)
             summary[mode][key] = dict(
-                zero_bonus_drift=sum(r['base'] != r['fusion']['0.0'] for r in rows),
+                zero_bonus_drift=sum(r['prepage_top5'] != r['fusion']['0.0'] for r in rows),
+                public_page_drift=sum(r['base'] != r['prepage_top5'] for r in rows),
                 top5_rescue=sum(r['kind']=='heldout' and r['pool_hit'] and r['target'] not in r['base']
                                 and r['target'] in r['fusion'][key] for r in rows),
                 regressions=sum(r['kind']=='heldout' and r['target'] in r['base']

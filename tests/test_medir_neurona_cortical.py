@@ -40,6 +40,10 @@ def test_replay(tmp_path):
     assert report['runs']['collision']['pretrain_pairs'] == 4
     assert report['summary']['modelo']['top5_changes']['unrelated'] == 0
     assert '0.0' in report['fusion_summary']['original']
+    original = report['runs']['original']['rows']
+    assert any(r['pool_hit'] for r in original)
+    assert all(r['fusion_target_scored'] for r in original if r['pool_hit'])
+    assert report['fusion_summary']['original']['0.0']['zero_bonus_drift'] == 0
     assert source.read_bytes() == before
 
 
@@ -59,3 +63,18 @@ def test_fusion_preserves_base_at_zero_and_adds_bonus():
     assert fuse(base, {'5': 1.}, 0.) == ['0','1','2','3','4']
     assert '5' in fuse(base, {'5': 1., '4': -.5}, .25)
     assert 'foreign' not in fuse(base, {'foreign': 99.}, 1.)
+
+
+def test_capture_includes_candidates_beyond_page(tmp_path):
+    with store(tmp_path / 'ranking.db') as db:
+        for i in range(8):
+            node = f'archivo_volumen_{i}'
+            db.percibir_corto_plazo(node, 'archivo volumen almacenamiento compartido')
+            db.consolidar_concepto(node)
+        captured = []
+        db._capturar_ranking_pre_pagina = captured.extend
+        top, _ = db.buscar_por_frase('archivo volumen', limite=5)
+        assert len(top) == 5
+        assert len(captured) > 5
+        assert fuse(dict(captured), {}, 0.) == [node for node, _ in captured[:5]]
+        assert captured[5][0] not in {row[0] for row in top}
