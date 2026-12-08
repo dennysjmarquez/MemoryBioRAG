@@ -1,0 +1,62 @@
+from scripts.experimentos.medir_rutas_correccion import Routes, combine, overlaps, summarize
+
+
+def test_confirmed_success_bridge_no_failed_word_overlap():
+    training = [dict(target='disk', train=dict(text='no cabía nada', context='servidor'),
+                     success='volumen colmado')]
+    q = dict(text='volumen saturado', context='servidor')
+    assert not overlaps(q['text'], training[0]['train']['text'])['words']
+    assert Routes(training, False).search(q)[0] == []
+    route = Routes(training, True)
+    top, work, evidence = route.search(q)
+    assert top == ['disk']
+    assert evidence['disk'][0]['source'] == 'confirmed_success'
+    assert evidence['disk'][0]['query_words'] == ['volumen']
+    assert route.search(dict(q, context='batería'))[0] == []
+    assert route.search(dict(text='misterio', context='servidor'))[0] == []
+    assert all(work[k] <= limit for k, limit in dict(probes=8, posting_reads=64, inspected=16).items())
+
+    # Synthetic engine outcomes, explicitly simulated rather than inferred from real SQLite.
+    base = ['a', 'b', 'c', 'd', 'e']
+    def row(kind, target, raw, ids, split='taught'):
+        empty = dict(**combine(base, [], []), work=work)
+        return dict(kind=kind, split=split, target=target, raw_pool_hit=raw, base=base,
+                    arms=dict(hybrid=empty, alias=empty, learned=dict(**combine(base, [], ids), work=work)))
+    rows = [row('heldout','disk',False,top), row('negative','disk',False,[]),
+            row('heldout','a',True,top), row('heldout','unknown',False,top,'unseen')]
+    stats = summarize({'original': rows, 'unrelated': list(rows)})
+    learned = stats['unrelated']['taught']['learned']
+    assert learned['outside_raw_pool'] == learned['outside_raw_cases'] == 1
+    assert learned['target_false_positives'] == learned['regressions'] == 0
+    assert learned['ordered_changes'] == learned['work_changes'] == 0
+    assert stats['original']['unseen']['learned']['outside_raw_pool'] == 0
+
+
+def test_shadow_replay_bounds(tmp_path):
+    from scripts.experimentos.medir_rutas_correccion import benchmark, store
+
+    source = tmp_path / 'source.db'
+    with store(source) as db:
+        for node, text in [('disk', 'archivo almacenamiento agotado'), ('battery', 'circuito voltaje'),
+                           ('other', 'proceso servidor')]:
+            db.percibir_corto_plazo(node, text)
+            db.consolidar_concepto(node)
+    before = source.read_bytes()
+    case = dict(target='disk', split='taught', train=dict(text='no cabía nada', context='servidor'),
+                success='zedvol agotado', hard_negatives=['battery'],
+                heldout=dict(text='zedvol saturado', context='servidor'),
+                negatives=[dict(text='zedvol recarga', context='batería')])
+    reports = benchmark(source, [case], tmp_path)
+    for rows in reports.values():
+        assert rows[0]['arms']['learned']['evidence']['disk']
+        assert not rows[1]['arms']['learned']['evidence']
+        for row in rows:
+            for arm in row['arms'].values():
+                assert all(arm['work'][k] <= limit for k, limit in
+                           dict(probes=32, posting_reads=256, inspected=64).items())
+    assert source.read_bytes() == before
+    stats = summarize(reports)['original']['taught']['learned']
+    assert stats['outside_raw_pool'] == 1
+    assert stats['target_false_positives'] == stats['regressions'] == 0
+    unrelated = summarize(reports)['unrelated']['taught']['learned']
+    assert unrelated['ordered_changes'] == unrelated['work_changes'] == 0
