@@ -49,3 +49,14 @@ Además del relleno ajeno: `collision_corpus` añade texto que repite la formula
 El replay usa `core.memory.correction_routes.compose_suggestions`: un veto observado elimina el ID de ambas vías suplementarias. La página pública queda intacta aunque tenga huecos. `reintroduced_ambiguities` mide el contrato directamente; `blocked_lexical` explica los vetos y `injected_suggestions` sigue siendo necesario para contar señuelos que nunca fueron identificados como ambiguos.
 
 `CorrectionStore` añade un ciclo experimental persistente y explícito: instalación, confirmación idempotente, revocación, snapshot por ámbito y revalidación del original activo. El llamador controla la transacción y debe confirmarla antes de reconstruir el snapshot. Una revocación invalida la generación anterior sin reentrenar: este almacén no alimenta pesos supervisados de la vía léxica. `suggest` está desactivado por defecto. Probado con SQLite y backup/restauración, pero **todavía no integrado a `lifecycle`, MCP, CLI ni a la búsqueda de producción**. El ámbito es un filtro lógico, no un mecanismo de autenticación; la autorización y los filtros/revisiones del llamador son trabajo pendiente. La revalidación del prototipo exige un ID activo, no garantiza identidad de revisión si se reutiliza un ID. No ejecutar `install` sobre una DB viva.
+
+## Replay del ciclo persistente con el motor real
+
+```sh
+python scripts/experimentos/reproducir_ciclo_rutas.py \
+  --db /ruta/respaldo.db --cases /ruta/privada/rutas.json > informe-ciclo.json
+```
+
+El ejecutor instala y registra confirmaciones exclusivamente en copias temporales. Por consulta, restaura copias independientes para tres estados: apagado, encendido y con la corrección del objetivo revocada. `search_with_corrections` llama al motor real en los tres estados con el mismo texto literal y devuelve su página sin cambios; las rutas viven en `supplemental`, con original y evidencia en el adaptador. El informe privado omite el contenido original y retiene IDs/pistas. El adaptador requiere ámbito, snapshot y filtro explícitos al encenderse. El replay autoriza solo los IDs enseñados del banco; no sustituye la futura autorización CLI/MCP. Usar snapshots solo con la misma base y después de confirmar las transacciones.
+
+Criterios de esta etapa: `public_page_changes=0`, `revoked_target_suggestions=0`, negativos limpios y rescates observados antes de revocar. Este comando no vuelve a medir el brazo léxico combinado ni colisiones: usar también `medir_rutas_correccion.py`. El adaptador no cambia `buscar_por_frase`, no añade migraciones automáticas ni habilita la función en producción. Antes de integrar una interfaz habitual quedan autorización, validación de revisión/identidad y una corrida local de los dos informes.

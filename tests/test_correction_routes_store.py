@@ -36,3 +36,22 @@ def test_explicit_lifecycle_backup_scope_and_revocation(tmp_path):
         assert store.suggest(scope='one', snapshot=snapshot, query=query, enabled=True) == []
         conn.commit()
         assert store.suggest(scope='one', snapshot=store.snapshot(scope='one'), query=query, enabled=True) == []
+
+
+def test_shadow_replay_uses_engine_without_changing_public_page(tmp_path):
+    from scripts.experimentos.medir_injerto_lexico import store
+    from scripts.experimentos.reproducir_ciclo_rutas import replay, summarize
+
+    source = tmp_path / 'source.db'
+    with store(source) as memory:
+        memory.percibir_corto_plazo('disk', 'archivo almacenamiento agotado')
+        memory.consolidar_concepto('disk')
+    before = source.read_bytes()
+    bank = [dict(target='disk', split='taught', train=dict(text='no cabía', context='servidor'),
+                 success='zedvol agotado', heldout=dict(text='zedvol saturado', context='servidor'),
+                 negatives=[dict(text='zedvol recarga', context='batería')])]
+    report = summarize(replay(source, bank, tmp_path))
+    assert report['enabled_suggestions'] == report['outside_raw_pool'] == 1
+    assert report['public_page_changes'] == report['negative_target_suggestions'] == 0
+    assert report['revoked_target_suggestions'] == 0
+    assert source.read_bytes() == before

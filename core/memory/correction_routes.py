@@ -173,3 +173,24 @@ class CorrectionStore:
         if generation != self._generation(scope):
             return []
         return suggestions
+
+
+def search_with_corrections(memory, text, *, context='', scope=None, snapshot=None,
+                            enabled=False, candidate_filter=None):
+    """Opt-in shadow adapter: the public engine result is returned unmodified.
+
+    A caller must supply its own scope and candidate filter before enabling.
+    Base lookup is deliberately identical in both paths; correction reads only
+    happen when enabled. This adapter does not install or write route tables.
+    """
+    if enabled and (scope is None or snapshot is None or candidate_filter is None):
+        raise ValueError('Enabled shadow search requires scope, snapshot and candidate filter')
+    base, total = memory.buscar_por_frase(text, limite=5)
+    result = dict(base=base, total=total, supplemental=[])
+    if enabled:
+        proposed = CorrectionStore(memory.conn).suggest(
+            scope=scope, snapshot=snapshot, query=dict(text=text, context=context), enabled=True)
+        by_id = {item['target']: item for item in proposed if candidate_filter(item)}
+        merged = compose_suggestions([row[0] for row in base], (), list(by_id))
+        result['supplemental'] = [by_id[node] for node in merged['supplemental']]
+    return result
