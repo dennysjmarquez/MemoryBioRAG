@@ -78,3 +78,18 @@ def test_capture_includes_candidates_beyond_page(tmp_path):
         assert len(captured) > 5
         assert fuse(dict(captured), {}, 0.) == [node for node, _ in captured[:5]]
         assert captured[5][0] not in {row[0] for row in top}
+
+
+def test_union_keeps_full_page_and_labels_filtered_rescue():
+    from scripts.experimentos.medir_neurona_cortical import shadow_union, summarize_union
+
+    base = ['a', 'b', 'c', 'd', 'e']
+    union = shadow_union(base, ['b', 'target', 'target'])
+    assert union == {'top5': base, 'supplemental': ['target']}
+    row = dict(kind='heldout', target='target', base=base, raw_pool_hit=True,
+               pool_hit=False, union=union)
+    report = summarize_union({'original': {'rows': [row]}, 'unrelated': {'rows': [row]}})
+    assert report['original']['supplemental']['rescues']['prepage_discard'] == 1
+    assert report['original']['top5']['rescues']['prepage_discard'] == 0
+    assert report['unrelated']['supplemental']['ordered_changes'] == 0
+    assert shadow_union(['a'], ['target'])['top5'] == ['a', 'target']

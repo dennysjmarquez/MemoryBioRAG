@@ -175,15 +175,63 @@ def run(source, cases, tmp, filler):
             row['observed_pool'] = len(pool)
             row['fusion_target_scored'] = target in cortical_scores
             row['metrics'].update(fusion_ms=(perf_counter_ns()-start)/1e6)
+            row['union'] = shadow_union(base[:5], row['arms']['modelo'])
             row['target']=target
             rows.append(row)
     return dict(build_ms=build_ms, pretrain_pairs=pretrain_pairs, finetune_pairs=len(pairs),
                 pretrain_weights=initial.tolist(), weights=weights[0].tolist(), rows=rows)
 
 
+def shadow_union(base, cortical):
+    """Keep the public page intact; expose distinct cortical IDs as suggestions."""
+    seen = set(base)
+    extra = []
+    for node in cortical[:5]:
+        if node not in seen:
+            seen.add(node)
+            extra.append(node)
+    return {'top5': (base + extra)[:5], 'supplemental': extra}
+
+
+def rescue_stage(row):
+    if row['pool_hit']:
+        return 'ranked_pool'
+    if row['raw_pool_hit']:
+        return 'prepage_discard'
+    return 'outside_raw_pool'
+
+
+def summarize_union(results):
+    summary = {}
+    original = results['original']['rows']
+    for mode, report in results.items():
+        rows = report['rows']
+        stats = {}
+        for view in ('top5', 'supplemental'):
+            counts = dict.fromkeys(('ranked_pool', 'prepage_discard', 'outside_raw_pool'), 0)
+            contamination = 0
+            for row in rows:
+                if row['target'] in row['base'] or row['target'] not in row['union'][view]:
+                    continue
+                if row['kind'] == 'heldout':
+                    counts[rescue_stage(row)] += 1
+                elif row['kind'] == 'negative':
+                    contamination += 1
+            stats[view] = dict(rescues=counts, target_false_positives=contamination,
+                               ordered_changes=sum(a['union'][view] != b['union'][view]
+                                                   for a, b in zip(original, rows)))
+        stats['regressions'] = sum(r['kind'] == 'heldout' and r['target'] in r['base']
+                                  and r['target'] not in r['union']['top5'] for r in rows)
+        summary[mode] = stats
+    return summary
+
+
 def summarize(results):
     rows = results['original']['rows']
     return {arm: dict(
+        prepage_discard_rescue=sum(r['kind'] == 'heldout' and r.get('raw_pool_hit', False)
+                                   and not r['pool_hit'] and r['target'] not in r['base']
+                                   and r['target'] in r['arms'][arm] for r in rows),
         exclusive=sum(r['kind'] == 'heldout' and not r.get('raw_pool_hit', r['pool_hit']) and not r['graft_pool_hit']
                       and r['target'] in r['arms'][arm] for r in rows),
         top5_rescue=sum(r['kind'] == 'heldout' and r['pool_hit'] and r['target'] not in r['base']
@@ -241,7 +289,8 @@ def main():
             with redirect_stdout(sys.stderr):
                 results[mode]=run(frozen,cases,tmp,None if mode=='original' else mode)
     summary = summarize(results)
-    print(json.dumps(dict(summary=summary, fusion_summary=summarize_fusion(results), runs=results),ensure_ascii=False))
+    print(json.dumps(dict(summary=summary, fusion_summary=summarize_fusion(results),
+                          union_summary=summarize_union(results), runs=results),ensure_ascii=False))
 
 
 if __name__=='__main__':
