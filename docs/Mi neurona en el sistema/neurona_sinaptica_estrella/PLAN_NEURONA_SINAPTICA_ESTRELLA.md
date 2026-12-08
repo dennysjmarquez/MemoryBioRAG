@@ -162,7 +162,7 @@ Así, un error de la neurona no puede dejar el sistema peor que hoy. Eso es lo q
 | 5 | E3: consolidación en el sueño, en modo sombra | No (sombra) | Solo tras pasar E1 y E2. **Sin empezar** (ver «Estado verificado» debajo de esta tabla) |
 | 6 | Llevarla al motor | Sí | PR; solo Dennys hace merge. **Hecho (05-12, PR #15–#27 fusionados por Dennys):** el ancla C3 ordena los vecinos del canal 2 en el MCP (`7ce08f2`, `core/memory/anchor_c2.py`, `BIORAG_CANAL2_MODO=ancla_c3` por defecto) y la neurona asociativa (Fuerza de vínculo) da el peso de nacimiento de las co-ocurrencias nuevas (`425cdd3`). Ver `README.md` de esta carpeta |
 
-### Estado verificado contra el código (06-12-2026, HEAD de `arena/da3df5df` tras fusionar `arena/6459e2d0`)
+### Estado verificado contra el código (06-12-2026; reverificado tras fusionar `master` v1.4, `7f3d400`)
 
 | Pieza | Estado [V] | Dónde |
 |---|---|---|
@@ -172,6 +172,9 @@ Así, un error de la neurona no puede dejar el sistema peor que hoy. Eso es lo q
 | Fuerza de vínculo (peso de nacimiento) | en el motor, activa por defecto (`BIORAG_NEURONA_ASOCIATIVA=0` la apaga) | `core/neurona_asociativa.py`, `core/memory/consolidation.py` L90–102 |
 | Retador residual (Paso 4) | cerrado R2, no se sirve | `paso4_neurona/CIERRE_PASO4.md` |
 | Consolidación en el sueño en sombra (Paso 5) | sin empezar | — |
+| Auditoría de C3 en producción (v36.3) | hecha, sin cambios en `core/` | `auditoria_produccion_c3/AUDITORIA_CONTRATOS_Y_COSTO.md` |
+| Rareza local frente a la tabla congelada | medida en sombra; **no se activa**: cumple P1–P6 y P8, falla P7 (costo) | `rareza_local/RESULTADOS_RAREZA_LOCAL.md` |
+| Aviso ante un `BIORAG_CANAL2_MODO` desconocido | en el motor (`logger.warning`, vuelve al orden histórico) | `core/mcp_server/search.py` `_opciones_canal2` |
 
 **Qué cubre lo que ya está y qué no.** La regla existente decide **si** nace una co-ocurrencia. La Fuerza de vínculo
 decide **con qué peso** nace. La Estrella C3 decide **qué vecinos ve** el agente. Lo que todavía no hace nadie es la
@@ -186,7 +189,7 @@ protocolo y OK propios.
 |---|---|
 | F-A: `content_match_counts` con alias `l.contenido` inexistente | **abierto** (`core/memory/search.py` ~L1476–1495, sigue tragado por `except OperationalError: pass`) |
 | F-B: PPMI en bases jóvenes | **abierto** (toca el ranking: QA y OK) |
-| 3: 35 `except OperationalError: pass` | **abierto** (27 en `core/memory/search.py`) |
+| 3: `except OperationalError: pass` | **abierto** (34 en `core/`, 22 en `core/memory/search.py`, recuento del 06-12 tras v1.4) |
 | 4: inmunidad por prioridad 0/1 | **abierto**, sin decisión |
 | 5: `dmn_synthesized` al abrir la base | **abierto**, sin medir |
 | 6: calidad del nacimiento de candidatos | **en parte**: el peso ya lo da la Fuerza de vínculo; **qué pares nacen** sigue con la regla vieja |
