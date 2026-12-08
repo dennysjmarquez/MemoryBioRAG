@@ -65,3 +65,16 @@ def test_no_fusiona_nodos(cerebro_sdm):
     rescatar_fallback_sdm(cerebro_sdm, "mamifero domestico felidae")
     n2 = cerebro_sdm.cursor.execute("SELECT COUNT(*) FROM largo_plazo").fetchone()[0]
     assert n == n2 == 1
+
+
+def test_vector_route_diagnostics_without_query_text(cerebro_sdm, monkeypatch, caplog):
+    from core.memory import constants
+
+    monkeypatch.setattr(constants, 'SDM_FALLBACK_ACTIVO', False)
+    monkeypatch.setattr(constants, 'PPMI_VECTOR_WEIGHT', 0.0)
+    caplog.set_level('DEBUG', logger='biorag.retrieval.vectors')
+    cerebro_sdm.buscar_por_frase('señal privada de prueba')
+    events = [r.getMessage() for r in caplog.records if r.name == 'biorag.retrieval.vectors']
+    assert any(line.startswith('SDM status=disabled') for line in events)
+    assert any(line.startswith('PPMI status=disabled') for line in events)
+    assert all('privada' not in line for line in events)

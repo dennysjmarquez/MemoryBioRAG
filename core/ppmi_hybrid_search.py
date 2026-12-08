@@ -90,6 +90,11 @@ class IndicesBioRAG:
 
             self.todos_los_conceptos = [r[0] for r in con.execute("SELECT concepto FROM nodos")]
             self.n_docs = len(self.todos_los_conceptos)
+            dimensions = {v.size for v in self.token_vecs.values()}
+            dimensions.update(v.size for v in self.vecs.values())
+            if len(dimensions) > 1 or 0 in dimensions:
+                raise ValueError("PPMI index has inconsistent vector dimensions; reindex required")
+            self.vector_dim = next(iter(dimensions), 100)
         finally:
             if auto_close:
                 con.close()
@@ -106,7 +111,7 @@ class IndicesBioRAG:
             vsum = v if vsum is None else vsum + v
             wsum += idf_w
         if vsum is None or wsum < 1e-10:
-            return np.zeros(100)
+            return np.zeros(self.vector_dim)
         return vsum / wsum
 
     def idf_sin(self, q_toks_unique: set, c_name: str, pool_set: set) -> float:
@@ -145,8 +150,8 @@ class IndicesBioRAG:
 
 def score_candidato(idx: IndicesBioRAG, vq: np.ndarray, q_toks_unique: set,
                     es_corta: bool, c_name: str, pool_set: set) -> tuple[float, dict]:
-    vn = idx.vecs.get(c_name, np.zeros(100))
-    s_ppmi = _coseno(vq, vn)
+    vn = idx.vecs.get(c_name)
+    s_ppmi = _coseno(vq, vn) if vn is not None else 0.0
 
     if es_corta:
         s_idf = idx.idf_sin(q_toks_unique, c_name, pool_set)

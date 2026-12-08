@@ -1318,12 +1318,20 @@ def buscar_por_frase(self, frase, profundidad="activos", pagina=1, limite=None, 
     # aceptamos ese coste por resiliencia mientras se implementa un índice Hamming/LSH.
     # Solo corre fuera de modo estricto, con < 3 candidatos y consultas de ≥ 3 tokens.
     # No toca layout SDM ni fusiona nodos; QCR sigue activo para controlar FPs.
-    if (
-        constants.SDM_FALLBACK_ACTIVO
-        and not modo_estricto
-        and len(todos) < 3
-        and len(re.findall(r"\w{2,}", query or "")) >= 3
-    ):
+    vector_log = logging.getLogger("biorag.retrieval.vectors")
+    sdm_before = len(todos)
+    sdm_tokens = len(re.findall(r"\w{2,}", query or ""))
+    if not constants.SDM_FALLBACK_ACTIVO:
+        sdm_reason = "disabled"
+    elif modo_estricto:
+        sdm_reason = "strict"
+    elif sdm_before >= 3:
+        sdm_reason = "pool_threshold"
+    elif sdm_tokens < 3:
+        sdm_reason = "short_query"
+    else:
+        sdm_reason = "ran"
+    if sdm_reason == "ran":
         try:
             from core.sdm import rescatar_fallback_sdm
             _sdm_hits = rescatar_fallback_sdm(
@@ -1348,7 +1356,9 @@ def buscar_por_frase(self, frase, profundidad="activos", pagina=1, limite=None, 
                     _seen_sdm.add(conc)
                     origen_scores[conc] = ("sdm", float(hit["similitud"]))
         except Exception:
-            pass
+            sdm_reason = "error"
+    vector_log.debug("SDM status=%s pool_before=%d tokens=%d added=%d",
+                     sdm_reason, sdm_before, sdm_tokens, len(todos) - sdm_before)
 
     # ─── Merge: inyectar resultados de concepto no encontrados por FTS5 ───
 
@@ -2085,11 +2095,24 @@ def buscar_por_frase(self, frase, profundidad="activos", pagina=1, limite=None, 
     # Short-query IDF/hop components are bounded to stable lexical seeds, not to
     # fallback candidates that may be injected later for unrelated reasons.
     _ppmi_pool_set = set(fts5_conceptos)
-    if constants.PPMI_VECTOR_WEIGHT > 0.0 and self._ppmi_index and tokens_query:
-        try:
-            _ppmi_vq = self._ppmi_index.vector_query(list(tokens_query))
-        except Exception:
-            _ppmi_vq = None
+    ppmi_status = "disabled"
+    if constants.PPMI_VECTOR_WEIGHT > 0.0:
+        if self._ppmi_index is None:
+            ppmi_status = "unavailable"
+        elif not tokens_query:
+            ppmi_status = "no_tokens"
+        else:
+            try:
+                _ppmi_vq = self._ppmi_index.vector_query(list(tokens_query))
+                ppmi_status = "computed"
+            except Exception:
+                _ppmi_vq = None
+                ppmi_status = "error"
+    if vector_log.isEnabledFor(logging.DEBUG):
+        known = getattr(self._ppmi_index, "token_vecs", {})
+        vector_log.debug("PPMI status=%s known=%d total=%d nonzero=%s", ppmi_status,
+                         sum(t in known for t in tokens_query or ()), len(tokens_query or ()),
+                         bool(_ppmi_vq is not None and np.any(_ppmi_vq)))
 
     # La señal temática conserva su matemática asociativa, pero sus perfiles e IDF
     # se calculan solo para las 15 semillas léxicas estables de esta consulta. Esto
