@@ -183,21 +183,28 @@ def summarize(reports):
     return summary
 
 
+def validate_cases(cases):
+    if not cases or len({c['target'] for c in cases}) != len(cases):
+        raise ValueError('Se requiere un ID único por caso')
+    unseen = {c['target'] for c in cases if c['split'] == 'unseen'}
+    for c in cases:
+        if c['split'] not in ('taught', 'unseen') or not c['negatives']:
+            raise ValueError('Cada caso necesita split taught/unseen y negativos')
+        if c['split'] == 'taught' and (not c['hard_negatives'] or bool((unseen | {c['target']}) & set(c['hard_negatives']))
+                or words(c['heldout']['text']) in (words(c['train']['text']), words(c['success']))):
+            raise ValueError('Caso enseñado requiere tercera formulación y hard negatives distintos del objetivo')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--db', required=True, type=Path)
     parser.add_argument('--cases', required=True, type=Path)
     args = parser.parse_args()
     cases = json.loads(args.cases.read_text())
-    if not cases or len({c['target'] for c in cases}) != len(cases):
-        parser.error('Se requiere un ID único por caso')
-    unseen = {c['target'] for c in cases if c['split'] == 'unseen'}
-    for c in cases:
-        if c['split'] not in ('taught', 'unseen') or not c['negatives']:
-            parser.error('Cada caso necesita split taught/unseen y negativos')
-        if c['split'] == 'taught' and (not c['hard_negatives'] or bool((unseen | {c['target']}) & set(c['hard_negatives']))
-                or words(c['heldout']['text']) in (words(c['train']['text']), words(c['success']))):
-            parser.error('Caso enseñado requiere tercera formulación y hard negatives distintos del objetivo')
+    try:
+        validate_cases(cases)
+    except (ValueError, KeyError, TypeError) as exc:
+        parser.error(str(exc))
     with TemporaryDirectory() as directory:
         root = Path(directory)
         frozen = root / 'source.db'

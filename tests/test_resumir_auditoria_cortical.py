@@ -18,3 +18,26 @@ def test_only_aggregate_metrics_and_pending_gates_are_exposed():
     assert report['gates']['evidence_gain_after_correction'] is None
     assert report['gates']['clean_rescues_retained'] and not report['publication_ready']
     assert 'private-id' not in json.dumps(report)
+
+
+def test_one_command_run_aggregates_without_leaking_case_ids(tmp_path):
+    from scripts.experimentos.ejecutar_auditoria_cortical import run_audit
+    from scripts.experimentos.medir_injerto_lexico import store
+
+    source = tmp_path / 'source.db'
+    with store(source) as memory:
+        for node, text in [('private-disk', 'archivo volumen agotado'),
+                           ('private-battery', 'circuito batería'), ('anchor', 'servidor')]:
+            memory.percibir_corto_plazo(node, text)
+            memory.consolidar_concepto(node)
+    before = source.read_bytes()
+    cases = [dict(target='private-disk', split='taught', train=dict(text='no cabía', context='servidor'),
+                  success='zedvol agotado', hard_negatives=['private-battery'],
+                  heldout=dict(text='zedvol saturado', context='servidor'),
+                  negatives=[dict(text='zedvol recarga', context='batería')])]
+    report = run_audit(source, cases, tmp_path)
+    assert report['lifecycle']['enabled_suggestions'] == 1
+    assert not report['lifecycle']['revoked_target_suggestions']
+    assert report['joint_evidence'] is None
+    assert 'private-disk' not in json.dumps(report)
+    assert source.read_bytes() == before

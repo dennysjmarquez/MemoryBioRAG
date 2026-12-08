@@ -114,3 +114,13 @@ El resumen exporta métricas agregadas y controles fijos, no evidencia ni identi
 ### Cobertura fijada por el operador
 
 Para impedir que el propio pedido defina una lista incompleta y aun así obtenga `evidence_ready`, el ámbito de la política puede incluir `"contracts": {"mrr": ["trials", "divisa", "comision"]}`. En ese modo el pedido selecciona `"contract": "mrr"` y no puede reducir sus requisitos con `required_sections`; los pasajes se siguen proporcionando en `sections`. Si el contrato no está autorizado, se rechaza antes de buscar. Los ámbitos sin `contracts` conservan el modo exploratorio de cobertura declarada por el pedido. Ninguno infiere relaciones causales de una cadena de asociaciones.
+
+### Un solo comando de auditoría local
+
+```sh
+OPENBLAS_NUM_THREADS=1 python scripts/experimentos/ejecutar_auditoria_cortical.py \
+  --db /ruta/respaldo.db --cases /ruta/privada/rutas.json \
+  > resumen-auditoria.json 2> auditoria-privada.log
+```
+
+Añadir juntos `--request`, `--policy` y `--confirmations` para incluir la evidencia conjunta. El ejecutor congela el respaldo una vez y ejecuta los controles desde esa semilla. El resumen registra el commit, si hay cambios locales, y cantidades de casos por grupo; no saca IDs, textos ni rutas de archivos. El log de diagnóstico puede ser privado. Ejecutar desde un checkout limpio para atribuir el resultado al commit y compartir solo el resumen. Sin el pedido de evidencia, ese control sigue no evaluado. Esto prepara una revisión; no sustituye QA ni autoriza publicación.
