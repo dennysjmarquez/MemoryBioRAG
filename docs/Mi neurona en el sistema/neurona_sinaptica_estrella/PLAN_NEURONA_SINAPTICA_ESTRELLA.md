@@ -344,7 +344,7 @@ posible. Límites que no se mueven: CPU local, `numpy` puro, sin APIs externas n
 
 ## 10. Cierre de la etapa (06-12-2026, decisión de Dennys)
 
-**En producción (`master`, v1.4):**
+**En producción (`master`, v1.5; v1.5 solo cambió el actualizador):**
 - Estrella C3 (`BIORAG_CANAL2_MODO=ancla_c3`, lineal de 17 entradas, coeficientes congelados) ordena los vecinos del
   canal 2.
 - Fuerza de vínculo (`core/neurona_asociativa.py`) da el peso de nacimiento de las `co_ocurrencia` nuevas.
