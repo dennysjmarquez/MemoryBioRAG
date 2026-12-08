@@ -347,13 +347,13 @@ class UpdateChecker:
                     self._notified_tag = None
             return dict(self._status)
 
-    def check_once(self) -> dict[str, Any]:
+    def check_once(self, *, check_db_sync: bool = True) -> dict[str, Any]:
         """Consulta disponibilidad de actualizaciones según el canal detectado y la base de datos."""
         if not self.enabled:
             return self.status()
 
         # 1. Chequeo prioritario de la Base de Datos: ¿está sellada y sincronizada?
-        db_issue = _check_database_update_status(self._db_path, self._install_root)
+        db_issue = _check_database_update_status(self._db_path, self._install_root) if check_db_sync else None
         if db_issue is not None:
             with self._lock:
                 self._status = {

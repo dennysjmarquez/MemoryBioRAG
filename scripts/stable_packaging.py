@@ -1800,7 +1800,7 @@ def create_stage(root: Path = REPOSITORY_ROOT, requested_version: str | None = N
         if (tree / 'core/memory/anchor_c2.py').is_file():
             # C3 must be actually loadable in the isolated product tree.
             try:
-                result = subprocess.run([sys.executable, '-I', '-B', '-c',
+                result = subprocess.run([sys.executable, '-E', '-B', '-c',
                     'import sys; sys.path.insert(0, sys.argv[1]); from core.memory.anchor_c2 import _load; _load()',
                     str(tree)], cwd=tree, capture_output=True, timeout=45)
                 if result.returncode:
@@ -1828,8 +1828,11 @@ def create_stage(root: Path = REPOSITORY_ROOT, requested_version: str | None = N
             try:
                 wheel_check = _verify_wheel(tree, project, build_dir, build_dir / "wheel-build.log")
             except PackagingError as exc:
-                wheel_check = {"status": "blocked", "detail": str(exc)}
-                blockers.append({"code": "wheel-validation-failed", "path": "pyproject.toml", "message": str(exc)})
+                detail = str(exc)
+                if 'setuptools>=' in detail:
+                    detail += " (Hint: run stage_stable.py with a virtualenv that has 'setuptools>=77' and 'wheel' installed.)"
+                wheel_check = {"status": "blocked", "detail": detail}
+                blockers.append({"code": "wheel-validation-failed", "path": "pyproject.toml", "message": detail})
 
         _add_record_hashes(records, tree)
         files = [asdict(record) for record in sorted(records, key=lambda item: (item.path, item.decision))]

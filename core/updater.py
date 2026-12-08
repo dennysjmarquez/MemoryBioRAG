@@ -108,7 +108,7 @@ def resolve_target(root, channel=None):
         raise UpdateError('CHANNEL_INVALID: Choose dev or stable.')
     from core.mcp_server.update_checker import UpdateChecker
     checker=UpdateChecker(enabled=True, channel='stable')
-    result=checker.check_once()
+    result=checker.check_once(check_db_sync=False)
     tag=result.get('version_remota')
     if result.get('estado') not in ('actualizacion_disponible','actualizado','version_local_mas_reciente') or not tag or not re.fullmatch(r'v?\d+\.\d+(?:\.\d+)?',tag):
         raise UpdateError('STABLE_NOT_APPROVED: The release policy and tag could not be validated.')

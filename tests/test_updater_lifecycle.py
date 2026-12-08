@@ -559,6 +559,7 @@ class UpdateSurfaceTests(unittest.TestCase):
         with patch.object(update_checker.UpdateChecker,'check_once',return_value={'estado':'actualizacion_disponible','version_remota':'v1.4'}) as chk,patch.object(updater,'git',return_value='a'*40) as git:
             target,source=updater.resolve_target(Path('/synthetic'),'stable')
             self.assertEqual(target,'a'*40);self.assertEqual(source,'v1.4')
+            chk.assert_called_once_with(check_db_sync=False)
             self.assertTrue(any('https://github.com/dennysjmarquez/MemoryBioRAG-Stable.git' in call.args[1:]
                                 for call in git.call_args_list))
 

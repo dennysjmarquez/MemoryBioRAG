@@ -13,6 +13,7 @@ Guarantees:
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import shutil
@@ -163,6 +164,33 @@ def sync_tree(src: Path, dst: Path) -> None:
             shutil.copy2(Path(root) / f, target_dir / f)
 
 
+def _discover_matching_artifacts(stage_dir: Path, version: str, attach_dir: Path | None = None) -> list[Path]:
+    """Find verified .zip/.whl artifacts whose release-manifest.json matches TREE_SHA256."""
+    expected_sha = (stage_dir / "TREE_SHA256").read_text(encoding="utf-8").strip()
+    tag = f"v{version.lstrip('v')}"
+    candidates: list[Path] = []
+    if attach_dir is not None:
+        candidates.append(attach_dir)
+    else:
+        releases_root = Path(".stable-release/stable/releases")
+        if releases_root.is_dir():
+            candidates.extend(sorted(releases_root.glob(f"{tag}-*"), reverse=True))
+    for folder in candidates:
+        manifest_file = folder / "release-manifest.json"
+        if not manifest_file.is_file():
+            continue
+        try:
+            manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if manifest.get("source_tree_sha256") != expected_sha:
+            continue
+        paths = [folder / item["path"] for item in manifest.get("artifacts", []) if isinstance(item, dict) and item.get("path")]
+        if paths and all(p.is_file() for p in paths):
+            return paths
+    return []
+
+
 def publish(
     version: str,
     stage_dir: Path,
@@ -170,6 +198,7 @@ def publish(
     message: str,
     dry_run: bool = False,
     branch: str = "main",
+    attach_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Assemble and push the public release, mirroring thought-stream publish.js."""
     tag = f"v{version.lstrip('v')}"
@@ -270,10 +299,11 @@ def publish(
             repo_slug = _url.split("github.com/")[-1]
             msg_tmp = work / "release_notes.md"
             msg_tmp.write_text(clean_msg, encoding="utf-8")
+            artifacts = _discover_matching_artifacts(stage_dir, version, attach_dir=attach_dir)
             gh_cmd = ["gh", "release", "create", tag,
                       "-R", repo_slug,
                       "--title", f"MemoryBioRAG-Stable {tag}",
-                      "--notes-file", str(msg_tmp)]
+                      "--notes-file", str(msg_tmp)] + [str(p) for p in artifacts]
             if _is_prerelease(version):
                 gh_cmd.append("--prerelease")
             if _gh_available():
@@ -324,6 +354,7 @@ def main() -> int:
     parser.add_argument("--message", help="Raw release notes text")
     parser.add_argument("--dry-run", action="store_true", help="Perform full build and audit without pushing to remote")
     parser.add_argument("--branch", default="main", help="Target branch (default: main)")
+    parser.add_argument("--attach-dir", help="Optional release directory containing release-manifest.json, .zip, and .whl to attach")
 
     args = parser.parse_args()
 
@@ -344,6 +375,7 @@ def main() -> int:
             message=message,
             dry_run=args.dry_run,
             branch=args.branch,
+            attach_dir=Path(args.attach_dir).resolve() if args.attach_dir else None,
         )
         return 0
     except PublishError as exc:
