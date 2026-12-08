@@ -98,3 +98,15 @@ El comando ejecuta `baseline`, `enabled` y `revoked` sobre tres copias de la mis
 ### Control de copias léxicas sin ruta competidora
 
 `learned_duplicate_guard` conserva la guardia de rutas y añade un veto suplementario: si varios recuerdos activos tienen exactamente el mismo contenido tras normalizar Unicode, espacios y mayúsculas, no elige un representante por ID desde la vía léxica. Una ruta no ambigua puede corroborar uno de esos IDs. No cambia la página base. `learned` conserva la política anterior para comparar; revisar `supplemental_rescues`, `supplemental_rank1`, `duplicate_vetoes`, `injected_suggestions` e invariancia en cada condición. El conjunto de duplicados se reconstruye sobre cada corpus. Se hacen hasta cinco comprobaciones de pertenencia adicionales por consulta (`duplicate_checks`), sin lecturas de listas ni scoring adicional. Esto prueba copias textuales, no paráfrasis ni colisiones de vocabulario con contenido realmente distinto; también puede suprimir duplicados legítimos, por eso permanece experimental.
+
+## Paquete de entrega al auditor
+
+En el mismo checkout y con el banco reservado local, generar tres informes privados: `medir_rutas_correccion.py` (rutas y colisiones), `reproducir_ciclo_rutas.py` (ciclo persistente), y `verificar_evidencia_local.py --confirmations …` (evidencia conjunta). Los dos primeros usan `--db … --cases …`; el tercero usa el pedido, la política y las confirmaciones descritas arriba. No subir los JSON crudos: incluyen IDs, pistas o extractos.
+
+```sh
+python scripts/experimentos/resumir_auditoria_cortical.py \
+  --routes informe-rutas.json --lifecycle informe-ciclo.json \
+  --evidence informe-conjunto.json > resumen-auditoria.json
+```
+
+El resumen exporta métricas agregadas y controles fijos, no evidencia ni identificadores del banco. `--evidence` puede omitirse: su control queda sin evaluar (`null`). `outside_raw_status=not_evaluated` no es un éxito. El resumidor no certifica que los tres insumos provengan del mismo commit, respaldo o banco; documentar esos datos para el auditor. `publication_ready` queda en falso incluso si pasan los controles medidos: siguen pendientes revisión de procedencia, autorización/integración del llamador y QA de release. Un cambio en `work_changes` u orden en colisiones no debe ocultarse detrás de cero falsos positivos del objetivo.
