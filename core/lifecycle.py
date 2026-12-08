@@ -33,6 +33,29 @@ def _database_schema(context):
     return migrate(context.database, existing_backup=context.pre_update_backup)
 
 
+def _correction_routes_shadow(context):
+    """Optional additive preparation; doesn't enable read-side behavior."""
+    from contextlib import closing
+    from core.database_access import connect, maintenance
+    from core.memory.correction_routes import CorrectionStore
+
+    if not context.database.is_file():
+        raise FileNotFoundError('An existing isolated backup is required')
+    with maintenance(context.database), closing(connect(context.database)) as conn:
+        conn.execute('BEGIN IMMEDIATE')
+        with conn:
+            CorrectionStore(conn).install()
+            tables = ('correction_routes_v1', 'correction_routes_identity_v1', 'correction_routes_clock_v1')
+            for table in tables:
+                conn.execute(f'SELECT 1 FROM {table} LIMIT 1').fetchone()
+            if conn.execute('PRAGMA quick_check').fetchall() != [('ok',)]:
+                raise RuntimeError('Correction routes backup failed quick_check')
+    return dict(status='ok', enabled=False, schema='correction_routes_v1')
+
+
+CORRECTION_ROUTES_SHADOW = Step('correction-routes-shadow', _correction_routes_shadow)
+
+
 STEPS = (Step('database-schema', _database_schema),)
 
 
@@ -98,12 +121,19 @@ def prepare(database, *, steps=None, pre_update_backup=None, update_id=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--db')
+    parser.add_argument('--prepare-correction-shadow', action='store_true',
+                        help='Prepare route tables on an explicitly supplied isolated backup; leave disabled')
     parser.add_argument('--pre-update-backup', help='Uso interno: respaldo pre-update validado de esta DB')
     parser.add_argument('--update-id', help='Internal: full Git commit ID to record after verified preparation')
     args = parser.parse_args()
     from core.paths import resolve_db_path
+    if args.prepare_correction_shadow and (not args.db or args.update_id or args.pre_update_backup):
+        parser.error('--prepare-correction-shadow requires an explicit --db backup and no update flags')
+    if args.prepare_correction_shadow and Path(args.db).resolve() == Path(resolve_db_path()).resolve():
+        parser.error('Correction preparation is restricted to an isolated backup')
+    steps = (CORRECTION_ROUTES_SHADOW,) if args.prepare_correction_shadow else None
     try:
-        result = prepare(args.db or resolve_db_path(), pre_update_backup=args.pre_update_backup,
+        result = prepare(args.db or resolve_db_path(), steps=steps, pre_update_backup=args.pre_update_backup,
                          update_id=args.update_id)
     except PreparationError as exc:
         print(json.dumps(dict(status='failed', failed_step=exc.step, completed=exc.completed, error=str(exc)), ensure_ascii=False))

@@ -124,3 +124,7 @@ OPENBLAS_NUM_THREADS=1 python scripts/experimentos/ejecutar_auditoria_cortical.p
 ```
 
 Añadir juntos `--request`, `--policy` y `--confirmations` para incluir la evidencia conjunta. El ejecutor congela el respaldo una vez y ejecuta los controles desde esa semilla. El resumen registra el commit, si hay cambios locales, y cantidades de casos por grupo; no saca IDs, textos ni rutas de archivos. El log de diagnóstico puede ser privado. Ejecutar desde un checkout limpio para atribuir el resultado al commit y compartir solo el resumen. Sin el pedido de evidencia, ese control sigue no evaluado. Esto prepara una revisión; no sustituye QA ni autoriza publicación.
+
+### Preparación opcional mediante lifecycle
+
+Para un **respaldo aislado**: `python -m core.lifecycle --prepare-correction-shadow --db /ruta/respaldo.db`. El paso aditivo toma la exclusión de mantenimiento de `database_access`, prepara en transacción, verifica `quick_check` y no habilita la lectura. No forma parte de `STEPS` por defecto; requiere ruta explícita y rechaza la DB configurada como activa. Esa comparación no sustituye la responsabilidad del operador de elegir un respaldo. No hay cambio en instalación, actualización, CLI habitual o MCP. El paso no valida aún autorización del llamador ni ejecuta QA de publicación.
