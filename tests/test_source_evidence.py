@@ -41,6 +41,7 @@ def test_shadow_adapter_does_not_open_sections_when_off_and_marks_missing_when_o
         assert 'source_evidence' not in off
         store = CorrectionStore(conn)
         store.install()
+        conn.commit()
         on = search_with_corrections(memory, 'MRR', enabled=True, scope='audit',
                                      snapshot=store.snapshot(scope='audit'), candidate_filter=lambda _: False,
                                      required_sections=['comisión'], section_filter=lambda _: False)
