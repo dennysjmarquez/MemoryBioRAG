@@ -52,6 +52,25 @@ el cambio. La «relación real» solo se usa para auditar: dos frases del mismo 
 
 **Pasa 5 de 5.** En desarrollo (donde se diseñó) salió lo mismo: zh 0 → 247 (45,8 %), ja 0 → 502 (29,1 %).
 
+**Nota sobre N4 (aclaración añadida el 06-12; no cambia el veredicto)** [V]. `CRITERIOS.md` no fijó el denominador
+del «grado medio». `medir_nacimiento.py` (función `analizar`) lo calcula como `2 × pares / recuerdos`:
+- **pares:** aristas no dirigidas entre recuerdos del mundo, sin duplicar A→B y B→A. Por eso «sinapsis» (filas de la
+  tabla) y pares pueden diferir: es 367 filas / 366 pares; en 532 / 520; zh y ja coinciden.
+- **recuerdos:** los 584 del mundo sellado en cada idioma, **incluidos los que no tienen ninguna sinapsis**.
+
+Con la otra lectura posible, el grado medio solo sobre recuerdos con alguna sinapsis, N4 también pasa: es 3,34,
+en 3,66, zh 2,23 y ja 3,15, con un umbral de 2 × 3,66 = 7,32. El grado máximo no depende del denominador.
+
+**Entorno exacto de la construcción** (`BASE_ENV` en `medir_nacimiento.py`; es lo que el párrafo de método llama «mismo
+entorno»):
+- `BIORAG_WORDNET_ENABLED=0`;
+- `BIORAG_NO_LOG=1`, que también apaga el registro de búsquedas (`log_busquedas`);
+- `PYTHONHASHSEED=18`;
+- `HOME` aislado en `/tmp/h1_nacimiento/home`.
+
+Cada idioma se construye en un subproceso aparte. Con `BIORAG_NO_LOG=1` no se debe ejecutar la suite de pytest: hay
+pruebas, como `tests/test_calibracion_conforme.py`, que necesitan `log_busquedas`.
+
 **Ablación hecha en desarrollo, antes de mirar el sellado** [V]: sin la regla «bigrama solo de hiragana no cuenta»,
 el japonés da 1434 sinapsis con un 15,8 % de precisión y grado medio 6,9 (hubs de gramática). Con la regla: 502,
 29,1 % y 2,4. Por eso se quedó.

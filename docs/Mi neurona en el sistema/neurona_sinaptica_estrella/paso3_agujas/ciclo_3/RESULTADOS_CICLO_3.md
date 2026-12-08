@@ -516,6 +516,15 @@ Los dos documentos excluidos por solapamiento:
 - `热风/六十三“与幼者”`: repite la nota «本篇最初发表于一九一九年十一月一日» de otro ensayo de E ∪ V;
 - `《自选集》自序`: cita una frase de `《野草》简介`.
 
+**Nota sobre los corchetes 〔…〕 en G_zh2 (añadida el 06-12, sin regenerar nada)** [V]:
+- El corte de notas editoriales quita solo las llamadas **numéricas** 〔n〕 y el bloque 注释.
+- En `g_zh2/paquete_ciego/recuerdos_gn_zh2.jsonl` quedan **3 recuerdos** con corchetes no numéricos: 〔短柱天净纱〕 (1)
+  y 〔颠倒阳春曲〕 (2). Son nombres de melodía (曲牌) que forman parte del propio texto de Lu Xun, en pasajes escritos
+  como piezas cantadas («（唱）：〔…〕»). **No son notas editoriales**, y se dejan, igual que los 〔…〕 de los autores en
+  ja.
+- Cuando `g_zh2/paquete_ciego/LICENCIAS.md` dice «se quitaron las notas editoriales (注释) y sus llamadas 〔n〕», se
+  refiere solo a esas llamadas numéricas. El paquete ciego, su manifiesto y sus huellas no se tocaron.
+
 ### Candado de `syn` (`validar_gn_zh2`): comprobación sobre archivos conocidos [V]
 
 | declaraciones | términos 2–3 | pares compartidos | máx. % de recuerdos | resultado |

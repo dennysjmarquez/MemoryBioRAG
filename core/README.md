@@ -84,7 +84,7 @@ agente ─► core/mcp_server/ ─► core/memory_store.py (fachada) ─► core
 
 | Archivo | Qué es | Por qué existe / qué aporta | Se conecta con | Estado |
 |---|---|---|---|---|
-| `neurona_asociativa.py` | Neurona 2: ¿dos recuerdos de verdad tienen que ver? (fuerza 0–1) | Juzgar enlaces; reemplazo propuesto de la hormiguita | **Nadie la llama** (a propósito) | Construida, calibrada y **cerrada**, pero **sin cablear**. Se probó como peso de nacimiento: QA idéntica → revertida (76fe11c). Cortar enlaces al nacer baja el recall (exp. 13). Lugar pendiente: elegir qué asociaciones ve el agente (canal 2). Irá a `core/memory/neuronas/` |
+| `neurona_asociativa.py` | **Fuerza de vínculo**: ¿dos recuerdos de verdad tienen que ver? (fuerza 0–1) | Dar el **peso de nacimiento** de las sinapsis `co_ocurrencia` nuevas | `core/memory/consolidation.py` (`peso_nacimiento`, clase `Juez`), solo al consolidar | **Activa por defecto** desde `425cdd3` (05-12-2026). El motor decide antes si el enlace nace, sus extremos y su tipo; la neurona solo da el peso (`0,50 + 0,50 × f`, tope `0,90`) y, si falla o no hay propuesta válida, se usa el peso histórico. No decide qué pares nacen, no poda, no reescribe enlaces existentes ni manuales y no reordena resultados. `BIORAG_NEURONA_ASOCIATIVA=0` (con reinicio) recupera el peso histórico para nacimientos futuros. **No ordena el canal 2:** eso lo hace la Estrella C3 (`core/memory/anchor_c2.py`). Antecedentes: la prueba de v35 como peso de nacimiento dio QA idéntica y se revirtió (`76fe11c`); cortar enlaces al nacer bajaba el recall (exp. 13). Ver la sección «Fuerza de vínculo — estado actual» del README raíz |
 
 ### Sin uso en el sistema (huérfanos: revisar, **no borrar sin decisión**)
 

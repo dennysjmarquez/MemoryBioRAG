@@ -1,6 +1,9 @@
 # La segunda neurona estrella: la neurona sináptica (plan guía)
 
-**Fecha:** 2026-11-25. **Estado:** plan de trabajo. **No hay código en el motor.**
+**Fecha:** 2026-11-25. **Estado (06-12-2026): ETAPA CERRADA por decisión de Dennys.** Estrella C3 y Fuerza de vínculo
+están en el motor y cubren el objetivo de producción sin arriesgar el Recall. Lo que queda abierto se archiva como
+ideas futuras (v37/v38), **sin ciclo activo** (ver §10). *El resto del texto conserva su redacción de trabajo
+original.*
 **Pedido del usuario:** que la neurona que juzga las sinapsis del grafo sea «estrella de lujo», igual o más
 blindada que la de re-ranqueo (`core/memory/neurona.py`), «no de juguete, de verdad», y con una mirada amplia
 sobre las agujas, sin encerrarse en una sola idea.
@@ -159,7 +162,7 @@ Así, un error de la neurona no puede dejar el sistema peor que hoy. Eso es lo q
 | H2 | **Inhibición lateral (L533–575) y escalado global de importancia 4b (L577–588)**, separados | Todavía no | **Propuesta de protocolo para revisión** (`h2_propuesta/PROPUESTA_PROTOCOLO_H2.md`): v2 corregida tras la revisión: texto ≠ verdad (tema/puente/accidental), invariancia estricta = 0, K4 sin castigar puentes, registro por ciclo de H2 y 4b; solo sintético (PUD no sin nueva autorización), brazos T/−H2/−4b/−H2−4b, criterios K1–K9. **v2 aprobada y medida** (diagnóstico, `h2_medicion/RESULTADOS.md`): en sueños seguidos H2 duerme a todo D que seguía activo al añadir I sin ningún carácter común (101→0); 4b cruza 0,70 con I a 3000 sin H2 y cambia la importancia de todo D; sin H2 suben las aristas accidentales (×1,1–2,3) y los puentes, y el sueño cuesta 2×; −H2−4b cumple K1/K3/K6/K8 pero falla K4 y K7; el buscador cambia 1–7 % del top-5 aun con D idéntico («no atribuido»). **Aceptado como diagnóstico.** Siguiente: `h2_propuesta/PROPUESTA_PROTOCOLO_CICLO2.md` (H2-local, 4b-propio, K2′/atribución′/M3′; tipo de sinapsis como aguja del Paso 3), solo documento, en revisión. Nada implementado; E3 abierto, sin E4. **Ciclo 2 medido** (`h2_ciclo2/RESULTADOS_CICLO2.md`): ningún brazo cumple K1–K8; −H2−4b es el único invariante en estado; H2-local no aísla D de I; la Neurona 1 multiplica el residual del top-k; K8 medido (estricto ✗ en todos por fallos del motor F-A/F-B, `h2_ciclo2/HALLAZGOS_DEL_MOTOR_K8.md`). **Cerrado como diagnóstico (26-11)**, sin ciclo 3; T sigue; ticket «invariancia del sueño» abierto con vías V1–V4 (`h2_ciclo2/CIERRE_Y_LECTURA_CIENTIFICA.md`) |
 | 3 | **Batería de agujas** (S, S_idf, X, B, K, G_ciego, R de referencia, tipo + prioridad, latente local de 2 saltos; Δt excluida), cada una con invariancia, bucle, AUC por idioma y aporte sobre el piso | No | **Protocolo para revisión** (`paso3_agujas/PROTOCOLO_PASO3.md`): capa L sintética (invariancia, bucle, costo; sin valor) + capa V con corpus públicos y declaraciones **escritas a ciegas** (valor); criterios C3.1–C3.8 fijados antes; nota para el Paso 4 sobre la invariancia del aprendizaje. **Hecho (01-12):** capa L, capa V con escritores ciegos en los 4 idiomas y Ciclo 3 sellado (`paso3_agujas/ciclo_3/RESULTADOS_CICLO_3.md`): ancla lineal de 17 entradas (9 tipos + fuerza + 7 agujas), pesos congelados `0356cb4`; Δ MRR@5 sobre el piso en la prueba sellada: es +0,218, en +0,335, ja +0,201, zh +0,521 (G_zh2), todos con IC95 inferior > 0,14 |
 | 4 | **Protocolo v4 + E2:** la neurona con el molde completo, entrenada con el examen de rescate, en copias. Compara dos formas de entrenar con el mismo piso, la misma guardia del 20 % y los 4 idiomas (nota 9.1) | No | Gana al piso en la guardia sin bajar ninguna categoría ni idioma. **Cerrado como R2 (06-12, decisión de Dennys)** (`paso4_neurona/CIERRE_PASO4.md`): en la 4A.3 ningún retador residual pasó la selección en Validación (G0 por defecto); la 4A.4 no se ejecutó y la Guardia J1, J2 y A7 quedan sin abrir. Se sirve el ancla congelada sola |
-| 5 | E3: consolidación en el sueño, en modo sombra | No (sombra) | Solo tras pasar E1 y E2. **Sin empezar** (ver «Estado verificado» debajo de esta tabla) |
+| 5 | E3: consolidación en el sueño, en modo sombra | No (sombra) | Solo tras pasar E1 y E2. **Archivado (06-12, decisión de Dennys):** no se abre; queda como idea para v37/v38 (§10) |
 | 6 | Llevarla al motor | Sí | PR; solo Dennys hace merge. **Hecho (05-12, PR #15–#27 fusionados por Dennys):** el ancla C3 ordena los vecinos del canal 2 en el MCP (`7ce08f2`, `core/memory/anchor_c2.py`, `BIORAG_CANAL2_MODO=ancla_c3` por defecto) y la neurona asociativa (Fuerza de vínculo) da el peso de nacimiento de las co-ocurrencias nuevas (`425cdd3`). Ver `README.md` de esta carpeta |
 
 ### Estado verificado contra el código (06-12-2026; reverificado tras fusionar `master` v1.4, `7f3d400`)
@@ -171,7 +174,7 @@ Así, un error de la neurona no puede dejar el sistema peor que hoy. Eso es lo q
 | Estrella C3 (canal 2, Pasos 3 y 6) | en el motor, activa por defecto | `core/memory/anchor_c2.py`, `core/memory/c3_data/`, `core/memory_store.py` |
 | Fuerza de vínculo (peso de nacimiento) | en el motor, activa por defecto (`BIORAG_NEURONA_ASOCIATIVA=0` la apaga) | `core/neurona_asociativa.py`, `core/memory/consolidation.py` L90–102 |
 | Retador residual (Paso 4) | cerrado R2, no se sirve | `paso4_neurona/CIERRE_PASO4.md` |
-| Consolidación en el sueño en sombra (Paso 5) | sin empezar | — |
+| Consolidación en el sueño en sombra (Paso 5) | **archivado** como idea futura (v37/v38), sin ciclo | §10 |
 | Auditoría de C3 en producción (v36.3) | hecha, sin cambios en `core/` | `auditoria_produccion_c3/AUDITORIA_CONTRATOS_Y_COSTO.md` |
 | Rareza local frente a la tabla congelada | medida en sombra; **no se activa**: cumple P1–P6 y P8, falla P7 (costo) | `rareza_local/RESULTADOS_RAREZA_LOCAL.md` |
 | Aviso ante un `BIORAG_CANAL2_MODO` desconocido | en el motor (`logger.warning`, vuelve al orden histórico) | `core/mcp_server/search.py` `_opciones_canal2` |
@@ -337,3 +340,35 @@ posible. Límites que no se mueven: CPU local, `numpy` puro, sin APIs externas n
   - Hallazgo: en el laboratorio, las aristas caducan por el tiempo (decaimiento del sueño contra el `now` real de
     SQLite) y no por los documentos. Control de reloj: Dt = D∪I en 21 de 21 celdas.
   - Ver `paso3_agujas/capa_L/RESULTADOS_CAPA_L.md` §3 y §6.
+
+
+## 10. Cierre de la etapa (06-12-2026, decisión de Dennys)
+
+**En producción (`master`, v1.4):**
+- Estrella C3 (`BIORAG_CANAL2_MODO=ancla_c3`, lineal de 17 entradas, coeficientes congelados) ordena los vecinos del
+  canal 2.
+- Fuerza de vínculo (`core/neurona_asociativa.py`) da el peso de nacimiento de las `co_ocurrencia` nuevas.
+- El gate de 921 casos sigue idéntico.
+
+**Archivado como ideas futuras (v37/v38), sin ciclo activo.** Ninguna se abre sin una decisión nueva de Dennys,
+con protocolo propio:
+
+| Idea | Por qué no se abre ahora |
+|---|---|
+| Paso 5, la «hormiguita» en el sueño: repasar las sinapsis automáticas ya nacidas | El objetivo de producción ya está cubierto |
+| F-B: PPMI en bases jóvenes | Toca el ranking (riesgo para el Recall) |
+| PMI en CJK (`core/pmi_semantico.py`) | Toca el ranking y el nacimiento |
+| Co-ocurrencia con `\w{4,}` sin stopwords ni rareza (ticket 7), y calidad de qué pares nacen (ticket 6) | Toca el nacimiento |
+| Revisión de los `except OperationalError: pass` (ticket 3) | Cambia rutas de búsqueda y de ranking |
+| Inmunidad por prioridad 0/1 (ticket 4) | Sin decisión de diseño |
+| Rareza local en C3 | Medida en sombra; falló el criterio de costo (`rareza_local/RESULTADOS_RAREZA_LOCAL.md`) |
+
+**Quedan como constancia, sin acción:** F-A (código muerto en `core/memory/search.py` ~L1476–1495) y el ticket 5
+(`dmn_synthesized`).
+
+Las notas documentales pendientes se cerraron el 06-12:
+- epílogo de la prueba sellada en `RESULTADOS_CAPA_V.md` §14;
+- denominador de N4 y `BASE_ENV` en `h1_nacimiento_cjk/RESULTADOS.md`;
+- corchetes 〔…〕 de 曲牌 en G_zh2 en `RESULTADOS_CICLO_3.md`;
+- fila de `neurona_asociativa.py` en `core/README.md`.
+

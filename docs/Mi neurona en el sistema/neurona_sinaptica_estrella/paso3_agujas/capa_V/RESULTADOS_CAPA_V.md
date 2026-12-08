@@ -364,3 +364,20 @@ positivos y el Δ cruzado con IC95 publicados de ambas agujas.
 - **Decisión:** al protocolo de la prueba sellada va **una sola**. Recomendación: **X_contenido**, con un criterio
   fijado antes de abrir G: el mejor IC inferior en el idioma más débil (en: 0,019 frente a 0,014). La diferencia es
   mínima y queda a decisión de Dennys.
+
+
+## 14. Epílogo: qué pasó con la prueba sellada (nota añadida el 06-12, sin cambiar lo anterior)
+
+Las secciones 11 y 13 dejan la prueba sellada como pendiente. Ese pendiente ya está cerrado:
+
+- **Prueba sellada sobre la Guardia (1-12):** protocolo aprobado con la lista S_tem, X_min y X_contenido, pesos
+  congelados antes de abrir (`8ba7fef`) y un solo intento (`9bb1cb0`). **Ninguna aguja quedó admitida**, ni la
+  combinación: todas fallan en en. Fuera de en, X_contenido y la combinación pasan en es, zh y ja. La Guardia vieja
+  quedó gastada. Detalle: [`admision/RESULTADOS_PRUEBA_SELLADA.md`](admision/RESULTADOS_PRUEBA_SELLADA.md).
+- **Lo que vino después:** el Ciclo 3 rehízo las agujas con las unidades U3 y una rareza congelada, y se evaluó sobre
+  una Guardia nueva (G_nueva y, en zh, el suplemento G_zh2). De ahí salió el ancla lineal de 17 entradas, con pesos
+  congelados en `0356cb4`, que es la Estrella C3 que hoy ordena el canal 2. Detalle:
+  [`../ciclo_3/RESULTADOS_CICLO_3.md`](../ciclo_3/RESULTADOS_CICLO_3.md).
+- Las cifras y lecturas de las secciones 1–13 siguen siendo las de su fecha; esta nota solo dice dónde terminó el
+  pendiente.
+
