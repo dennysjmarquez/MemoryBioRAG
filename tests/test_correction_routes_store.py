@@ -6,8 +6,8 @@ from core.memory.correction_routes import CorrectionStore
 def test_explicit_lifecycle_backup_scope_and_revocation(tmp_path):
     query = dict(text='volumen saturado', context='servidor')
     with sqlite3.connect(tmp_path / 'source.db') as conn:
-        conn.execute('CREATE TABLE largo_plazo(concepto PRIMARY KEY, contenido, estado)')
-        conn.execute("INSERT INTO largo_plazo VALUES ('disk','original','activo')")
+        conn.execute('CREATE TABLE largo_plazo(id INTEGER PRIMARY KEY AUTOINCREMENT, concepto UNIQUE, contenido, estado, creado_en DEFAULT 0, categoria DEFAULT 1)')
+        conn.execute("INSERT INTO largo_plazo(concepto,contenido,estado) VALUES ('disk','original','activo')")
         store = CorrectionStore(conn)
         assert store.suggest(scope='one', snapshot=None, query=query) == []
         store.install()
@@ -55,3 +55,43 @@ def test_shadow_replay_uses_engine_without_changing_public_page(tmp_path):
     assert report['public_page_changes'] == report['negative_target_suggestions'] == 0
     assert report['revoked_target_suggestions'] == 0
     assert source.read_bytes() == before
+
+
+def test_route_rejects_changed_or_recreated_original(tmp_path):
+    with sqlite3.connect(tmp_path / 'identity.db') as conn:
+        conn.execute('CREATE TABLE largo_plazo(id INTEGER PRIMARY KEY AUTOINCREMENT, concepto UNIQUE, contenido, estado, creado_en DEFAULT 0, categoria DEFAULT 1)')
+        conn.execute("INSERT INTO largo_plazo(concepto,contenido,estado) VALUES ('disk','original','activo')")
+        store = CorrectionStore(conn)
+        store.install()
+        store.confirm(confirmation='c', scope='scope', target='disk', failed='lleno',
+                      successful='volumen colmado', context='servidor')
+        conn.commit()
+        args = dict(scope='scope', snapshot=store.snapshot(scope='scope'), enabled=True,
+                    query=dict(text='volumen saturado', context='servidor'))
+        assert store.suggest(**args)
+        conn.execute("UPDATE largo_plazo SET contenido='revisado' WHERE concepto='disk'")
+        assert store.suggest(**args) == []
+        conn.execute("DELETE FROM largo_plazo WHERE concepto='disk'")
+        conn.execute("INSERT INTO largo_plazo(concepto,contenido,estado) VALUES ('disk','original','activo')")
+        assert store.suggest(**args) == []
+
+
+def test_contextual_gate_prefers_explicit_successor_and_reports_retrieval_gap():
+    from core.contextual.ledger import Claim
+    from core.contextual.selector import Query
+    from core.memory.correction_routes import check_contextual_evidence
+
+    class Ledger:
+        def context(self, *args):
+            return {k: Claim(k, node, 'income', 'formula', 'scope', value, 'source', at, None, True)
+                    for k, node, value, at in [('old', 'n23', 'gross', 0.), ('new', 'n26', 'net', 1.)]}
+
+        def edges(self, *args):
+            return [('new', 'old', 'approved')]
+
+    base = [('n23', 'old', 1., 'activo', .99, '')]
+    q = Query('income', 'formula', 'scope', 2.)
+    assert check_contextual_evidence(Ledger(), q, base, [])['status'] == 'retrieval_gap'
+    result = check_contextual_evidence(Ledger(), q, base, [{'target': 'n26'}])
+    assert result['status'] == 'resolved' and result['winner'] == 'n26'
+    assert result['superseded'] == ('old',) and base[0][0] == 'n23'

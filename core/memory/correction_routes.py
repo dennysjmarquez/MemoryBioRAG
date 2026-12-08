@@ -2,7 +2,10 @@
 
 
 from collections import Counter, defaultdict
+import hashlib
+import json
 import re
+from uuid import uuid4
 
 
 def words(text):
@@ -109,11 +112,28 @@ class CorrectionStore:
         self.conn.execute('''CREATE TABLE IF NOT EXISTS correction_routes_v1 (
             confirmation TEXT PRIMARY KEY, scope TEXT NOT NULL, target TEXT NOT NULL,
             failed TEXT NOT NULL, successful TEXT NOT NULL, context TEXT NOT NULL,
-            revoked INTEGER NOT NULL DEFAULT 0 CHECK (revoked IN (0,1)))''')
+            revoked INTEGER NOT NULL DEFAULT 0 CHECK (revoked IN (0,1)),
+            target_stamp TEXT)''')
+        columns = {row[1] for row in self.conn.execute('PRAGMA table_info(correction_routes_v1)')}
+        if 'target_stamp' not in columns:
+            self.conn.execute('ALTER TABLE correction_routes_v1 ADD COLUMN target_stamp TEXT')
+        self.conn.execute('CREATE TABLE IF NOT EXISTS correction_routes_identity_v1 (singleton INTEGER PRIMARY KEY, token TEXT NOT NULL)')
+        self.conn.execute('INSERT OR IGNORE INTO correction_routes_identity_v1 VALUES (1, ?)', (uuid4().hex,))
         self.conn.execute('''CREATE INDEX IF NOT EXISTS correction_routes_v1_scope
                              ON correction_routes_v1(scope, revoked)''')
         self.conn.execute('''CREATE TABLE IF NOT EXISTS correction_routes_clock_v1 (
                              scope TEXT PRIMARY KEY, generation INTEGER NOT NULL)''')
+
+    def _identity(self):
+        return self.conn.execute('SELECT token FROM correction_routes_identity_v1 WHERE singleton=1').fetchone()[0]
+
+    def _original(self, target):
+        row = self.conn.execute("""SELECT id, creado_en, categoria, contenido FROM largo_plazo
+                                   WHERE concepto=? AND estado='activo'""", (target,)).fetchone()
+        if row is None:
+            return None
+        stamp = hashlib.sha256(json.dumps(tuple(row), ensure_ascii=False).encode()).hexdigest()
+        return row[3], stamp
 
     def _bump(self, scope):
         self.conn.execute('''INSERT INTO correction_routes_clock_v1 VALUES (?,1)
@@ -129,10 +149,12 @@ class CorrectionStore:
             if tuple(existing) != fields[1:]:
                 raise ValueError('Confirmation ID already refers to different evidence')
             return False
-        if not self.conn.execute("SELECT 1 FROM largo_plazo WHERE concepto=? AND estado='activo'", (target,)).fetchone():
+        original = self._original(target)
+        if original is None:
             raise ValueError('Target is not active')
         self.conn.execute('''INSERT INTO correction_routes_v1
-            (confirmation,scope,target,failed,successful,context) VALUES (?,?,?,?,?,?)''', fields)
+            (confirmation,scope,target,failed,successful,context,target_stamp) VALUES (?,?,?,?,?,?,?)''',
+                          (*fields, original[1]))
         self._bump(scope)
         return True
 
@@ -151,32 +173,35 @@ class CorrectionStore:
         if self.conn.in_transaction:
             raise RuntimeError("Build snapshots only after committing route changes")
         generation = self._generation(scope)
-        rows = self.conn.execute('''SELECT confirmation, target, failed, successful, context
-            FROM correction_routes_v1 WHERE scope=? AND revoked=0 ORDER BY confirmation''', (scope,))
-        training = [dict(confirmation=key, target=target, train=dict(text=failed, context=context), success=success)
-                    for key,target,failed,success,context in rows]
-        return (scope, generation, Routes(training, True))
+        rows = self.conn.execute('''SELECT confirmation, target, failed, successful, context, target_stamp
+            FROM correction_routes_v1 WHERE scope=? AND revoked=0 AND target_stamp IS NOT NULL ORDER BY confirmation''', (scope,))
+        training, stamps = [], {}
+        for key, target, failed, success, context, stamp in rows:
+            training.append(dict(confirmation=key, target=target, train=dict(text=failed, context=context), success=success))
+            stamps[key] = stamp
+        return (self._identity(), scope, generation, Routes(training, True), stamps)
 
     def suggest(self, *, scope, snapshot, query, enabled=False):
         if not enabled:
             return []
-        snapshot_scope, generation, index = snapshot
-        if scope != snapshot_scope or generation != self._generation(scope):
+        identity, snapshot_scope, generation, index, stamps = snapshot
+        if identity != self._identity() or scope != snapshot_scope or generation != self._generation(scope):
             return []  # Fail closed until an explicit rebuild.
         nodes, _, evidence = index.search(query, guard=True)
         suggestions = []
         for node in nodes:
-            original = self.conn.execute("SELECT contenido FROM largo_plazo WHERE concepto=? AND estado='activo'",
-                                         (node,)).fetchone()
+            original = self._original(node)
             if original is not None:
-                suggestions.append(dict(target=node, content=original[0], evidence=evidence[node]))
+                valid = [ev for ev in evidence[node] if stamps.get(ev['confirmation']) == original[1]]
+                if valid:
+                    suggestions.append(dict(target=node, content=original[0], evidence=valid))
         if generation != self._generation(scope):
             return []
         return suggestions
 
 
 def search_with_corrections(memory, text, *, context='', scope=None, snapshot=None,
-                            enabled=False, candidate_filter=None):
+                            enabled=False, candidate_filter=None, ledger=None, contextual_query=None):
     """Opt-in shadow adapter: the public engine result is returned unmodified.
 
     A caller must supply its own scope and candidate filter before enabling.
@@ -193,4 +218,21 @@ def search_with_corrections(memory, text, *, context='', scope=None, snapshot=No
         by_id = {item['target']: item for item in proposed if candidate_filter(item)}
         merged = compose_suggestions([row[0] for row in base], (), list(by_id))
         result['supplemental'] = [by_id[node] for node in merged['supplemental']]
+        if ledger is not None and contextual_query is not None:
+            result['contextual_evidence'] = check_contextual_evidence(
+                ledger, contextual_query, base, result['supplemental'])
     return result
+
+
+def check_contextual_evidence(ledger, contextual_query, base, supplemental):
+    """Assess a caller-declared current definition without altering either list."""
+    from core.contextual.selector import Candidate, select
+
+    candidates = {}
+    for row in base:
+        candidates.setdefault(row[0], Candidate(row[0], row[4]))
+    for item in supplemental:
+        candidates.setdefault(item['target'], Candidate(item['target'], 0.0))
+    decision = select(ledger, contextual_query, candidates.values())
+    return dict(status=decision.status, winner=decision.winner, claims=decision.claims,
+                superseded=decision.superseded, missing_nodes=decision.missing_nodes)
