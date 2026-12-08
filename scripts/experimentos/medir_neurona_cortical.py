@@ -19,6 +19,8 @@ from core.lexical_learning import ensenar_expresion
 
 ARMS = ('modelo',)
 WIDTH = 4
+MIN_SCORE = .05
+SCORE_GRID = (.05, .075, .1, .15, .2, .3)
 ALPHAS = (0., .05, .1, .25, .5, 1.)
 
 
@@ -104,7 +106,7 @@ class BoundedIndex:
             posting.sort(key=lambda n: (len(features[n]), n))
             del posting[self.MAX_POSTING:]
 
-    def search(self, query, weights, budget, audit=None):
+    def search(self, query, weights, budget, audit=None, scored=None):
         probe = {key: query.get(key, '')[:self.MAX_TEXT] for key in ('text', 'context')}
         inputs = tuple(grams(probe[key]) for key in ('text', 'context'))
         priorities = Counter()
@@ -124,7 +126,11 @@ class BoundedIndex:
                 votes[n] += priorities[key]
         shortlist = sorted(votes, key=lambda n: (-votes[n], n))
         nodes = sorted(shortlist[:budget])
-        top = ranked(nodes, self.signals.matrix(probe, nodes), weights, .05)
+        scores = self.signals.matrix(probe, nodes) @ weights
+        ranked_scores = [(nodes[i], float(scores[i])) for i in np.argsort(-scores, kind='stable')[:5]]
+        if scored is not None:
+            scored.extend(ranked_scores)
+        top = [node for node, score in ranked_scores if score > MIN_SCORE]
         work = dict(probes=len(cues), posting_reads=reads, inspected=len(nodes))
         if audit is not None:
             target = audit['target']
@@ -177,7 +183,7 @@ def fuse(base_scores, cortical_scores, alpha):
     return sorted(base_scores, key=lambda n: -(base_scores[n] + alpha * max(0., cortical_scores.get(n, 0.))))[:5]
 
 
-def run(source, cases, tmp, filler, budget=64, bounded_only=False):
+def run(source, cases, tmp, filler, budget=64, bounded_only=False, min_score=MIN_SCORE):
     path = tmp / 'corpus.db'
     backup(source,path)
     if filler:
@@ -247,14 +253,16 @@ def run(source, cases, tmp, filler, budget=64, bounded_only=False):
             seeds,probes,inspected=overlay.search(query['text'],query.get('context',''))
             graft_ms=(perf_counter_ns()-start)/1e6
             start = perf_counter_ns()
-            bounded, work = index.search(query, weights[0], budget)
+            scored = []
+            _, work = index.search(query, weights[0], budget, scored=scored)
+            bounded = [node for node, score in scored if score > min_score]
             work['ms'] = (perf_counter_ns()-start)/1e6
             # Separate replay: diagnostic target membership never affects selection or timing.
             audit = {'target': target}
             if kind == 'heldout':
                 index.search(query, weights[0], budget, audit=audit)
             row = dict(kind=kind, base=base, raw_pool_hit=target in pool,
-                       pool_hit=target in base_scores, bounded=bounded, bounded_work=work, bounded_audit=audit if kind == 'heldout' else None,
+                       pool_hit=target in base_scores, bounded=bounded, bounded_scores=scored, bounded_work=work, bounded_audit=audit if kind == 'heldout' else None,
                        union=shadow_union(base[:5], bounded))
             if not bounded_only:
                 start=perf_counter_ns()
@@ -395,13 +403,44 @@ def summarize_bounded(results):
     return summary
 
 
+def calibrate_threshold(results):
+    # Only calibration data: no search is replayed and labels never enter retrieval.
+    original = results['original']['rows']
+    positives = [r for r in original if r['kind'] == 'heldout' and r['target'] not in r['base']
+                 and r['target'] in [n for n, score in r['bounded_scores'] if score > MIN_SCORE]]
+    negatives = [dict(r['bounded_scores'])[r['target']] for r in original
+                 if r['kind'] == 'negative' and r['target'] not in r['base']
+                 and r['target'] in dict(r['bounded_scores'])]
+    low = max([MIN_SCORE, *negatives])
+    high = min((dict(r['bounded_scores'])[r['target']] for r in positives), default=None)
+    thresholds = sorted(set(SCORE_GRID) | ({low} if high is not None and low < high else set()))
+    grid = {}
+    for floor in thresholds:
+        replay = {}
+        for mode, report in results.items():
+            rows = []
+            for row in report['rows']:
+                bounded = [n for n, score in row['bounded_scores'] if score > floor]
+                rows.append(dict(row, bounded=bounded, union=shadow_union(row['base'][:5], bounded)))
+            replay[mode] = {'rows': rows}
+        bounded = summarize_bounded(replay)
+        union = summarize_union(replay)
+        grid[str(floor)] = dict(bounded=bounded, union=union)
+    return dict(preserved_positive_count=len(positives),
+                feasible_interval=dict(min_inclusive=low, max_exclusive=high)
+                if high is not None and low < high else None, grid=grid)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--db',required=True,type=Path)
     parser.add_argument('--cases',required=True,type=Path)
+    parser.add_argument('--min-score', type=float, default=MIN_SCORE)
     parser.add_argument('--budget', type=int, default=64)
     parser.add_argument('--bounded-only', action='store_true', help='Omitir scorer exhaustivo y fusión diagnóstica')
     args=parser.parse_args()
+    if not np.isfinite(args.min_score) or args.min_score < MIN_SCORE:
+        parser.error('--min-score debe ser finito y >= .05')
     if not 1 <= args.budget <= 256:
         parser.error('--budget debe estar entre 1 y 256')
     cases=json.loads(args.cases.read_text())
@@ -422,8 +461,9 @@ def main():
             tmp=root/mode
             tmp.mkdir()
             with redirect_stdout(sys.stderr):
-                results[mode]=run(frozen,cases,tmp,None if mode=='original' else mode,args.budget,args.bounded_only)
-    report = dict(budget=args.budget, bounded_summary=summarize_bounded(results),
+                results[mode]=run(frozen,cases,tmp,None if mode=='original' else mode,args.budget,args.bounded_only,args.min_score)
+    report = dict(budget=args.budget, min_score=args.min_score,
+                  threshold_calibration=calibrate_threshold(results), bounded_summary=summarize_bounded(results),
                   union_summary=summarize_union(results), runs=results)
     if not args.bounded_only:
         report.update(summary=summarize(results), fusion_summary=summarize_fusion(results))

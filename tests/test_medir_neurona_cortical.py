@@ -117,3 +117,20 @@ def test_bounded_index_and_outside_raw_rescue():
                raw_pool_hit=False, bounded=top, bounded_work=dict(work, ms=0.))
     stats = summarize_bounded({'original': {'rows': [row]}})['original']
     assert stats['outside_raw_cases'] == stats['rescues']['outside_raw_pool'] == 1
+
+
+def test_threshold_removes_negative_without_losing_rescues():
+    from scripts.experimentos.medir_neurona_cortical import calibrate_threshold
+
+    common = dict(base=[], pool_hit=False, raw_pool_hit=True,
+                  bounded_work=dict(probes=1, posting_reads=1, inspected=1, ms=0.))
+    rows = [dict(common, target='gold', kind='heldout', bounded_scores=[('gold', score)])
+            for score in (.2, .3)]
+    rows.append(dict(common, target='gold', kind='negative', bounded_scores=[('gold', .1)]))
+    result = calibrate_threshold({k: {'rows': rows} for k in ('original', 'unrelated')})
+    assert result['feasible_interval'] == {'min_inclusive': .1, 'max_exclusive': .2}
+    assert result['grid']['0.1']['bounded']['original']['target_false_positives'] == 0
+    assert result['grid']['0.1']['bounded']['original']['rescues']['prepage_discard'] == 2
+    assert result['grid']['0.1']['union']['unrelated']['supplemental']['ordered_changes'] == 0
+    rows[-1]['bounded_scores'] = [('gold', .2)]
+    assert calibrate_threshold({'original': {'rows': rows}})['feasible_interval'] is None
