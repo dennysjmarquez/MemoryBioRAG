@@ -202,14 +202,15 @@ class CorrectionStore:
 
 def search_with_corrections(memory, text, *, context='', scope=None, snapshot=None,
                             enabled=False, candidate_filter=None, ledger=None, contextual_query=None,
-                            required_sections=None, section_references=(), section_filter=None):
+                            required_sections=None, section_references=(), section_filter=None,
+                            require_retrieved_sections=False, use_routes=True):
     """Opt-in shadow adapter: the public engine result is returned unmodified.
 
     A caller must supply its own scope and candidate filter before enabling.
     Base lookup is deliberately identical in both paths; correction reads only
     happen when enabled. This adapter does not install or write route tables.
     """
-    if enabled and (scope is None or snapshot is None or candidate_filter is None):
+    if enabled and use_routes and (scope is None or snapshot is None or candidate_filter is None):
         raise ValueError('Enabled shadow search requires scope, snapshot and candidate filter')
     if enabled and required_sections is not None and section_filter is None:
         raise ValueError('Explicit section authorization is required')
@@ -217,7 +218,7 @@ def search_with_corrections(memory, text, *, context='', scope=None, snapshot=No
     result = dict(base=base, total=total, supplemental=[])
     if enabled:
         proposed = CorrectionStore(memory.conn).suggest(
-            scope=scope, snapshot=snapshot, query=dict(text=text, context=context), enabled=True)
+            scope=scope, snapshot=snapshot, query=dict(text=text, context=context), enabled=use_routes)
         by_id = {item['target']: item for item in proposed if candidate_filter(item)}
         merged = compose_suggestions([row[0] for row in base], (), list(by_id))
         result['supplemental'] = [by_id[node] for node in merged['supplemental']]
@@ -227,8 +228,11 @@ def search_with_corrections(memory, text, *, context='', scope=None, snapshot=No
         if required_sections is not None:
             from core.memory.source_evidence import verify_sections
 
+            retrieved = {row[0] for row in base} | set(by_id)
             result['source_evidence'] = verify_sections(
-                memory.conn, required_sections, section_references, authorize=section_filter)
+                memory.conn, required_sections, section_references,
+                authorize=lambda ref: (not require_retrieved_sections or ref.node in retrieved)
+                and section_filter(ref))
             decision = result.get('contextual_evidence')
             result['evidence_ready'] = (result['source_evidence']['status'] == 'complete'
                                         and (decision is None or decision['status'] == 'resolved'))

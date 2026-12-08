@@ -82,3 +82,31 @@ def test_operator_policy_blocks_superseded_source_before_opening():
         assert rejected['authorized_base'] == ['old'] and not rejected['evidence_ready']
         resolved = verify(Memory(conn), dict(q, sections=[dict(ref=new)]), policy)
         assert resolved['evidence_ready'] and resolved['source_evidence']['verified'][0]['text'] == 'net'
+
+
+def test_joint_replay_opens_evidence_only_while_route_is_active(tmp_path):
+    from dataclasses import asdict
+    from scripts.experimentos.medir_injerto_lexico import store
+    from scripts.experimentos.verificar_evidencia_local import replay_joint
+
+    source = tmp_path / 'source.db'
+    body = '| canal | texto |'
+    with store(source) as memory:
+        memory.percibir_corto_plazo('schema', body)
+        memory.consolidar_concepto('schema')
+        row_id, = memory.conn.execute("SELECT id FROM largo_plazo WHERE concepto='schema'").fetchone()
+    before = source.read_bytes()
+    ref = asdict(SectionRef('tabla', 'schema', row_id, 0, len(body), section_digest(body)))
+    request = dict(scope='local', text='zedvol saturado', context='servidor',
+                   required_sections=['tabla'], sections=[dict(ref=ref)])
+    policy = {'local': dict(nodes=['schema'], requirements={'tabla': 'static'})}
+    events = [dict(confirmation='event', scope='local', target='schema', failed='no cabía',
+                   successful='zedvol agotado', context='servidor')]
+    result = replay_joint(source, tmp_path, request, policy, events)
+    stages = result['stages']
+    assert result['authorized_page_unchanged']
+    assert stages['enabled']['evidence_ready'] and stages['enabled']['authorized_supplemental'] == ['schema']
+    assert stages['enabled']['source_evidence']['verified'][0]['text'] == body
+    for mode in ('baseline', 'revoked'):
+        assert not stages[mode]['evidence_ready'] and stages[mode]['source_evidence']['source_reads'] == 0
+    assert source.read_bytes() == before

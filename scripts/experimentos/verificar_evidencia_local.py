@@ -14,7 +14,7 @@ from core.memory.source_evidence import SectionRef
 from scripts.experimentos.medir_injerto_lexico import backup, store
 
 
-def verify(memory, request, trusted_policy):
+def verify(memory, request, trusted_policy, *, use_routes=True, require_retrieved=False):
     """A local operator supplies policy separately from the request manifest."""
     scope = request['scope']
     if scope not in trusted_policy:
@@ -49,22 +49,58 @@ def verify(memory, request, trusted_policy):
         route_store.install()
     result = search_with_corrections(
         memory, request['text'], context=request.get('context', ''), enabled=True,
-        scope=scope, snapshot=route_store.snapshot(scope=scope),
-        candidate_filter=lambda item: item['target'] in allowed,
+        scope=scope, snapshot=route_store.snapshot(scope=scope) if use_routes else None,
+        candidate_filter=lambda item: use_routes and item['target'] in allowed,
         required_sections=request['required_sections'], section_references=references,
-        section_filter=authorize_section,
+        section_filter=authorize_section, require_retrieved_sections=require_retrieved,
+        use_routes=use_routes,
     )
     # The baseline page is untouched internally, but this policy-scoped report
     # must not expose out-of-scope IDs, snippets, totals, or route diagnostics.
     return dict(authorized_base=[row[0] for row in result['base'] if row[0] in allowed],
+                authorized_supplemental=[p['target'] for p in result['supplemental']],
                 source_evidence=result['source_evidence'], section_decisions=decisions,
                 evidence_ready=result['evidence_ready'])
+
+
+def replay_joint(source, root, request, policy, confirmations):
+    scope = request['scope']
+    if scope not in policy:
+        raise ValueError('Scope is not authorized by the local policy')
+    allowed = set(policy[scope]['nodes'])
+    seed = root / 'joint-seed.db'
+    backup(source, seed)
+    keys = []
+    with store(seed) as memory:
+        routes = CorrectionStore(memory.conn)
+        with memory.conn:
+            routes.install()
+            for event in confirmations:
+                if event.get('scope') != scope or event.get('target') not in allowed:
+                    raise ValueError('Confirmation outside of the operator policy')
+                if not routes.confirm(**event):
+                    raise ValueError('Joint replay requires new, unique confirmations')
+                keys.append(event['confirmation'])
+    report = {}
+    for mode in ('baseline', 'enabled', 'revoked'):
+        path = root / f'joint-{mode}.db'
+        backup(seed, path)
+        with store(path) as memory:
+            if mode == 'revoked':
+                routes = CorrectionStore(memory.conn)
+                with memory.conn:
+                    for key in keys:
+                        routes.revoke(confirmation=key, scope=scope)
+            report[mode] = verify(memory, request, policy, use_routes=mode != 'baseline', require_retrieved=True)
+    reference = report['baseline']['authorized_base']
+    return dict(stages=report, authorized_page_unchanged=all(r['authorized_base'] == reference for r in report.values()))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--db', type=Path, required=True)
     parser.add_argument('--request', type=Path, required=True)
+    parser.add_argument('--confirmations', type=Path, help='Run the joint baseline/enabled/revoked replay')
     parser.add_argument('--policy', type=Path, required=True)
     args = parser.parse_args()
     request = json.loads(args.request.read_text())
@@ -76,10 +112,16 @@ def main():
     ):
         parser.error('Policy must map each scope to nodes and requirements')
     with TemporaryDirectory(prefix='biorag-evidence-') as directory, redirect_stdout(sys.stderr):
-        copy = Path(directory) / 'evidence.db'
-        backup(args.db, copy)
-        with store(copy) as memory:
-            report = verify(memory, request, policy)
+        if args.confirmations is not None:
+            events = json.loads(args.confirmations.read_text())
+            if not isinstance(events, list) or not events:
+                parser.error('--confirmations requires a nonempty JSON list')
+            report = replay_joint(args.db, Path(directory), request, policy, events)
+        else:
+            copy = Path(directory) / 'evidence.db'
+            backup(args.db, copy)
+            with store(copy) as memory:
+                report = verify(memory, request, policy)
     print(json.dumps(report, ensure_ascii=False))
 
 
