@@ -2,6 +2,7 @@
 from textwrap import fill
 
 NOTES = {
+    'evidencia-sombra': 'Verify explicit source references and coverage under an operator policy on an isolated backup. Does not change ordinary search.',
     'buscar': 'Retrieve a permanent memory before saving a duplicate. Newly saved working '
               'memories become searchable after biorag sueno. Results are not proof that a fact is current.',
     'listar': 'Browse permanent concepts page by page when you do not yet know what to search for.',
@@ -77,6 +78,7 @@ def usage_note(command):
 
 
 EXAMPLES = {
+    'evidencia-sombra': ('biorag evidencia-sombra --db /path/backup.db --request request.json --policy policy.json',),
     'buscar': ('biorag buscar "service configuration" --sustantivos-clave "service,config"',
                'biorag buscar service --completo --asociados'),
     'listar': ('biorag listar', 'biorag listar --pagina 2'),
@@ -122,6 +124,7 @@ GLOSSARY = {
     'sustantivos': '`sustantivos clave` (key nouns: the core topic of a memory)',
 }
 EXPECTED = {
+    'evidencia-sombra': 'Private JSON with verified passages and missing requirements.',
     'buscar': 'Matching concepts with content previews and scores; no match exits with code 1. Scores and ordering depend on stored data.',
     'listar': 'A page of permanent concept names and content previews.',
     'corteza': 'Permanent node names, weights and states.',

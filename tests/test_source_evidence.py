@@ -129,3 +129,44 @@ def test_policy_contract_prevents_request_from_omitting_a_rule(tmp_path):
         result = verify(memory, request, policy)
         assert not result['evidence_ready'] and result['source_evidence']['missing'] == ['fee']
         assert [r['requirement'] for r in result['source_evidence']['verified']] == ['trials']
+
+
+def test_public_shadow_cli_rejects_configured_db_before_opening(tmp_path, monkeypatch, capsys):
+    import pytest
+    from core.cli import dispatch_early
+    import core.paths
+
+    db = tmp_path / 'active.db'
+    db.touch()
+    monkeypatch.setattr(core.paths, 'resolve_db_path', lambda: db)
+    with pytest.raises(SystemExit) as exc:
+        dispatch_early(['evidencia-sombra', '--db', str(db), '--request', 'unused', '--policy', 'unused'])
+    assert exc.value.code == 2
+    assert 'not the configured active database' in capsys.readouterr().err
+    assert db.stat().st_size == 0
+
+
+def test_public_shadow_cli_returns_only_authorized_original(tmp_path, capsys):
+    from dataclasses import asdict
+    import json
+    from core.cli import dispatch_early
+    from scripts.experimentos.medir_injerto_lexico import store
+
+    source = tmp_path / 'backup.db'
+    body = '| canal | texto |'
+    with store(source) as memory:
+        memory.percibir_corto_plazo('schema', body)
+        memory.consolidar_concepto('schema')
+        row_id, = memory.conn.execute("SELECT id FROM largo_plazo WHERE concepto='schema'").fetchone()
+    capsys.readouterr()
+    before = source.read_bytes()
+    request = tmp_path / 'request.json'
+    policy = tmp_path / 'policy.json'
+    ref = asdict(SectionRef('table', 'schema', row_id, 0, len(body), section_digest(body)))
+    request.write_text(json.dumps(dict(scope='local', contract='schema', text='schema', sections=[dict(ref=ref)])))
+    policy.write_text(json.dumps({'local': dict(nodes=['schema'], requirements={'table': 'static'},
+                                                contracts={'schema': ['table']})}))
+    assert not dispatch_early(['evidencia-sombra', '--db', str(source), '--request', str(request), '--policy', str(policy)])
+    report = json.loads(capsys.readouterr().out)
+    assert report['evidence_ready'] and report['source_evidence']['verified'][0]['text'] == body
+    assert source.read_bytes() == before

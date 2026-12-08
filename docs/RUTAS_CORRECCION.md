@@ -132,3 +132,7 @@ Para un **respaldo aislado**: `python -m core.lifecycle --prepare-correction-sha
 ### Autorización antes de abrir una sugerencia
 
 El adaptador encendido exige `authorize_node(ID)` además del filtro posterior. `CorrectionStore.suggest` comprueba esa autorización **antes** de leer el contenido original, incluso cuando la ruta está confirmada. La búsqueda base sigue siendo la del llamador y no se transforma en un control de acceso: una interfaz con varios usuarios tiene que aplicar su propia política a esa página también. El replay local pasa su lista autorizada explícita. Este control no autentica usuarios ni conecta MCP, y una propuesta denegada puede seguir ocupando un puesto en el conjunto cortical evaluado antes del filtro.
+
+### Entrada CLI instalada
+
+El mismo verificador local también está disponible como `biorag evidencia-sombra --db /ruta/respaldo.db --request pedido.json --policy politica.json` (y admite `--confirmations`). Requiere un respaldo existente y rechaza la ruta y los enlaces al archivo de la base activa configurada. Lee el origen con un lease compartido y hace el trabajo en copias temporales. No cambia `biorag buscar`, ni expone una herramienta MCP. La política es para un operador local confiable, no para un agente remoto que pueda elegir su propio archivo de autorización.

@@ -56,7 +56,7 @@ socket.create_connection=forbidden
                     self.assertIn('\n\nOptions:\n', result.stdout)
 
     def test_each_memory_command_and_alias_has_safe_help(self):
-        for command in sorted(COMMANDS-{'update','recovery','correcciones'}):
+        for command in sorted(COMMANDS-{'update','recovery','correcciones','evidencia-sombra'}):
             with self.subTest(command=command):
                 result=self.run_cli([command,'--help'])
                 self.assertEqual(result.returncode,0,result.stderr)
@@ -145,7 +145,7 @@ socket.create_connection=forbidden
         main=next(node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name=='main')
         commands=next(node.value for node in main.body if isinstance(node,ast.Assign)
                       and any(isinstance(target,ast.Name) and target.id=='comandos' for target in node.targets))
-        self.assertEqual({key.value for key in commands.keys}, COMMANDS-{'update','recovery','correcciones'})
+        self.assertEqual({key.value for key in commands.keys}, COMMANDS-{'update','recovery','correcciones','evidencia-sombra'})
         listed=[name for _,entries in GROUPS for name,_ in entries]
         self.assertEqual(len(listed),len(set(listed)))
 
