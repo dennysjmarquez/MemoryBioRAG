@@ -72,17 +72,39 @@ def combine(base, lexical, route):
     return shadow_union(base[:5], list(dict.fromkeys(route + lexical))[:5])
 
 
+def measure_base(path, trial, text, target):
+    backup(path, trial)
+    try:
+        with store(trial) as db:
+            db.last_todos = []
+            start = perf_counter_ns()
+            ranked, _ = db.buscar_por_frase(text, limite=5)
+            ms = (perf_counter_ns()-start)/1e6
+            top = [r[0] for r in ranked][:5]
+            return dict(top5=top, raw_pool_hit=target in top or any(r[1] == target for r in db.last_todos), ms=ms)
+    finally:
+        trial.unlink()
+
+
 def benchmark(source, cases, root):
     reports = {}
     taught = [c for c in cases if c['split'] == 'taught']
-    for mode in ('original', 'unrelated'):
+    for mode in ('original', 'unrelated', 'collision_corpus', 'collision_routes'):
         path = root / f'{mode}.db'
         backup(source, path)
         with closing(sqlite3.connect(path)) as conn, conn:
             cohort = {n for (n,) in conn.execute("SELECT concepto FROM largo_plazo WHERE estado='activo'")}
-            if mode == 'unrelated':
-                conn.executemany("INSERT INTO largo_plazo(concepto,contenido,estado) VALUES (?,?,'activo')",
-                                 [(f'qqzxvv{i}', 'xzvq qqzx vvzz') for i in range(32)])
+            injected_routes = []
+            if mode != 'original':
+                for i in range(32):
+                    node = f'qqzxvv{i}'
+                    text = 'xzvq qqzx vvzz'
+                    if mode.startswith('collision') and taught:
+                        template = taught[i % len(taught)]
+                        text = template['success']
+                        if mode == 'collision_routes':
+                            injected_routes.append(dict(target=node, train=template['train'], success=text))
+                    conn.execute("INSERT INTO largo_plazo(concepto,contenido,estado) VALUES (?,?,'activo')", (node,text))
             signals = Signals(conn)
         excluded = (set(signals.text) - cohort) | {c['target'] for c in cases}
         initial, _ = signals.pretrain(excluded)
@@ -94,23 +116,19 @@ def benchmark(source, cases, root):
         hybrid = BoundedIndex(signals, hybrid=True)
         reduced = BoundedIndex(signals, hybrid=True)
         reduced.MAX_CUES = 24
-        routes = {arm: Routes(taught, arm == 'learned') for arm in ('alias', 'learned')}
+        routes = {arm: Routes(taught + injected_routes, arm == 'learned') for arm in ('alias', 'learned')}
         rows = []
         for case in cases:
             for kind, q in [('heldout', case['heldout']), *[('negative', q) for q in case['negatives']]]:
                 target = case['target']
                 trial = root / 'trial.db'
-                backup(path, trial)
-                with store(trial) as db:
-                    db.last_todos = []
-                    start = perf_counter_ns()
-                    ranked, _ = db.buscar_por_frase(q['text'], limite=5)
-                    base = [r[0] for r in ranked][:5]
-                    base_ms = (perf_counter_ns()-start)/1e6
-                    raw = target in base or any(r[1] == target for r in db.last_todos)
-                trial.unlink()
-                row = dict(target=target, split=case['split'], kind=kind, raw_pool_hit=raw, base=base,
-                           base_ms=base_ms, arms={})
+                literal = measure_base(path, trial, q['text'], target)
+                context = q.get('context', '').strip()
+                with_context = measure_base(path, trial, f"{q['text']} {context}", target) if context else literal
+                base = literal['top5']
+                row = dict(target=target, split=case['split'], kind=kind,
+                           raw_pool_hit=literal['raw_pool_hit'], base=base, base_ms=literal['ms'],
+                           base_with_context=with_context, arms={})
                 if kind == 'heldout' and case['split'] == 'taught':
                     row['overlap'] = {key: overlaps(q['text'], text) for key, text in (
                         ('failed', case['train']['text']), ('confirmed_success', case['success']))}
@@ -141,7 +159,10 @@ def summarize(reports):
             summary[mode][split] = {}
             summary[mode][split]['base'] = dict(
                 outside_raw_cases=sum(r['kind'] == 'heldout' and not r['raw_pool_hit'] for _,r in selected),
-                outside_raw_pool=0, ordered_changes=sum(r['base'] != reports['original'][i]['base']
+                outside_raw_pool=0,
+                outside_with_context_cases=sum(r['kind'] == 'heldout' and not r.get('base_with_context', r)['raw_pool_hit']
+                                               for _,r in selected),
+                ordered_changes=sum(r['base'] != reports['original'][i]['base']
                                                        for i,r in selected))
             for arm in ('hybrid', 'alias', 'learned'):
                 def proposed(r):
@@ -149,6 +170,10 @@ def summarize(reports):
                 outside = [r for _,r in selected if r['kind'] == 'heldout' and not r['raw_pool_hit']]
                 summary[mode][split][arm] = dict(outside_raw_cases=len(outside),
                     outside_raw_pool=sum(r['target'] in proposed(r) for r in outside),
+                    outside_with_context_pool=sum(r['target'] in proposed(r) and not r.get('base_with_context', r)['raw_pool_hit']
+                                                  for _,r in selected if r['kind'] == 'heldout'),
+                    injected_suggestions=sum(n.startswith('qqzxvv') for _,r in selected for n in proposed(r))
+                    if mode.startswith('collision') else 0,
                     target_false_positives=sum(r['kind'] == 'negative' and r['target'] not in r['base']
                                                and r['target'] in proposed(r) for _,r in selected),
                     regressions=sum(r['kind'] == 'heldout' and r['target'] in r['base']

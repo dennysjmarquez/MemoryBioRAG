@@ -60,3 +60,6 @@ def test_shadow_replay_bounds(tmp_path):
     assert stats['target_false_positives'] == stats['regressions'] == 0
     unrelated = summarize(reports)['unrelated']['taught']['learned']
     assert unrelated['ordered_changes'] == unrelated['work_changes'] == 0
+    assert set(reports) == {'original', 'unrelated', 'collision_corpus', 'collision_routes'}
+    assert 'raw_pool_hit' in reports['original'][0]['base_with_context']
+    assert summarize(reports)['collision_routes']['taught']['learned']['injected_suggestions'] > 0
