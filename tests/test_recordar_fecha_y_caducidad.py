@@ -206,7 +206,8 @@ def test_stdio_correction_supplement_preserves_base(cerebro_mcp, monkeypatch):
     assert len(off['resultados']) == 5
     no_match = _payload(search._recordar_impl(**args, contexto_ruta='servidor'))
     assert no_match['resultados'] == off['resultados']
-    assert 'sugerencias_confirmadas' not in no_match
+    assert no_match['sugerencias_confirmadas'] == []
+    assert no_match['trazabilidad']['rutas_correccion']['aportadas'] == 0
     existing = {item['concepto'] for item in off['resultados']}
     target = next(node for node, in conn.execute("SELECT concepto FROM largo_plazo WHERE estado='activo'")
                   if node not in existing)
@@ -221,6 +222,7 @@ def test_stdio_correction_supplement_preserves_base(cerebro_mcp, monkeypatch):
     assert on['resultados'] == baseline['resultados']
     assert on['sugerencias_confirmadas'][0]['concepto'] == target
     assert len(on['sugerencias_confirmadas'][0]['contenido']) <= 13
+    assert on['trazabilidad']['rutas_correccion']['aportadas'] == 1
     assert 'sugerencias_confirmadas' not in baseline
     remote = _payload(search._recordar_impl(**(args | {'local_stdio': False}), contexto_ruta='servidor'))
     assert 'sugerencias_confirmadas' not in remote

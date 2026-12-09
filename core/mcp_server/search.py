@@ -764,32 +764,37 @@ def _recordar_impl(
         def correction_block(base):
             # Only stdio inherits local operator access. Do not bypass filters
             # that this supplemental path cannot independently reproduce.
-            if not (local_stdio and usar_correcciones and query and pagina == 1):
-                return {}
-            if any(value is not None for value in (dias, desde, hasta, autor, contexto_vigencia)) or (
-                dimensiones or buscar_por_rol or modo_estricto or deep or ordenar_por != 'relevancia'
-            ):
+            if not (local_stdio and usar_correcciones and pagina == 1):
                 return {}
             from core.local_routes_cli import enabled, local_suggestions
             if not enabled():
                 return {}
+            trace = dict(estado='sin_coincidencia', aportadas=0)
+            block = dict(sugerencias_confirmadas=[], trazabilidad=dict(rutas_correccion=trace))
+            if not query or any(value is not None for value in (dias, desde, hasta, autor, contexto_vigencia)) or (
+                dimensiones or buscar_por_rol or modo_estricto or deep or ordenar_por != 'relevancia'
+            ):
+                trace['estado'] = 'consulta_no_elegible'
+                return block
             explicit = _sanitizar_string(contexto_ruta)
             route_context = explicit or ' '.join((sustantivos_clave_exactos if sustantivos_clave_norm else '', parafrasis or ''))
             suggestions = local_suggestions(cerebro, query, route_context, base, cat)
             if not suggestions:
-                return {}
+                return block
 
             def preview(text):
                 if completo or not preview_chars:
                     return text
                 return text[:preview_chars] + ('...' if len(text) > preview_chars else '')
 
-            return {'sugerencias_confirmadas': [
+            trace.update(estado='con_sugerencias', aportadas=len(suggestions))
+            block['sugerencias_confirmadas'] = [
                 dict(concepto=item['target'], contenido=preview(item['content']), evidencia=[
                     dict(confirmacion=ev['confirmation'], palabras_consulta=ev['query_words'],
                          palabras_contexto=ev['context_words']) for ev in item['evidence']
                 ]) for item in suggestions
-            ]}
+            ]
+            return block
 
         if not resultados:
             if query and str(query).strip():
@@ -1000,6 +1005,8 @@ def _recordar_impl(
         if dimensiones_dict:
             trazabilidad["dimensiones_solicitadas"] = {k: len(v) for k, v in dimensiones_dict.items()}
 
+        corrections = correction_block((*resultados, *contexto_expandido))
+        trazabilidad.update(corrections.pop("trazabilidad", {}))
         resultado = json.dumps({
             "total": total,
             "pagina_actual": pagina,
@@ -1009,7 +1016,7 @@ def _recordar_impl(
             "sinapsis_creadas": [{"origen": o, "destino": d, "peso": p} for o, d, p in sinapsis_creadas] if sinapsis_creadas else [],
             "profundidad": profundidad,
             "trazabilidad": trazabilidad,
-            **correction_block((*resultados, *contexto_expandido)),
+            **corrections,
             "advertencia_temporal": ordenar_por in ("recencia", "antiguedad"),
             **({"competencia_contextual": competencia_contextual} if contexto_vigencia is not None else {}),
         }, ensure_ascii=False)
