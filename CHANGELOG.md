@@ -1997,4 +1997,5 @@ Se validó el peso de la señal PPMI sobre `casos_qa_baseline_v1.jsonl` (921 cas
 
 - Preparación aditiva durante la migración estándar. CLI local `rutas confirmar`,
   `rutas listar`, `rutas revocar`, sin JSON. Lectura separada de la página base
-  mediante `BIORAG_RUTAS_CORRECCION=1` y `buscar --contexto-ruta`; apagada por defecto.
+  en CLI y MCP local por stdio, activa por defecto. Apagado global con
+  `BIORAG_RUTAS_CORRECCION=0` o por llamada con `--sin-rutas` / `usar_correcciones: false`.

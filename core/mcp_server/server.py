@@ -152,7 +152,7 @@ def _build_server(*, corrections_stdio=False):
     _mcp_updates.register(mcp, update_checker)
     _mcp_prompt.register(mcp)
     _mcp_write.register(mcp)
-    _mcp_search.register(mcp)
+    _mcp_search.register(mcp, local_stdio=corrections_stdio)
     # Keep existing clients working unless the operator opts into the smaller catalog.
     if os.environ.get("BIORAG_MCP_LEGACY_ALIASES", "1") == "0":
         for alias in ("buscar", "guardar"):

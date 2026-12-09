@@ -191,3 +191,38 @@ def test_modo_cronologico_devuelve_fecha_del_recuerdo(cerebro_mcp):
     item = next(row for row in payload['resultados'] if row['concepto'] == concepto)
     assert item['timestamp_creado'] == ts
     assert item['fecha_legible'] == datetime.fromtimestamp(ts).strftime('%Y-%m-%d %H:%M')
+
+
+def test_stdio_correction_supplement_preserves_base(cerebro_mcp, monkeypatch):
+    from core.local_routes_cli import SCOPE
+    from core.memory.correction_routes import CorrectionStore
+
+    conn, search = cerebro_mcp
+    monkeypatch.delenv('BIORAG_RUTAS_CORRECCION', raising=False)
+    args = dict(query='biorag version actual ultima', sustantivos_clave='biorag,version',
+                parafrasis='version biorag,version actual biorag,ultima version biorag',
+                limite=5, asociados=False, local_stdio=True)
+    off = _payload(search._recordar_impl(**args, usar_correcciones=False))
+    assert len(off['resultados']) == 5
+    no_match = _payload(search._recordar_impl(**args, contexto_ruta='servidor'))
+    assert no_match['resultados'] == off['resultados']
+    assert 'sugerencias_confirmadas' not in no_match
+    existing = {item['concepto'] for item in off['resultados']}
+    target = next(node for node, in conn.execute("SELECT concepto FROM largo_plazo WHERE estado='activo'")
+                  if node not in existing)
+    with conn:
+        conn.execute('BEGIN IMMEDIATE')
+        store = CorrectionStore(conn)
+        store.install()
+        store.confirm(confirmation='test-route', scope=SCOPE, target=target,
+                      failed='biorag actual', successful='version encontrada', context='servidor')
+    on = _payload(search._recordar_impl(**args, contexto_ruta='servidor', preview_chars=10))
+    baseline = _payload(search._recordar_impl(**args, usar_correcciones=False, preview_chars=10))
+    assert on['resultados'] == baseline['resultados']
+    assert on['sugerencias_confirmadas'][0]['concepto'] == target
+    assert len(on['sugerencias_confirmadas'][0]['contenido']) <= 13
+    assert 'sugerencias_confirmadas' not in baseline
+    remote = _payload(search._recordar_impl(**(args | {'local_stdio': False}), contexto_ruta='servidor'))
+    assert 'sugerencias_confirmadas' not in remote
+    monkeypatch.setenv('BIORAG_RUTAS_CORRECCION', '0')
+    assert 'sugerencias_confirmadas' not in _payload(search._recordar_impl(**args, contexto_ruta='servidor'))

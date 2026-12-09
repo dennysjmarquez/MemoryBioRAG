@@ -320,10 +320,10 @@ modos. El adaptador español Python legado no se retira porque tiene consumidore
 y propuestas persistidas compatibles. Se migraron scripts E2E activos al contrato
 MCP nuevo, sin alterar resultados históricos como si fueran nuevas mediciones.
 
-### Rutas de corrección locales (opt-in)
+### Rutas de corrección locales
 
 El paso estándar de esquema prepara las tablas de rutas en la migración
-protegida y respaldada. Es aditivo, idempotente y no habilita lecturas.
+protegida y respaldada. Es aditivo e idempotente, independiente del interruptor de lectura.
 `schema_status` informa `correction_routes_schema` por separado para reconocer
 bases antiguas sin bloquear sus búsquedas normales. `--prepare-correction-shadow`
 sigue reservado a respaldos aislados y rechaza alias del archivo activo.

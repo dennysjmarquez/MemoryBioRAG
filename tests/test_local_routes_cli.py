@@ -34,7 +34,9 @@ def test_cli_confirm_suggest_revoke(tmp_path, monkeypatch, capsys):
         conn.set_trace_callback(None)
         assert not any('correction_routes' in sql.lower() for sql in statements)
         assert 'objetivo' not in capsys.readouterr().out
-        monkeypatch.setenv('BIORAG_RUTAS_CORRECCION', '1')
+        monkeypatch.delenv('BIORAG_RUTAS_CORRECCION')
+        assert cmd_buscar(memory, [*args, '--sin-rutas']) == 1
+        assert 'objetivo' not in capsys.readouterr().out
         assert cmd_buscar(memory, args) == 0
         assert 'objetivo' in capsys.readouterr().out
         base = [(f'base-{i}', f'preview-{i}', 1.0, 'activo', 1.0, []) for i in range(5)]

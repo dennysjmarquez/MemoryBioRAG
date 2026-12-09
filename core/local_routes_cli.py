@@ -11,7 +11,7 @@ FLAG = 'BIORAG_RUTAS_CORRECCION'
 
 
 def enabled():
-    return os.environ.get(FLAG) == '1'
+    return os.environ.get(FLAG, '1') == '1'
 
 
 def main(argv=None):
@@ -71,15 +71,13 @@ def main(argv=None):
         parser.exit(2, f'biorag rutas: {exc}\n')
 
 
-def show_suggestions(memory, text, context, base, category=None):
-    """Called only by the trusted local CLI, never through MCP."""
-    import sys
-    from core.memory.correction_routes import CorrectionStore, verify_route_schema
+def local_suggestions(memory, text, context, base, category=None):
+    """Use only inside a trusted local operator boundary, after base retrieval."""
+    from core.memory.correction_routes import CorrectionStore, verify_route_schema, route_cues
 
-    if not context:
-        return False
+    if not route_cues(context[:1024]) - route_cues(text[:1024]):
+        return []
     conn = memory.conn
-    store = CorrectionStore(conn)
     try:
         verify_route_schema(conn)
         already_shown = {row[0] for row in base}
@@ -90,19 +88,25 @@ def show_suggestions(memory, text, context, base, category=None):
             if category is None:
                 return True
             return conn.execute('SELECT 1 FROM largo_plazo WHERE concepto=? AND categoria=?',
-                                (node, category)).fetchone() is not None
+                                (node, memory._resolver_categoria_id(category))).fetchone() is not None
 
-        suggestions = store.suggest(scope=SCOPE, snapshot=store.snapshot(scope=SCOPE, fail_closed=True),
-                                    query=dict(text=text, context=context), enabled=True,
-                                    authorize_node=authorize)
-    except (ValueError, RuntimeError, sqlite3.Error) as exc:
-        print(f'Rutas locales no disponibles: {exc}', file=sys.stderr)
-        return False
+        store = CorrectionStore(conn)
+        return store.suggest(scope=SCOPE, snapshot=store.snapshot(scope=SCOPE, fail_closed=True),
+                             query=dict(text=text, context=context), enabled=True,
+                             authorize_node=authorize)
+    except (ValueError, RuntimeError, sqlite3.Error):
+        # Old/unprepared databases and transient route failures leave base alone.
+        return []
+
+
+def show_suggestions(memory, text, context, base, category=None, *, completo=False):
+    suggestions = local_suggestions(memory, text, context, base, category)
     if not suggestions:
         return False
     print('\nSugerencias por correcciones confirmadas (fuera del ranking):')
     for item in suggestions:
-        print(f"  {item['target']}: {item['content'][:240]}")
+        content = item['content'] if completo else item['content'][:240]
+        print(f"  {item['target']}: {content}")
         for ev in item['evidence']:
             print(f"    {ev['confirmation']} · consulta: {', '.join(ev['query_words'])} · contexto: {', '.join(ev['context_words'])}")
     return True
