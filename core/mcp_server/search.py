@@ -240,7 +240,7 @@ def _recordar_impl(
     contexto_vigencia: Optional[dict] = None,
     usar_correcciones: bool = True,
     contexto_ruta: Optional[str] = None,
-    *, local_stdio: bool = False,
+    *, local_stdio: bool = False, cortical_cache=None,
 ) -> str:
     # Gate experimental: mismo servidor real, sin cambiar el contrato estable.
     temporal_prototype = os.environ.get('BIORAG_TEMPORAL_PROTOTYPE', '0') == '1'
@@ -770,7 +770,9 @@ def _recordar_impl(
             if not enabled():
                 return {}
             trace = dict(estado='sin_coincidencia', aportadas=0)
-            block = dict(sugerencias_confirmadas=[], trazabilidad=dict(rutas_correccion=trace))
+            cortical_trace = dict(estado='consulta_no_elegible', aportadas=0)
+            block = dict(sugerencias_confirmadas=[], sugerencias_corticales=[],
+                         trazabilidad=dict(rutas_correccion=trace, cortical=cortical_trace))
             if not query or any(value is not None for value in (dias, desde, hasta, autor, contexto_vigencia)) or (
                 dimensiones or buscar_por_rol or modo_estricto or deep or ordenar_por != 'relevancia'
             ):
@@ -779,21 +781,25 @@ def _recordar_impl(
             explicit = _sanitizar_string(contexto_ruta)
             route_context = explicit or ' '.join((sustantivos_clave_exactos if sustantivos_clave_norm else '', parafrasis or ''))
             suggestions = local_suggestions(cerebro, query, route_context, base, cat)
-            if not suggestions:
-                return block
-
             def preview(text):
                 if completo or not preview_chars:
                     return text
                 return text[:preview_chars] + ('...' if len(text) > preview_chars else '')
 
-            trace.update(estado='con_sugerencias', aportadas=len(suggestions))
+            if suggestions:
+                trace.update(estado='con_sugerencias', aportadas=len(suggestions))
             block['sugerencias_confirmadas'] = [
                 dict(concepto=item['target'], contenido=preview(item['content']), evidencia=[
                     dict(confirmacion=ev['confirmation'], palabras_consulta=ev['query_words'],
                          palabras_contexto=ev['context_words']) for ev in item['evidence']
                 ]) for item in suggestions
             ]
+            cortical_trace['estado'] = 'sin_indice'
+            if cortical_cache is not None:
+                excluded = {row[0] for row in base} | {item['target'] for item in suggestions}
+                rows, work = cortical_cache.suggest(cerebro, query, route_context, excluded, cat)
+                cortical_trace.update(work)
+                block['sugerencias_corticales'] = [dict(item, contenido=preview(item['contenido'])) for item in rows]
             return block
 
         if not resultados:
@@ -1108,7 +1114,7 @@ SUSTANTIVOS_CLAVE_BUSQUEDA_DESCRIPTION = (
 )
 
 
-def register(mcp: Any, *, local_stdio: bool = False) -> None:
+def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None) -> None:
     @mcp.tool(
         name="recordar",
         description=(
@@ -1573,7 +1579,7 @@ def register(mcp: Any, *, local_stdio: bool = False) -> None:
             buscar_por_rol=buscar_por_rol, usar_inferencia=usar_inferencia,
             ordenar_por=ordenar_por, sustantivos_clave=sustantivos_clave,
             contexto_vigencia=contexto_vigencia, usar_correcciones=usar_correcciones,
-            contexto_ruta=contexto_ruta, local_stdio=local_stdio,
+            contexto_ruta=contexto_ruta, local_stdio=local_stdio, cortical_cache=cortical_cache,
         )
 
     @mcp.tool(
@@ -1682,5 +1688,5 @@ def register(mcp: Any, *, local_stdio: bool = False) -> None:
             asociaciones_max=asociaciones_max,
             sustantivos_clave=sustantivos_clave,
             contexto_vigencia=contexto_vigencia, usar_correcciones=usar_correcciones,
-            contexto_ruta=contexto_ruta, local_stdio=local_stdio,
+            contexto_ruta=contexto_ruta, local_stdio=local_stdio, cortical_cache=cortical_cache,
         )

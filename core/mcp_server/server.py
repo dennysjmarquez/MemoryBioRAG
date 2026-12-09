@@ -142,7 +142,11 @@ def _build_server(*, corrections_stdio=False):
     _mcp_synapses.register(mcp)
     _mcp_concept_hub_tools.register(mcp)
     _mcp_introspection.register(mcp)
-    _mcp_consolidation.register(mcp)
+    cortical_cache = None
+    if corrections_stdio:
+        from core.memory.cortical_cache import CorticalCache
+        cortical_cache = CorticalCache()
+    _mcp_consolidation.register(mcp, cortical_cache=cortical_cache)
     _mcp_daemon.register(mcp)
     _mcp_session.register(mcp)
     _mcp_oracle.register(mcp)
@@ -152,7 +156,7 @@ def _build_server(*, corrections_stdio=False):
     _mcp_updates.register(mcp, update_checker)
     _mcp_prompt.register(mcp)
     _mcp_write.register(mcp)
-    _mcp_search.register(mcp, local_stdio=corrections_stdio)
+    _mcp_search.register(mcp, local_stdio=corrections_stdio, cortical_cache=cortical_cache)
     # Keep existing clients working unless the operator opts into the smaller catalog.
     if os.environ.get("BIORAG_MCP_LEGACY_ALIASES", "1") == "0":
         for alias in ("buscar", "guardar"):

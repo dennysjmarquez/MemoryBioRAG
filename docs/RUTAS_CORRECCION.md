@@ -142,3 +142,25 @@ El mismo verificador local también está disponible como `biorag evidencia-somb
 `evidencia-sombra` y `core.lifecycle --prepare-correction-shadow` comparten la validación de respaldo: expanden `~`, resuelven enlaces simbólicos y comparan identidad de archivo para rechazar enlaces duros a la base activa configurada. Esto no convierte un archivo arbitrario en respaldo verificado. En la vía de rutas, una palabra vacía del conjunto existente de BioRAG o un token de uno o dos caracteres ya no abre una sonda ni satisface la pista independiente de contexto. No se añadió un diccionario de dominio. Al cambiar las señales elegibles se debe volver a medir recall y contaminación, sin dar por transferidos los resultados anteriores.
 
 No promover esta rama por reemplazo de árbol: preparar un port selectivo sobre la versión de destino y verificar sus cambios de actualizador, empaquetado y releases. El mantenedor debe fijar un checkout limpio del candidato antes de repetir QA y consolidar los informes de respaldo real. La preparación opcional sigue fuera de los pasos de instalación normales y no hay activación para la base viva. La evidencia real con política `static` valida apertura/revocación del extracto, no vigencia dinámica. Las colisiones y `outside_raw_cases=0` siguen siendo resultados abiertos, no un gate aprobado.
+
+### Candidato: sugerencias corticales sin rutas previas
+
+El MCP local por stdio separa `sugerencias_corticales` (propuestas no confirmadas)
+de `sugerencias_confirmadas`. Un ciclo de `consolidar`/`sueno` en el mismo proceso
+construye el índice en memoria; el primer `recordar` no lo construye. Tras reiniciar
+o cambiar el corpus, el canal cortical se abstiene hasta otro ciclo. La migración
+estándar instala un contador de generación para detectar cambios de firma,
+contenido, identidad, categoría o estado, incluso desde otra conexión.
+
+La consulta usa 32 sondas / 256 entradas / 64 evaluaciones como máximo. El corte
+provisional permanece en 0,30. Se descartan resultados base, contexto expandido y
+sugerencias confirmadas antes de devolver las propuestas. Se comprueba estado
+activo y categoría en SQLite. Se mantienen los filtros de elegibilidad de MCP
+local y la vista previa. `trazabilidad.cortical` distingue índice ausente,
+desactualizado y evaluación; `[]` no significa que se recorrió toda la memoria.
+
+No confundir el coste de preparar y ajustar el índice en `sueno` con el coste de
+consulta, ni tomar el umbral como prueba de precisión. Están pendientes la
+medición real sin rutas, las colisiones, la QA canónica de este candidato y el
+registro/consolidación de episodios latentes. No se promueve automáticamente por
+un score, por abrir un pasaje ni por dejar de buscar.
