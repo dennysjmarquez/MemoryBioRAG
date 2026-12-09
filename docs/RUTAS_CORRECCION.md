@@ -146,9 +146,9 @@ No promover esta rama por reemplazo de árbol: preparar un port selectivo sobre 
 ### Candidato: sugerencias corticales sin rutas previas
 
 El MCP local por stdio separa `sugerencias_corticales` (propuestas no confirmadas)
-de `sugerencias_confirmadas`. Un ciclo de `consolidar`/`sueno` en el mismo proceso
-construye el índice en memoria; el primer `recordar` no lo construye. Tras reiniciar
-o cambiar el corpus, el canal cortical se abstiene hasta otro ciclo. La migración
+de `sugerencias_confirmadas`. El arranque MCP local intenta construir el índice una sola vez usando una conexión
+de solo lectura; `consolidar`/`sueno` lo refresca. `recordar` no lo construye. Si el
+corpus cambia, el canal cortical se abstiene hasta el siguiente refresco. La migración
 estándar instala un contador de generación para detectar cambios de firma,
 contenido, identidad, categoría o estado, incluso desde otra conexión.
 
@@ -161,6 +161,16 @@ desactualizado y evaluación; `[]` no significa que se recorrió toda la memoria
 
 No confundir el coste de preparar y ajustar el índice en `sueno` con el coste de
 consulta, ni tomar el umbral como prueba de precisión. Están pendientes la
-medición real sin rutas, las colisiones, la QA canónica de este candidato y el
-registro/consolidación de episodios latentes. No se promueve automáticamente por
-un score, por abrir un pasaje ni por dejar de buscar.
+medición real sin rutas, las colisiones y la QA canónica de este candidato.
+
+### Episodios latentes en MCP local
+
+Cada proceso stdio guarda episodios tentativos en RAM por `AGENT_NAME` (o por
+proceso cuando no se configuró el nombre). No lee el historial de otros procesos.
+Una búsqueda sin resultados seguida de una recuperación exacta del ID con tema
+compartido e independiente puede armar un episodio de cinco minutos. Para
+promoverlo se exige una vinculación explícita nueva que incluya el recuerdo.
+Silencio, abrir el recuerdo o un score alto no bastan. Una nueva búsqueda elegible
+puede descartar la cadena. Al consolidar se verifica ámbito e identidad SQLite,
+sello del original, duplicados exactos y conflicto con rutas existentes o
+revocadas; la confirmación queda identificada por el prefijo `latente-`.

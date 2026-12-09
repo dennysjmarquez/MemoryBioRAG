@@ -16,7 +16,7 @@ from core.mcp_server._shared import _get_cerebro, _interceptar
 _ULTIMO_SUENO_TS: float = 0.0
 
 
-def register(mcp: Any, *, cortical_cache=None) -> None:
+def register(mcp: Any, *, cortical_cache=None, latent_routes=None) -> None:
     @mcp.tool(
         name="consolidar",
         description=(
@@ -53,6 +53,14 @@ def register(mcp: Any, *, cortical_cache=None) -> None:
                 if cortical_cache is not None:
                     from core.local_routes_cli import enabled
                     if enabled():
+                        if latent_routes is not None:
+                            import os
+                            import sqlite3
+                            from core.local_routes_cli import SCOPE
+                            try:
+                                latent_routes.consolidate(os.environ.get('AGENT_NAME', 'stdio'), cerebro.conn, SCOPE)
+                            except (ValueError, sqlite3.Error):
+                                pass
                         cortical_cache.refresh(cerebro.conn)
             finally:
                 sys.stdout = old_stdout

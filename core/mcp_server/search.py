@@ -240,7 +240,7 @@ def _recordar_impl(
     contexto_vigencia: Optional[dict] = None,
     usar_correcciones: bool = True,
     contexto_ruta: Optional[str] = None,
-    *, local_stdio: bool = False, cortical_cache=None,
+    *, local_stdio: bool = False, cortical_cache=None, latent_routes=None,
 ) -> str:
     # Gate experimental: mismo servidor real, sin cambiar el contrato estable.
     temporal_prototype = os.environ.get('BIORAG_TEMPORAL_PROTOTYPE', '0') == '1'
@@ -802,6 +802,21 @@ def _recordar_impl(
                 block['sugerencias_corticales'] = [dict(item, contenido=preview(item['contenido'])) for item in rows]
             return block
 
+        if latent_routes is not None and local_stdio and pagina == 1 and query:
+            from core.local_routes_cli import enabled
+            if enabled() and usar_correcciones:
+                target = resultados[0][0] if resultados else None
+                exact = target if target == query.lower().replace(' ', '_') else None
+                filtered = any(x is not None for x in (dias, desde, hasta, autor, contexto_vigencia)) or (
+                    dimensiones or cat or deep or buscar_por_rol or modo_estricto or ordenar_por != 'relevancia'
+                )
+                try:
+                    latent_routes.observe(os.environ.get('AGENT_NAME', 'stdio'), cerebro.conn, query,
+                                          '' if filtered else (sustantivos_clave_exactos if sustantivos_clave_norm else ''),
+                                          empty=not resultados, exact_target=exact)
+                except (sqlite3.Error, TypeError):
+                    pass
+
         if not resultados:
             if query and str(query).strip():
                 _warnings.append(_aviso_brecha("0 resultados", rafaga_ejecutada=rafaga_ejecutada))
@@ -1114,7 +1129,7 @@ SUSTANTIVOS_CLAVE_BUSQUEDA_DESCRIPTION = (
 )
 
 
-def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None) -> None:
+def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None, latent_routes=None) -> None:
     @mcp.tool(
         name="recordar",
         description=(
@@ -1579,7 +1594,7 @@ def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None) -> Non
             buscar_por_rol=buscar_por_rol, usar_inferencia=usar_inferencia,
             ordenar_por=ordenar_por, sustantivos_clave=sustantivos_clave,
             contexto_vigencia=contexto_vigencia, usar_correcciones=usar_correcciones,
-            contexto_ruta=contexto_ruta, local_stdio=local_stdio, cortical_cache=cortical_cache,
+            contexto_ruta=contexto_ruta, local_stdio=local_stdio, cortical_cache=cortical_cache, latent_routes=latent_routes,
         )
 
     @mcp.tool(
@@ -1688,5 +1703,5 @@ def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None) -> Non
             asociaciones_max=asociaciones_max,
             sustantivos_clave=sustantivos_clave,
             contexto_vigencia=contexto_vigencia, usar_correcciones=usar_correcciones,
-            contexto_ruta=contexto_ruta, local_stdio=local_stdio, cortical_cache=cortical_cache,
+            contexto_ruta=contexto_ruta, local_stdio=local_stdio, cortical_cache=cortical_cache, latent_routes=latent_routes,
         )

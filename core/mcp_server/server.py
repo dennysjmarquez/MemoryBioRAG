@@ -90,7 +90,7 @@ _TOOL_PRIORITY = (
 _LEGACY_ALIASES = ("buscar", "guardar", "asociar", "estado", "corteza")
 
 
-def _build_server(*, corrections_stdio=False):
+def _build_server(*, corrections_stdio=False, warm_cortical=False):
     try:
         from mcp.server.fastmcp import FastMCP
     except ImportError as exc:
@@ -139,14 +139,28 @@ def _build_server(*, corrections_stdio=False):
     # ── Submódulos extraídos (Fase 2) ────────────────────────────────────────
     _mcp_communication.register(mcp)
     _mcp_catalog.register(mcp)
-    _mcp_synapses.register(mcp)
     _mcp_concept_hub_tools.register(mcp)
     _mcp_introspection.register(mcp)
-    cortical_cache = None
+    cortical_cache = latent_routes = None
     if corrections_stdio:
         from core.memory.cortical_cache import CorticalCache
+        from core.memory.latent_routes import LatentRoutes
         cortical_cache = CorticalCache()
-    _mcp_consolidation.register(mcp, cortical_cache=cortical_cache)
+        latent_routes = LatentRoutes()
+        if warm_cortical:
+            from contextlib import closing
+            from core.database_access import connect_readonly
+            from core.local_routes_cli import enabled
+            from core.paths import resolve_db_path
+            import sqlite3
+            if enabled():
+                try:
+                    with closing(connect_readonly(resolve_db_path())) as conn:
+                        cortical_cache.refresh(conn)
+                except (OSError, sqlite3.Error):
+                    pass
+    _mcp_synapses.register(mcp, latent_routes=latent_routes)
+    _mcp_consolidation.register(mcp, cortical_cache=cortical_cache, latent_routes=latent_routes)
     _mcp_daemon.register(mcp)
     _mcp_session.register(mcp)
     _mcp_oracle.register(mcp)
@@ -156,7 +170,7 @@ def _build_server(*, corrections_stdio=False):
     _mcp_updates.register(mcp, update_checker)
     _mcp_prompt.register(mcp)
     _mcp_write.register(mcp)
-    _mcp_search.register(mcp, local_stdio=corrections_stdio, cortical_cache=cortical_cache)
+    _mcp_search.register(mcp, local_stdio=corrections_stdio, cortical_cache=cortical_cache, latent_routes=latent_routes)
     # Keep existing clients working unless the operator opts into the smaller catalog.
     if os.environ.get("BIORAG_MCP_LEGACY_ALIASES", "1") == "0":
         for alias in ("buscar", "guardar"):
@@ -243,7 +257,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         return 3
 
     try:
-        server = _build_server(corrections_stdio=not use_sse)
+        server = _build_server(corrections_stdio=not use_sse, warm_cortical=True)
     except ImportError as exc:
         sys.stderr.write(f"BioRAG MCP: {exc}\n")
         return 2
