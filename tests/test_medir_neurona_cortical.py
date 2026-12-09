@@ -139,3 +139,24 @@ def test_threshold_removes_negative_without_losing_rescues():
     assert result['grid']['0.1']['union']['unrelated']['supplemental']['ordered_changes'] == 0
     rows[-1]['bounded_scores'] = [('gold', .2)]
     assert calibrate_threshold({'original': {'rows': rows}})['feasible_interval'] is None
+
+
+def test_shared_selector_caps_caller_budget():
+    import sqlite3
+    from contextlib import closing
+
+    from core.memory.cortical_selector import BoundedIndex, Signals
+
+    tokens = [f'pista{i:02}' for i in range(32)]
+    with closing(sqlite3.connect(':memory:')) as conn:
+        conn.execute('CREATE TABLE largo_plazo(concepto, contenido, sinonimos, sustantivos_clave, estado)')
+        conn.executemany('INSERT INTO largo_plazo VALUES (?,?,?,?,?)', [
+            (f'recuerdo{i:02}_{j}', token, token, '', 'activo')
+            for i, token in enumerate(tokens) for j in range(12)
+        ])
+        selector = BoundedIndex(Signals(conn), hybrid=True)
+    _, work = selector.search(dict(text=' '.join(tokens), context='contexto independiente'),
+                              np.ones(4), budget=1000)
+    assert work['probes'] == 32
+    assert work['posting_reads'] <= 256
+    assert work['inspected'] == 64
