@@ -55,6 +55,21 @@ def prepare(source, path):
         return conn.execute('SELECT count(*) FROM correction_routes_v1').fetchone()[0]
 
 
+def page_delta(left, right):
+    a, b = left['resultados'], right['resultados']
+    if a == b:
+        return 'identica', ()
+    ids_a = [row['concepto'] for row in a]
+    ids_b = [row['concepto'] for row in b]
+    if Counter(ids_a) != Counter(ids_b):
+        return 'miembros_distintos', ()
+    if ids_a != ids_b:
+        return 'orden_distinto', ()
+    fields = {key for x, y in zip(a, b) for key in x.keys() | y.keys()
+              if key not in x or key not in y or x[key] != y[key]}
+    return 'campos_distintos', tuple(sorted(fields))
+
+
 def cortical(source, root, cases, collide):
     from core.memory_store import SQLiteMemoryBioRAG
     from core.mcp_server import search
@@ -98,13 +113,23 @@ def cortical(source, root, cases, collide):
                            usar_correcciones=on, cortical_cache=cache))
 
     maxima = dict(probes=0, posting_reads=0, inspected=0)
+    deltas, fields, repeat_deltas = Counter(), Counter(), Counter()
     for case in cases:
         for positive, q in [(True, case['heldout']), *[(False, n) for n in case['negatives']]]:
             off, on = call(q, False), call(q, True)
             if not off or not on:
                 counts['skipped_no_valid_nouns'] += 1
                 continue
-            counts['base_changes'] += off['resultados'] != on['resultados']
+            kind, changed_fields = page_delta(off, on)
+            deltas[kind] += 1
+            fields.update(changed_fields)
+            if kind != 'identica':
+                counts['base_changes'] += 1
+                repeated_off = call(q, False)
+                repeated_on = call(q, True)
+                repeat_deltas['off_vs_off_' + page_delta(off, repeated_off)[0]] += 1
+                repeat_deltas['on_vs_on_' + page_delta(on, repeated_on)[0]] += 1
+                repeat_deltas['off_vs_on_' + page_delta(repeated_off, repeated_on)[0]] += 1
             base = {row['concepto'] for row in off['resultados']}
             nodes = {row['concepto'] for row in on['sugerencias_corticales']}
             work = on['trazabilidad']['cortical']
@@ -125,7 +150,8 @@ def cortical(source, root, cases, collide):
                 counts['negative_queries'] += 1
                 counts['negative_target_false_positives'] += case['target'] in nodes
                 counts['negative_queries_with_any_suggestion'] += bool(nodes)
-    return dict(counts, max_work=maxima)
+    return dict(counts, max_work=maxima, base_delta=dict(deltas),
+                changed_fields=dict(fields), repeat_on_delta=dict(repeat_deltas))
 
 
 def latent(source, root, cases):
@@ -137,6 +163,9 @@ def latent(source, root, cases):
         'attempted', 'admitted', 'not_admitted', 'action_observed', 'promoted',
         'skipped_no_topic', 'skipped_no_partner')), 0))
     counts.update(revocations_applied=0, active_after_revocation=0)
+    transfer = Counter(dict.fromkeys(('tested', 'skipped_no_nouns', 'base_already_hit',
+        'confirmed_on', 'confirmed_after_revocation', 'exclusive_on',
+        'exclusive_and_revoked', 'base_changes'), 0))
     for i, case in enumerate(cases):
         if case['split'] != 'taught':
             continue
@@ -188,14 +217,49 @@ def latent(source, root, cases):
                 if control == 'reformulation':
                     remember(case['heldout']['text'])
                 tools.calls['sueno']()
-                with closing(sqlite3.connect(path)) as conn, conn:
+                with closing(sqlite3.connect(path)) as conn:
                     promoted = conn.execute("SELECT confirmation FROM correction_routes_v1 WHERE confirmation LIKE 'latente-%' AND revoked=0").fetchall()
-                    counts[f'{control}_promoted'] += len(promoted)
-                    if control == 'action' and promoted:
-                        store = CorrectionStore(conn)
-                        counts['revocations_applied'] += sum(store.revoke(scope=SCOPE, confirmation=key) for key, in promoted)
-                        counts['active_after_revocation'] += conn.execute('SELECT count(*) FROM correction_routes_v1 WHERE revoked=0').fetchone()[0]
-    return dict(counts)
+                counts[f'{control}_promoted'] += len(promoted)
+                if control != 'action' or not promoted:
+                    continue
+
+                # Both observations start from the same post-sleep DB. The live
+                # rehearsal copy is not searched between backup and revocation.
+                q = case['heldout']
+                context = q.get('context') or ''
+                nouns = clues(context) or clues(q['text'])
+                if nouns:
+                    on_path = root / f'heldout-{i}-on.db'
+                    backup(path, on_path)
+                with closing(sqlite3.connect(path)) as conn, conn:
+                    store = CorrectionStore(conn)
+                    counts['revocations_applied'] += sum(store.revoke(scope=SCOPE, confirmation=key) for key, in promoted)
+                    counts['active_after_revocation'] += conn.execute('SELECT count(*) FROM correction_routes_v1 WHERE revoked=0').fetchone()[0]
+                if not nouns:
+                    transfer['skipped_no_nouns'] += 1
+                    continue
+                revoked_path = root / f'heldout-{i}-revoked.db'
+                backup(path, revoked_path)
+
+                def heldout_copy(copy):
+                    with patch.object(search, '_get_cerebro', lambda: SQLiteMemoryBioRAG(str(copy))):
+                        return payload(search._recordar_impl(query=q['text'], sustantivos_clave=','.join(nouns),
+                            contexto_ruta=context or None, limite=5, asociados=False, local_stdio=True))
+
+                on, revoked = heldout_copy(on_path), heldout_copy(revoked_path)
+                target_in_base = any(row['concepto'] == target for row in on['resultados'])
+                target_on = any(row['concepto'] == target for row in on['sugerencias_confirmadas'])
+                target_revoked = any(row['concepto'] == target for row in revoked['sugerencias_confirmadas'])
+                unchanged = page_delta(on, revoked)[0] == 'identica'
+                transfer['tested'] += 1
+                transfer['base_already_hit'] += target_in_base
+                transfer['confirmed_on'] += target_on
+                transfer['confirmed_after_revocation'] += target_revoked
+                transfer['exclusive_on'] += target_on and not target_in_base
+                transfer['exclusive_and_revoked'] += target_on and not target_in_base and not target_revoked and unchanged
+                transfer['base_changes'] += not unchanged
+
+    return dict(counts, heldout_transfer=dict(transfer))
 
 
 def main():

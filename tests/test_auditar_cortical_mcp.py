@@ -31,3 +31,15 @@ def test_audit_keeps_source_unchanged_and_outputs_only_counts(tmp_path, monkeypa
         assert counts['positive_queries'] == counts['negative_queries'] == 1
         assert counts['max_work']['inspected'] <= 64
     assert report['latent']['action_attempted'] == 1
+
+
+def test_page_delta_separates_content_membership_and_order():
+    from scripts.experimentos.auditar_cortical_mcp import page_delta
+
+    a = {'concepto': 'a', 'edad_dias': 1}
+    b = {'concepto': 'b', 'edad_dias': 2}
+    start = {'resultados': [a, b]}
+    assert page_delta(start, start) == ('identica', ())
+    assert page_delta(start, {'resultados': [b, a]}) == ('orden_distinto', ())
+    assert page_delta(start, {'resultados': [b]}) == ('miembros_distintos', ())
+    assert page_delta(start, {'resultados': [a | {'edad_dias': 2}, b]}) == ('campos_distintos', ('edad_dias',))
