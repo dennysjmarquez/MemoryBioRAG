@@ -2,7 +2,8 @@
 """Aggregate audit of the wired MCP path against a frozen, isolated SQLite backup."""
 import argparse
 from collections import Counter
-from contextlib import closing, redirect_stdout
+from contextlib import closing, nullcontext, redirect_stdout
+import time
 import json
 import os
 from pathlib import Path
@@ -362,7 +363,15 @@ def main():
     parser.add_argument('--cases', type=Path, required=True)
     parser.add_argument('--routes-only', action='store_true', help='Measure only episodic routes')
     parser.add_argument('--exclude-exposed', type=Path, help='Reject reused targets and normalized queries from this bank')
+    parser.add_argument('--freeze', type=Path, help='Write a private preflight manifest without replaying')
+    parser.add_argument('--frozen-manifest', type=Path, help='Replay the exact inputs approved by preflight')
+    parser.add_argument('--clock-utc', help='Fixed evaluation instant, ISO 8601 with UTC offset')
     args = parser.parse_args()
+    confirmatory = args.freeze or args.frozen_manifest
+    if confirmatory and not (args.routes_only and args.exclude_exposed and args.clock_utc):
+        parser.error('El examen requiere --routes-only, --exclude-exposed y --clock-utc')
+    if args.freeze and args.frozen_manifest:
+        parser.error('Preflight y replay se ejecutan por separado')
     from core.database_access import require_isolated_backup
     from core.paths import resolve_db_path
     source = require_isolated_backup(args.db, resolve_db_path())
@@ -379,11 +388,41 @@ def main():
                       worktree_dirty=bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT)),
                       one_frozen_source=True, exposure_check=bool(args.exclude_exposed),
                       cases_by_split=dict(Counter(case['split'] for case in cases)))
+    wall_clock = nullcontext()
+    if confirmatory:
+        import numpy
+        from scripts.experimentos.preflight_rutas import fingerprints, select, timestamp, verify_targets
+
+        try:
+            if provenance['worktree_dirty'] or os.environ.get('OPENBLAS_NUM_THREADS') != '1':
+                raise ValueError('Se requiere checkout limpio y OPENBLAS_NUM_THREADS=1')
+            clock = timestamp(args.clock_utc).timestamp()
+            cases, excluded = select(cases, exposed)
+            verify_targets(source, cases)
+            manifest = dict(fingerprints(source, cases), commit=provenance['commit'],
+                            python=sys.version, numpy=numpy.__version__, clock=clock, excluded=excluded,
+                            exposure_sha256=fingerprints(args.exclude_exposed, exposed)['snapshot_sha256'])
+            # Never overwrite a preregistered manifest.
+            if args.freeze:
+                with args.freeze.open('x') as output:
+                    json.dump(manifest, output, indent=2)
+                return
+            if json.loads(args.frozen_manifest.read_text()) != manifest:
+                raise ValueError('El manifiesto no coincide con los insumos o el entorno del preflight')
+            provenance.update(python=sys.version, numpy=numpy.__version__, openblas_threads=1,
+                              excluded_episodes=excluded, cases_by_split={'taught': 8})
+            wall_clock = patch.object(time, 'time', return_value=clock)
+        except (ValueError, OSError, sqlite3.Error, KeyError, TypeError) as exc:
+            parser.error(str(exc))
     with TemporaryDirectory(prefix='cortical-mcp-audit-') as directory, redirect_stdout(sys.stderr), \
             patch.dict(os.environ, {'AGENT_NAME': 'audit-local', 'BIORAG_RUTAS_CORRECCION': '1'}):
         root = Path(directory)
         frozen = root / 'frozen.db'
         backup(source, frozen)
+        if confirmatory and fingerprints(source, cases) != {k: manifest[k] for k in ('bank_sha256', 'snapshot_sha256')}:
+            parser.error('La copia cambió durante la preparación')
+        if confirmatory:
+            verify_targets(frozen, cases)
         cortical_report = None
         if not args.routes_only:
             print('Auditoría: cortical original', file=sys.stderr, flush=True)
@@ -392,7 +431,8 @@ def main():
             collision = cortical(frozen, root, cases, True)
             cortical_report = dict(original=original, collision=collision)
         print('Auditoría: episodios latentes y controles', file=sys.stderr, flush=True)
-        routes = latent(frozen, root, cases)
+        with wall_clock:
+            routes = latent(frozen, root, cases)
     print(json.dumps(dict(provenance=provenance, cortical=cortical_report,
                           latent=routes), indent=2))
 
