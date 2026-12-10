@@ -1,0 +1,33 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+from scripts.experimentos.medir_injerto_lexico import store
+
+
+def test_audit_keeps_source_unchanged_and_outputs_only_counts(tmp_path, monkeypatch):
+    path = tmp_path / 'source.db'
+    monkeypatch.setenv('BIORAG_PATH', str(tmp_path / 'not-the-source.db'))
+    with store(path) as db:
+        for node, text in [('disk_full', 'volumen almacenamiento agotado'),
+                           ('battery', 'circuito batería agotada'), ('anchor', 'operación del volumen')]:
+            db.percibir_corto_plazo(node, text)
+            db.consolidar_concepto(node)
+    before = path.read_bytes()
+    cases = tmp_path / 'cases.json'
+    cases.write_text(json.dumps([dict(split='taught', target='disk_full',
+        train=dict(text='qqzzvvu xzvvzz', context='servidor'), success='volumen agotado',
+        heldout=dict(text='agotamiento volumen', context='servidor'), hard_negatives=['battery'],
+        negatives=[dict(text='circuito batería', context='hardware')])]))
+    script = Path(__file__).resolve().parents[1] / 'scripts/experimentos/auditar_cortical_mcp.py'
+    result = subprocess.run([sys.executable, str(script), '--db', str(path), '--cases', str(cases)],
+                            check=True, capture_output=True, text=True, timeout=120)
+    report = json.loads(result.stdout)
+    assert path.read_bytes() == before
+    assert 'disk_full' not in result.stdout
+    for counts in report['cortical'].values():
+        assert counts['initial_routes'] == counts['confirmed_suggestions'] == 0
+        assert counts['positive_queries'] == counts['negative_queries'] == 1
+        assert counts['max_work']['inspected'] <= 64
+    assert report['latent']['action_attempted'] == 1

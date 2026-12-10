@@ -174,3 +174,26 @@ Silencio, abrir el recuerdo o un score alto no bastan. Una nueva búsqueda elegi
 puede descartar la cadena. Al consolidar se verifica ámbito e identidad SQLite,
 sello del original, duplicados exactos y conflicto con rutas existentes o
 revocadas; la confirmación queda identificada por el prefijo `latente-`.
+
+### Auditoría de las dos vías en un respaldo
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 scripts/experimentos/auditar_cortical_mcp.py \
+  --db /ruta/respaldo.db --cases /ruta/rutas.json > resumen-cortical-mcp.json 2> auditoria-privada.log
+```
+
+El auditor congela el respaldo en solo lectura y modifica solo derivados
+eliminables. Usa el código de las herramientas MCP en proceso, no una sesión
+real de un cliente. En la vía cortical vacía las rutas **en los derivados**,
+compara encendido/apagado por consulta y repite con 32 inyecciones deliberadas.
+Los sustantivos del replay provienen del contexto o del texto de cada caso; no
+usan el ID objetivo. Distingue falso positivo del objetivo prohibido de cualquier
+sugerencia en un negativo, que no equivale por sí sola a error juzgado.
+
+Para el ciclo latente usa el fallo registrado y busca el ID exacto del episodio
+en una copia independiente por control. Si MCP no admite la secuencia como
+latente, no fuerza una promoción: `not_admitted` no cuenta como un control de
+promoción aprobado. Si la admite, compara acción, omisión de acción,
+reformulación y revocación previa a través de `vincular` y `sueno`. La revocación
+posterior se comprueba en el estado persistido. No se envían textos, IDs ni
+extractos en el JSON agregado; no compartir el log privado.
