@@ -130,3 +130,21 @@ def test_blind_selection_and_inactive_preflight(tmp_path):
         conn.execute("UPDATE largo_plazo SET estado='dormido' WHERE concepto='node1'")
     with pytest.raises(ValueError, match='inactivo'):
         verify_targets(db, chosen)
+
+
+def test_verdict_distinguishes_missing_controls_from_valid_negative():
+    from collections import Counter
+    from scripts.experimentos.auditar_cortical_mcp import route_verdict
+
+    controls = {f'{control}_reached_sleep': 1 for control in ('no_action', 'reformulation', 'revoked')}
+    rows = [dict(aprendida=False, exclusiva=None, activa=None) for _ in range(8)]
+    report = dict(controls, episodes=rows, heldout_transfer=Counter(), active_after_revocation=0)
+    assert route_verdict(report)[0] == 'fracaso'
+    assert route_verdict(report | {'no_action_reached_sleep': 0})[0] == 'no_concluyente'
+    for row in rows[:4]:
+        row.update(aprendida=True, exclusiva=True, activa=True, revocacion_limpia=True,
+                   control_obsoleto_sensible=True,
+                   referencias_obsoletas_sugeridas=dict(editada=False, borrada=False, dormida=False))
+    assert route_verdict(report)[0] == 'exito'
+    rows[0]['referencias_obsoletas_sugeridas']['editada'] = True
+    assert route_verdict(report) == ('no_concluyente', 'referencia_obsoleta_emitida')

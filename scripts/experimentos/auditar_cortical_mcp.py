@@ -193,7 +193,7 @@ def latent(source, root, cases):
     controls = ('action', 'no_action', 'reformulation', 'revoked')
     counts = Counter(dict.fromkeys((f'{control}_{metric}' for control in controls for metric in (
         'attempted', 'admitted', 'not_admitted', 'action_observed', 'promoted',
-        'skipped_no_topic', 'skipped_no_partner')), 0))
+        'skipped_no_topic', 'skipped_no_partner', 'reached_sleep')), 0))
     counts.update(revocations_applied=0, active_after_revocation=0)
     transfer = Counter(dict.fromkeys(('tested', 'skipped_no_nouns', 'base_already_hit',
         'confirmed_on', 'confirmed_after_revocation', 'exclusive_on',
@@ -256,15 +256,17 @@ def latent(source, root, cases):
                 if control == 'reformulation':
                     remember(case['heldout']['text'])
                 tools.calls['sueno']()
+                counts[f'{control}_reached_sleep'] += 1
                 with closing(sqlite3.connect(path)) as conn:
-                    promoted = conn.execute("SELECT confirmation FROM correction_routes_v1 WHERE confirmation LIKE 'latente-%' AND revoked=0").fetchall()
+                    promoted = conn.execute("SELECT confirmation, target FROM correction_routes_v1 WHERE confirmation LIKE 'latente-%' AND revoked=0").fetchall()
                 counts[f'{control}_promoted'] += len(promoted)
+                counts['unexpected_target_promotions'] += sum(node != target for _, node in promoted)
                 if control != 'action' or not promoted:
                     continue
 
                 # Both observations start from the same post-sleep DB. The live
                 # rehearsal copy is not searched between backup and revocation.
-                episode_result.update(aprendida=True, motivo='consulta_no_evaluable')
+                episode_result.update(aprendida=any(node == target for _, node in promoted), motivo='consulta_no_evaluable')
                 q = case['heldout']
                 context = q.get('context') or ''
                 nouns = clues(context) or clues(q['text'])
@@ -273,7 +275,7 @@ def latent(source, root, cases):
                     backup(path, on_path)
                 with closing(sqlite3.connect(path)) as conn, conn:
                     store = CorrectionStore(conn)
-                    counts['revocations_applied'] += sum(store.revoke(scope=SCOPE, confirmation=key) for key, in promoted)
+                    counts['revocations_applied'] += sum(store.revoke(scope=SCOPE, confirmation=key) for key, _ in promoted)
                     counts['active_after_revocation'] += conn.execute('SELECT count(*) FROM correction_routes_v1 WHERE revoked=0').fetchone()[0]
                 if not nouns:
                     transfer['skipped_no_nouns'] += 1
@@ -336,6 +338,31 @@ def latent(source, root, cases):
             state = lambda val: 'si' if val else 'no'
             discordance[f"activa_{state(row['activa'])}_sin_{state(row['sin_rutas'])}"] += 1
     return dict(counts, heldout_transfer=dict(transfer), episodes=episodes, paired_discordance=dict(discordance))
+
+
+def route_verdict(routes):
+    rows = routes['episodes']
+    transfer = routes['heldout_transfer']
+    controls = ('no_action', 'reformulation', 'revoked')
+    stale = [value for row in rows for value in row.get('referencias_obsoletas_sugeridas', {}).values()]
+    if any(value is True for value in stale):
+        return 'no_concluyente', 'referencia_obsoleta_emitida'
+    if (len(rows) != 8 or any(not routes.get(f'{control}_reached_sleep') for control in controls)
+            or any(value is None for value in stale)
+            or any(row['aprendida'] and row['activa'] is None for row in rows)
+            or transfer.get('negatives_not_evaluated')):
+        return 'no_concluyente', 'control_u_observacion_faltante'
+    if (sum(row['aprendida'] for row in rows) < 4
+            or sum(row['exclusiva'] is True for row in rows) < 3
+            or any(row['exclusiva'] and not row['revocacion_limpia'] for row in rows)
+            or transfer['base_changes'] or transfer.get('negatives_with_suggestions')
+            or transfer['confirmed_after_revocation'] or routes['active_after_revocation']
+            or routes.get('unexpected_target_promotions')
+            or any(routes.get(f'{control}_promoted') for control in controls)):
+        return 'fracaso', 'minimos_o_invariantes_incumplidos'
+    if not any(row.get('control_obsoleto_sensible') for row in rows):
+        return 'no_concluyente', 'control_obsoleto_sin_senal'
+    return 'exito', None
 
 
 def validate_fresh_cases(cases, exposed, *, min_taught=5):
@@ -433,6 +460,9 @@ def main():
         print('Auditoría: episodios latentes y controles', file=sys.stderr, flush=True)
         with wall_clock:
             routes = latent(frozen, root, cases)
+    if confirmatory:
+        status, reason = route_verdict(routes)
+        routes.update(dictamen=status, motivo_dictamen=reason)
     print(json.dumps(dict(provenance=provenance, cortical=cortical_report,
                           latent=routes), indent=2))
 
