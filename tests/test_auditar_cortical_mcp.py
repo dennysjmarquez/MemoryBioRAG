@@ -61,3 +61,44 @@ def test_fresh_bank_rejects_exposed_targets_and_queries():
         validate_fresh_cases(fresh, [case(0)])
     with pytest.raises(ValueError, match='consultas expuestas'):
         validate_fresh_cases(fresh, [case(10) | {'heldout': {'text': 'NEW, 0'}}])
+
+
+def test_paired_output_does_not_call_base_hit_exclusive():
+    from scripts.experimentos.auditar_cortical_mcp import paired_routes
+
+    empty = dict(resultados=[], sugerencias_confirmadas=[])
+    hit = empty | dict(sugerencias_confirmadas=[{'concepto': 'target'}])
+    report = paired_routes((empty, hit, empty, 'target'))
+    assert report['exclusiva'] and report['revocacion_limpia'] and report['base_intacta']
+    base = dict(resultados=[{'concepto': 'target'}])
+    report = paired_routes((empty | base, hit | base, empty | base, 'target'))
+    assert not report['exclusiva'] and report['revocacion_limpia'] is None
+
+
+def test_stale_derivatives_do_not_reuse_the_original(tmp_path):
+    import sqlite3
+    from contextlib import closing
+    from core.memory.correction_routes import CorrectionStore
+    from scripts.experimentos.auditar_cortical_mcp import stale_reference_controls
+
+    source = tmp_path / 'source.db'
+    with closing(sqlite3.connect(source)) as conn, conn:
+        conn.execute('CREATE TABLE largo_plazo(id, concepto, creado_en, categoria, contenido, estado)')
+        conn.execute("INSERT INTO largo_plazo VALUES (1,'target',1,1,'original','activo')")
+        store = CorrectionStore(conn)
+        store.install()
+        store.confirm(confirmation='k', scope='local', target='target', failed='disk error',
+                      successful='volume full', context='server')
+
+    def read(path, query):
+        with closing(sqlite3.connect(path)) as conn:
+            store = CorrectionStore(conn)
+            out = store.suggest(scope='local', snapshot=store.snapshot(scope='local'), query=query,
+                                enabled=True, authorize_node=lambda _: True)
+        return {'sugerencias_confirmadas': [{'concepto': row['target']} for row in out]}
+
+    q = dict(text='volume error', context='server')
+    assert read(source, q)['sugerencias_confirmadas']
+    out = stale_reference_controls(source, tmp_path, 'target', q, read)
+    assert out == {'editada': False, 'borrada': False, 'dormida': False}
+    assert read(source, q)['sugerencias_confirmadas']

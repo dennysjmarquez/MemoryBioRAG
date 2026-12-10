@@ -154,6 +154,37 @@ def cortical(source, root, cases, collide):
                 changed_fields=dict(fields), repeat_on_delta=dict(repeat_deltas))
 
 
+def paired_routes(pair):
+    """Private payloads in, aggregate booleans out. No target IDs in output."""
+    before, active, revoked, target = pair
+    def suggested(page):
+        return any(row['concepto'] == target for row in page['sugerencias_confirmadas'])
+    a, b, c = map(suggested, (before, active, revoked))
+    exclusive = b and not a and all(row['concepto'] != target for row in before['resultados'])
+    deltas = [page_delta(before, other)[0] for other in (active, revoked)]
+    return dict(sin_rutas=a, activa=b, revocada=c, exclusiva=exclusive,
+                revocacion_limpia=(not c if exclusive else None), base_intacta=all(d == 'identica' for d in deltas),
+                cambios_base=deltas)
+
+
+def stale_reference_controls(source, root, target, query, read):
+    """One independent derivative for edit, delete and sleep."""
+    out = {}
+    for label, sql in (
+        ('editada', "UPDATE largo_plazo SET contenido=contenido || ' [audit]' WHERE concepto=?"),
+        ('borrada', 'DELETE FROM largo_plazo WHERE concepto=?'),
+        ('dormida', "UPDATE largo_plazo SET estado='dormido' WHERE concepto=?"),
+    ):
+        copy = root / f'{label}.db'
+        backup(source, copy)
+        with closing(sqlite3.connect(copy)) as conn, conn:
+            if conn.execute(sql, (target,)).rowcount != 1:
+                out[label] = None
+                continue
+        out[label] = any(row['concepto'] == target for row in read(copy, query)['sugerencias_confirmadas'])
+    return out
+
+
 def latent(source, root, cases):
     from core.memory_store import SQLiteMemoryBioRAG
     from core.mcp_server import consolidation, search, synapses
@@ -166,9 +197,16 @@ def latent(source, root, cases):
     transfer = Counter(dict.fromkeys(('tested', 'skipped_no_nouns', 'base_already_hit',
         'confirmed_on', 'confirmed_after_revocation', 'exclusive_on',
         'exclusive_and_revoked', 'base_changes'), 0))
+    episodes = []
+    discordance = Counter(dict.fromkeys(('activa_si_sin_si', 'activa_si_sin_no',
+                                         'activa_no_sin_si', 'activa_no_sin_no', 'no_evaluable'), 0))
     for i, case in enumerate(cases):
         if case['split'] != 'taught':
             continue
+        episode_result = dict(episodio=f'E{len(episodes)+1:02}', aprendida=False, sin_rutas=None, activa=None,
+                              revocada=None, exclusiva=None, revocacion_limpia=None, base_intacta=None,
+                              motivo='ruta_no_promovida')
+        episodes.append(episode_result)
         for control in controls:
             path = root / f'latent-{i}-{control}.db'
             prepare(source, path)
@@ -225,6 +263,7 @@ def latent(source, root, cases):
 
                 # Both observations start from the same post-sleep DB. The live
                 # rehearsal copy is not searched between backup and revocation.
+                episode_result.update(aprendida=True, motivo='consulta_no_evaluable')
                 q = case['heldout']
                 context = q.get('context') or ''
                 nouns = clues(context) or clues(q['text'])
@@ -241,25 +280,61 @@ def latent(source, root, cases):
                 revoked_path = root / f'heldout-{i}-revoked.db'
                 backup(path, revoked_path)
 
-                def heldout_copy(copy):
+                def heldout_copy(copy, probe):
+                    ctx = probe.get('context') or ''
+                    keys = clues(ctx) or clues(probe['text'])
+                    if not keys:
+                        return None
                     with patch.object(search, '_get_cerebro', lambda: SQLiteMemoryBioRAG(str(copy))):
-                        return payload(search._recordar_impl(query=q['text'], sustantivos_clave=','.join(nouns),
-                            contexto_ruta=context or None, limite=5, asociados=False, local_stdio=True))
+                        return payload(search._recordar_impl(query=probe['text'], sustantivos_clave=','.join(keys),
+                            contexto_ruta=ctx or None, limite=5, asociados=False, local_stdio=True))
 
-                on, revoked = heldout_copy(on_path), heldout_copy(revoked_path)
+                no_path = root / f'heldout-{i}-none.db'
+                backup(on_path, no_path)
+                with closing(sqlite3.connect(no_path)) as conn, conn:
+                    conn.execute('DELETE FROM correction_routes_v1')
+                    conn.execute('DELETE FROM correction_routes_clock_v1')
+                # Execute the active arm from a separate derivative so that its
+                # search side effects cannot enter negatives or stale controls.
+                active_trial = root / f'heldout-{i}-on-trial.db'
+                backup(on_path, active_trial)
+                before, on, revoked = [heldout_copy(copy, q) for copy in (no_path, active_trial, revoked_path)]
+                episode_result.update(paired_routes((before, on, revoked, target)), motivo=None)
+                stale_root = root / f'stale-{i}'
+                stale_root.mkdir()
+                episode_result['referencias_obsoletas_sugeridas'] = stale_reference_controls(
+                    on_path, stale_root, target, q, heldout_copy)
+                episode_result['control_obsoleto_sensible'] = episode_result['activa']
+                for j, negative in enumerate(case['negatives']):
+                    neg_path = root / f'negative-{i}-{j}.db'
+                    backup(on_path, neg_path)
+                    negative_page = heldout_copy(neg_path, negative)
+                    if negative_page is None:
+                        transfer['negatives_not_evaluated'] += 1
+                        continue
+                    values = negative_page['sugerencias_confirmadas']
+                    transfer['negatives_tested'] += 1
+                    transfer['negatives_with_suggestions'] += bool(values)
+                    transfer['negatives_target_suggested'] += any(row['concepto'] == target for row in values)
                 target_in_base = any(row['concepto'] == target for row in on['resultados'])
                 target_on = any(row['concepto'] == target for row in on['sugerencias_confirmadas'])
                 target_revoked = any(row['concepto'] == target for row in revoked['sugerencias_confirmadas'])
-                unchanged = page_delta(on, revoked)[0] == 'identica'
+                unchanged = episode_result['base_intacta']
                 transfer['tested'] += 1
                 transfer['base_already_hit'] += target_in_base
                 transfer['confirmed_on'] += target_on
                 transfer['confirmed_after_revocation'] += target_revoked
-                transfer['exclusive_on'] += target_on and not target_in_base
-                transfer['exclusive_and_revoked'] += target_on and not target_in_base and not target_revoked and unchanged
+                transfer['exclusive_on'] += episode_result['exclusiva']
+                transfer['exclusive_and_revoked'] += episode_result['exclusiva'] and not target_revoked and unchanged
                 transfer['base_changes'] += not unchanged
 
-    return dict(counts, heldout_transfer=dict(transfer))
+    for row in episodes:
+        if row['activa'] is None or row['sin_rutas'] is None:
+            discordance['no_evaluable'] += 1
+        else:
+            state = lambda val: 'si' if val else 'no'
+            discordance[f"activa_{state(row['activa'])}_sin_{state(row['sin_rutas'])}"] += 1
+    return dict(counts, heldout_transfer=dict(transfer), episodes=episodes, paired_discordance=dict(discordance))
 
 
 def validate_fresh_cases(cases, exposed):
