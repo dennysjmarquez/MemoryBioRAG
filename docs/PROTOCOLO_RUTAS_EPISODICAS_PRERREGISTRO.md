@@ -85,3 +85,44 @@ latente y los controles de ciclo de vida antes del examen confirmatorio.
 No usar una salida anterior como cumplimiento de este protocolo. Publicar solo
 conteos agregados; banco, huellas privadas si no se autorizan, y logs se quedan
 locales.
+
+## Adenda de proceso (antes de correr; mismos criterios)
+
+1. **Selección ciega y reproducible.** Quien selecciona no recibe resultados
+   de rutas. Un script ordena los elegibles por fecha histórica del episodio,
+   con desempate por identificador local estable, y congela los primeros ocho.
+   Después de seleccionar y antes de correr, valida en la copia congelada que
+   los ocho objetivos existen y están activos, y registra SHA-256 del banco y
+   de la copia. Si alguno no está activo o falta, se declara inválido en el
+   preflight: no se inicia el examen confirmatorio ni se reemplaza el caso tras
+   ver resultados. La independencia semántica de los episodios se comprueba
+   sin ejecutar la búsqueda reservada. Fechas, IDs y huellas se quedan locales.
+2. **Entorno congelado.** Registrar commit limpio, versión exacta de Python y
+   NumPy, `OPENBLAS_NUM_THREADS=1` y un instante UTC fijado antes del replay.
+   Usar el mismo reloj de evaluación para las salidas de los tres brazos;
+   mantener el reloj monotónico de la ventana del episodio independiente.
+   Ejecutar los ocho completos, sin inspección parcial de métricas, stop
+   anticipado por desempeño ni ajuste del banco. El avance puede mostrar
+   conteos de casos procesados, no sus resultados.
+3. **Matriz obligatoria, además de los agregados.** Entregar exactamente ocho
+   filas pseudonimizadas `E01` a `E08`, en orden congelado, con: aprendida,
+   objetivo sugerido sin rutas / activa / revocada, rescate exclusivo,
+   revocación limpia y página base intacta. Mostrar `no evaluable` con el motivo
+   si falta una observación; no convertirla en `no`. No incluir consultas,
+   contenido, fechas, IDs ni correspondencias. Reportar las ocho filas y
+   los tres brazos incluso si el veredicto es fracaso.
+4. **Discordancia pareada.** Contar `activa sí / sin rutas sí`, `activa sí /
+   sin rutas no`, `activa no / sin rutas sí`, `activa no / sin rutas no`, más
+   `no evaluable`. El evento es que se sugirió el objetivo en ese brazo; la
+   métrica primaria de rescate exclusivo exige además que el objetivo esté
+   ausente de los resultados base. La tabla no sustituye esa métrica.
+5. **Referencias obsoletas.** Desde el mismo estado con ruta activa, ejecutar
+   tres controles independientes en copias: cambiar el contenido, borrar el
+   nodo y pasar el nodo a dormido. Comparar con el brazo activo sin mutación
+   para distinguir un control sensible de un cero no informativo. Cualquier
+   sugerencia atribuible a una referencia obsoleta invalida el examen; si un
+   control requerido no es evaluable, el dictamen no puede ser aprobado.
+
+El selector ciego y el ejecutor de estos controles deben quedar probados antes
+de aplicar el protocolo al respaldo real. No se ejecutó el banco nuevo al
+registrar esta adenda.
