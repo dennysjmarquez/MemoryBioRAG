@@ -126,3 +126,35 @@ locales.
 El selector ciego y el ejecutor de estos controles deben quedar probados antes
 de aplicar el protocolo al respaldo real. No se ejecutó el banco nuevo al
 registrar esta adenda.
+
+## Ejecución local
+
+Desde un checkout limpio, con las dependencias del proyecto instaladas,
+verificar primero la herramienta sin datos privados:
+
+```bash
+python scripts/experimentos/humo_rutas_confirmatorio.py
+```
+
+El humo exige un rescate exclusivo que desaparezca al revocar, tres controles
+obsoletos sin emisión, base intacta y ocho filas con tabla pareada. El resultado
+«fracaso» es esperado en este juguete: verifica que el informe no lo oculta.
+
+Para el examen, usar solo una **copia SQLite consistente y cerrada**, distinta
+de la base operacional. Preparar localmente el conjunto histórico de candidatos
+(una lista en el formato del auditor con `episode_at` ISO 8601 con zona y
+`episode_id` estable por fila) y el banco de exclusión. Verificar independencia
+de episodios, reserva de la tercera consulta y plausibilidad de negativos sin
+consultar resultados. Fijar el instante UTC y mantener los tres archivos de
+entrada inmutables entre ambos pasos.
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+args=(--routes-only --db "$COPIA_CONSISTENTE" --cases "$CANDIDATOS" \
+      --exclude-exposed "$EXPUESTOS" --clock-utc "$INSTANTE_UTC")
+python scripts/experimentos/auditar_cortical_mcp.py "${args[@]}" --freeze "$MANIFIESTO_PRIVADO" &&
+python scripts/experimentos/auditar_cortical_mcp.py "${args[@]}" --frozen-manifest "$MANIFIESTO_PRIVADO" \
+  > "$INFORME_JSON" 2> "$LOG_PRIVADO"
+```
+
+Compartir solo el informe JSON; no enviar candidatos, copia, manifiesto o log.
