@@ -20,7 +20,7 @@ def test_docs_bank_reports_selection_and_scoring_separately():
 
     report = run_docs()
     assert report['bank'] == 'public_docs_development'
-    for arm in ('current', 'guard_before_top5'):
+    for arm in ('current', 'guard_before_top5', 'reserved_context'):
         result = report[arm]
         assert result['queries'] == 2 * report['episodes']
         assert sum(result['cuts'].values()) == report['episodes']

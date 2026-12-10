@@ -53,13 +53,13 @@ def gate(signals, node, query):
     return bool(words & (signals.signature_words[node] | body) and context & body)
 
 
-def evaluate(signals, index, weights, bank, *, guard_first=False):
+def evaluate(signals, index, weights, bank, *, guard_first=False, context_reserve=0):
     cuts, counts = Counter(), Counter()
     maxima = dict(probes=0, posting_reads=0, inspected=0)
     for target, distractor, query, negative in bank:
         for positive, q in ((True, query), (False, negative)):
             scored, trace = [], dict(target=target)
-            _, work = index.search(q, weights, 64, scored=scored, audit=trace)
+            _, work = index.search(q, weights, 64, scored=scored, audit=trace, context_reserve=context_reserve)
             nodes, matrix = signals.observed
             ranked = sorted(zip(nodes, matrix @ weights), key=lambda item: (-item[1], item[0]))
             allowed = lambda item: item[1] > .30 and gate(signals, item[0], q)
@@ -142,9 +142,21 @@ def run_docs():
         signals = ObservedSignals(conn, guard_copies=True)
         weights, _ = signals.pretrain(set())
         index = BoundedIndex(signals, hybrid=True)
-        return dict(bank='public_docs_development', episodes=len(bank), sections=len(ids),
+        # Offline ceiling: what would happen if the correct ID reached the scorer?
+        oracle = Counter()
+        for node, _, query, _ in bank:
+            if node not in signals.text:
+                oracle['excluded_copy'] += 1
+                continue
+            score = float((signals.matrix(query, [node]) @ weights)[0])
+            evidence = gate(signals, node, query)
+            oracle['passes_score'] += score > .30
+            oracle['passes_independent_evidence'] += evidence
+            oracle['passes_both'] += score > .30 and evidence
+        return dict(oracle_target_checks=dict(oracle), bank='public_docs_development', episodes=len(bank), sections=len(ids),
                     current=evaluate(signals, index, weights, bank),
-                    guard_before_top5=evaluate(signals, index, weights, bank, guard_first=True))
+                    guard_before_top5=evaluate(signals, index, weights, bank, guard_first=True),
+                    reserved_context=evaluate(signals, index, weights, bank, guard_first=True, context_reserve=8))
 
 
 if __name__ == '__main__':

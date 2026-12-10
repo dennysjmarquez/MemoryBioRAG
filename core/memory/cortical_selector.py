@@ -122,7 +122,7 @@ class BoundedIndex:
             posting.sort(key=lambda n: (len(features[n]), n))
             del posting[self.MAX_POSTING:]
 
-    def search(self, query, weights, budget, audit=None, scored=None):
+    def search(self, query, weights, budget, audit=None, scored=None, *, context_reserve=0):
         budget = min(int(budget), self.MAX_CANDIDATES)
         if budget < 1:
             raise ValueError('Candidate budget must be positive')
@@ -146,6 +146,14 @@ class BoundedIndex:
             exact = sorted((k for k in priorities if k[0] == 2), key=lambda k: (-priorities[k], k))[:8]
         cues = exact + sorted((k for k in priorities if k[0] != 2),
                               key=lambda k: (-priorities[k], k))[:self.MAX_CUES-len(exact)]
+        if context_reserve:
+            # Experimental only: reserve existing probe slots, never add slots.
+            context_only = grams(' '.join(sorted(set(words(probe['context'])) - set(words(probe['text']))))) - inputs[0]
+            reserved_context = sorted((k for k in priorities if k[0] != 2 and k[1] in context_only),
+                                      key=lambda k: (-priorities[k], k))[:min(context_reserve, self.MAX_CUES-len(exact))]
+            remaining = sorted((k for k in priorities if k[0] != 2 and k not in reserved_context),
+                               key=lambda k: (-priorities[k], k))
+            cues = (exact + reserved_context + remaining)[:self.MAX_CUES]
         votes = Counter()
         exact_votes = Counter()
         reads = 0
