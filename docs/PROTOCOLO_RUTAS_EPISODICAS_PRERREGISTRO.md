@@ -1,0 +1,87 @@
+# Prerregistro: transferencia de rutas episódicas v1
+
+Fijado antes de seleccionar el banco nuevo o ver sus resultados. Desarrollo en
+Arena; este protocolo no autoriza merge, release, activación ni acceso a la DB viva.
+
+## Banco y congelación
+
+- Fijar **8 episodios nuevos** de corrección. Si no se reúnen ocho, no iniciar el
+  examen confirmatorio. Cada episodio declara un ID objetivo activo distinto,
+  intento fallido o pobre, reformulación exitosa, pista de contexto independiente,
+  tercera consulta reservada y al menos un negativo plausible. Una sola tercera
+  consulta por episodio es primaria; no se elige la que mejor salga.
+- Seleccionar por evidencia histórica y sin ejecutar el candidato sobre las
+  consultas reservadas. Excluir objetivos y formulaciones normalizadas de los
+  bancos expuestos (`--exclude-exposed`) y revisar manualmente que no sean
+  versiones del mismo episodio. Si hay más de ocho elegibles, escoger los ocho
+  primeros por orden cronológico del episodio; no escoger por resultado. No
+  usar el banco para cambiar reglas, umbrales o pesos.
+- Crear una copia consistente reciente de la base operativa mediante SQLite
+  Backup, hacer `quick_check`, y congelarla junto con el banco privado. Registrar
+  commit limpio, fecha de copia y huellas SHA-256 de los archivos antes de correr.
+  Ejecutar solo sobre derivados descartables de esa copia. No usar el snapshot
+  oficial como sustituto del corpus operativo ni abrir la base viva en el auditor.
+
+## Comparación emparejada
+
+1. Cada episodio empieza sin rutas en su derivado. Reproducir el fallo y la
+   reformulación, registrar la vinculación prevista y ejecutar `sueno`. No
+   confirmar a mano ni forzar una admisión. Registrar admitido, acción observada
+   y promovido. Los controles sin acción, con reformulación posterior y con
+   revocación previa arrancan de derivados independientes del mismo origen.
+2. Congelar el estado **posterior al mismo `sueno`**, incluido el mismo grafo y
+   contenido. Para la tercera consulta hacer tres derivados: **sin rutas**
+   (quitar las filas de rutas solamente en el derivado), **activa** (conservar la
+   promoción), y **revocada** (revocar con `CorrectionStore`). No comparar contra
+   una página anterior a `sueno`: también habrían cambiado las asociaciones.
+3. Usar `--routes-only`: mismo código, consulta, pistas, orden y límite en los
+   tres brazos; sin índice cortical ni reutilización de una copia ya consultada.
+   Ejecutar también cada negativo en copia fresca del brazo activo. No buscar
+   por ID artificial ni abrir manualmente el objetivo para mejorar el resultado.
+4. Comparar IDs y orden de `resultados` y registrar diferencias de campos por
+   separado, sin volcar datos privados. Si un campo depende del reloj, fijar el
+   reloj de evaluación para las tres llamadas, no descartar el delta después.
+
+## Métricas y decisión fijadas antes de medir
+
+| Métrica | Numerador / denominador fijado |
+|---|---|
+| Aprendizaje | Rutas promovidas con acción / 8 intentos |
+| Transferencia exclusiva | Objetivos ausentes en `resultados` y en las sugerencias del brazo sin rutas, presentes solo en la salida suplementaria con ruta activa / 8 intentos. Reportar además sobre rutas promovidas. |
+| Revocación limpia | Rescates exclusivos cuyo aporte desaparece en revocado / rescates exclusivos. Si el denominador es cero: no evaluable, no aprobado. |
+| Base intacta | Comparaciones de páginas idénticas / comparaciones realizadas, reportando IDs, orden y campos por separado. |
+| Negativos y controles | Objetivos prohibidos sugeridos / negativos; cualquier sugerencia en negativos se informa aparte. Promociones indebidas / controles admitidos por brazo. |
+
+**Éxito:** al menos **4/8** rutas promovidas y **3/8** rescates exclusivos; todos
+los rescates exclusivos revocan limpiamente; **cero** diferencias en la página
+base, objetivos prohibidos o promociones sin acción, tras reformular o tras
+revocación previa. Cada brazo de control debe tener al menos un episodio admitido
+que llegue a `sueno`. Umbrales para este banco de desarrollo, no una garantía de
+recall general ni autorización de producción.
+
+**Fracaso:** una corrida válida por debajo de esos mínimos o que rompa una
+invariante. Reportar todos los ocho episodios en el denominador; que una ruta
+no se admita o no ayude no permite reemplazar el caso. Si falla el entorno o
+no se ejecuta un control requerido, el dictamen es **no concluyente** y se
+conservan los datos; solo se repite con el mismo banco y protocolo al corregir
+el fallo de ejecución. No se cambian criterios con el resultado a la vista.
+
+## Integridad de la referencia
+
+La ruta guarda formulaciones, contexto, ID y sello; no guarda el contenido del
+recuerdo. Antes de sugerir, resuelve el nodo activo y verifica el sello (ID,
+creación, categoría y contenido). Cambio, eliminación o estado dormido lo hacen
+inelegible; el flujo de lectura no lo revive. Diferenciar **fila persistida** de
+**ruta utilizable**: puede quedar una fila histórica inerte, no un recuerdo
+duplicado. No purgar automáticamente las revocaciones que el guard necesita.
+El próximo ensayo debe verificar también cambio de contenido y borrado en
+copias; una referencia obsoleta que emita una sugerencia invalida el examen.
+
+## Estado del ejecutor al prerregistrar
+
+`118db6a` ya mide activa/revocada, transferencia y página base, pero aún se
+debe añadir el tercer derivado explícito sin rutas, negativos para la vía
+latente y los controles de ciclo de vida antes del examen confirmatorio.
+No usar una salida anterior como cumplimiento de este protocolo. Publicar solo
+conteos agregados; banco, huellas privadas si no se autorizan, y logs se quedan
+locales.
