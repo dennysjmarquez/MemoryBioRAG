@@ -89,3 +89,12 @@ corte permitió 256. Con 1024 pares supervisados de desarrollo y la guardia ante
 corte se obtuvieron 224; los restantes 32 no superaron 0,30. Los tres brazos dieron
 0 sugerencias en los negativos de este banco. La guardia de copias se aplica a los
 tres brazos antes de indexar. No se habilita ningún brazo nuevo en producción.
+
+Contraste no repetitivo: `OPENBLAS_NUM_THREADS=1 python scripts/experimentos/diagnosticar_agujas_corticales.py --docs`.
+Seis preguntas y seis negativos redactados para desarrollo sobre 54 secciones de
+cuatro documentos del repositorio, sin datos de la base privada. Ambos brazos:
+3/6 objetivos en la lista acotada y 0/6 emitidos. Dos objetivos perdidos en el
+presupuesto de sondas, uno sin solapamiento ponderado y tres bajo el corte 0,30.
+Cero sugerencias en los seis negativos. Validar antes de cortar no aporta aquí:
+no hay pérdidas en ese corte. No extrapolar el resultado favorable del banco
+repetitivo al respaldo real ni tomar estas etiquetas de desarrollo como benchmark ciego.

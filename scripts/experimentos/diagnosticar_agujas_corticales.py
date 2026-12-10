@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 from contextlib import closing
 import json
+import re
 from pathlib import Path
 import sqlite3
 import sys
@@ -107,11 +108,51 @@ def run(train_count=128, test_count=128):
                     supervised=evaluate(signals, index, fitted, bank, guard_first=True))
 
 
+DOC_CASES = (
+    ('ACTUALIZACIONES_Y_CICLO_DE_VIDA', 'Integridad y política de backups', 'Secuencia de aplicación',
+     'qué copias se conservan cuando una actualización falla', 'backup', 'cómo recuperar mensajes eliminados'),
+    ('ACTUALIZACIONES_Y_CICLO_DE_VIDA', 'Identidad aplicada y chequeo read-only', 'MCP y notificación',
+     'distinguir el commit instalado del aplicado a la base', 'esquema', 'cómo se resuelve una dirección DNS'),
+    ('ACTUALIZACIONES_Y_CICLO_DE_VIDA', 'MCP y notificación', 'Ayuda del updater',
+     'cómo se entera un agente de una actualización disponible', 'MCP', 'cómo revocar una sugerencia ya aprendida'),
+    ('RUTAS_CORRECCION', 'Abrir secciones y comprobar cobertura declarada', 'Cobertura fijada por el operador',
+     'qué se comprueba antes de dar por respaldado un fragmento', 'evidencia', 'cómo aplicar un parche binario'),
+    ('RUTAS_CORRECCION', 'Preparación opcional mediante lifecycle', 'Entrada CLI instalada',
+     'cómo se inicializan las tablas experimentales sin tocar la base viva', 'respaldo', 'cómo rotar un certificado TLS'),
+    ('RUTAS_CORRECCION', 'Episodios latentes en MCP local', 'Guardia de ambigüedad (sombra)',
+     'cuándo puede aprender de una reformulación y una vinculación', 'agente', 'qué convierte una correlación en causalidad'),
+)
+
+
+def run_docs():
+    """Developer-authored queries on checked-in docs, not a blind real benchmark."""
+    root = Path(__file__).resolve().parents[2] / 'docs'
+    with closing(sqlite3.connect(':memory:')) as conn:
+        conn.execute('CREATE TABLE largo_plazo(concepto, contenido, sinonimos, sustantivos_clave, estado)')
+        ids = {}
+        for name in sorted({case[0] for case in DOC_CASES} | {'PROTOTIPO_PERSPECTIVA_TEMPORAL', 'NEURONA_CORTICAL_SOMBRA'}):
+            text = (root / f'{name}.md').read_text(encoding='utf-8')
+            sections = re.split(r'^#{2,6} (.+)$', text, flags=re.M)
+            for title, content in zip(sections[1::2], sections[2::2]):
+                node = f'seccion_{len(ids):03}'
+                ids[name, title.strip()] = node
+                conn.execute("INSERT INTO largo_plazo VALUES (?,?,?,?,'activo')", (node, content.strip(), title, ''))
+        bank = [(ids[name, title], ids[name, distractor], dict(text=query, context=context),
+                 dict(text=negative, context=context)) for name, title, distractor, query, context, negative in DOC_CASES]
+        signals = ObservedSignals(conn, guard_copies=True)
+        weights, _ = signals.pretrain(set())
+        index = BoundedIndex(signals, hybrid=True)
+        return dict(bank='public_docs_development', episodes=len(bank), sections=len(ids),
+                    current=evaluate(signals, index, weights, bank),
+                    guard_before_top5=evaluate(signals, index, weights, bank, guard_first=True))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--train', type=int, default=128)
     parser.add_argument('--test', type=int, default=128)
+    parser.add_argument('--docs', action='store_true', help='Evaluate varied questions on checked-in documentation')
     args = parser.parse_args()
     if min(args.train, args.test) < 2:
         parser.error('At least two episodes per split are required')
-    print(json.dumps(run(args.train, args.test), indent=2))
+    print(json.dumps(run_docs() if args.docs else run(args.train, args.test), indent=2))
