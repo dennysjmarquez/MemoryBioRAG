@@ -26,3 +26,15 @@ def test_docs_bank_reports_selection_and_scoring_separately():
         assert sum(result['cuts'].values()) == report['episodes']
         assert result['rescues'] <= result['target_in_64']
         assert result['work']['posting_reads'] <= 256
+
+
+def test_docs_margin_keeps_target_and_competitor_paired():
+    import pytest
+    from scripts.experimentos.diagnosticar_agujas_corticales import run_docs
+
+    report = run_docs()
+    for arm in report['margins'].values():
+        assert arm['groups']['target']['n'] == report['episodes']
+        for row in arm['rows']:
+            assert row['margin_best_other'] == pytest.approx(row['target'] - row['best_other'])
+            assert row['margin_labeled'] == pytest.approx(row['target'] - row['labeled_distractor'])

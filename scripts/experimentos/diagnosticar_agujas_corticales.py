@@ -7,13 +7,14 @@ import json
 import re
 from pathlib import Path
 import sqlite3
+from statistics import median
 import sys
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from core.memory.correction_routes import route_cues
-from core.memory.cortical_selector import BoundedIndex, Signals, fit
+from core.memory.cortical_selector import BoundedIndex, Signals, fit, grams, similarity
 
 OPERATIONS = ('reindexacion', 'rotacion', 'restauracion', 'compactacion', 'verificacion',
               'sincronizacion', 'calibracion', 'exportacion')
@@ -124,6 +125,45 @@ DOC_CASES = (
 )
 
 
+def margin_table(signals, weights, bank, bodies, *, passages=False):
+    """Exhaustive diagnostic ceiling; unlabeled competitors aren't known negatives."""
+    nodes = list(signals.text)
+    windows = {}
+    if passages:
+        for node in nodes:
+            tokens = bodies[node].split()
+            starts = range(0, max(1, len(tokens) - 40), 40)
+            windows[node] = [grams(' '.join(tokens[i:i+80])) for i in starts]
+
+    def scores(query):
+        matrix = signals.matrix(query, nodes)
+        if passages:
+            q, c = grams(query['text']), grams(query['context'])
+            # Both body signals must be supported by the same passage.
+            for i, node in enumerate(nodes):
+                candidates = [(similarity(q, part), similarity(c, part)) for part in windows[node]]
+                matrix[i, 1], matrix[i, 3] = max(candidates, key=lambda x: weights[1]*x[0] + weights[3]*x[1])
+        return dict(zip(nodes, map(float, matrix @ weights)))
+
+    distributions = {key: [] for key in ('target', 'labeled_distractor', 'best_other', 'negative_best',
+                                          'margin_labeled', 'margin_best_other')}
+    rows = []
+    for i, (node, distractor, query, negative) in enumerate(bank, 1):
+        p, n = scores(query), scores(negative)
+        if node not in p or distractor not in p:
+            rows.append(dict(case=i, excluded_by_copy_guard=True))
+            continue
+        target, decoy = p[node], p[distractor]
+        best = max(value for key, value in p.items() if key != node)
+        values = dict(target=target, labeled_distractor=decoy, best_other=best, negative_best=max(n.values()),
+                      margin_labeled=target-decoy, margin_best_other=target-best)
+        for key, value in values.items():
+            distributions[key].append(value)
+        rows.append(dict(case=i, **values))
+    return dict(rows=rows, groups={k: dict(n=len(v), min=min(v), median=median(v), max=max(v), values=sorted(v))
+                                  for k, v in distributions.items() if v})
+
+
 def run_docs():
     """Developer-authored queries on checked-in docs, not a blind real benchmark."""
     root = Path(__file__).resolve().parents[2] / 'docs'
@@ -139,6 +179,7 @@ def run_docs():
                 conn.execute("INSERT INTO largo_plazo VALUES (?,?,?,?,'activo')", (node, content.strip(), title, ''))
         bank = [(ids[name, title], ids[name, distractor], dict(text=query, context=context),
                  dict(text=negative, context=context)) for name, title, distractor, query, context, negative in DOC_CASES]
+        bodies = dict(conn.execute('SELECT concepto, contenido FROM largo_plazo'))
         signals = ObservedSignals(conn, guard_copies=True)
         weights, _ = signals.pretrain(set())
         index = BoundedIndex(signals, hybrid=True)
@@ -153,7 +194,9 @@ def run_docs():
             oracle['passes_score'] += score > .30
             oracle['passes_independent_evidence'] += evidence
             oracle['passes_both'] += score > .30 and evidence
-        return dict(oracle_target_checks=dict(oracle), bank='public_docs_development', episodes=len(bank), sections=len(ids),
+        return dict(margins=dict(full=margin_table(signals, weights, bank, bodies),
+                                 passages=margin_table(signals, weights, bank, bodies, passages=True)),
+                    oracle_target_checks=dict(oracle), bank='public_docs_development', episodes=len(bank), sections=len(ids),
                     current=evaluate(signals, index, weights, bank),
                     guard_before_top5=evaluate(signals, index, weights, bank, guard_first=True),
                     reserved_context=evaluate(signals, index, weights, bank, guard_first=True, context_reserve=8))
