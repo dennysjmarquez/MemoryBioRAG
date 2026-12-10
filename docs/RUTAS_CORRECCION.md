@@ -167,8 +167,10 @@ medición real sin rutas, las colisiones y la QA canónica de este candidato.
 
 Cada proceso stdio guarda episodios tentativos en RAM por `AGENT_NAME` (o por
 proceso cuando no se configuró el nombre). No lee el historial de otros procesos.
-Una búsqueda sin resultados seguida de una recuperación exacta del ID con tema
-compartido e independiente puede armar un episodio de cinco minutos. Para
+Una primera búsqueda, vacía o no, queda como observación, no como etiqueta de
+fallo. Una reformulación con tema independiente compartido conserva hasta cinco
+candidatos nuevos respecto de la primera página, con sellos. Una vinculación
+explícita debe identificar uno solo de ellos, sin saber su ID al buscar. Para
 promoverlo se exige una vinculación explícita nueva que incluya el recuerdo.
 Silencio, abrir el recuerdo o un score alto no bastan. Una nueva búsqueda elegible
 puede descartar la cadena. Al consolidar se verifica ámbito e identidad SQLite,
@@ -190,10 +192,16 @@ Los sustantivos del replay provienen del contexto o del texto de cada caso; no
 usan el ID objetivo. Distingue falso positivo del objetivo prohibido de cualquier
 sugerencia en un negativo, que no equivale por sí sola a error juzgado.
 
-Para el ciclo latente usa el fallo registrado y busca el ID exacto del episodio
+Para el ciclo latente usa el fallo y la reformulación exitosa registrados
 en una copia independiente por control. Si MCP no admite la secuencia como
 latente, no fuerza una promoción: `not_admitted` no cuenta como un control de
 promoción aprobado. Si la admite, compara acción, omisión de acción,
 reformulación y revocación previa a través de `vincular` y `sueno`. La revocación
 posterior se comprueba en el estado persistido. No se envían textos, IDs ni
 extractos en el JSON agregado; no compartir el log privado.
+
+El índice excluye todos los miembros de cada grupo de contenido copiado exacto
+(tras normalizar Unicode, mayúsculas y espacios) antes de entrenar y construir
+listas. La salida exige una coincidencia léxica de consulta y una palabra
+independiente del contexto corroborada en el contenido. No cambia el umbral
+0,30. No se presume que la guarda cubra copias parciales o paráfrasis.

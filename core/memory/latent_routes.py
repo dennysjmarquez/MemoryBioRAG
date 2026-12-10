@@ -1,5 +1,5 @@
 """Bounded observations for one trusted stdio stream, not global query logs."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from threading import RLock
 from time import monotonic
 from uuid import uuid4
@@ -18,6 +18,8 @@ class Episode:
     acted: bool = False
     seen_at: float = 0.0
     identity: str = ''
+    shown: frozenset = frozenset()
+    candidates: dict = field(default_factory=dict)
 
 
 class LatentRoutes:
@@ -26,40 +28,48 @@ class LatentRoutes:
         self.pending = {}
         self.lock = RLock()
 
-    def observe(self, agent, conn, query, topic, *, empty=False, exact_target=None):
+    def observe(self, agent, conn, query, topic, *, empty=False, exact_target=None, results=None):
         if not agent:
             return
         query = query[:500]
         cues = frozenset(route_cues(topic[:500]))
+        shown = frozenset(results[:5] if results is not None else ([exact_target] if exact_target else ()))
         with self.lock:
             previous = self.pending.pop(agent, None)
             if not cues or not route_cues(query):
                 return
             store = CorrectionStore(conn)
             identity = store._identity()
-            if empty:
-                if len(self.pending) < 32:
-                    self.pending[agent] = Episode(query, cues, seen_at=monotonic(), identity=identity)
-                return
-            if (not previous or previous.target or not exact_target or previous.failed == query
-                    or previous.identity != identity or monotonic() - previous.seen_at > 300):
-                return
-            shared = previous.topic & cues
-            independent = shared - route_cues(query) - route_cues(previous.failed)
-            if not independent or len(shared) * 2 < len(previous.topic | cues):
-                return
-            original = store._original(exact_target)
-            if original:
-                previous.target = exact_target
-                previous.successful = query
-                previous.context = ' '.join(sorted(independent))
-                previous.stamp = original[1]
-                self.pending[agent] = previous
+            if (previous and not previous.candidates and previous.failed != query
+                    and previous.identity == identity and monotonic() - previous.seen_at <= 300):
+                shared = previous.topic & cues
+                independent = shared - route_cues(query) - route_cues(previous.failed)
+                if independent and len(shared) * 2 >= len(previous.topic | cues):
+                    for node in shown - previous.shown:
+                        original = store._original(node)
+                        if original:
+                            previous.candidates[node] = original[1]
+                    if previous.candidates:
+                        previous.successful = query
+                        previous.context = ' '.join(sorted(independent))
+                        self.pending[agent] = previous
+                        return
+            # Observation is not a failure label. A later explicit new link
+            # must identify a newly recovered candidate before learning.
+            if len(self.pending) < 32:
+                self.pending[agent] = Episode(query, cues, seen_at=monotonic(), identity=identity, shown=shown)
 
     def act(self, agent, nodes):
         with self.lock:
             episode = self.pending.get(agent)
-            if episode and episode.target and episode.target in nodes:
+            if not episode:
+                return
+            matched = episode.candidates.keys() & nodes
+            if len(matched) > 1 or (episode.acted and matched and episode.target not in matched):
+                self.pending.pop(agent, None)
+            elif len(matched) == 1:
+                episode.target = next(iter(matched))
+                episode.stamp = episode.candidates[episode.target]
                 episode.acted = True
 
     def consolidate(self, agent, conn, scope):

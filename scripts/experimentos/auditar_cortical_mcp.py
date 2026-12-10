@@ -110,6 +110,8 @@ def cortical(source, root, cases, collide):
             work = on['trazabilidad']['cortical']
             counts['evaluated'] += work['estado'] == 'evaluado'
             counts['index_stale'] += work['estado'] == 'indice_desactualizado'
+            counts['evidence_vetoes'] += work.get('veto_evidencia', 0)
+            counts['copies_excluded_from_index'] = max(counts.get('copies_excluded_from_index', 0), work.get('copias_excluidas_indice', 0))
             for key in maxima:
                 maxima[key] = max(maxima[key], work.get(key, 0))
             counts['confirmed_suggestions'] += len(on['sugerencias_confirmadas'])
@@ -161,16 +163,17 @@ def latent(source, root, cases):
 
                 counts[f'{control}_attempted'] += 1
                 remember(case['train']['text'])
-                remember(target)
+                remember(case['success'])
                 episode = ledger.pending.get(agent)
-                if not episode or episode.target != target:
+                if not episode or target not in episode.candidates:
                     counts[f'{control}_not_admitted'] += 1
                     continue
                 counts[f'{control}_admitted'] += 1
                 with closing(sqlite3.connect(path)) as conn, conn:
                     partner = conn.execute('''SELECT concepto FROM largo_plazo WHERE estado='activo' AND concepto<>?
-                        AND concepto NOT IN (SELECT destino FROM sinapsis WHERE origen=?) ORDER BY concepto LIMIT 1''',
-                                           (target, target)).fetchone()
+                        AND concepto NOT IN (SELECT destino FROM sinapsis WHERE origen=?)
+                        AND concepto NOT IN (SELECT value FROM json_each(?)) ORDER BY concepto LIMIT 1''',
+                                           (target, target, json.dumps(list(episode.candidates)))).fetchone()
                     if control == 'revoked':
                         store = CorrectionStore(conn)
                         store.confirm(confirmation='audit-revoked', scope=SCOPE, target=target,

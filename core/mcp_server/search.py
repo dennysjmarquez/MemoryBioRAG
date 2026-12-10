@@ -805,15 +805,13 @@ def _recordar_impl(
         if latent_routes is not None and local_stdio and pagina == 1 and query:
             from core.local_routes_cli import enabled
             if enabled() and usar_correcciones:
-                target = resultados[0][0] if resultados else None
-                exact = target if target == query.lower().replace(' ', '_') else None
                 filtered = any(x is not None for x in (dias, desde, hasta, autor, contexto_vigencia)) or (
                     dimensiones or cat or deep or buscar_por_rol or modo_estricto or ordenar_por != 'relevancia'
                 )
                 try:
                     latent_routes.observe(os.environ.get('AGENT_NAME', 'stdio'), cerebro.conn, query,
                                           '' if filtered else (sustantivos_clave_exactos if sustantivos_clave_norm else ''),
-                                          empty=not resultados, exact_target=exact)
+                                          results=[row[0] for row in resultados[:5]])
                 except (sqlite3.Error, TypeError):
                     pass
 

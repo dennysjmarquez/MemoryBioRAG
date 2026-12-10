@@ -36,7 +36,7 @@ class CorticalCache:
         self._snapshot = None
         try:
             version = _version(conn)
-            signals = Signals(conn)
+            signals = Signals(conn, guard_copies=True)
             weights, pairs = signals.pretrain(set())
             index = BoundedIndex(signals, hybrid=True)
             if pairs and _version(conn) == version and not conn.in_transaction:
@@ -55,14 +55,23 @@ class CorticalCache:
             version, index, weights = state
             if _version(conn) != version:
                 return [], {'estado': 'indice_desactualizado', 'aportadas': 0}
-            if not context.strip():
+            from core.memory.correction_routes import route_cues
+            query_cues = route_cues(query[:1024])
+            independent = route_cues(context[:1024]) - query_cues
+            if not query_cues or not independent:
                 return [], {'estado': 'sin_pistas', 'aportadas': 0}
             scored = []
             _, work = index.search(dict(text=query, context=context), weights, 64, scored=scored)
             rows = []
             cat_id = memory._resolver_categoria_id(category) if category else None
+            evidence_vetoes = 0
             for node, score in scored:
                 if score <= .30 or node in excluded:
+                    continue
+                body = index.signals.body_words.get(node, set())
+                signature = index.signals.signature_words.get(node, set())
+                if not (query_cues & (signature | body) and independent & body):
+                    evidence_vetoes += 1
                     continue
                 row = conn.execute('''SELECT contenido FROM largo_plazo
                     WHERE concepto=? AND estado='activo' AND (? IS NULL OR categoria=?)''',
@@ -71,6 +80,7 @@ class CorticalCache:
                     rows.append(dict(concepto=node, contenido=row[0], score_cortical=round(score, 6)))
             if _version(conn) != version:
                 return [], {'estado': 'indice_desactualizado', 'aportadas': 0, **work}
-            return rows, {'estado': 'evaluado', 'aportadas': len(rows), **work}
+            return rows, {'estado': 'evaluado', 'aportadas': len(rows),
+                          'veto_evidencia': evidence_vetoes, 'copias_excluidas_indice': len(index.signals.blocked_copies), **work}
         except (OSError, sqlite3.Error, TypeError):
             return [], {'estado': 'indice_no_disponible', 'aportadas': 0}

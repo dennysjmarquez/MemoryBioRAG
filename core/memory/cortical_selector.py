@@ -5,6 +5,8 @@ This module does not index on demand or write routes to the memory database.
 """
 from collections import Counter
 import re
+import hashlib
+import unicodedata
 
 import numpy as np
 
@@ -37,18 +39,32 @@ def fit(pairs, width, initial=None, epochs=40):
 
 
 class Signals:
-    def __init__(self, conn):
+    def __init__(self, conn, *, guard_copies=False):
         rows = conn.execute("""SELECT concepto, COALESCE(contenido,''), COALESCE(sinonimos,''),
                                COALESCE(sustantivos_clave,'') FROM largo_plazo
                                WHERE estado='activo' ORDER BY concepto""")
         self.text = {}
         self.signatures = {}
         self.signature_words = {}
+        self.body_words = {}
+        fingerprints = {}
+        if guard_copies:
+            from core.memory.correction_routes import route_cues
         for node, content, synonyms, nouns in rows:
+            if guard_copies:
+                normalized = ' '.join(unicodedata.normalize('NFC', content).casefold().split())
+                if normalized:
+                    fingerprints[node] = hashlib.sha256(normalized.encode()).digest()
+                self.body_words[node] = route_cues(content)
             self.text[node] = grams(content)
             signature = f'{node} {synonyms} {nouns}'
             self.signatures[node] = grams(signature)
             self.signature_words[node] = set(words(signature))
+        frequencies = Counter(fingerprints.values())
+        self.blocked_copies = {node for node, key in fingerprints.items() if frequencies[key] > 1}
+        for node in self.blocked_copies:
+            for mapping in (self.text, self.signatures, self.signature_words, self.body_words):
+                del mapping[node]
 
     def matrix(self, query, nodes=None):
         q, c = grams(query['text']), grams(query.get('context', ''))

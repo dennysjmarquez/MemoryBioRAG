@@ -40,3 +40,16 @@ def test_cache_build_is_explicit_and_invalidated_by_source_changes(tmp_path, mon
         rows, work = cache.suggest(memory, 'disk', 'server', set(), None)
         assert rows == []
         assert work['estado'] == 'indice_desactualizado'
+
+
+def test_guard_drops_all_exact_copies_before_indexing():
+    from core.memory.cortical_selector import Signals
+
+    with closing(sqlite3.connect(':memory:')) as conn:
+        conn.execute('CREATE TABLE largo_plazo(concepto, contenido, sinonimos, sustantivos_clave, estado)')
+        conn.executemany("INSERT INTO largo_plazo VALUES (?,?,'','','activo')", [
+            ('first', 'Servidor  agotado'), ('second', 'SERVIDOR agotado'), ('other', 'Otro tema'),
+        ])
+        signals = Signals(conn, guard_copies=True)
+        assert signals.blocked_copies == {'first', 'second'}
+        assert set(signals.text) == {'other'}
