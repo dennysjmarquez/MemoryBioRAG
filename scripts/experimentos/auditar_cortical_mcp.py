@@ -337,7 +337,7 @@ def latent(source, root, cases):
     return dict(counts, heldout_transfer=dict(transfer), episodes=episodes, paired_discordance=dict(discordance))
 
 
-def validate_fresh_cases(cases, exposed):
+def validate_fresh_cases(cases, exposed, *, min_taught=5):
     from core.memory.cortical_selector import words
 
     def queries(bank):
@@ -348,7 +348,7 @@ def validate_fresh_cases(cases, exposed):
                 yield case['train']['text']
                 yield case['success']
 
-    if sum(case['split'] == 'taught' for case in cases) <= 4:
+    if sum(case['split'] == 'taught' for case in cases) < min_taught:
         raise ValueError('El banco nuevo requiere más de cuatro episodios de corrección')
     if {case['target'] for case in cases} & {case['target'] for case in exposed}:
         raise ValueError('El banco nuevo reutiliza objetivos expuestos')

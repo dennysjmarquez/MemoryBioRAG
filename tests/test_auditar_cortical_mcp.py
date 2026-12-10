@@ -102,3 +102,31 @@ def test_stale_derivatives_do_not_reuse_the_original(tmp_path):
     out = stale_reference_controls(source, tmp_path, 'target', q, read)
     assert out == {'editada': False, 'borrada': False, 'dormida': False}
     assert read(source, q)['sugerencias_confirmadas']
+
+
+def test_blind_selection_and_inactive_preflight(tmp_path):
+    import sqlite3
+    import pytest
+    from contextlib import closing
+    from scripts.experimentos.preflight_rutas import select, verify_targets, fingerprints
+
+    def episode(i):
+        return dict(episode_at=f'2026-01-{i+1:02}T00:00:00Z', episode_id=f'key{i}',
+                    split='taught', target=f'node{i}', train=dict(text=f'old{i}', context='topic'),
+                    success=f'found{i}', heldout=dict(text=f'reserved{i}', context='topic'),
+                    negatives=[dict(text=f'other{i}', context='topic')], hard_negatives=[f'alternate{i}'])
+
+    pool = [episode(i) for i in range(10)]
+    chosen, excluded = select(pool[::-1], pool[:1])
+    assert excluded == 1
+    assert [r['target'] for r in chosen] == [f'node{i}' for i in range(1, 9)]
+    db = tmp_path / 'frozen.db'
+    with closing(sqlite3.connect(db)) as conn, conn:
+        conn.execute('CREATE TABLE largo_plazo(concepto, estado)')
+        conn.executemany('INSERT INTO largo_plazo VALUES (?, ?)', [(r['target'], 'activo') for r in chosen])
+    verify_targets(db, chosen)
+    assert fingerprints(db, chosen) == fingerprints(db, select(pool, pool[:1])[0])
+    with closing(sqlite3.connect(db)) as conn, conn:
+        conn.execute("UPDATE largo_plazo SET estado='dormido' WHERE concepto='node1'")
+    with pytest.raises(ValueError, match='inactivo'):
+        verify_targets(db, chosen)
