@@ -72,3 +72,20 @@ Ejecutar con `--compare-hybrid --budget 64 --min-score 0.30`. Ambos brazos compa
 ### Trabajo 2: protocolo separado para salir del pool bruto
 
 Preparar un banco local de fallos observados: Q1 fallida, Q2 y/o éxito confirmado con ID, contexto disponible en cada turno y distractores confirmados; reservar Q3 (otra formulación) y un negativo cercano antes de ajustar. Aplicar las mismas consultas y filtros al motor, al control firma/trigramas y al brazo de rutas de corrección cuando exista. Reportar `outside_raw_pool / outside_raw_cases` en Q3, sin forzar la exclusión del motor; si el denominador es cero, está sin evaluar. Distinguir Q3 de episodios enseñados de pruebas con episodios nunca usados para ajuste; para estos últimos separar por ID todo entrenamiento supervisado. No usar Q3 ni su contexto futuro para crear la ruta o calibrar puertas. Comparar contaminación, regresiones, top 5 ordenado y trabajo tras reconstruir con relleno ajeno y colisiones. Este commit no implementa ni valida rutas de corrección.
+
+### Banco sintético de cortes del selector
+
+`OPENBLAS_NUM_THREADS=1 python scripts/experimentos/diagnosticar_agujas_corticales.py --train 1024 --test 256`
+
+Diagnóstico aislado: no llama a la búsqueda pública ni usa el respaldo del usuario.
+Aquí `rescues` significa objetivos emitidos por el selector, no rescates sobre una
+página base medida. Los episodios tienen IDs y contextos distintos entre particiones,
+pero comparten plantillas; esto no mide transferencia a otros temas o idiomas.
+
+Con 256 positivos y 256 negativos reservados, los pesos de referencia llevaron los
+256 objetivos a la lista acotada. Cortar al top 5 antes de imponer la evidencia
+independiente dejó 0 emisiones; aplicar la misma guardia y el mismo umbral antes del
+corte permitió 256. Con 1024 pares supervisados de desarrollo y la guardia antes del
+corte se obtuvieron 224; los restantes 32 no superaron 0,30. Los tres brazos dieron
+0 sugerencias en los negativos de este banco. La guardia de copias se aplica a los
+tres brazos antes de indexar. No se habilita ningún brazo nuevo en producción.

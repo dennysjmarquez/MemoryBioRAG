@@ -1,0 +1,15 @@
+from scripts.experimentos.diagnosticar_agujas_corticales import run
+
+
+def test_synthetic_bank_keeps_budget_and_reports_distinct_stages():
+    report = run(32, 32)
+    assert report['training_pairs'] == report['heldout_episodes'] == 32
+    assert report['copied_rows_excluded'] == 96
+    for arm in ('current', 'guard_before_top5', 'supervised'):
+        result = report[arm]
+        assert sum(result['cuts'].values()) == 32
+        assert result['queries'] == 64
+        assert result['rescues'] <= result['target_in_64'] <= 32
+        assert all(result['work'][k] <= cap for k, cap in (
+            ('probes', 32), ('posting_reads', 256), ('inspected', 64)))
+    assert report['guard_before_top5']['rescues'] >= report['current']['rescues']
