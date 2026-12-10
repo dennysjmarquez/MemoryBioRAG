@@ -262,31 +262,63 @@ def latent(source, root, cases):
     return dict(counts, heldout_transfer=dict(transfer))
 
 
+def validate_fresh_cases(cases, exposed):
+    from core.memory.cortical_selector import words
+
+    def queries(bank):
+        for case in bank:
+            yield case['heldout']['text']
+            yield from (q['text'] for q in case['negatives'])
+            if case['split'] == 'taught':
+                yield case['train']['text']
+                yield case['success']
+
+    if sum(case['split'] == 'taught' for case in cases) <= 4:
+        raise ValueError('El banco nuevo requiere más de cuatro episodios de corrección')
+    if {case['target'] for case in cases} & {case['target'] for case in exposed}:
+        raise ValueError('El banco nuevo reutiliza objetivos expuestos')
+    if {tuple(words(q)) for q in queries(cases)} & {tuple(words(q)) for q in queries(exposed)}:
+        raise ValueError('El banco nuevo reutiliza consultas expuestas')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--db', type=Path, required=True)
     parser.add_argument('--cases', type=Path, required=True)
+    parser.add_argument('--routes-only', action='store_true', help='Measure only episodic routes')
+    parser.add_argument('--exclude-exposed', type=Path, help='Reject reused targets and normalized queries from this bank')
     args = parser.parse_args()
     from core.database_access import require_isolated_backup
     from core.paths import resolve_db_path
     source = require_isolated_backup(args.db, resolve_db_path())
     cases = json.loads(args.cases.read_text())
-    validate_cases(cases)
+    try:
+        validate_cases(cases)
+        if args.exclude_exposed:
+            exposed = json.loads(args.exclude_exposed.read_text())
+            validate_cases(exposed)
+            validate_fresh_cases(cases, exposed)
+    except (ValueError, KeyError, TypeError) as exc:
+        parser.error(str(exc))
     provenance = dict(commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
                       worktree_dirty=bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT)),
-                      one_frozen_source=True)
+                      one_frozen_source=True, exposure_check=bool(args.exclude_exposed),
+                      cases_by_split=dict(Counter(case['split'] for case in cases)))
     with TemporaryDirectory(prefix='cortical-mcp-audit-') as directory, redirect_stdout(sys.stderr), \
             patch.dict(os.environ, {'AGENT_NAME': 'audit-local', 'BIORAG_RUTAS_CORRECCION': '1'}):
         root = Path(directory)
         frozen = root / 'frozen.db'
         backup(source, frozen)
-        print('Auditoría: cortical original', file=sys.stderr, flush=True)
-        original = cortical(frozen, root, cases, False)
-        print('Auditoría: cortical con señuelos', file=sys.stderr, flush=True)
-        collision = cortical(frozen, root, cases, True)
+        cortical_report = None
+        if not args.routes_only:
+            print('Auditoría: cortical original', file=sys.stderr, flush=True)
+            original = cortical(frozen, root, cases, False)
+            print('Auditoría: cortical con señuelos', file=sys.stderr, flush=True)
+            collision = cortical(frozen, root, cases, True)
+            cortical_report = dict(original=original, collision=collision)
         print('Auditoría: episodios latentes y controles', file=sys.stderr, flush=True)
         routes = latent(frozen, root, cases)
-    print(json.dumps(dict(provenance=provenance, cortical=dict(original=original, collision=collision),
+    print(json.dumps(dict(provenance=provenance, cortical=cortical_report,
                           latent=routes), indent=2))
 
 

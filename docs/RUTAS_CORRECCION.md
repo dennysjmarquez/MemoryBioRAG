@@ -205,3 +205,35 @@ El índice excluye todos los miembros de cada grupo de contenido copiado exacto
 listas. La salida exige una coincidencia léxica de consulta y una palabra
 independiente del contexto corroborada en el contenido. No cambia el umbral
 0,30. No se presume que la guarda cubra copias parciales o paráfrasis.
+
+### Siguiente validación: un banco nuevo de episodios
+
+Una ruta promovida en `sueno` queda **activa y persistida en SQLite**; no caduca
+al cerrar MCP ni al acabar los cinco minutos del episodio en RAM. Esa ventana
+solo limita la admisión del episodio. El auditor revoca deliberadamente cada
+ruta aprendida en una copia, para medir el efecto; no es parte del flujo normal.
+Un cambio del sello del recuerdo puede impedir la sugerencia aunque la fila no
+esté revocada. Las rutas creadas sobre un respaldo no se importan a la DB viva.
+
+Para comparar contra la competencia vigente, generar una copia consistente y
+reciente de la DB operativa con SQLite Backup, y usarla como `--db`. No usar la
+DB operativa directamente. Preparar un banco distinto, con más de cuatro casos
+enseñados; cada caso necesita fallo, reformulación, tercera consulta reservada,
+contexto y negativos. Incluir nodos nuevos o que compitan con el objetivo, no
+solo éxitos fáciles. No ajustar reglas después de ver las consultas reservadas.
+El control de reutilización rechaza IDs y formulaciones normalizadas idénticas,
+pero la independencia semántica todavía necesita revisión del banco.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 scripts/experimentos/auditar_cortical_mcp.py \
+  --routes-only --db /ruta/copia-reciente.db --cases /ruta/banco-nuevo.json \
+  --exclude-exposed /ruta/rutas-anteriores.json > resumen-rutas.json 2> auditoria-privada.log
+```
+
+Leer como tasas separadas: promovidas sobre intentos; transferencia exclusiva
+sobre rutas evaluadas y sobre todos los intentos; revocación limpia sobre las
+rutas evaluadas que sí aportaron; página base idéntica en cada par. Los controles
+sin acción, con reformulación posterior y con revocación previa se contabilizan
+sobre los casos admitidos. Un control que no se ejecutó no cuenta como éxito.
+`cortical: null` significa no evaluado, no cero falsos positivos. Compartir solo
+el resumen agregado.

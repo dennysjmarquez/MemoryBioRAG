@@ -43,3 +43,21 @@ def test_page_delta_separates_content_membership_and_order():
     assert page_delta(start, {'resultados': [b, a]}) == ('orden_distinto', ())
     assert page_delta(start, {'resultados': [b]}) == ('miembros_distintos', ())
     assert page_delta(start, {'resultados': [a | {'edad_dias': 2}, b]}) == ('campos_distintos', ('edad_dias',))
+
+
+def test_fresh_bank_rejects_exposed_targets_and_queries():
+    import pytest
+    from scripts.experimentos.auditar_cortical_mcp import validate_fresh_cases
+
+    def case(i):
+        return dict(target=f'node{i}', split='taught', train=dict(text=f'failed {i}'), success=f'found {i}',
+                    heldout=dict(text=f'new {i}'), negatives=[dict(text=f'negative {i}')])
+
+    fresh = [case(i) for i in range(5)]
+    validate_fresh_cases(fresh, [case(10)])
+    with pytest.raises(ValueError, match='más de cuatro'):
+        validate_fresh_cases(fresh[:4], [case(10)])
+    with pytest.raises(ValueError, match='objetivos expuestos'):
+        validate_fresh_cases(fresh, [case(0)])
+    with pytest.raises(ValueError, match='consultas expuestas'):
+        validate_fresh_cases(fresh, [case(10) | {'heldout': {'text': 'NEW, 0'}}])

@@ -31,3 +31,31 @@ sin rutas obtuvo 0/5. Es evidencia a favor de priorizar las rutas, no una
 medición nueva del ranking en la DB operativa. Para comparar con la competencia
 actual, usar una copia consistente reciente de la DB operativa y un banco nuevo;
 no entrenar con los casos ya expuestos ni probar cambios en la DB viva.
+
+## Qué escala se midió
+
+Los tres caminos calculan `matrix @ weights` (cuatro Jaccard de trigramas
+entre consulta/contexto y firma/contenido), sin normalización posterior a
+probabilidad. Comparten forma, **no calibración ni pesos**:
+
+- Diagnóstico `--docs`: `pretrain(set())` de cinco épocas con pares propios del
+  corpus de documentación, sin ajuste supervisado. Entero y pasajes comparten
+  ese vector; la tabla solo describe ese modelo y banco.
+- MCP cortical del candidato: también `pretrain(set())`, sobre el corpus activo
+  de la propia DB después de la guardia de copias. Su vector depende de la DB.
+  Usa la salida cruda `scored` y aplica `score > .30`; no consume el `top` de
+  `BoundedIndex.search`, que usa `MIN_SCORE=.05`.
+- Replay híbrido calibrado: preentrenamiento con la cohorte de desarrollo, sin
+  los objetivos declarados, seguido de `fit(..., initial=initial)` con pares
+  supervisados de entrenamiento. El umbral `.30` corresponde a ese ensayo,
+  no está recalibrado para los pesos solo preentrenados de MCP. El diagnóstico
+  de documentación no demuestra que ambos modelos tengan la misma escala.
+
+En documentación incluso el máximo quedó bajo `.05` y `.30`: con esos pesos
+ningún candidato supera ninguno de los cortes. Eso explica el cero absoluto,
+pero no explica el orden. Multiplicar todos los puntajes por una constante
+positiva tampoco cambia que el margen de los seis objetivos frente a su mejor
+competidor **dentro de la misma consulta** sea negativo. Esa es la evidencia
+contra un arreglo solo de escala o de umbral. No se usan máximos de negativas
+contra máximos de positivas para sostener esa conclusión. Se congela la
+inversión en esos pesos hasta demostrar una señal que separe.
