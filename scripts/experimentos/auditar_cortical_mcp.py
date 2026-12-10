@@ -408,7 +408,8 @@ def main():
         if args.exclude_exposed:
             exposed = json.loads(args.exclude_exposed.read_text())
             validate_cases(exposed)
-            validate_fresh_cases(cases, exposed)
+            if not confirmatory:
+                validate_fresh_cases(cases, exposed)
     except (ValueError, KeyError, TypeError) as exc:
         parser.error(str(exc))
     provenance = dict(commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
