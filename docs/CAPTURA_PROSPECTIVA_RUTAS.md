@@ -65,3 +65,12 @@ candidato con pista temática compartida. Un negativo se repitió entre dos
 casos y quedó consignado. No se generó otro manifiesto ni se ejecutó el replay;
 el primer banco y su manifiesto quedaron intactos. No interpretar 6/11 como
 rendimiento de las rutas ni reducir el mínimo de ocho.
+
+Tercer preflight, verificado localmente por el operador y comunicado por
+conteos: se amplió la búsqueda de negativos a los registros pertinentes de
+la misma extracción, sin cambiar N1 ni repetir búsquedas. Quedaron **10/11
+eligibles**, se seleccionaron los primeros **8** por fecha, con **8/8 negativos
+plausibles** y **8/8 objetivos activos**. Se creó un manifiesto nuevo con
+`--freeze`, sin sobrescribir el anterior y sin ejecutar `--frozen-manifest`.
+Esto habilita la corrida única en copia cuando el propietario la autorice;
+no es evidencia de transferencia ni autorización de publicación.
