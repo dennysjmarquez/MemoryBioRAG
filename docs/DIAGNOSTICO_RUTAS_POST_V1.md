@@ -93,3 +93,16 @@ negativo tienen las mismas coincidencias con la ruta, pero diferente intención.
 Estas proporciones no estiman tasas reales. No se selecciona una nueva regla:
 queda por investigar evidencia del objetivo que separe recuerdos vecinos sin
 perder paráfrasis útiles.
+
+### Descriptores contrastivos (prueba de mecanismo)
+
+El mismo script añade cuatro pares distintos con descriptores del objetivo y
+un vecino suministrados a mano. Se quitan las pistas comunes al vecino y las
+ya presentes en el tema o formulaciones de la ruta. Con señal exclusiva del
+objetivo y ninguna señal exclusiva del vecino, el filtro conserva 3/4 positivos
+y emite en 0/4 negativos, frente a 4/4 y 4/4 de la regla actual. Sin señal
+contrastiva se abstiene (un positivo); también veta la evidencia mixta.
+El resultado no valida extracción automática, cobertura real ni latencia.
+No aplicar al motor ni ajustar usando v1. Próximo paso: obtener descriptores
+de originales reales o de un corpus nuevo sin mirar la consulta reservada,
+seleccionar vecinos de manera acotada y medir pérdidas y abstenciones.

@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from core.memory.correction_routes import Routes
+from core.memory.correction_routes import Routes, route_cues
 
 
 # Positive and negative share topic; some negatives deliberately share the
@@ -21,6 +21,37 @@ PAIRS = (
     ('pantalla oscura', 'brillo panel', 'portátil oficina mantenimiento',
      'brillo panel ajustar', 'pantalla oscura reparar cable'),
 )
+
+
+# Descriptors stand in for clues from the target and one nearby memory. They
+# are supplied to the toy, not retrieved by a validated mechanism.
+CONTRASTS = (
+    ('servidor almacenamiento', 'espacio crítico', 'volumen agotado', 'cuota volumen', 'retención respaldos',
+     'volumen agotado cuota', 'volumen agotado respaldos'),
+    ('contabilidad mensual', 'pedido cerrado', 'factura pendiente', 'número factura', 'abono factura',
+     'factura pendiente número', 'factura pendiente abono'),
+    ('planta hidráulica', 'ruido bomba', 'válvula retorno', 'presión retorno', 'sensor retorno',
+     'válvula retorno revisar', 'válvula retorno calibrar'),
+    ('portátil mantenimiento', 'pantalla oscura', 'brillo panel', 'brillo regulador', 'cable panel',
+     'brillo panel regulador', 'brillo panel regulador cable'),
+)
+
+
+def compare_descriptors():
+    totals = {name: Counter(positivos=0, negativos=0) for name in ('actual', 'descriptor_contrastivo')}
+    for context, failed, success, target, neighbor, positive, negative in CONTRASTS:
+        routes = Routes([dict(target='toy', train=dict(text=failed, context=context), success=success)],
+                        True, fail_closed=True)
+        shared = route_cues(context + ' ' + failed + ' ' + success)
+        target_cues = route_cues(target) - route_cues(neighbor) - shared
+        neighbor_cues = route_cues(neighbor) - route_cues(target) - shared
+        for label, text in (('positivos', positive), ('negativos', negative)):
+            nodes, _, _ = routes.search(dict(text=text, context=context), guard=True)
+            cues = route_cues(text)
+            totals['actual'][label] += bool(nodes)
+            totals['descriptor_contrastivo'][label] += bool(
+                nodes and cues & target_cues and not cues & neighbor_cues)
+    return dict(pairs=len(CONTRASTS), supplied_descriptors=True, emissions=totals)
 
 
 def compare():
@@ -42,4 +73,4 @@ def compare():
 
 
 if __name__ == '__main__':
-    print(json.dumps(compare(), indent=2))
+    print(json.dumps(compare() | {"descriptor_experiment": compare_descriptors()}, indent=2))
