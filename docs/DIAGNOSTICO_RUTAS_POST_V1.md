@@ -106,3 +106,15 @@ El resultado no valida extracción automática, cobertura real ni latencia.
 No aplicar al motor ni ajustar usando v1. Próximo paso: obtener descriptores
 de originales reales o de un corpus nuevo sin mirar la consulta reservada,
 seleccionar vecinos de manera acotada y medir pérdidas y abstenciones.
+
+### Extracción automática en microcorpus sintéticos
+
+El experimento acotado toma hasta 32 textos de hasta 512 caracteres cada uno,
+elige hasta dos vecinos por solape de tema y original y se abstiene si hay
+empate en el límite de selección. Extrae pistas antes de leer las consultas de
+evaluación. En tres pares construidos, la regla actual emitió 3/3 positivos y
+3/3 negativos; el filtro conservó 2/3 positivos y emitió 0/3 negativos. El
+positivo perdido no nombraba la pista específica. Son textos cortos escritos
+para mostrar el mecanismo, no evidencia de generalización: falta probar
+textos largos y vecinos difíciles, y medir pérdida de rescates antes de
+considerar una regla operativa.

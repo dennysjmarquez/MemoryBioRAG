@@ -54,6 +54,58 @@ def compare_descriptors():
     return dict(pairs=len(CONTRASTS), supplied_descriptors=True, emissions=totals)
 
 
+# Full toy memories rather than supplied cue lists. Each corpus includes a
+# second plausible neighbor and unrelated filler to exercise selection.
+CORPORA = (
+    ('servidor almacenamiento', 'alarma espacio', 'volumen agotado',
+     ('cuota volumen servidor almacenamiento límite nocturno',
+      'servidor almacenamiento volumen copias respaldos retención',
+      'servidor almacenamiento volumen alertas replicación', 'receta horno patatas'),
+     'volumen agotado cuota', 'volumen agotado respaldos'),
+    ('contabilidad mensual', 'pedido cerrado', 'factura pendiente',
+     ('contabilidad mensual factura número vencimiento',
+      'contabilidad mensual factura abono parcial',
+      'contabilidad mensual factura impuestos tarifa', 'calendario entrenamientos'),
+     'factura pendiente número', 'factura pendiente número abono'),
+    ('planta hidráulica', 'ruido bomba', 'válvula retorno',
+     ('planta hidráulica válvula retorno presión calibración',
+      'planta hidráulica válvula retorno sensor posición',
+      'planta hidráulica válvula retorno caudal purga', 'receta caldo tomates'),
+     'válvula retorno revisar', 'válvula retorno sensor'),
+)
+
+
+def extract_cues(corpus, context, failed, success):
+    """Bounded toy extraction; independent of heldout and negative queries."""
+    if not 2 <= len(corpus) <= 32:
+        return set(), set()
+    original, *others = [route_cues(text[:512]) for text in corpus]
+    topic = route_cues(context)
+    shared = topic | route_cues(failed) | route_cues(success)
+    candidates = sorted(((len(topic & other), len(original & other), i, other)
+                         for i, other in enumerate(others) if topic & other),
+                        key=lambda row: (-row[0], -row[1], row[2]))
+    if not candidates or (len(candidates) > 2 and candidates[1][:2] == candidates[2][:2]):
+        return set(), set()
+    neighbors = set().union(*(row[3] for row in candidates[:2]))
+    return original - neighbors - shared, neighbors - original - shared
+
+
+def compare_extraction():
+    totals = Counter(positivos=0, negativos=0, positivos_base=0, negativos_base=0, sin_descriptores=0)
+    for context, failed, success, corpus, positive, negative in CORPORA:
+        target, rivals = extract_cues(corpus, context, failed, success)
+        totals['sin_descriptores'] += not target
+        routes = Routes([dict(target='toy', train=dict(text=failed, context=context), success=success)],
+                        True, fail_closed=True)
+        for label, text in (('positivos', positive), ('negativos', negative)):
+            nodes, _, _ = routes.search(dict(text=text, context=context), guard=True)
+            cues = route_cues(text)
+            totals[label + '_base'] += bool(nodes)
+            totals[label] += bool(nodes and cues & target and not cues & rivals)
+    return dict(pairs=len(CORPORA), synthetic_only=True, emissions=totals)
+
+
 def compare():
     policies = {
         'actual': lambda evidence: bool(evidence),
@@ -73,4 +125,5 @@ def compare():
 
 
 if __name__ == '__main__':
-    print(json.dumps(compare() | {"descriptor_experiment": compare_descriptors()}, indent=2))
+    print(json.dumps(compare() | {"descriptor_experiment": compare_descriptors(),
+                                  "extraction_experiment": compare_extraction()}, indent=2))
