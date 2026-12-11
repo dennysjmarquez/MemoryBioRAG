@@ -191,7 +191,7 @@ def diagnose_admission(source, root, cases):
     from core.memory_store import SQLiteMemoryBioRAG
     from core.mcp_server import search
 
-    counts = Counter()
+    counts = Counter(episodes=0, admitted=0, not_admitted=0)
     for i, case in enumerate(cases):
         counts['episodes'] += 1
         path = root / f'diagnostic-{i}.db'
@@ -201,6 +201,7 @@ def diagnose_admission(source, root, cases):
         topic = clues(case['train'].get('context') or '')
         if not topic:
             counts['no_topic'] += 1
+            counts['not_admitted'] += 1
             continue
         ledger = LatentRoutes()
         tools = Tools()
@@ -511,7 +512,8 @@ def main():
             print('Auditoría: cortical con señuelos', file=sys.stderr, flush=True)
             collision = cortical(frozen, root, cases, True)
             cortical_report = dict(original=original, collision=collision)
-        print('Auditoría: episodios latentes y controles', file=sys.stderr, flush=True)
+        stage = 'Diagnóstico: solo consultas de enseñanza' if args.diagnose_admission else 'Auditoría: episodios latentes y controles'
+        print(stage, file=sys.stderr, flush=True)
         with wall_clock:
             routes = (diagnose_admission(frozen, root, cases) if args.diagnose_admission
                       else latent(frozen, root, cases))

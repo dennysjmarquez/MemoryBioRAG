@@ -48,6 +48,14 @@ def main():
                    for row in report['episodes'])
         assert report['heldout_transfer']['base_changes'] == 0
         assert report['dictamen'] == 'fracaso'
+        diagnostic = subprocess.run(cmd + ['--frozen-manifest', str(manifest), '--diagnose-admission'],
+                                    check=True, stdout=subprocess.PIPE, text=True, timeout=120)
+        data = json.loads(diagnostic.stdout)
+        assert data['diagnostic_only'] is True and 'latent' not in data
+        assert data['admission']['episodes'] == 8
+        assert data['admission']['admitted'] == report['action_admitted']
+        assert data['admission']['not_admitted'] == report['action_not_admitted']
+        assert all(f'toy{i}' not in diagnostic.stdout for i in range(9))
         print(run.stdout)
 
 

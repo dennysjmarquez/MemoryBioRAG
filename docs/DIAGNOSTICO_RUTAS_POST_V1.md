@@ -31,3 +31,13 @@ admisión, pero todavía es una hipótesis. Que la búsqueda base ya resolviera
 ambas consultas reservadas elimina la oportunidad de rescate en esos dos
 casos. La sugerencia prohibida se examina por separado. Sin repetir el v1 ni
 proponer cambios de producción antes de obtener este diagnóstico.
+
+## Ejecución del diagnóstico de admisión
+
+En un checkout limpio que incluya `--diagnose-admission`, usar los mismos
+argumentos, archivos privados, reloj y entorno registrados por el examen.
+Añadir `--diagnose-admission` a la línea que tiene `--frozen-manifest`; no
+volver a congelar. El manifiesto original queda intacto. El informe distingue
+el commit del examen del commit del diagnóstico; las demás comprobaciones
+del manifiesto siguen vigentes. La salida es solo JSON de conteos. Esta
+opción no analiza el negativo: eso se mantiene separado.
