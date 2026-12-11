@@ -77,8 +77,7 @@ def local_suggestions(memory, text, context, base, category=None):
 
     if not route_cues(context[:1024]) - route_cues(text[:1024]):
         return []
-    conn = memory.conn
-    try:
+    def read(conn):
         verify_route_schema(conn)
         already_shown = {row[0] for row in base}
 
@@ -94,6 +93,18 @@ def local_suggestions(memory, text, context, base, category=None):
         return store.suggest(scope=SCOPE, snapshot=store.snapshot(scope=SCOPE, fail_closed=True),
                              query=dict(text=text, context=context), enabled=True,
                              authorize_node=authorize)
+    try:
+        if not memory.conn.in_transaction:
+            return read(memory.conn)
+        # Search can leave unrelated writes uncommitted when logging is off.
+        # Read only committed route evidence without committing caller writes.
+        path = next((filename for _, name, filename in memory.conn.execute('PRAGMA database_list')
+                     if name == 'main' and filename), None)
+        if path is None:
+            return []
+        with closing(sqlite3.connect(Path(path).resolve().as_uri() + '?mode=ro',
+                                     uri=True, timeout=0.05)) as reader:
+            return read(reader)
     except (ValueError, RuntimeError, sqlite3.Error):
         # Old/unprepared databases and transient route failures leave base alone.
         return []

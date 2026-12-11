@@ -193,7 +193,9 @@ def test_modo_cronologico_devuelve_fecha_del_recuerdo(cerebro_mcp):
     assert item['fecha_legible'] == datetime.fromtimestamp(ts).strftime('%Y-%m-%d %H:%M')
 
 
-def test_stdio_correction_supplement_preserves_base(cerebro_mcp, monkeypatch):
+@pytest.mark.parametrize("no_log", ["0", "1"])
+def test_stdio_correction_supplement_preserves_base(cerebro_mcp, monkeypatch, no_log):
+    monkeypatch.setenv("BIORAG_NO_LOG", no_log)
     from core.local_routes_cli import SCOPE
     from core.memory.correction_routes import CorrectionStore
 
