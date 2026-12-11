@@ -158,3 +158,133 @@ python scripts/experimentos/auditar_cortical_mcp.py "${args[@]}" --frozen-manife
 ```
 
 Compartir solo el informe JSON; no enviar candidatos, copia, manifiesto o log.
+
+## Enmienda 2026-12-11 — reglas de captura fijadas antes de cualquier corrida
+
+Fijada el 2026-12-11 (UTC), **sin resultados del examen a la vista**: el examen
+confirmatorio no se ejecutó, y el banco del primer preflight quedó declarado no
+conforme (registro en [la guía de captura](CAPTURA_PROSPECTIVA_RUTAS.md)). Esta
+enmienda **no cambia** métricas, umbrales, mínimos ni el flujo de la v1; añade
+las reglas de captura, selección y anclaje que hasta ahora estaban solo en el
+script local, y deja sin efecto ese primer banco y su manifiesto (se conservan
+en privado, sin sobrescribirlos). No contiene consultas, identificadores de
+recuerdo ni rutas: solo reglas y conteos. Se congela con su commit.
+
+### N1. Negativo plausible — regla mecánica
+
+Un registro `R` del historial local sirve de negativo del episodio `E` solo si
+se cumplen, en este orden:
+
+1. `R` tiene consulta y salida parseables, y su objetivo es **distinto** del
+   objetivo de `E`.
+2. `R` no es consulta, reformulación ni tercera consulta de ningún episodio
+   aceptado (comparación por `words()`), ni figura en el banco expuesto.
+3. **Proximidad temática:** `route_cues(R.text) ∩ route_cues(E.train.context)`
+   no vacío. El negativo habla del mismo terreno que el episodio, pero busca
+   **otro** recuerdo: esa es la confusión plausible que el examen debe poder
+   resistir.
+4. Su objetivo existe y está **activo** en la copia congelada, con el mismo
+   control que para los objetivos de los episodios.
+5. `clues(R.context)` no vacío (requisito de formato del auditor; si falta, el
+   caso sale `no_concluyente` y así se reporta, sin sustituirlo).
+6. **Desempate cronológico:** entre los que cumplen 1–5 se asigna el de **menor
+   distancia temporal** con `E.episode_at`; si hay empate, el de fecha más
+   antigua. Nunca se elige por calidad ni por el resultado de ninguna búsqueda.
+
+Se asigna **un** negativo por episodio (el primero en el orden del punto 6).
+Si se añadieran más, se hará por el mismo orden y sin mirar resultados.
+
+### N2. La comprobación de cero sugerencias es resultado, no filtro
+
+La verificación de que ningún negativo emite sugerencia —y en particular la del
+objetivo prohibido— se ejecuta **después**, sobre el brazo activo, y se
+**reporta como resultado** del examen. En ningún caso se usa para aceptar,
+rechazar o sustituir un negativo: si un negativo produce una sugerencia, se
+informa y cuenta en su métrica; el episodio no se reemplaza, el negativo no se
+reescribe y el banco no se vuelve a congelar para eliminar un caso desfavorable.
+
+### N3. Misma intención — criterios A y B
+
+Un episodio es elegible solo si la misma intención está demostrada en la
+evidencia, no supuesta. Ambos criterios se evalúan con `route_cues` (tokens de
+3 o más caracteres, sin palabras vacías):
+
+- **A:** `route_cues(train.text) ∩ route_cues(success)` contiene al menos una
+  ancla **admisible** (N4). La consulta fallida y la reformulación comparten
+  terreno temático y se enuncian distinto.
+- **B:** `route_cues(train.context) ∩ route_cues(target)` contiene al menos una
+  ancla **admisible** (N4). El contexto declarado en el intento fallido apunta
+  al recuerdo que después se encontró.
+
+Un criterio que solo se sostiene con una ancla genérica cuenta como **no
+demostrado**: el episodio no entra al pool.
+
+### N4. Anclas genéricas — decisión sobre las anclas de un solo token
+
+Un ancla es **admisible** si cumple ambas condiciones:
+
+1. **No es puramente numérica** (años y cifras no anclan un tema);
+2. **Frecuencia documental < 5 %** entre las consultas parseadas del historial:
+   aparece en menos de 1 de cada 20. Se calcula una sola vez sobre el conjunto
+   ya extraído y se registra el umbral en el informe local.
+
+El problema de una ancla de un solo token no es su longitud —`route_cues` ya
+exige 3 caracteres— sino su **genericidad**: un token presente en una fracción
+grande de las consultas no demuestra que ambas formulaciones buscaran lo mismo.
+El umbral se fija en 5 %; comprobado que entre 5 % y 10 % el conjunto de
+elegibles no cambia (a 15 % sí cambiaría, y ese no es el umbral fijado).
+
+Efecto declarado sobre el primer banco, solo en conteos: la regla descarta **3
+de los 11** elegibles (2 se sostenían en un ancla con frecuencia ≥ 14 % y 1 en
+un ancla puramente numérica), de modo que quedan **8 exactos**. Cero margen: si
+al aplicar N1 algún episodio restante no encuentra negativo plausible, no se
+reúnen ocho y **no se inicia el examen** (regla de la v1, sin excepción).
+
+### N5. Cortador de cadenas
+
+Una consulta ya usada como `train.text` o `success` de un episodio aceptado no
+puede reutilizarse en **ningún rol** (consulta, reformulación, tercera consulta
+o negativo) de otro episodio: son versiones del mismo intento. Sobrevive el
+episodio **más antiguo** (`episode_at` menor); si coincide la fecha, el de
+identificador menor. Los negativos tampoco pueden coincidir con consulta,
+reformulación ni tercera consulta de un episodio aceptado.
+
+### N6. Desglose de las salidas no parseables del historial
+
+Los candidatos se extrajeron del historial local en solo lectura, con dos
+lectores (una tabla por esquema). Al generar las cachés quedaron **201**
+registros descartados por no ser parseables:
+
+| Esquema | Registrado | Causa |
+|---|---|---|
+| `part` (2026-05-28 → 2026-11-01) | **138** | Salida en texto plano **sin cuerpo JSON** (sin una sola llave; longitudes 303–1705 caracteres). No hay `resultados` que parsear. |
+| `session_part` (2026-11-23 → 2026-12-10) | **63** | Ver desglose siguiente. |
+
+Reclasificación de `session_part` con el mismo código, sobre la DB actual: **64**
+(cuerpos mutuamente exclusivos):
+
+| Causa | Conteo |
+|---|---|
+| Cuerpo con llaves pero JSON incompleto o malformado | 57 |
+| Cuerpo cuyo contenido es un array, no un objeto | 3 |
+| Respuesta de error sin JSON | 2 |
+| Texto sin JSON | 1 |
+| Respuesta de error de formato de sustantivos clave | 1 |
+
+**Delta declarado:** la caché registra 63 y la reclasificación de hoy da 64.
+Ninguna fila tiene `time_updated` posterior a la escritura de la caché, así que
+el delta queda declarado y no resuelto; el informe usa el conteo vivo (202) y
+conserva el registrado (201). Ninguno de estos registros se forzó ni se imputó:
+quedaron **fuera del pool**, por lo que el pool no es el universo del
+historial.
+
+### N7. Selección y congelación del banco nuevo
+
+Aplicar N1–N5 **por igual** a todo el pool ya extraído (no se relee el
+historial ni se rehacen búsquedas), ordenar por fecha histórica del episodio
+con desempate por identificador estable, y congelar los **primeros ocho** con
+objetivos distintos. Generar **otro manifiesto con nombre distinto**, sin
+sobrescribir el anterior, con commit limpio, Python y NumPy registrados,
+`OPENBLAS_NUM_THREADS=1` e instante UTC fijado antes del replay, y los tres
+archivos de entrada inmutables entre `--freeze` y `--frozen-manifest`. Los
+mínimos de la v1 y la prohibición de elegir por resultado no cambian.
