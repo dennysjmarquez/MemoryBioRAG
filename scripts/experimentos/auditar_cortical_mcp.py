@@ -186,6 +186,51 @@ def stale_reference_controls(source, root, target, query, read):
     return out
 
 
+def diagnose_admission(source, root, cases):
+    """Post-v1 teaching reads only; no linking, sleep, or heldout queries."""
+    from core.memory_store import SQLiteMemoryBioRAG
+    from core.mcp_server import search
+
+    counts = Counter()
+    for i, case in enumerate(cases):
+        counts['episodes'] += 1
+        path = root / f'diagnostic-{i}.db'
+        prepare(source, path)
+        target = case['target']
+        first, second = case['train']['text'], case['success']
+        topic = clues(case['train'].get('context') or '')
+        if not topic:
+            counts['no_topic'] += 1
+            continue
+        ledger = LatentRoutes()
+        tools = Tools()
+        search.register(tools, local_stdio=True, latent_routes=ledger)
+        agent = os.environ['AGENT_NAME']
+        with patch.object(search, '_get_cerebro', lambda: SQLiteMemoryBioRAG(str(path))):
+            def remember(query):
+                return payload(tools.calls['recordar'](query=query, sustantivos_clave=','.join(topic),
+                                                       limite=5, asociados=False))
+            before, after = remember(first), remember(second)
+        episode = ledger.pending.get(agent)
+        if episode and target in episode.candidates:
+            counts['admitted'] += 1
+            continue
+        counts['not_admitted'] += 1
+        for key, page, expected in [('first_page_has_target', before, True),
+                                    ('second_page_missing_target', after, False)]:
+            if 'resultados' not in page:
+                counts['page_unavailable'] += 1
+            elif any(row['concepto'] == target for row in page['resultados']) == expected:
+                counts[key] += 1
+        context = route_cues(','.join(topic))
+        if not (context - route_cues(first) - route_cues(second)):
+            counts['no_independent_context'] += 1
+        with closing(sqlite3.connect(path)) as conn:
+            if CorrectionStore(conn)._original(target) is None:
+                counts['no_active_original'] += 1
+    return dict(counts)
+
+
 def latent(source, root, cases):
     from core.memory_store import SQLiteMemoryBioRAG
     from core.mcp_server import consolidation, search, synapses
@@ -393,7 +438,10 @@ def main():
     parser.add_argument('--freeze', type=Path, help='Write a private preflight manifest without replaying')
     parser.add_argument('--frozen-manifest', type=Path, help='Replay the exact inputs approved by preflight')
     parser.add_argument('--clock-utc', help='Fixed evaluation instant, ISO 8601 with UTC offset')
+    parser.add_argument('--diagnose-admission', action='store_true', help='Post-exam teaching reads only')
     args = parser.parse_args()
+    if args.diagnose_admission and not args.frozen_manifest:
+        parser.error('--diagnose-admission requiere --frozen-manifest')
     confirmatory = args.freeze or args.frozen_manifest
     if confirmatory and not (args.routes_only and args.exclude_exposed and args.clock_utc):
         parser.error('El examen requiere --routes-only, --exclude-exposed y --clock-utc')
@@ -435,7 +483,12 @@ def main():
                 with args.freeze.open('x') as output:
                     json.dump(manifest, output, indent=2)
                 return
-            if json.loads(args.frozen_manifest.read_text()) != manifest:
+            recorded = json.loads(args.frozen_manifest.read_text())
+            # Diagnostic code necessarily lives after the measured commit.
+            if args.diagnose_admission:
+                provenance['exam_commit'] = recorded.get('commit')
+                manifest['commit'] = recorded.get('commit')
+            if recorded != manifest:
                 raise ValueError('El manifiesto no coincide con los insumos o el entorno del preflight')
             provenance.update(python=sys.version, numpy=numpy.__version__, openblas_threads=1,
                               excluded_episodes=excluded, cases_by_split={'taught': 8})
@@ -460,7 +513,11 @@ def main():
             cortical_report = dict(original=original, collision=collision)
         print('Auditoría: episodios latentes y controles', file=sys.stderr, flush=True)
         with wall_clock:
-            routes = latent(frozen, root, cases)
+            routes = (diagnose_admission(frozen, root, cases) if args.diagnose_admission
+                      else latent(frozen, root, cases))
+    if args.diagnose_admission:
+        print(json.dumps(dict(provenance=provenance, diagnostic_only=True, admission=routes), indent=2))
+        return
     if confirmatory:
         status, reason = route_verdict(routes)
         routes.update(dictamen=status, motivo_dictamen=reason)
