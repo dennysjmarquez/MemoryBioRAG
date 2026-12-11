@@ -96,3 +96,30 @@ def test_additive_preparation_rolls_back_after_partial_failure(tmp_path, monkeyp
         verify_route_schema(conn)
         assert conn.execute('SELECT confirmation FROM correction_routes_v1').fetchall() == [('old',)]
         assert not conn.execute("SELECT 1 FROM sqlite_master WHERE name='partial_route_upgrade'").fetchone()
+
+
+def test_route_reader_observes_only_committed_lifecycle(tmp_path):
+    from contextlib import closing
+    from core.local_routes_cli import SCOPE, local_suggestions
+
+    with closing(sqlite3.connect(tmp_path / 'routes.db')) as conn:
+        conn.execute('CREATE TABLE largo_plazo (id, concepto, creado_en, categoria, contenido, estado)')
+        conn.execute("INSERT INTO largo_plazo VALUES (1,'objetivo',1,1,'original','activo')")
+        store = CorrectionStore(conn)
+        store.install()
+        conn.commit()
+        memory = SimpleNamespace(conn=conn)
+
+        def visible():
+            return [r['target'] for r in local_suggestions(memory, 'volumen nuevo', 'servidor', [])]
+
+        store.confirm(confirmation='route', scope=SCOPE, target='objetivo',
+                      failed='alerta espacio', successful='volumen agotado', context='servidor')
+        assert visible() == [] and conn.in_transaction
+        conn.commit()
+        assert visible() == ['objetivo']
+        assert store.revoke(confirmation='route', scope=SCOPE)
+        assert visible() == ['objetivo'] and conn.in_transaction
+        conn.commit()
+        conn.execute('BEGIN')
+        assert visible() == [] and conn.in_transaction

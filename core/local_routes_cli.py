@@ -1,10 +1,13 @@
 """Operator-only correction routes for the configured local memory."""
 import argparse
 from contextlib import closing
+import logging
 import os
 from pathlib import Path
 import sqlite3
 from uuid import uuid4
+
+LOG = logging.getLogger(__name__)
 
 SCOPE = 'local-cli'
 FLAG = 'BIORAG_RUTAS_CORRECCION'
@@ -106,7 +109,8 @@ def local_suggestions(memory, text, context, base, category=None):
                                      uri=True, timeout=0.05)) as reader:
             return read(reader)
     except (ValueError, RuntimeError, sqlite3.Error):
-        # Old/unprepared databases and transient route failures leave base alone.
+        # Do not log paths, queries, or exception details.
+        LOG.debug("Correction route supplement unavailable")
         return []
 
 

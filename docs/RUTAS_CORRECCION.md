@@ -237,3 +237,17 @@ sin acción, con reformulación posterior y con revocación previa se contabiliz
 sobre los casos admitidos. Un control que no se ejecutó no cuenta como éxito.
 `cortical: null` significa no evaluado, no cero falsos positivos. Compartir solo
 el resumen agregado.
+
+### Lectura durante una transacción de búsqueda
+
+Con `BIORAG_NO_LOG=1`, la búsqueda base puede dejar una transacción abierta.
+El suplemento no corrige ese comportamiento ni confirma o revierte la
+transacción del llamador: usa otra conexión SQLite de solo lectura cuando
+hay un archivo disponible. Solo ve cambios confirmados; una revocación
+pendiente se hace efectiva para ese lector después del `COMMIT`.
+
+Si no se puede leer (por ejemplo, por bloqueo; espera máxima configurada de
+50 ms para bloqueos SQLite), se omite el suplemento sin alterar la página
+base. El diagnóstico `DEBUG` no incluye consultas, rutas de archivos ni
+contenido. Una base sin archivo no permite este camino alternativo. Esto no
+constituye validación de concurrencia con varios escritores y WAL.
