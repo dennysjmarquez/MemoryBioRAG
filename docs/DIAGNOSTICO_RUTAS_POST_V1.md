@@ -81,3 +81,15 @@ cercanía temática y distingan mismo objetivo de recuerdo vecino. Comparar
 regla actual y alternativas fuera del flujo operativo, midiendo falsos
 positivos y rescates perdidos. No ajustar con el banco v1 ni usarlo como
 validación de un candidato. No cambiar defaults, motor base ni publicación.
+
+## Comparación sintética de guardas
+
+Ejecutar `python scripts/experimentos/comparar_guardas_rutas.py`. Sobre cuatro
+pares construidos para ilustrar colisiones, la regla actual emitió en 4/4
+positivos y 4/4 negativos; exigir dos pistas en una formulación dio 3/4 y
+2/4; restringirlas a la reformulación exitosa dio 3/4 y 1/4. El negativo
+restante reproduce el caso estructural de indistinguibilidad: positivo y
+negativo tienen las mismas coincidencias con la ruta, pero diferente intención.
+Estas proporciones no estiman tasas reales. No se selecciona una nueva regla:
+queda por investigar evidencia del objetivo que separe recuerdos vecinos sin
+perder paráfrasis útiles.
