@@ -34,3 +34,17 @@ ver la consulta y el resultado real de BioRAG.
    los objetivos seleccionados existen y están activos. Si alguno falta o no
    está activo, esa selección no pasa el preflight. Nada se ejecuta sobre la
    base activa. Comparte al final solo el informe anonimizado.
+
+## Ubicación del banco expuesto del piloto
+
+Ruta local identificada en el equipo donde se hizo el piloto:
+
+```text
+/mnt/recursos_compartidos_y_otros/homeDennys/.gemini/antigravity/brain/bf6c4d63-f986-43fe-aee8-499958a7b569/scratch/biorag_piloto/rutas.json
+```
+
+Comprobar que sigue ahí antes de usarlo como `--exclude-exposed` en el
+[comando del protocolo](PROTOCOLO_RUTAS_EPISODICAS_PRERREGISTRO.md#ejecución-local).
+No usarlo como `--cases` del examen nuevo. Si se movió la carpeta del piloto,
+localizar el mismo `rutas.json` en su copia local. No versionar el JSON, la
+base ni los logs: esta guía registra solo la ubicación y el propósito.
