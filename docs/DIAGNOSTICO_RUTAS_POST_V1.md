@@ -129,3 +129,14 @@ En las tres condiciones emite 0/3 negativos; las dos últimas son abstención
 total, no discriminación exitosa. No ampliar ciegamente el recorte ni resolver
 empates por ID. Evaluar ventanas distribuidas con igual presupuesto y comprobar
 si el conjunto de vecinos conserva evidencia suficiente para distinguirlos.
+
+### Ventanas distribuidas, mismo presupuesto
+
+En vez de tokenizar solo los primeros 512 caracteres, se compararon ventanas
+fijas de 170 al inicio, 170 al centro y 172 al final (sin elegir textos según
+la consulta). En los mismos tres pares sintéticos, recuperaron 2/3 positivos
+en cada posición frente a 2/3, 0/3 y 0/3 del prefijo. Ambos métodos emitieron
+0/3 negativos en cada posición y se abstuvieron por completo con el vecino
+empatado. Se verificó el presupuesto `min(longitud, 512)` de 0 a 2048
+caracteres. No valida otros desplazamientos, corpus nuevos, latencia real ni
+recuperación de vecinos; las ventanas tienen huecos y no resuelven empates.

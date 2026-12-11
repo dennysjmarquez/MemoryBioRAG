@@ -75,11 +75,22 @@ CORPORA = (
 )
 
 
-def extract_cues(corpus, context, failed, success):
+def text_windows(text):
+    if len(text) <= 512:
+        return (text,)
+    middle = len(text) // 2 - 85
+    return (text[:170], text[middle:middle + 170], text[-172:])
+
+
+def window_cues(text):
+    return set().union(*(route_cues(window) for window in text_windows(text)))
+
+
+def extract_cues(corpus, context, failed, success, *, extract=lambda text: route_cues(text[:512])):
     """Bounded toy extraction; independent of heldout and negative queries."""
     if not 2 <= len(corpus) <= 32:
         return set(), set()
-    original, *others = [route_cues(text[:512]) for text in corpus]
+    original, *others = [extract(text) for text in corpus]
     topic = route_cues(context)
     shared = topic | route_cues(failed) | route_cues(success)
     candidates = sorted(((len(topic & other), len(original & other), i, other)
@@ -106,11 +117,12 @@ def compare_extraction():
     return dict(pairs=len(CORPORA), synthetic_only=True, emissions=totals)
 
 
-def stress_extraction():
+def stress_extraction(*, extract=lambda text: route_cues(text[:512])):
     """Paired perturbations: same queries, only memory evidence changes."""
     filler = ('registro general de seguimiento con anotaciones de rutina ' * 14).strip()
     variants = {
         'pistas_al_inicio': lambda corpus: tuple(text + ' ' + filler for text in corpus),
+        'pistas_en_medio': lambda corpus: tuple(filler + ' ' + text + ' ' + filler for text in corpus),
         'pistas_al_final': lambda corpus: tuple(filler + ' ' + text for text in corpus),
         'vecino_empatado': lambda corpus: (*corpus, corpus[1]),
     }
@@ -119,7 +131,7 @@ def stress_extraction():
         totals = Counter(positivos=0, negativos=0, positivos_base=0, negativos_base=0,
                          pares_sin_pista_objetivo=0)
         for context, failed, success, corpus, positive, negative in CORPORA:
-            target, rivals = extract_cues(change(corpus), context, failed, success)
+            target, rivals = extract_cues(change(corpus), context, failed, success, extract=extract)
             totals['pares_sin_pista_objetivo'] += not target
             routes = Routes([dict(target='toy', train=dict(text=failed, context=context), success=success)],
                             True, fail_closed=True)
@@ -153,4 +165,5 @@ def compare():
 if __name__ == '__main__':
     print(json.dumps(compare() | {"descriptor_experiment": compare_descriptors(),
                                   "extraction_experiment": compare_extraction(),
-                                  "extraction_stress": stress_extraction()}, indent=2))
+                                  "extraction_stress": stress_extraction(),
+                                  "distributed_stress": stress_extraction(extract=window_cues)}, indent=2))
