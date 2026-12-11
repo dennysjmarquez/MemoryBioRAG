@@ -74,3 +74,20 @@ plausibles** y **8/8 objetivos activos**. Se creó un manifiesto nuevo con
 `--freeze`, sin sobrescribir el anterior y sin ejecutar `--frozen-manifest`.
 Esto habilita la corrida única en copia cuando el propietario la autorice;
 no es evidencia de transferencia ni autorización de publicación.
+
+## Resultado del examen v1
+
+Informe anonimizado verificado: ocho filas y tabla pareada completa, commit
+medido `13e63ee`, `--routes-only`. Dictamen del ejecutor: **fracaso**. Se
+aprendieron **2/8** rutas (mínimo 4) y hubo **0/8** rescates exclusivos (mínimo
+3). En los dos episodios promovidos el objetivo ya estaba en la página base;
+ambas comparaciones conservaron esa página. Un negativo de los dos evaluados
+sugirió el objetivo prohibido. Los tres controles de aprendizaje llegaron a
+`sueno` dos veces cada uno, sin promociones indebidas. Se aplicaron dos
+revocaciones y quedaron cero rutas activas; la revocación de rescates es no
+evaluable, pues no hubo rescates. Los controles de referencias obsoletas no
+emitieron, pero fueron insensibles en ambos casos: el brazo activo tampoco
+emitió en la consulta reservada. No afirmar validación de ese guard con esta
+corrida. Se conserva el resultado sin repetir ni ajustar el v1; no avala
+producción ni mide el selector cortical. Pendiente contraste independiente
+con el protocolo, incluida la interpretación de controles insensibles.
