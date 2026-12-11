@@ -232,11 +232,12 @@ def diagnose_admission(source, root, cases):
     return dict(counts)
 
 
-def latent(source, root, cases):
+def latent(source, root, cases, *, negative_diagnostic=False):
     from core.memory_store import SQLiteMemoryBioRAG
     from core.mcp_server import consolidation, search, synapses
 
-    controls = ('action', 'no_action', 'reformulation', 'revoked')
+    controls = ('action',) if negative_diagnostic else ('action', 'no_action', 'reformulation', 'revoked')
+    evidence_shapes = Counter()
     counts = Counter(dict.fromkeys((f'{control}_{metric}' for control in controls for metric in (
         'attempted', 'admitted', 'not_admitted', 'action_observed', 'promoted',
         'skipped_no_topic', 'skipped_no_partner', 'reached_sleep')), 0))
@@ -310,6 +311,30 @@ def latent(source, root, cases):
                 if control != 'action' or not promoted:
                     continue
 
+                if negative_diagnostic:
+                    for j, probe in enumerate(case['negatives']):
+                        transfer['negative_probes'] += 1
+                        ctx = probe.get('context') or ''
+                        keys = clues(ctx) or clues(probe['text'])
+                        if not keys:
+                            transfer['negative_probes_unavailable'] += 1
+                            continue
+                        copy = root / f'diagnostic-negative-{i}-{j}.db'
+                        backup(path, copy)
+                        with patch.object(search, '_get_cerebro', lambda: SQLiteMemoryBioRAG(str(copy))):
+                            page = payload(search._recordar_impl(query=probe['text'], sustantivos_clave=','.join(keys),
+                                contexto_ruta=ctx or None, limite=5, asociados=False, local_stdio=True))
+                        for row in page['sugerencias_confirmadas']:
+                            if row['concepto'] != target:
+                                transfer['other_suggestions'] += 1
+                                continue
+                            transfer['target_suggestions'] += 1
+                            for evidence in row['evidencia']:
+                                qn = len(evidence['palabras_consulta'])
+                                cn = len(evidence['palabras_contexto'])
+                                evidence_shapes[f'{qn}_consulta_{cn}_contexto'] += 1
+                    continue
+
                 # Both observations start from the same post-sleep DB. The live
                 # rehearsal copy is not searched between backup and revocation.
                 episode_result.update(aprendida=any(node == target for _, node in promoted), motivo='consulta_no_evaluable')
@@ -377,6 +402,10 @@ def latent(source, root, cases):
                 transfer['exclusive_and_revoked'] += episode_result['exclusiva'] and not target_revoked and unchanged
                 transfer['base_changes'] += not unchanged
 
+    if negative_diagnostic:
+        return dict(attempted=counts['action_attempted'], admitted=counts['action_admitted'],
+                    promoted=counts['action_promoted'], probes=dict(transfer), evidence_shapes=dict(evidence_shapes))
+
     for row in episodes:
         if row['activa'] is None or row['sin_rutas'] is None:
             discordance['no_evaluable'] += 1
@@ -439,10 +468,13 @@ def main():
     parser.add_argument('--freeze', type=Path, help='Write a private preflight manifest without replaying')
     parser.add_argument('--frozen-manifest', type=Path, help='Replay the exact inputs approved by preflight')
     parser.add_argument('--clock-utc', help='Fixed evaluation instant, ISO 8601 with UTC offset')
-    parser.add_argument('--diagnose-admission', action='store_true', help='Post-exam teaching reads only')
+    diagnostics = parser.add_mutually_exclusive_group()
+    diagnostics.add_argument('--diagnose-negative', action='store_true', help='Post-exam negative evidence counts only')
+    diagnostics.add_argument('--diagnose-admission', action='store_true', help='Post-exam teaching reads only')
     args = parser.parse_args()
-    if args.diagnose_admission and not args.frozen_manifest:
-        parser.error('--diagnose-admission requiere --frozen-manifest')
+    diagnostic = args.diagnose_admission or args.diagnose_negative
+    if diagnostic and not args.frozen_manifest:
+        parser.error('El diagnóstico requiere --frozen-manifest')
     confirmatory = args.freeze or args.frozen_manifest
     if confirmatory and not (args.routes_only and args.exclude_exposed and args.clock_utc):
         parser.error('El examen requiere --routes-only, --exclude-exposed y --clock-utc')
@@ -486,7 +518,7 @@ def main():
                 return
             recorded = json.loads(args.frozen_manifest.read_text())
             # Diagnostic code necessarily lives after the measured commit.
-            if args.diagnose_admission:
+            if diagnostic:
                 provenance['exam_commit'] = recorded.get('commit')
                 manifest['commit'] = recorded.get('commit')
             if recorded != manifest:
@@ -513,12 +545,15 @@ def main():
             collision = cortical(frozen, root, cases, True)
             cortical_report = dict(original=original, collision=collision)
         stage = 'Diagnóstico: solo consultas de enseñanza' if args.diagnose_admission else 'Auditoría: episodios latentes y controles'
+        if args.diagnose_negative:
+            stage = 'Diagnóstico: solo enseñanza y negativos del brazo con acción'
         print(stage, file=sys.stderr, flush=True)
         with wall_clock:
             routes = (diagnose_admission(frozen, root, cases) if args.diagnose_admission
-                      else latent(frozen, root, cases))
-    if args.diagnose_admission:
-        print(json.dumps(dict(provenance=provenance, diagnostic_only=True, admission=routes), indent=2))
+                      else latent(frozen, root, cases, negative_diagnostic=args.diagnose_negative))
+    if diagnostic:
+        key = 'admission' if args.diagnose_admission else 'negative'
+        print(json.dumps(dict(provenance=provenance, diagnostic_only=True, **{key: routes}), indent=2))
         return
     if confirmatory:
         status, reason = route_verdict(routes)

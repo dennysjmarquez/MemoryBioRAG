@@ -53,3 +53,14 @@ independiente ni falta de original activo. Esto demuestra la discrepancia de
 páginas en la copia, no que el paso del tiempo la haya causado. El dictamen
 v1 no cambia. Pendiente: caracterizar la evidencia de la sugerencia prohibida,
 sin divulgar tokens ni repetir el examen completo.
+
+## Diagnóstico de la sugerencia en negativos
+
+Para reconstruir el evento en derivados descartables, usar el mismo comando
+con manifiesto y entorno congelados añadiendo `--diagnose-negative` en lugar
+de `--diagnose-admission`. Solo reconstruye el brazo de enseñanza con acción,
+prueba los negativos de sus rutas promovidas y cuenta coincidencias de
+consulta y contexto. No consulta las terceras formulaciones ni declara un
+dictamen. Comparar primero promociones, negativos evaluados y el número de
+sugerencias al objetivo con el examen original; si no coinciden, reportar el
+delta en vez de atribuir la causa. No compartir palabras ni identificadores.
