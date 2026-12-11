@@ -118,3 +118,14 @@ positivo perdido no nombraba la pista específica. Son textos cortos escritos
 para mostrar el mecanismo, no evidencia de generalización: falta probar
 textos largos y vecinos difíciles, y medir pérdida de rescates antes de
 considerar una regla operativa.
+
+### Estrés de posición y competencia
+
+Sobre los mismos tres pares, manteniendo las consultas fijas, se añadió
+relleno al final o al inicio de cada texto, y por separado un vecino empatado.
+El filtro conserva 2/3 positivos si las pistas quedan al inicio y 0/3 si quedan
+fuera de los primeros 512 caracteres o si hay empate en el límite de vecinos.
+En las tres condiciones emite 0/3 negativos; las dos últimas son abstención
+total, no discriminación exitosa. No ampliar ciegamente el recorte ni resolver
+empates por ID. Evaluar ventanas distribuidas con igual presupuesto y comprobar
+si el conjunto de vecinos conserva evidencia suficiente para distinguirlos.

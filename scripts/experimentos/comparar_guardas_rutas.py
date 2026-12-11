@@ -106,6 +106,32 @@ def compare_extraction():
     return dict(pairs=len(CORPORA), synthetic_only=True, emissions=totals)
 
 
+def stress_extraction():
+    """Paired perturbations: same queries, only memory evidence changes."""
+    filler = ('registro general de seguimiento con anotaciones de rutina ' * 14).strip()
+    variants = {
+        'pistas_al_inicio': lambda corpus: tuple(text + ' ' + filler for text in corpus),
+        'pistas_al_final': lambda corpus: tuple(filler + ' ' + text for text in corpus),
+        'vecino_empatado': lambda corpus: (*corpus, corpus[1]),
+    }
+    reports = {}
+    for name, change in variants.items():
+        totals = Counter(positivos=0, negativos=0, positivos_base=0, negativos_base=0,
+                         pares_sin_pista_objetivo=0)
+        for context, failed, success, corpus, positive, negative in CORPORA:
+            target, rivals = extract_cues(change(corpus), context, failed, success)
+            totals['pares_sin_pista_objetivo'] += not target
+            routes = Routes([dict(target='toy', train=dict(text=failed, context=context), success=success)],
+                            True, fail_closed=True)
+            for label, text in (('positivos', positive), ('negativos', negative)):
+                nodes, _, _ = routes.search(dict(text=text, context=context), guard=True)
+                cues = route_cues(text)
+                totals[label + '_base'] += bool(nodes)
+                totals[label] += bool(nodes and cues & target and not cues & rivals)
+        reports[name] = dict(totals)
+    return reports
+
+
 def compare():
     policies = {
         'actual': lambda evidence: bool(evidence),
@@ -126,4 +152,5 @@ def compare():
 
 if __name__ == '__main__':
     print(json.dumps(compare() | {"descriptor_experiment": compare_descriptors(),
-                                  "extraction_experiment": compare_extraction()}, indent=2))
+                                  "extraction_experiment": compare_extraction(),
+                                  "extraction_stress": stress_extraction()}, indent=2))
