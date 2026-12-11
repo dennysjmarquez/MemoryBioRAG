@@ -1,0 +1,36 @@
+# Captura prospectiva para el examen de rutas v1
+
+Esta guía reúne candidatos sin ejecutar el examen. No modifica [el protocolo
+v1](PROTOCOLO_RUTAS_EPISODICAS_PRERREGISTRO.md), el motor, el CLI ni el MCP.
+OpenCode no es requisito; sirven el CLI o cualquier cliente stdio que deje
+ver la consulta y el resultado real de BioRAG.
+
+1. Antes de empezar, abre un registro privado fuera del repositorio, con
+   permisos de solo propietario. Registra el comienzo de la captura en UTC.
+   Durante el uso normal, anota consecutivamente las correcciones observadas,
+   no solo las que parezcan fáciles de aprender. No provoques fallos ni
+   vuelvas a ejecutar búsquedas para fabricar casos.
+2. Cuando una primera consulta no encuentre el recuerdo buscado y una
+   reformulación del mismo objetivo sí, conserva fecha histórica con zona,
+   identificador estable del episodio, formulaciones originales, contexto
+   y evidencia de ambas respuestas. Registra el `concepto` exacto del
+   resultado de BioRAG; una respuesta del asistente no sustituye esa evidencia.
+   Si falta evidencia o no puedes distinguir el objetivo, registra el motivo
+   sin convertirlo en candidato elegible.
+3. Escribe sin ejecutar una tercera formulación distinta que pida el mismo
+   recuerdo, y al menos un negativo plausible con objetivo distinto. Conserva
+   estos textos sin editarlos según los resultados del examinador. Marca como
+   expuestos los episodios del piloto y cualquier otro ya evaluado.
+4. Para producir el JSON del auditor, usa `episode_at`, `episode_id`,
+   `split: "taught"`, `target`, `train` (`text`, `context`), `success`,
+   `heldout` (`text`, `context`), `negatives` (lista de objetos con `text` y
+   `context`) y `hard_negatives` (lista de conceptos distractores). Mantén la
+   evidencia original en el registro local, no dentro del informe. La
+   selección cronológica congelará los primeros ocho elegibles con objetivos
+   distintos; no elijas ocho a mano ni sustituyas casos después de medir.
+5. No ejecutes todavía el examen. Al cerrar la captura, comprueba que la
+   copia operativa sigue representando el periodo; si quedó antigua, prepara
+   una copia reciente y consistente **antes** de congelar el banco. Valida que
+   los objetivos seleccionados existen y están activos. Si alguno falta o no
+   está activo, esa selección no pasa el preflight. Nada se ejecuta sobre la
+   base activa. Comparte al final solo el informe anonimizado.
