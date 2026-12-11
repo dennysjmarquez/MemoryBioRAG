@@ -162,3 +162,14 @@ y 0/3 invertidas, pero ambos métodos conservan 0/3 paráfrasis. El orden
 aporta evidencia en el caso literal; no interpreta roles semánticos. No
 adoptar como condición de ruta. El experimento se ejecutó con el Python del
 entorno del proyecto (NumPy instalado), sin banco ni base real.
+
+### Orden como veto, no como requisito
+
+En siete controles sintéticos, suponiendo que la ruta ya propuso el objetivo,
+un veto por subsecuencia invertida bloquea la inversión literal y no veta
+la paráfrasis correcta. Pero también veta dos peticiones sobre el recuerdo
+correcto: una niega la relación inversa y otra la cita para desmentirla.
+Además, deja pasar la inversión parafraseada y la mención de ambos sentidos.
+El orden no demuestra contradicción. No adoptar este veto ni agregar
+listas de palabras de negación específicas de un idioma como parche.
+Conservar la abstención cuando no hay evidencia fiable sobre la relación.

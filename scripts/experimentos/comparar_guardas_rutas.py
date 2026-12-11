@@ -173,6 +173,35 @@ def ordered_evidence_experiment():
     return dict(triples=len(rows), synthetic_only=True, accepted=counts)
 
 
+def contradiction_veto_experiment():
+    """Conditional on a candidate already emitting; not a retrieval test."""
+    from core.memory.cortical_selector import words
+
+    cases = (
+        ('literal_correcta', 'el rele activa la bomba'),
+        ('invertida_literal', 'la bomba activa el rele'),
+        ('parafrasis_correcta', 'la bomba arranca por el rele'),
+        ('invertida_parafraseada', 'el rele arranca por la bomba'),
+        ('correcta_con_negacion', 'la bomba no activa el rele'),
+        ('correcta_con_cita', 'desmentir que la bomba activa el rele'),
+        ('ambas_direcciones', 'el rele activa la bomba y la bomba activa el rele'),
+    )
+    direct, reverse = (tuple(words(s)) for s in ('rele activa bomba', 'bomba activa rele'))
+
+    def ordered_subsequence(signature, terms):
+        remaining = iter(terms)
+        return all(any(term == cue for term in remaining) for cue in signature)
+
+    decisions = {}
+    for label, query in cases:
+        terms = words(query)
+        positive = ordered_subsequence(direct, terms)
+        reversed_order = ordered_subsequence(reverse, terms)
+        decisions[label] = dict(directa=positive, invertida=reversed_order,
+                                veto=bool(reversed_order and not positive))
+    return dict(synthetic_only=True, assumes_candidate_emitted=True, decisions=decisions)
+
+
 def compare():
     policies = {
         'actual': lambda evidence: bool(evidence),
@@ -196,4 +225,5 @@ if __name__ == '__main__':
                                   "extraction_experiment": compare_extraction(),
                                   "extraction_stress": stress_extraction(),
                                   "distributed_stress": stress_extraction(extract=window_cues),
-                                  "ordered_evidence": ordered_evidence_experiment()}, indent=2))
+                                  "ordered_evidence": ordered_evidence_experiment(),
+                                  "contradiction_veto": contradiction_veto_experiment()}, indent=2))
