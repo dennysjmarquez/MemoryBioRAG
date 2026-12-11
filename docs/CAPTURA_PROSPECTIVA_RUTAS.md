@@ -57,3 +57,11 @@ previa al replay encontró solo **2/8 negativos plausibles**: el filtro léxico
 había favorecido consultas demasiado alejadas del tema. Ese manifiesto no
 habilita una corrida v1. Conservar los insumos y sus huellas en privado sin
 sobrescribirlos. No se ejecutó el examen; esto no es un resultado de las rutas.
+
+Segundo preflight, reportado por el operador local: se usó una sola extracción
+histórica (`part`, 2.694 búsquedas). Solo **6/11** episodios encontraron un
+negativo conforme a la regla temática; los otros cinco no tuvieron un
+candidato con pista temática compartida. Un negativo se repitió entre dos
+casos y quedó consignado. No se generó otro manifiesto ni se ejecutó el replay;
+el primer banco y su manifiesto quedaron intactos. No interpretar 6/11 como
+rendimiento de las rutas ni reducir el mínimo de ocho.
