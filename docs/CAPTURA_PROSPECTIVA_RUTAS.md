@@ -91,3 +91,9 @@ emitió en la consulta reservada. No afirmar validación de ese guard con esta
 corrida. Se conserva el resultado sin repetir ni ajustar el v1; no avala
 producción ni mide el selector cortical. Pendiente contraste independiente
 con el protocolo, incluida la interpretación de controles insensibles.
+
+La revisión independiente coincidió con el dictamen negativo. Para distinguir
+los preflights: el segundo buscó negativos entre 40 candidatos (6/11);
+el tercero aplicó la misma N1 a 155 registros de la misma extracción
+(10/11). El informe no identifica por qué no se admitieron seis episodios;
+la deriva entre la fecha histórica y la copia es una hipótesis, no un hallazgo.
