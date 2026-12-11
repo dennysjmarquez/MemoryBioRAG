@@ -123,3 +123,31 @@ def test_route_reader_observes_only_committed_lifecycle(tmp_path):
         conn.commit()
         conn.execute('BEGIN')
         assert visible() == [] and conn.in_transaction
+
+
+def test_wal_route_reader_with_independent_writer(tmp_path):
+    from contextlib import closing
+    from core.local_routes_cli import SCOPE, local_suggestions
+
+    path = tmp_path / 'wal.db'
+    with closing(sqlite3.connect(path)) as caller, closing(sqlite3.connect(path)) as writer:
+        assert caller.execute('PRAGMA journal_mode=WAL').fetchone() == ('wal',)
+        writer.execute('CREATE TABLE largo_plazo (id, concepto, creado_en, categoria, contenido, estado)')
+        writer.execute("INSERT INTO largo_plazo VALUES (1,'objetivo',1,1,'original','activo')")
+        store = CorrectionStore(writer)
+        store.install()
+        store.confirm(confirmation='route', scope=SCOPE, target='objetivo',
+                      failed='alerta espacio', successful='volumen agotado', context='servidor')
+        writer.commit()
+        caller.execute('BEGIN')
+        caller.execute('SELECT * FROM correction_routes_v1').fetchall()  # Pin the old WAL snapshot.
+        memory = SimpleNamespace(conn=caller)
+
+        def visible():
+            return [r['target'] for r in local_suggestions(memory, 'volumen nuevo', 'servidor', [])]
+
+        assert store.revoke(confirmation='route', scope=SCOPE)
+        assert visible() == ['objetivo'] and writer.in_transaction and caller.in_transaction
+        writer.commit()
+        assert visible() == [] and caller.in_transaction
+        assert caller.execute('SELECT revoked FROM correction_routes_v1').fetchone() == (0,)

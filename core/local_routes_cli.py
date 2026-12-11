@@ -108,9 +108,9 @@ def local_suggestions(memory, text, context, base, category=None):
         with closing(sqlite3.connect(Path(path).resolve().as_uri() + '?mode=ro',
                                      uri=True, timeout=0.05)) as reader:
             return read(reader)
-    except (ValueError, RuntimeError, sqlite3.Error):
+    except (ValueError, RuntimeError, sqlite3.Error) as exc:
         # Do not log paths, queries, or exception details.
-        LOG.debug("Correction route supplement unavailable")
+        LOG.debug("Correction route supplement unavailable (%s)", type(exc).__name__)
         return []
 
 
