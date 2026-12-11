@@ -48,3 +48,12 @@ Comprobar que sigue ahí antes de usarlo como `--exclude-exposed` en el
 No usarlo como `--cases` del examen nuevo. Si se movió la carpeta del piloto,
 localizar el mismo `rutas.json` en su copia local. No versionar el JSON, la
 base ni los logs: esta guía registra solo la ubicación y el propósito.
+
+## Registro de preflight sin corrida
+
+El primer banco recuperado del historial local produjo 11 candidatos elegibles
+según el filtro inicial, 8 seleccionados y 8 objetivos activos. La revisión
+previa al replay encontró solo **2/8 negativos plausibles**: el filtro léxico
+había favorecido consultas demasiado alejadas del tema. Ese manifiesto no
+habilita una corrida v1. Conservar los insumos y sus huellas en privado sin
+sobrescribirlos. No se ejecutó el examen; esto no es un resultado de las rutas.
