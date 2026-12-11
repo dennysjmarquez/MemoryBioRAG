@@ -123,6 +123,8 @@ def stress_extraction(*, extract=lambda text: route_cues(text[:512])):
     variants = {
         'pistas_al_inicio': lambda corpus: tuple(text + ' ' + filler for text in corpus),
         'pistas_en_medio': lambda corpus: tuple(filler + ' ' + text + ' ' + filler for text in corpus),
+        'pistas_entre_ventanas': lambda corpus: tuple(filler[:300] + ' ' + text + ' ' + filler * 2 for text in corpus),
+        'vecino_misma_pista': lambda corpus: (corpus[0], corpus[1] + ' ' + corpus[0], *corpus[2:]),
         'pistas_al_final': lambda corpus: tuple(filler + ' ' + text for text in corpus),
         'vecino_empatado': lambda corpus: (*corpus, corpus[1]),
     }

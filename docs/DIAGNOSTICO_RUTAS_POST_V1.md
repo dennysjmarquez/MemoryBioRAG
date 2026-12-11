@@ -140,3 +140,15 @@ en cada posición frente a 2/3, 0/3 y 0/3 del prefijo. Ambos métodos emitieron
 empatado. Se verificó el presupuesto `min(longitud, 512)` de 0 a 2048
 caracteres. No valida otros desplazamientos, corpus nuevos, latencia real ni
 recuperación de vecinos; las ventanas tienen huecos y no resuelven empates.
+
+### Límites de las ventanas y de la exclusividad léxica
+
+Con las pistas alrededor del carácter 300 en cuerpos largos (entre las
+ventanas distribuidas), el prefijo conserva 2/3 positivos y las ventanas
+0/3. Es un intercambio de cobertura, no una mejora universal al mismo coste.
+Con un vecino que contiene las mismas pistas del original, ambos conservan
+0/3 positivos aun sin truncamiento. Los negativos siguen en 0/3, pero eso
+es abstención total cuando tampoco hay positivos. No promover ninguna regla
+con estos datos. La siguiente comparación útil debe separar la recuperación
+del pasaje relevante de la evidencia que discrimina dos recuerdos que
+comparten vocabulario; más ventanas por sí solas no arreglan lo segundo.
