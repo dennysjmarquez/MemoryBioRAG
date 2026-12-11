@@ -41,3 +41,15 @@ volver a congelar. El manifiesto original queda intacto. El informe distingue
 el commit del examen del commit del diagnóstico; las demás comprobaciones
 del manifiesto siguen vigentes. La salida es solo JSON de conteos. Esta
 opción no analiza el negativo: eso se mantiene separado.
+
+## Resultado comunicado del diagnóstico de admisión
+
+El diagnóstico local (`860c4f4`, manifiesto del examen `13e63ee`) reprodujo
+**2/8 admitidos y 6 no admitidos**. Entre esos seis, **5** ya mostraron el
+objetivo en la primera página y **3** no lo mostraron en la segunda. Son
+conteos superpuestos (al menos dos episodios en ambas categorías), no un
+desglose mutuamente excluyente. No se reportaron falta de contexto
+independiente ni falta de original activo. Esto demuestra la discrepancia de
+páginas en la copia, no que el paso del tiempo la haya causado. El dictamen
+v1 no cambia. Pendiente: caracterizar la evidencia de la sugerencia prohibida,
+sin divulgar tokens ni repetir el examen completo.
