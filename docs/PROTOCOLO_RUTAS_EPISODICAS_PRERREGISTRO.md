@@ -265,11 +265,16 @@ Reclasificación de `session_part` con el mismo código, sobre la DB actual: **6
 
 | Causa | Conteo |
 |---|---|
-| Cuerpo con llaves pero JSON incompleto o malformado | 57 |
+| Cuerpo con llaves **sin** la marca `{"total"}` (la salida del bloque no es el resultado de la búsqueda, o viene envuelto en otro texto) | 42 |
+| Cuerpo con la marca `{"total"}` pero JSON incompleto (cortado) | 15 |
 | Cuerpo cuyo contenido es un array, no un objeto | 3 |
 | Respuesta de error sin JSON | 2 |
 | Texto sin JSON | 1 |
 | Respuesta de error de formato de sustantivos clave | 1 |
+
+Solo 16 de los 64 llevan la marca `{"total"}`; el resto no contiene el cuerpo
+JSON de la búsqueda en absoluto, así que no hay nada que parsear aunque la
+salida no esté cortada.
 
 **Delta declarado:** la caché registra 63 y la reclasificación de hoy da 64.
 Ninguna fila tiene `time_updated` posterior a la escritura de la caché, así que
