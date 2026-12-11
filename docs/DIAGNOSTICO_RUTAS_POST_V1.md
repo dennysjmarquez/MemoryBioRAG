@@ -64,3 +64,20 @@ consulta y contexto. No consulta las terceras formulaciones ni declara un
 dictamen. Comparar primero promociones, negativos evaluados y el número de
 sugerencias al objetivo con el examen original; si no coinciden, reportar el
 delta en vez de atribuir la causa. No compartir palabras ni identificadores.
+
+## Resultado comunicado del diagnóstico del negativo
+
+El diagnóstico local (`efe6cd1`) reprodujo **2 promociones, 2 negativos
+probados y 1 sugerencia del objetivo prohibido**. Esa única sugerencia
+incluyó dos entradas de evidencia: **1 coincidencia de consulta + 5 de
+contexto** y **2 de consulta + 5 de contexto**. No son dos falsos positivos,
+ni se pueden sumar como si fueran palabras distintas. El umbral simple de
+al menos dos coincidencias de consulta por forma no habría eliminado esta
+sugerencia: una entrada ya cumple. El resultado tampoco demuestra que subir
+más el umbral sea una buena regla general.
+
+Siguiente investigación: controles sintéticos emparejados que mantengan
+cercanía temática y distingan mismo objetivo de recuerdo vecino. Comparar
+regla actual y alternativas fuera del flujo operativo, midiendo falsos
+positivos y rescates perdidos. No ajustar con el banco v1 ni usarlo como
+validación de un candidato. No cambiar defaults, motor base ni publicación.
