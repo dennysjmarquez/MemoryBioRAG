@@ -146,6 +146,33 @@ def stress_extraction(*, extract=lambda text: route_cues(text[:512])):
     return reports
 
 
+def ordered_evidence_experiment():
+    """Reverse a relation while preserving the words; test a paraphrase too."""
+    from core.memory.cortical_selector import words
+
+    rows = (
+        ('rele activa bomba', 'bomba activa rele', 'la bomba arranca por el rele'),
+        ('proveedor factura empresa', 'empresa factura proveedor', 'la empresa recibe el cobro del proveedor'),
+        ('sensor controla valvula', 'valvula controla sensor', 'la valvula recibe ordenes del sensor'),
+    )
+    counts = {name: Counter(literal=0, invertida=0, parafrasis=0)
+              for name in ('bolsa_palabras', 'pares_ordenados')}
+
+    def pairs(tokens):
+        return set(zip(tokens, tokens[1:]))
+
+    for target, rival, paraphrase in rows:
+        original, competing = tuple(words(target)), tuple(words(rival))
+        assert set(original) == set(competing)
+        target_pairs = pairs(original) - pairs(competing)
+        rival_pairs = pairs(competing) - pairs(original)
+        for label, text in (('literal', target), ('invertida', rival), ('parafrasis', paraphrase)):
+            terms = tuple(words(text))
+            counts['bolsa_palabras'][label] += set(original) <= set(terms)
+            counts['pares_ordenados'][label] += bool(pairs(terms) & target_pairs and not pairs(terms) & rival_pairs)
+    return dict(triples=len(rows), synthetic_only=True, accepted=counts)
+
+
 def compare():
     policies = {
         'actual': lambda evidence: bool(evidence),
@@ -168,4 +195,5 @@ if __name__ == '__main__':
     print(json.dumps(compare() | {"descriptor_experiment": compare_descriptors(),
                                   "extraction_experiment": compare_extraction(),
                                   "extraction_stress": stress_extraction(),
-                                  "distributed_stress": stress_extraction(extract=window_cues)}, indent=2))
+                                  "distributed_stress": stress_extraction(extract=window_cues),
+                                  "ordered_evidence": ordered_evidence_experiment()}, indent=2))

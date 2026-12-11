@@ -152,3 +152,13 @@ es abstención total cuando tampoco hay positivos. No promover ninguna regla
 con estos datos. La siguiente comparación útil debe separar la recuperación
 del pasaje relevante de la evidencia que discrimina dos recuerdos que
 comparten vocabulario; más ventanas por sí solas no arreglan lo segundo.
+
+### Relaciones invertidas con el mismo vocabulario
+
+Tres ternas sintéticas contrastan relación literal, relación invertida y
+paráfrasis del objetivo. La bolsa de palabras acepta 3/3 literales y 3/3
+invertidas. Los pares de palabras adyacentes y ordenados aceptan 3/3 literales
+y 0/3 invertidas, pero ambos métodos conservan 0/3 paráfrasis. El orden
+aporta evidencia en el caso literal; no interpreta roles semánticos. No
+adoptar como condición de ruta. El experimento se ejecutó con el Python del
+entorno del proyecto (NumPy instalado), sin banco ni base real.
