@@ -170,7 +170,35 @@ script local, y deja sin efecto ese primer banco y su manifiesto (se conservan
 en privado, sin sobrescribirlos). No contiene consultas, identificadores de
 recuerdo ni rutas: solo reglas y conteos. Se congela con su commit.
 
+### Desviaciones declaradas respecto a v1
+
+La v1 dice, en *Banco y congelación*: «No usar el banco para cambiar reglas,
+umbrales o pesos», y en *Fracaso*: «No se cambian criterios con el resultado a
+la vista». Este documento declara, para que quede antes de cualquier corrida:
+
+1. **Los criterios de misma intención (A y B) y el cortador de cadenas se
+   fijaron después de ver el primer banco**, al detectar falsos emparejamientos
+   en él. No se fijaron sobre resultados de replay —el examen nunca se ejecutó—
+   pero sí sobre este conjunto, así que no son previos al pool: son una
+   corrección de captura hecha a ciegas respecto al examen y con la vista en
+   la evidencia histórica.
+2. **El umbral de genericidad de N4 también se fijó después de ver el primer
+   banco** y se evaluó sobre este mismo conjunto. Por eso **no es un requisito
+   de la v1**: queda como diagnóstico (N4), no como filtro de elegibilidad.
+3. **La definición de negativo se rediseñó después de revisar los ocho
+   negativos del primer banco** (2/8 plausibles). Ese rediseño (N1) es el
+   motivo de esta enmienda; tampoco es previo al pool.
+4. Ninguna de estas desviaciones cambia métricas, umbrales de éxito, mínimos ni
+   el flujo de la v1, y ninguna se tomó con resultados del examen a la vista
+   porque **no los hay**: el examen no se ejecutó.
+
 ### N1. Negativo plausible — regla mecánica
+
+**Campos de `R` que se usan.** `R.text` es la consulta tal cual como la escribió
+la persona (`query` de la llamada). `R.context` es el contexto que esa misma
+llamada declaró: `contexto_ruta` explícito o, si no, `sustantivos_clave` +
+`parafrasis` (la función `contexto_de` del pipeline). Nunca se inventa ni se
+reconstruye a posteriori: es el contexto real de ese registro.
 
 Un registro `R` del historial local sirve de negativo del episodio `E` solo si
 se cumplen, en este orden:
@@ -182,17 +210,32 @@ se cumplen, en este orden:
 3. **Proximidad temática:** `route_cues(R.text) ∩ route_cues(E.train.context)`
    no vacío. El negativo habla del mismo terreno que el episodio, pero busca
    **otro** recuerdo: esa es la confusión plausible que el examen debe poder
-   resistir.
+   resistir. Compartir esa pista **localiza** candidatos; no basta por sí sola,
+   y la distinción entre «tema cercano» y «mismo recuerdo» la garantizan los
+   puntos 1 y 4, no la genericidad del token (ver justificación en N4).
 4. Su objetivo existe y está **activo** en la copia congelada, con el mismo
    control que para los objetivos de los episodios.
-5. `clues(R.context)` no vacío (requisito de formato del auditor; si falta, el
-   caso sale `no_concluyente` y así se reporta, sin sustituirlo).
-6. **Desempate cronológico:** entre los que cumplen 1–5 se asigna el de **menor
+5. **Gate de `local_suggestions` sobre el negativo:** `route_cues(R.context) −
+   route_cues(R.text)` no vacío. Sin esa pista el gate no puede emitir nada y
+   el control no mide nada.
+6. **Pistas del auditor presentes antes de congelar:** `clues(R.text)` y
+   `clues(R.context)` no vacíos. Esto es un **filtro de elegibilidad previo al
+   freeze**, no un veredicto: un registro sin las pistas que el auditor
+   necesita se descarta aquí, antes de congelar. Si un control obligatorio
+   falta **después** de congelar, no se reemplaza el caso para salvar la
+   corrida: se reporta como el veredicto que corresponda (N2 y v1).
+7. **Desempate cronológico:** entre los que cumplen 1–6 se asigna el de **menor
    distancia temporal** con `E.episode_at`; si hay empate, el de fecha más
    antigua. Nunca se elige por calidad ni por el resultado de ninguna búsqueda.
 
-Se asigna **un** negativo por episodio (el primero en el orden del punto 6).
+Se asigna **un** negativo por episodio (el primero en el orden del punto 7).
 Si se añadieran más, se hará por el mismo orden y sin mirar resultados.
+
+**Si un episodio no tiene ningún registro que cumpla 1–7, ese episodio no
+entra al banco y se pasa a captura nueva.** No se relaja esta regla, no se
+redefine el punto 3 y no se redacta otra enmienda para salvar el conteo: si el
+resultado es menos de ocho elegibles, no se reúnen ocho y no se inicia el
+examen.
 
 ### N2. La comprobación de cero sugerencias es resultado, no filtro
 
@@ -209,36 +252,48 @@ Un episodio es elegible solo si la misma intención está demostrada en la
 evidencia, no supuesta. Ambos criterios se evalúan con `route_cues` (tokens de
 3 o más caracteres, sin palabras vacías):
 
-- **A:** `route_cues(train.text) ∩ route_cues(success)` contiene al menos una
-  ancla **admisible** (N4). La consulta fallida y la reformulación comparten
-  terreno temático y se enuncian distinto.
-- **B:** `route_cues(train.context) ∩ route_cues(target)` contiene al menos una
-  ancla **admisible** (N4). El contexto declarado en el intento fallido apunta
-  al recuerdo que después se encontró.
+- **A:** `route_cues(train.text) ∩ route_cues(success)` no vacío. La consulta
+  fallida y la reformulación comparten terreno temático y se enuncian distinto.
+- **B:** `route_cues(train.context) ∩ route_cues(target)` no vacío. El contexto
+  declarado en el intento fallido apunta al recuerdo que después se encontró.
 
-Un criterio que solo se sostiene con una ancla genérica cuenta como **no
-demostrado**: el episodio no entra al pool.
+Si alguno de los dos queda vacío, la misma intención no está demostrada y el
+episodio no entra al pool. La **genericidad** del cue compartido no es
+requisito: se mide y se reporta como diagnóstico en N4.
 
-### N4. Anclas genéricas — decisión sobre las anclas de un solo token
+### N4. Anclas genéricas — diagnóstico, no requisito de elegibilidad
 
-Un ancla es **admisible** si cumple ambas condiciones:
+**Condición declarada en «Desviaciones»:** este umbral se fijó después de ver
+el primer banco y se evaluó sobre este mismo conjunto, así que **no se incorpora
+como requisito de la v1**. Se conserva medido y reportado, para que la
+solidez de las anclas sea visible, pero **no descarta episodios** en este
+examen.
+
+Definición del diagnóstico (dos condiciones):
 
 1. **No es puramente numérica** (años y cifras no anclan un tema);
 2. **Frecuencia documental < 5 %** entre las consultas parseadas del historial:
-   aparece en menos de 1 de cada 20. Se calcula una sola vez sobre el conjunto
-   ya extraído y se registra el umbral en el informe local.
+   aparece en menos de 1 de cada 20. Umbral elegido antes de cualquier corrida
+   de replay; comprobado que entre 5 % y 10 % el resultado sobre este conjunto
+   no cambia (a 15 % sí cambiaría).
 
 El problema de una ancla de un solo token no es su longitud —`route_cues` ya
 exige 3 caracteres— sino su **genericidad**: un token presente en una fracción
 grande de las consultas no demuestra que ambas formulaciones buscaran lo mismo.
-El umbral se fija en 5 %; comprobado que entre 5 % y 10 % el conjunto de
-elegibles no cambia (a 15 % sí cambiaría, y ese no es el umbral fijado).
 
-Efecto declarado sobre el primer banco, solo en conteos: la regla descarta **3
-de los 11** elegibles (2 se sostenían en un ancla con frecuencia ≥ 14 % y 1 en
-un ancla puramente numérica), de modo que quedan **8 exactos**. Cero margen: si
-al aplicar N1 algún episodio restante no encuentra negativo plausible, no se
-reúnen ocho y **no se inicia el examen** (regla de la v1, sin excepción).
+Efecto medido sobre el primer banco, solo en conteos: aplicado como filtro
+habría descartado **3 de los 11** elegibles (2 sostenidos en un ancla con
+frecuencia ≥ 14 % y 1 en un ancla puramente numérica), dejando 8 exactos. Al
+no ser requisito, el pool de este preflight son los **11**, y el conteo final
+lo decide N1.
+
+**Por qué no se aplica este diagnóstico a N1.3.** En N1.3 el cue compartido
+solo sirve para localizar candidatos dentro del mismo terreno temático; la
+distinción entre «tema cercano» y «mismo recuerdo» la dan N1.1 (objetivo
+distinto) y N1.4 (objetivo activo y verificado en la copia). Excluir por
+genericidad no impediría ninguna confusión real —un cue genérico compartido
+puede ser exactamente el terreno común que hace plausible la confusión— y
+añadiría un corte evaluado sobre este mismo conjunto. Se mide, no se filtra.
 
 ### N5. Cortador de cadenas
 
@@ -250,6 +305,13 @@ identificador menor. Los negativos tampoco pueden coincidir con consulta,
 reformulación ni tercera consulta de un episodio aceptado.
 
 ### N6. Desglose de las salidas no parseables del historial
+
+**Desglose corregido.** El primer informe de cierre circuló con una
+repartición informal (45 truncadas / 18 array / 47 respuestas de error = 110)
+que **no reproducía el criterio de los lectores** y estaba incompleta. Queda
+sustituida en su totalidad por la tabla siguiente, obtenida reclasificando cada
+registro con el mismo código que descartó los registros. El desglose viejo no
+debe usarse.
 
 Los candidatos se extrajeron del historial local en solo lectura, con dos
 lectores (una tabla por esquema). Al generar las cachés quedaron **201**
@@ -285,11 +347,25 @@ historial.
 
 ### N7. Selección y congelación del banco nuevo
 
-Aplicar N1–N5 **por igual** a todo el pool ya extraído (no se relee el
-historial ni se rehacen búsquedas), ordenar por fecha histórica del episodio
-con desempate por identificador estable, y congelar los **primeros ocho** con
-objetivos distintos. Generar **otro manifiesto con nombre distinto**, sin
-sobrescribir el anterior, con commit limpio, Python y NumPy registrados,
-`OPENBLAS_NUM_THREADS=1` e instante UTC fijado antes del replay, y los tres
-archivos de entrada inmutables entre `--freeze` y `--frozen-manifest`. Los
-mínimos de la v1 y la prohibición de elegir por resultado no cambian.
+1. **Una sola extracción identificada.** El banco nuevo se construye con **un
+   solo origen** de historial, declarado en el manifiesto y en el registro
+   local (cuál alimentó el banco); no se mezclan filas de dos esquemas en el
+   mismo pool ni en los conteos. Los dos esquemas se siguen leyendo solo para
+   el desglose de N6.
+2. **Misma regla para todo el conjunto.** N1–N5 se aplican por igual a todos
+   los candidatos de esa extracción, sin ejecutar búsquedas y sin usar el
+   corte de genericidad de N4 como filtro.
+3. **Selección ciega.** Ordenar por fecha histórica del episodio con desempate
+   por identificador estable y congelar los **primeros ocho** con objetivos
+   distintos.
+4. **Conteo antes que congelado.** Si al aplicar N1 quedan **al menos ocho**
+   elegibles, se congelan los ocho primeros. Si quedan **menos de ocho**, se
+   informa el conteo, **no se congelan menos de ocho, no se relaja N1 y no se
+   redacta otra enmienda**: se pasa a captura nueva (N1) y el examen no se
+   inicia.
+5. **Manifiesto nuevo.** Se genera con **nombre distinto**, sin sobrescribir
+   el manifiesto anterior, con commit limpio, Python y NumPy registrados,
+   `OPENBLAS_NUM_THREADS=1` e instante UTC fijado antes del replay, y los tres
+   archivos de entrada inmutables entre `--freeze` y `--frozen-manifest`.
+6. Los mínimos de la v1 y la prohibición de elegir por resultado no cambian.
+   El examen **no se ejecuta** en este preflight.
