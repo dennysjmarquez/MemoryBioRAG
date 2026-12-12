@@ -113,3 +113,11 @@ utilidad causal. El registro opaco queda privado hasta la revisión o como
 máximo siete días desde el cierre; luego borrar eventos y conservar agregados.
 Esta regla sustituye el plazo de borrado al cierre solo para esa revisión
 consentida. La parada temporal y los límites operativos no cambian.
+
+## Inventario y decisión de activación
+
+Inventario informado por el operador local sobre copia consistente del
+`2026-12-11T02:48:58Z`, esquema verificado y `quick_check` correcto:
+**0 rutas confirmadas no revocadas; 0 rutas con original activo y sello
+válido**. Estado: **no activable**. No crear rutas para arrancar el estudio,
+no instrumentar el uso real y no iniciar el reloj de observación.
