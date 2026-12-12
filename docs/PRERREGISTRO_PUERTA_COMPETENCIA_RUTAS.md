@@ -76,3 +76,41 @@ propuesta, aceptación/rechazo o sin etiqueta, y revocación), local y consentid
 sin reutilizar datos expuestos. Esta propuesta no autoriza iniciar esa captura.
 Si supera el sellado, la puerta solo sobrevive a este ensayo exploratorio:
 también requiere evidencia real antes de habilitarse.
+
+## Precisiones de longitud y separación, antes de generar datos
+
+**Longitud fijada.** Construir originales y competidores como notas completas
+con frases y detalles del mismo tema, no como listas de palabras, consultas
+pegadas ni relleno repetido. Fijar tres bandas de longitud del contenido
+original: **480–639, 640–799 y 800–960 caracteres**. Repartirlas en cada
+celda y partición en orden cíclico por réplica (sin asociarlas a un signo).
+Cada original y vecino debe tener al menos **seis veces** la longitud de la
+formulación fallida de su familia. Este rango modela notas cortas a medianas;
+no representa documentos de longitud arbitraria. Verificar y publicar por
+escenario, signo y banda los conteos, mínimo, mediana y máximo de longitud
+completa y recortada del primer resultado base, longitud de la forma fallida
+y cociente de longitudes. Si no se cumplen las bandas del corpus generado o
+el múltiplo, cerrar sin puntuar; no corregir textos después de observar
+similitudes. **No cambiar Jaccard, el recorte, la desigualdad ni los umbrales.**
+
+**Distribución y solapamiento.** Antes de puntuar cada partición abierta,
+publicar por signo y escenario los conteos de diferencias no evaluables y
+el histograma de `sim_base - sim_ruta` sobre propuestas de Actual, con cortes
+fijos `-1, -.5, -.2, -.1, 0, .1, .2, .5, 1` (intervalos cerrados a la
+izquierda, abiertos a la derecha salvo el extremo 1; ceros en categoría
+separada). Añadir mínimo, mediana y máximo observados. Por escenario, calcular
+el solapamiento de histogramas normalizados como la suma del mínimo de ambas
+frecuencias relativas en cada intervalo, e informar por separado si los rangos
+observados se intersectan. No estimar solapamiento con un signo vacío. No
+agrupar escenarios para esconder diferencias y no elegir otros cortes a la
+vista de los resultados.
+
+Marcar **separación perfecta** si todas las propuestas negativas evaluables
+son vetables (`delta > 0`) y ninguna positiva evaluable lo es (`delta <= 0`),
+con ambos signos presentes; informar también cualquier separación de rangos
+independiente del corte y cuántas propuestas no fueron evaluables. Una
+separación perfecta se declara **éxito por construcción del generador**, no
+prueba de utilidad real. No modifica los criterios en neutro y adverso, no
+habilita publicar y no da derecho a otra corrida. Se mantiene una sola
+corrida de desarrollo, sellado cerrado salvo que se superen ambos escenarios
+y fin de los bancos sintéticos si falla o no hay evidencia suficiente.
