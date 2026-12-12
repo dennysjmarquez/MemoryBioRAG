@@ -14,7 +14,7 @@ from pydantic import Field
 from core.mcp_server._shared import _get_cerebro, _interceptar
 
 
-def register(mcp: Any) -> None:
+def register(mcp: Any, *, latent_routes=None) -> None:
     @mcp.tool(
         name="feedback",
         description=(
@@ -82,7 +82,17 @@ def register(mcp: Any) -> None:
                     "mensaje": f"No se pueden vincular: nodo(s) {', '.join(faltantes)} no existen en la memoria. Deben existir previamente (guardados con 'aprender' o 'guardar').",
                 }, ensure_ascii=False)
 
+            previous = None
+            if latent_routes is not None and a_norm != b_norm:
+                previous = cerebro.conn.execute(
+                    'SELECT 1 FROM sinapsis WHERE origen=? AND destino=?', (a_norm, b_norm)
+                ).fetchone()
             cerebro.establecer_asociacion(a, b)
+            if latent_routes is not None and a_norm != b_norm and previous is None:
+                import os
+                from core.local_routes_cli import enabled
+                if enabled():
+                    latent_routes.act(os.environ.get('AGENT_NAME', 'stdio'), {a_norm, b_norm})
             _interceptar("vincular", f"{a} <--> {b}", cerebro)
             return json.dumps({
                 "status": "ok",

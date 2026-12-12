@@ -553,6 +553,63 @@ Todo el detalle, con las salidas textuales: [Experimento 09 — Que aprenda sola
 
 ---
 
+## Neurona cortical-hipocampal — recuperación por corrección
+
+**Candidato local, encendido por defecto; no publicado.** La CLI y el MCP local por stdio pueden añadir sugerencias separadas a partir de correcciones que hayas confirmado. No se habilita por HTTP/SSE. `evidencia-sombra` sigue siendo el comando de auditoría de pasajes sobre respaldos aislados.
+
+```sh
+python -m core.lifecycle
+biorag rutas confirmar ID_DEL_RECUERDO --fallo 'alerta de espacio' --exito 'volumen agotado' --contexto 'servidor'
+biorag rutas listar
+biorag buscar 'volumen nuevo' --contexto-ruta 'servidor'
+biorag buscar 'volumen nuevo' --sin-rutas
+biorag rutas revocar ID_DE_CONFIRMACION
+```
+
+Los comandos usan `BIORAG_PATH` o la memoria configurada. Para operar sobre una copia ya preparada, añade `--db /ruta/copia.db` a `rutas confirmar`, `rutas listar` o `rutas revocar`; `confirmar` imprime el ID que luego recibe `revocar`. Las sugerencias aparecen solo en la primera página de la búsqueda por frase normal, incluso si la página ya está llena, sin reemplazar ni reordenar resultados. La ruta no despierta un recuerdo: si está dormido lo omite; si vuelve a activo, solo será elegible si conserva el sello original. Si una lista de pistas supera el límite o no se pueden examinar todas las rutas dentro del techo operativo, la CLI se abstiene en lugar de elegir por el orden de los IDs. El interruptor solo controla las lecturas, no el registro ni la revocación.
+
+**Para agentes MCP:** `recordar` (y su alias `buscar`) activa `usar_correcciones: true` por defecto en stdio. Pasa `contexto_ruta: "servidor"` si esa pista ya se conoce; si lo omites, se consideran los `sustantivos_clave` y las `parafrasis` explícitas de esa llamada, sin usar `cat` como pista ni inventar contexto. Apaga una llamada con `usar_correcciones: false` o todas con `BIORAG_RUTAS_CORRECCION=0`. Ninguno borra confirmaciones.
+
+Si hay coincidencia, aparece una clave hermana de `resultados` en el JSON:
+
+```json
+{
+  "sugerencias_confirmadas": [
+    {"concepto": "id_original", "contenido": "Vista previa…", "evidencia": [
+      {"confirmacion": "id_confirmacion", "palabras_consulta": ["volumen"], "palabras_contexto": ["servidor"]}
+    ]}
+  ]
+}
+```
+
+En la primera página con el canal activo, si no aplica la clave vale `[]`. `trazabilidad.rutas_correccion.estado` distingue `consulta_no_elegible`, `sin_coincidencia`, `con_sugerencias` y `error_lectura`. Este último indica un fallo interno al leer las rutas: `aportadas: 0`, sin detalles de la excepción. No equivale a una búsqueda sin coincidencias. Con el canal apagado, no se añaden estos campos. No cambia `resultados`, `total` ni la paginación. Solo propone recuerdos activos que superan el filtro de categoría; respeta la vista previa o `completo`. Para filtros de fecha, autor, dimensiones, rol o vigencia, búsqueda profunda, modo estricto u orden cronológico, omite sugerencias en lugar de saltarse el filtro. Un respaldo sin esquema sigue devolviendo la búsqueda normal.
+
+**¿Para qué existe?** Si la consulta A no muestra el recuerdo buscado y una reformulación B permite identificarlo, la búsqueda normal no aprende por sí sola de esa corrección. La ruta guarda el episodio **confirmado** para que una tercera consulta, C, pueda recibir una propuesta independiente con su evidencia. No inventa recuerdos ni deduce que dos frases son equivalentes solo porque una precedió a la otra.
+
+![Anatomía: agujas de consulta, contexto e identidad, con salida suplementaria](docs/Mi%20neurona%20en%20el%20sistema/imagenes/anatomia_cortical_hipocampal.svg)
+
+### Agujas y algoritmo
+
+| Aguja | Señal | Función |
+|---|---|---|
+| Consulta | Palabras compartidas con la formulación fallida o con la reformulación confirmada. | Abre sondas del índice invertido. Se excluyen palabras vacías y tokens de menos de tres caracteres de estas señales. |
+| Contexto | Una coincidencia de contexto independiente: no vale repetir la misma pista de la consulta o de la formulación guardada. | Ayuda a distinguir el mismo texto en episodios distintos. Sin apoyo suficiente, la ruta se abstiene. |
+| Identidad y procedencia | Confirmación explícita, ámbito y sello del nodo SQLite original. | Controla que la ruta siga vinculada al mismo recuerdo; un candidato no confirmado, revocado o incompatible no se convierte en evidencia. |
+
+La vía de rutas guarda correcciones revocables en SQLite. Normaliza consulta y contexto, consulta hasta **8 listas de 8 entradas** (64 lecturas de entradas como máximo) y examina hasta **16 rutas distintas** en ese tramo. Vota por coincidencias léxicas respaldadas por contexto y aparta rutas rivales cuya evidencia observada no las distingue. Ordena por votos y devuelve hasta cinco IDs suplementarios, con las pistas y la confirmación que los respaldan. Estos límites no cubren el SQL del motor base ni garantizan que toda colisión sea visible. No requiere LLM ni GPU.
+
+El **scorer cortical experimental** es otro brazo, no el algoritmo de esta ruta: compara consulta y contexto, por separado, con firma del recuerdo y contenido mediante cuatro señales de trigramas. Se ensayó preselección híbrida de palabras de firma y trigramas ponderados, hasta **32 sondas / 256 entradas / 64 evaluaciones** y umbral de ensayo **0,30**. No confundir esos controles con el camino que abre el pasaje en la CLI.
+
+![Arquitectura en sombra: búsqueda base separada de la propuesta y acceso al original bajo autorización](docs/Mi%20neurona%20en%20el%20sistema/imagenes/flujo_cortical_hipocampal.svg)
+
+### Salida y alcance de la evidencia
+
+La página base se devuelve intacta: la salida suplementaria no rellena huecos ni desplaza resultados. En la auditoría `evidencia-sombra`, con una política local y referencias explícitas se puede abrir el fragmento original verificando su identidad y hash, comprobar vigencia declarada cuando la política lo exige y reportar qué requisitos están respaldados y cuáles faltan. Una propuesta no equivale a una respuesta confirmada ni a una declaración de autoridad o cobertura general.
+
+En un episodio del respaldo real previo al último endurecimiento de pistas se verificaron **0 → 1 → 0 pasajes** (sin ruta, activa, revocada) sin cambios de página base. Se usó una política estática. No demuestra vigencia dinámica real, rescate fuera del pool bruto, transferencia a episodios inéditos ni invariancia ante todas las colisiones. Tampoco sustituye una QA del candidato exacto.
+
+[Uso y ciclo de vida](docs/RUTAS_CORRECCION.md) · [Scorer y experimentos](docs/NEURONA_CORTICAL_SOMBRA.md) · [QA y límites de prepublicación](docs/QA_CORTICAL_PREPUBLICACION.md)
+
 ## 🧠 Estrella C3 — neurona de ordenamiento de asociaciones
 
 **Qué hace.** En cada respuesta de `recordar`, el campo `asociaciones_enriquecidas` (Canal 2) muestra, para cada

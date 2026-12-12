@@ -2719,6 +2719,10 @@ def buscar_por_frase(self, frase, profundidad="activos", pagina=1, limite=None, 
     # pool auxiliar no puede cambiar la membresía visible ni las semillas candidatas.
     inicio = (pagina - 1) * limite
     fin = inicio + limite
+    # Optional in-process experiment hook. No capture or allocation on normal calls.
+    capture = getattr(self, '_capturar_ranking_pre_pagina', None)
+    if capture is not None:
+        capture(tuple((r[0], r[4]) for r in resultados_con_hibrido))
     pagina_base = resultados_con_hibrido[inicio:fin]
     try:
         limite_convergencia = int(

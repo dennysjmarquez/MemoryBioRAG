@@ -201,6 +201,20 @@ def _leer_antiguedad_y_categoria(cursor, conceptos) -> tuple:
     return edad_map, cat_map
 
 
+CORRECTION_ROUTE_DESCRIPTION = (
+    "Consulta las rutas de corrección confirmadas y, si hay una coincidencia respaldada por contexto, "
+    "devuelve sugerencias en un bloque separado. No cambia el orden ni el contenido de los resultados "
+    "normales. Usa false para no consultar rutas en esta búsqueda. No borra ni revoca correcciones. "
+    "En trazabilidad.rutas_correccion.estado, error_lectura indica un fallo interno al leer rutas "
+    "(cero aportes y sin detalles privados), distinto de sin_coincidencia."
+)
+CORRECTION_CONTEXT_DESCRIPTION = (
+    "Pista independiente conocida en esta conversación (p. ej. proyecto o entorno), no una "
+    "repetición de la consulta. Si se omite, se prueban los sustantivos clave y paráfrasis explícitos "
+    "de esta llamada. No inventes pistas. Solo para MCP local por stdio."
+)
+
+
 def _recordar_impl(
     query: Optional[str] = None,
     deep: bool = False,
@@ -226,6 +240,9 @@ def _recordar_impl(
     asociaciones_max: Optional[int] = None,
     sustantivos_clave: Optional[str] = None,
     contexto_vigencia: Optional[dict] = None,
+    usar_correcciones: bool = True,
+    contexto_ruta: Optional[str] = None,
+    *, local_stdio: bool = False, cortical_cache=None, latent_routes=None,
 ) -> str:
     # Gate experimental: mismo servidor real, sin cambiar el contrato estable.
     temporal_prototype = os.environ.get('BIORAG_TEMPORAL_PROTOTYPE', '0') == '1'
@@ -746,15 +763,71 @@ def _recordar_impl(
         except Exception as _e_rescate:
             _warnings.append(f"⚠️ Chequeo de cuarentena omitido: {_e_rescate}")
 
+        def correction_block(base):
+            # Only stdio inherits local operator access. Do not bypass filters
+            # that this supplemental path cannot independently reproduce.
+            if not (local_stdio and usar_correcciones and pagina == 1):
+                return {}
+            from core.local_routes_cli import enabled, local_suggestions_with_status
+            if not enabled():
+                return {}
+            trace = dict(estado='sin_coincidencia', aportadas=0)
+            cortical_trace = dict(estado='consulta_no_elegible', aportadas=0)
+            block = dict(sugerencias_confirmadas=[], sugerencias_corticales=[],
+                         trazabilidad=dict(rutas_correccion=trace, cortical=cortical_trace))
+            if not query or any(value is not None for value in (dias, desde, hasta, autor, contexto_vigencia)) or (
+                dimensiones or buscar_por_rol or modo_estricto or deep or ordenar_por != 'relevancia'
+            ):
+                trace['estado'] = 'consulta_no_elegible'
+                return block
+            explicit = _sanitizar_string(contexto_ruta)
+            route_context = explicit or ' '.join((sustantivos_clave_exactos if sustantivos_clave_norm else '', parafrasis or ''))
+            suggestions, read_failed = local_suggestions_with_status(cerebro, query, route_context, base, cat)
+            if read_failed:
+                trace['estado'] = 'error_lectura'
+            def preview(text):
+                if completo or not preview_chars:
+                    return text
+                return text[:preview_chars] + ('...' if len(text) > preview_chars else '')
+
+            if suggestions:
+                trace.update(estado='con_sugerencias', aportadas=len(suggestions))
+            block['sugerencias_confirmadas'] = [
+                dict(concepto=item['target'], contenido=preview(item['content']), evidencia=[
+                    dict(confirmacion=ev['confirmation'], palabras_consulta=ev['query_words'],
+                         palabras_contexto=ev['context_words']) for ev in item['evidence']
+                ]) for item in suggestions
+            ]
+            cortical_trace['estado'] = 'sin_indice'
+            if cortical_cache is not None:
+                excluded = {row[0] for row in base} | {item['target'] for item in suggestions}
+                rows, work = cortical_cache.suggest(cerebro, query, route_context, excluded, cat)
+                cortical_trace.update(work)
+                block['sugerencias_corticales'] = [dict(item, contenido=preview(item['contenido'])) for item in rows]
+            return block
+
+        if latent_routes is not None and local_stdio and pagina == 1 and query:
+            from core.local_routes_cli import enabled
+            if enabled() and usar_correcciones:
+                filtered = any(x is not None for x in (dias, desde, hasta, autor, contexto_vigencia)) or (
+                    dimensiones or cat or deep or buscar_por_rol or modo_estricto or ordenar_por != 'relevancia'
+                )
+                try:
+                    latent_routes.observe(os.environ.get('AGENT_NAME', 'stdio'), cerebro.conn, query,
+                                          '' if filtered else (sustantivos_clave_exactos if sustantivos_clave_norm else ''),
+                                          results=[row[0] for row in resultados[:5]])
+                except (sqlite3.Error, TypeError):
+                    pass
+
         if not resultados:
-            cerebro.cerrar_sistema()
             if query and str(query).strip():
                 _warnings.append(_aviso_brecha("0 resultados", rafaga_ejecutada=rafaga_ejecutada))
             resultado = json.dumps({
                 "total": 0,
                 "resultados": [],
                 "contingencia_contexto": True,
-                "mensaje": "No se encontraron recuerdos en la corteza. Busca en tu historial de conversacion o contexto actual."
+                "mensaje": "No se encontraron recuerdos en la corteza. Busca en tu historial de conversacion o contexto actual.",
+                **correction_block(()),
             }, ensure_ascii=False)
             if _warnings:
                 return "\n".join(_warnings) + "\n\n" + resultado
@@ -955,6 +1028,8 @@ def _recordar_impl(
         if dimensiones_dict:
             trazabilidad["dimensiones_solicitadas"] = {k: len(v) for k, v in dimensiones_dict.items()}
 
+        corrections = correction_block((*resultados, *contexto_expandido))
+        trazabilidad.update(corrections.pop("trazabilidad", {}))
         resultado = json.dumps({
             "total": total,
             "pagina_actual": pagina,
@@ -964,6 +1039,7 @@ def _recordar_impl(
             "sinapsis_creadas": [{"origen": o, "destino": d, "peso": p} for o, d, p in sinapsis_creadas] if sinapsis_creadas else [],
             "profundidad": profundidad,
             "trazabilidad": trazabilidad,
+            **corrections,
             "advertencia_temporal": ordenar_por in ("recencia", "antiguedad"),
             **({"competencia_contextual": competencia_contextual} if contexto_vigencia is not None else {}),
         }, ensure_ascii=False)
@@ -1055,7 +1131,7 @@ SUSTANTIVOS_CLAVE_BUSQUEDA_DESCRIPTION = (
 )
 
 
-def register(mcp: Any) -> None:
+def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None, latent_routes=None) -> None:
     @mcp.tool(
         name="recordar",
         description=(
@@ -1510,6 +1586,8 @@ def register(mcp: Any) -> None:
         contexto_vigencia: Annotated[Optional[dict], Field(
             description=(PERSPECTIVE_DESCRIPTION if os.environ.get('BIORAG_TEMPORAL_PROTOTYPE', '0') == '1' else _PERSPECTIVE_DISABLED_DESCRIPTION)
         )] = None,
+        usar_correcciones: Annotated[bool, Field(description=CORRECTION_ROUTE_DESCRIPTION)] = True,
+        contexto_ruta: Annotated[Optional[str], Field(description=CORRECTION_CONTEXT_DESCRIPTION)] = None,
     ) -> str:
         return _recordar_impl(
             query, deep, cat, completo, asociados, limite, preview_chars,
@@ -1517,7 +1595,8 @@ def register(mcp: Any) -> None:
             dimensiones, dias, desde, hasta, autor, modo_estricto,
             buscar_por_rol=buscar_por_rol, usar_inferencia=usar_inferencia,
             ordenar_por=ordenar_por, sustantivos_clave=sustantivos_clave,
-            contexto_vigencia=contexto_vigencia,
+            contexto_vigencia=contexto_vigencia, usar_correcciones=usar_correcciones,
+            contexto_ruta=contexto_ruta, local_stdio=local_stdio, cortical_cache=cortical_cache, latent_routes=latent_routes,
         )
 
     @mcp.tool(
@@ -1615,6 +1694,8 @@ def register(mcp: Any) -> None:
         usar_inferencia: Annotated[bool, Field(
             description="Si True, utiliza inferencia transitiva sobre sinapsis latentes."
         )] = True,
+        usar_correcciones: Annotated[bool, Field(description=CORRECTION_ROUTE_DESCRIPTION)] = True,
+        contexto_ruta: Annotated[Optional[str], Field(description=CORRECTION_CONTEXT_DESCRIPTION)] = None,
     ) -> str:
         return _recordar_impl(
             query, deep, cat, completo, asociados, limite, preview_chars,
@@ -1623,5 +1704,6 @@ def register(mcp: Any) -> None:
             buscar_por_rol=buscar_por_rol, usar_inferencia=usar_inferencia,
             asociaciones_max=asociaciones_max,
             sustantivos_clave=sustantivos_clave,
-            contexto_vigencia=contexto_vigencia,
+            contexto_vigencia=contexto_vigencia, usar_correcciones=usar_correcciones,
+            contexto_ruta=contexto_ruta, local_stdio=local_stdio, cortical_cache=cortical_cache, latent_routes=latent_routes,
         )
