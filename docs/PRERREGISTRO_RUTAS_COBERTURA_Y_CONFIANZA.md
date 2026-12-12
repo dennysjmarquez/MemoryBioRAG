@@ -87,3 +87,30 @@ ruta experimental permanece apagada por defecto para cualquier despliegue
 nuevo. Este prerregistro no cambia los defaults existentes de la rama ni
 aprueba publicarla. Con éxito tampoco se activa automáticamente: se requerirá
 validación nueva con datos reales. No repetir para favorecer una regla.
+
+## Precisiones aprobadas antes de generar datos
+
+**Límite del instrumento.** El distractor dominante se construye con una
+frase pertinente, que favorece precisamente la combinación de margen y
+solape que detecta la puerta. Incluso si la puerta supera el sellado, el
+resultado solo indica que **no queda descartada por este banco**: no prueba
+utilidad real ni que un score dominante sea correcto. El **20 % de margen**
+y el **80 % de cobertura** quedan congelados. No se calibran tras desarrollo
+ni sellado. Otra definición exige otro prerregistro y otro banco.
+
+**Decisión por escenarios (prevalece sobre cualquier lectura global).**
+En desarrollo, el candidato debe cumplir **por separado** en el escenario
+neutro y en el adverso todos los mínimos de información y eficacia: al menos
+10 errores y 10 aciertos de Actual por escenario, retención ≥90 %, reducción
+relativa de errores ≥25 %, cero errores nuevos y cero deriva de la base.
+Si falta información en cualquiera de los dos, no se avala la política. El
+favorable se reporta, pero no habilita una elección ni compensa el incumplimiento
+de otro escenario. Si solo pasa en el favorable, registrar **«no activable
+todavía»** y no abrir el sellado. Totales mezclados solo descriptivos: sus
+pesos son de diseño. Entre los candidatos que superen ambos escenarios,
+elegir el que elimine más errores pareados sumados **solo** en neutro y adverso,
+con el desempate fijado. La partición sellada permanece cerrada hasta una
+elección válida en desarrollo; entonces evaluar una sola vez el mismo
+candidato, exigiendo los mismos criterios por separado en ambos escenarios.
+Si falla uno, no sustituir candidato ni ajustar umbrales. Sin cambios al
+motor, v1 o defaults activos.
