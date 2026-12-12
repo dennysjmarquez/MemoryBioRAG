@@ -98,3 +98,62 @@ por tipo de etiqueta sin afirmar causalidad ni confundir silencios con errores.
 Borrar eventos y secreto tras consolidar los conteos; si hubo revisión offline
 consentida, como máximo siete días después del cierre. No iniciar ninguna
 captura hasta revisar este diseño y fijar consentimiento y versión.
+
+## Tres precisiones para aprobación antes de implementar
+
+### 1. Volumen mínimo y cierre
+
+En la ventana propuesta de 28 días no se amplía el plazo por falta de datos.
+Para analizar pertinencia se requieren **al menos 30 juicios válidos** dentro
+de la muestra primaria de 50. Para analizar por separado el feedback
+explícito se requieren **al menos 20 propuestas etiquetadas válidamente**
+por esa vía; no completar un denominador con etiquetas de la otra vía.
+Si no se alcanza el mínimo correspondiente, el dictamen es **«sin volumen
+suficiente; se detiene y se documenta»**. Publicar solo conteos descriptivos
+(incluidos sin etiqueta y causas de indisponibilidad); no inferir precisión,
+utilidad, generalización ni ajustar rutas. Aun si ambos mínimos se cumplen,
+la observación no prueba utilidad causal.
+
+### 2. Fuente principal: revisión offline ciega
+
+Después del cierre, sortear **50 propuestas únicas** uniformemente y sin
+reemplazo del conjunto local elegible, con orden por id opaco de evento y
+semilla fija `217036`, antes de ver resultados o mediciones. Si hay menos de
+50 propuestas, no sustituir el sorteo por una muestra variable para obtener
+una conclusión: cerrar por volumen insuficiente y reportar el total.
+Una persona autorizada por el propietario juzga localmente cada propuesta
+como `pertinente`, `no_pertinente` o `no_juzgable` usando la intención de la
+tarea y el recuerdo original que estén disponibles y autorizados por vías
+existentes. No verá similitud latente, cobertura ni feedback, ni si se
+mostró la propuesta. Si falta evidencia, no inferir la intención ni añadir
+telemetría; marcar `no_juzgable`, sin reemplazo. La pertinencia se publica
+como agregados de la revisión ciega, con denominador juzgable y cobertura
+sobre 50. El feedback explícito se informa aparte, sin combinar denominadores.
+Esto reemplaza el carácter secundario de la revisión offline descrito arriba.
+
+### 3. Vías de creación existentes y expectativa a 28 días
+
+En esta rama, si se instala y habilita el canal local, hay dos vías:
+
+- Manual, en CLI: `biorag rutas confirmar <recuerdo> --fallo ... --exito ...
+  --contexto ...`. Es confirmación explícita del operador; exige recuerdo
+  activo y contexto independiente, y persiste al confirmar la transacción.
+- Latente, en MCP stdio local: dos consultas de enseñanza del mismo agente
+  y contexto dejan candidatos recién recuperados. Un **`vincular` nuevo**
+  que identifica inequívocamente uno de ellos marca la acción; `sueno`
+  consolida la ruta dentro de la ventana de cinco minutos si siguen válidos
+  el original, su sello y los guardas. No crean rutas una consulta aislada,
+  el silencio ni `feedback util=True`. Estas son vías existentes en el código,
+  no una afirmación de que estén en uso en la instalación operativa.
+
+El inventario de `2026-12-11T02:48:58Z` registró **0 confirmadas no revocadas
+ y 0 utilizables**. No hay una tasa medida de altas naturales. Para planificar
+28 días, la expectativa conservadora **sin altas naturales observadas es 0
+rutas utilizables y 0 propuestas**; no es predicción estadística ni prueba
+de que no pueda aparecer una. No se crearán rutas para el estudio. Antes
+de montar el observador, comprobar en una copia consistente posterior si el
+uso normal produjo altas o dejó rutas utilizables. Si la expectativa sigue
+en cero, mantener **no activable** y no montar el observador.
+
+**Estado de autorización:** pendiente de confirmación de las tres precisiones
+por el propietario. No implementar, instrumentar ni activar antes de ella.
