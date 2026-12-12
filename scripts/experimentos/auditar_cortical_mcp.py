@@ -238,6 +238,7 @@ def latent(source, root, cases, *, negative_diagnostic=False):
 
     controls = ('action',) if negative_diagnostic else ('action', 'no_action', 'reformulation', 'revoked')
     evidence_shapes = Counter()
+    formulation_coverage = Counter()
     counts = Counter(dict.fromkeys((f'{control}_{metric}' for control in controls for metric in (
         'attempted', 'admitted', 'not_admitted', 'action_observed', 'promoted',
         'skipped_no_topic', 'skipped_no_partner', 'reached_sleep')), 0))
@@ -312,6 +313,9 @@ def latent(source, root, cases, *, negative_diagnostic=False):
                     continue
 
                 if negative_diagnostic:
+                    with closing(sqlite3.connect(path)) as conn:
+                        forms = {key: (failed, success) for key, failed, success in conn.execute(
+                            "SELECT confirmation, failed, successful FROM correction_routes_v1 WHERE revoked=0")}
                     for j, probe in enumerate(case['negatives']):
                         transfer['negative_probes'] += 1
                         ctx = probe.get('context') or ''
@@ -333,6 +337,19 @@ def latent(source, root, cases, *, negative_diagnostic=False):
                                 qn = len(evidence['palabras_consulta'])
                                 cn = len(evidence['palabras_contexto'])
                                 evidence_shapes[f'{qn}_consulta_{cn}_contexto'] += 1
+                                pair = forms.get(evidence['confirmacion'])
+                                if pair is None:
+                                    formulation_coverage['no_evaluable'] += 1
+                                    continue
+                                # Public evidence omits the source form. Report all compatible
+                                # denominators without guessing which form produced this entry.
+                                matched = set(evidence['palabras_consulta'])
+                                query_cues = route_cues(probe['text'][:1024])
+                                denominators = {len(cues) for text in pair if
+                                                (cues := route_cues(text[:1024])) & query_cues == matched}
+                                key = (f'{qn}/{next(iter(denominators))}' if len(denominators) == 1
+                                       else 'no_evaluable')
+                                formulation_coverage[key] += 1
                     continue
 
                 # Both observations start from the same post-sleep DB. The live
@@ -404,7 +421,8 @@ def latent(source, root, cases, *, negative_diagnostic=False):
 
     if negative_diagnostic:
         return dict(attempted=counts['action_attempted'], admitted=counts['action_admitted'],
-                    promoted=counts['action_promoted'], probes=dict(transfer), evidence_shapes=dict(evidence_shapes))
+                    promoted=counts['action_promoted'], probes=dict(transfer), evidence_shapes=dict(evidence_shapes),
+                    formulation_coverage=dict(formulation_coverage))
 
     for row in episodes:
         if row['activa'] is None or row['sin_rutas'] is None:

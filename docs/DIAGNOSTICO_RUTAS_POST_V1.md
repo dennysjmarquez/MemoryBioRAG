@@ -173,3 +173,13 @@ Además, deja pasar la inversión parafraseada y la mención de ambos sentidos.
 El orden no demuestra contradicción. No adoptar este veto ni agregar
 listas de palabras de negación específicas de un idioma como parche.
 Conservar la abstención cuando no hay evidencia fiable sobre la relación.
+
+## Regla de parada
+
+No añadir más pares sintéticos exploratorios en esta etapa. Hacer como máximo
+una reconstrucción exploratoria adicional para medir la cobertura de las
+formulaciones en la sugerencia prohibida. Si no reproduce el evento o la
+cobertura es ambigua, registrar el límite y cerrar; no repetir para obtener
+un dato favorable. Si lo reproduce, registrar los conteos y cerrar igualmente.
+La cobertura no autoriza cambiar reglas: cualquier candidato requiere un
+protocolo previo y datos nuevos. Ver [estado y comando](ESTADO_Y_SIGUIENTE_PASO.md).
