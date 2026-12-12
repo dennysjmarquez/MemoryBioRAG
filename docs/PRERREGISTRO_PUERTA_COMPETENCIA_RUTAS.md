@@ -114,3 +114,16 @@ prueba de utilidad real. No modifica los criterios en neutro y adverso, no
 habilita publicar y no da derecho a otra corrida. Se mantiene una sola
 corrida de desarrollo, sellado cerrado salvo que se superen ambos escenarios
 y fin de los bancos sintéticos si falla o no hay evidencia suficiente.
+
+## Cierre por regla de parada
+
+[Preflight completo](resultados_rutas/competencia_preflight.json): 540/540
+pares de desarrollo elegibles, ninguna infracción de longitud. Las únicas
+propuestas observadas tuvieron `sim_base - sim_ruta < 0`, con rangos de
+positivos y negativos intersectados en los tres escenarios. Hubo **cero**
+oportunidades de veto en neutro y **cero** en adverso (mínimo 10 en cada uno).
+Resultado **no concluyente / no activable todavía**. No se congeló un artefacto
+para puntuar, no se ejecutó el desarrollo comparativo, no se abrió el sellado
+y no se añadieron casos. Se cierra la serie sintética según el prerregistro;
+el siguiente paso es el diseño de captura real con registro explícito de rutas,
+no otro banco sintético. No se toca motor ni v1.
