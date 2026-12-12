@@ -157,3 +157,22 @@ en cero, mantener **no activable** y no montar el observador.
 
 **Estado de autorización:** pendiente de confirmación de las tres precisiones
 por el propietario. No implementar, instrumentar ni activar antes de ella.
+
+## Autorización y puerta de inventario
+
+El propietario de la solicitud confirmó las tres precisiones de `686b4c9`.
+La autorización actual es **solo para repetir el inventario en una copia
+SQLite consistente nueva**; no autoriza instrumentar ni activar la captura.
+Verificar el esquema y `quick_check`, y contar en el ámbito local las rutas
+confirmadas no revocadas y, entre ellas, las que apuntan a un original activo
+con sello vigente. Registrar solo fecha UTC de la copia, estado de las
+comprobaciones y ambos conteos. Si no se puede verificar, indicar «no
+evaluable», no cero. No usar la copia del inventario anterior ni consultar
+la base activa desde el auditor.
+
+- **0 utilizables:** registrar «sin oportunidades», no montar el observador,
+  no crear rutas para el estudio y esperar altas de uso normal.
+- **Más de 0 utilizables:** avanzar con pruebas previas aisladas del diseño.
+  No activar sin confirmación posterior y consentimiento explícito del
+  propietario. Ni la confirmación del diseño ni el inventario sustituyen ese
+  consentimiento.
