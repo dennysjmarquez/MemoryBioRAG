@@ -155,3 +155,32 @@ negativos erróneos pero conservó 65/132 aciertos, por debajo del 90 %.
 **Ningún candidato avanzó y la división sellada no se abrió.** No ajustar
 los umbrales sobre este banco ni ejecutar la variante local como parte de
 esta comprobación.
+
+## Invalidación del primer instrumento y prerregistro del reemplazo
+
+`0453e23` no informa sobre cobertura: en la formulación fallida, los negativos
+realizaron solo 0 y 2/3, y los positivos 0, 2/3 y 1. Los filtros C50/C67
+comparten el mismo lado de los cortes para todas esas observaciones; el
+solape de documentos no arregla el defecto. Se conserva la corrida como
+**instrumento inválido para esa hipótesis**, no como comparación nula.
+La división sellada original sigue cerrada y no se abre ni se recicla.
+
+Antes de generar casos, fijamos semilla nueva **217033** y un factorial de
+longitudes L=4,5,6 con todos los grados de coincidencia de 0 a L, cruzados
+independientemente para positivo y negativo. Cinco familias por celda:
+**550 pares** (330 desarrollo, 220 sellados, 3/2 por celda). Incluye negativos
+y positivos 1/4 y 2/5 además de puntos a ambos lados de cada corte. Cambian
+solo las pistas incluidas de una formulación fallida sintética; la formulación
+exitosa usa pistas disjuntas de ambas consultas de evaluación. Objetivo y
+vecinos tienen contexto compartido; los negativos piden un dato del vecino.
+La posición y densidad rotan por celda y réplica; no son el factorial primario
+ni se interpretan causalmente. Los niveles de solape documental se registran
+como realizados, no se confunden con cobertura de consulta.
+
+Antes de evaluar políticas, comprobar en cada partición abierta que **cada
+celda planeada se realizó con la multiplicidad fijada**, usando la misma
+normalización y recorte de la regla. Tras el preflight base, abortar si se
+perdió por completo alguna celda o si falta algún nivel en las curvas
+marginales. Reportar exclusiones y niveles; no agregar casos ni retocar el
+banco. Los cuatro brazos, sus costos, selección y criterio de parada se
+mantienen. Ver los datos de desarrollo no autoriza regenerar una semilla.
