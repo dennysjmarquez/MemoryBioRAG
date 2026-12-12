@@ -176,3 +176,13 @@ la base activa desde el auditor.
   No activar sin confirmación posterior y consentimiento explícito del
   propietario. Ni la confirmación del diseño ni el inventario sustituyen ese
   consentimiento.
+
+### Inventario nuevo: sin oportunidades
+
+El operador local informó que la copia nueva de `2026-12-12T10:43:33Z`,
+hecha por SQLite Backup API con fuente de solo lectura, pasó verificación
+de esquema, `quick_check` e `integrity_check`. Inventario del ámbito local:
+**0 rutas confirmadas no revocadas y 0 con original activo y sello válido**.
+Decisión: **sin oportunidades; no activable**. No montar el observador, no
+crear rutas para el estudio y no iniciar la captura. Esperar altas de uso
+normal; no programar otro inventario sin un motivo nuevo.
