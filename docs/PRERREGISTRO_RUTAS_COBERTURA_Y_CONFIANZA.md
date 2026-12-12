@@ -128,3 +128,11 @@ todavía**; no se abrió el sellado. Las políticas consumieron páginas base
 inmutables y no cambiaron sus IDs/orden; no se hizo una comprobación de
 integración independiente de campos o paginación. No ajustar umbrales ni
 extrapolar a uso real.
+
+**Límite de potencia de la puerta de confianza.** Hubo solo **0–8 consultas
+con confianza alta por celda** de escenario × signo (180 consultas por
+celda). En adverso no hubo ningún negativo con confianza alta. Por diseño,
+la puerta no puede evitar errores cuando no se activa. El resultado permite
+cerrar este banco como **«no activable todavía»**, pero **no refuta** la
+hipótesis general de confianza: hubo poca oportunidad de observar su efecto.
+No reajustar umbrales ni abrir el sellado para buscar más activaciones.
