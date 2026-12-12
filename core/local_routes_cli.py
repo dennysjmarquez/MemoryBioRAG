@@ -75,11 +75,16 @@ def main(argv=None):
 
 
 def local_suggestions(memory, text, context, base, category=None):
-    """Use only inside a trusted local operator boundary, after base retrieval."""
+    suggestions, _ = local_suggestions_with_status(memory, text, context, base, category)
+    return suggestions
+
+
+def local_suggestions_with_status(memory, text, context, base, category=None):
+    """Return (suggestions, read_failed) without exposing exception details."""
     from core.memory.correction_routes import CorrectionStore, verify_route_schema, route_cues
 
     if not route_cues(context[:1024]) - route_cues(text[:1024]):
-        return []
+        return [], False
     def read(conn):
         verify_route_schema(conn)
         already_shown = {row[0] for row in base}
@@ -98,20 +103,20 @@ def local_suggestions(memory, text, context, base, category=None):
                              authorize_node=authorize)
     try:
         if not memory.conn.in_transaction:
-            return read(memory.conn)
+            return read(memory.conn), False
         # Search can leave unrelated writes uncommitted when logging is off.
         # Read only committed route evidence without committing caller writes.
         path = next((filename for _, name, filename in memory.conn.execute('PRAGMA database_list')
                      if name == 'main' and filename), None)
         if path is None:
-            return []
+            return [], False
         with closing(sqlite3.connect(Path(path).resolve().as_uri() + '?mode=ro',
                                      uri=True, timeout=0.05)) as reader:
-            return read(reader)
+            return read(reader), False
     except (ValueError, RuntimeError, sqlite3.Error) as exc:
         # Do not log paths, queries, or exception details.
         LOG.debug("Correction route supplement unavailable (%s)", type(exc).__name__)
-        return []
+        return [], True
 
 
 def show_suggestions(memory, text, context, base, category=None, *, completo=False):

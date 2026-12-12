@@ -204,7 +204,9 @@ def _leer_antiguedad_y_categoria(cursor, conceptos) -> tuple:
 CORRECTION_ROUTE_DESCRIPTION = (
     "Consulta las rutas de corrección confirmadas y, si hay una coincidencia respaldada por contexto, "
     "devuelve sugerencias en un bloque separado. No cambia el orden ni el contenido de los resultados "
-    "normales. Usa false para no consultar rutas en esta búsqueda. No borra ni revoca correcciones."
+    "normales. Usa false para no consultar rutas en esta búsqueda. No borra ni revoca correcciones. "
+    "En trazabilidad.rutas_correccion.estado, error_lectura indica un fallo interno al leer rutas "
+    "(cero aportes y sin detalles privados), distinto de sin_coincidencia."
 )
 CORRECTION_CONTEXT_DESCRIPTION = (
     "Pista independiente conocida en esta conversación (p. ej. proyecto o entorno), no una "
@@ -766,7 +768,7 @@ def _recordar_impl(
             # that this supplemental path cannot independently reproduce.
             if not (local_stdio and usar_correcciones and pagina == 1):
                 return {}
-            from core.local_routes_cli import enabled, local_suggestions
+            from core.local_routes_cli import enabled, local_suggestions_with_status
             if not enabled():
                 return {}
             trace = dict(estado='sin_coincidencia', aportadas=0)
@@ -780,7 +782,9 @@ def _recordar_impl(
                 return block
             explicit = _sanitizar_string(contexto_ruta)
             route_context = explicit or ' '.join((sustantivos_clave_exactos if sustantivos_clave_norm else '', parafrasis or ''))
-            suggestions = local_suggestions(cerebro, query, route_context, base, cat)
+            suggestions, read_failed = local_suggestions_with_status(cerebro, query, route_context, base, cat)
+            if read_failed:
+                trace['estado'] = 'error_lectura'
             def preview(text):
                 if completo or not preview_chars:
                     return text

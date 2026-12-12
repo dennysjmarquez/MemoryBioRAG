@@ -206,10 +206,24 @@ def test_stdio_correction_supplement_preserves_base(cerebro_mcp, monkeypatch, no
                 limite=5, asociados=False, local_stdio=True)
     off = _payload(search._recordar_impl(**args, usar_correcciones=False))
     assert len(off['resultados']) == 5
+    with conn:
+        CorrectionStore(conn).install()
     no_match = _payload(search._recordar_impl(**args, contexto_ruta='servidor'))
     assert no_match['resultados'] == off['resultados']
     assert no_match['sugerencias_confirmadas'] == []
-    assert no_match['trazabilidad']['rutas_correccion']['aportadas'] == 0
+    assert no_match['trazabilidad']['rutas_correccion'] == dict(estado='sin_coincidencia', aportadas=0)
+
+    def fail_read(_conn):
+        raise sqlite3.OperationalError('private-test-marker')
+
+    with monkeypatch.context() as patch:
+        patch.setattr('core.memory.correction_routes.verify_route_schema', fail_read)
+        raw = search._recordar_impl(**args, contexto_ruta='servidor')
+    assert 'private-test-marker' not in raw
+    failure = _payload(raw)
+    assert failure['trazabilidad']['rutas_correccion'] == dict(estado='error_lectura', aportadas=0)
+    no_match['trazabilidad']['rutas_correccion']['estado'] = 'error_lectura'
+    assert failure == no_match
     existing = {item['concepto'] for item in off['resultados']}
     target = next(node for node, in conn.execute("SELECT concepto FROM largo_plazo WHERE estado='activo'")
                   if node not in existing)

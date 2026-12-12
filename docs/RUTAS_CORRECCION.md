@@ -143,6 +143,16 @@ El mismo verificador local también está disponible como `biorag evidencia-somb
 
 No promover esta rama por reemplazo de árbol: preparar un port selectivo sobre la versión de destino y verificar sus cambios de actualizador, empaquetado y releases. El mantenedor debe fijar un checkout limpio del candidato antes de repetir QA y consolidar los informes de respaldo real. La preparación opcional sigue fuera de los pasos de instalación normales y no hay activación para la base viva. La evidencia real con política `static` valida apertura/revocación del extracto, no vigencia dinámica. Las colisiones y `outside_raw_cases=0` siguen siendo resultados abiertos, no un gate aprobado.
 
+### Trazabilidad de rutas confirmadas en MCP local
+
+`recordar` expone `trazabilidad.rutas_correccion` en la primera página con el
+canal habilitado. `estado` puede ser `consulta_no_elegible`, `sin_coincidencia`,
+`con_sugerencias` o `error_lectura`. Este último indica un fallo interno de
+lectura (por ejemplo, falta el esquema): `aportadas` queda en cero y la lista
+de sugerencias confirmadas queda vacía, sin texto de excepción ni rutas de
+archivos. La búsqueda base y el canal cortical siguen su curso. Si el canal
+está apagado, el bloque de rutas no se emite.
+
 ### Candidato: sugerencias corticales sin rutas previas
 
 El MCP local por stdio separa `sugerencias_corticales` (propuestas no confirmadas)

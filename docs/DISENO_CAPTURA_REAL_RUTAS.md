@@ -32,6 +32,13 @@ archivo ni IDs originales. No subir el registro ni su secreto.
 | `proposal` | Tras superar los guardas vigentes | Id de consulta y propuesta, ruta y destino opacos, exposición `visible` u `oculta`, métricas de solo observación o motivo de indisponibilidad |
 | `proposal_label` | Decisión explícita vinculada a esa propuesta, o al cerrar su plazo sin decisión válida | Id de propuesta; `accepted`, `rejected` o `unlabeled`; origen de etiqueta y motivo codificado si falta atribución |
 | `route_revoked` | Tras confirmar la transacción de revocación | Clave de ruta; referencia de creación si fue observada |
+| `route_lookup_error` | Una consulta devuelve `trazabilidad.rutas_correccion.estado = error_lectura` | Id opaco de consulta y código fijo `error_lectura`; sin detalle de excepción |
+
+Contar este estado por separado de `sin_coincidencia`: es una lectura no
+evaluable, no evidencia de ausencia de rutas ni una propuesta sin etiqueta.
+No incluirlo en denominadores de lecturas evaluables o propuestas; publicar
+solo el conteo agregado de fallos. Esto no activa el observador ni reabre la
+puerta de inventario.
 
 No emitir creación/revocación por cambios no confirmados. Deduplicar por
 propuesta y destino en una consulta; permitir varias rutas de soporte sin
