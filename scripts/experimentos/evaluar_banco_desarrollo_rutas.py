@@ -111,14 +111,19 @@ def evaluate_partition(path, replicas):
     rows, factors = [], []
     exclusions, cells = Counter(), Counter()
     with store(path) as memory:
-        for case in cases:
+        def seed(case):
+            memory.conn.execute("DELETE FROM largo_plazo")
             _, pos, _, _ = case['planned']
             filler = ' '.join(['registro rutinario'] * 35)
+            formatted_texts = {}
             for node, text in case['documents']:
                 formatted = {'inicio': f'{text} {filler}', 'medio': f'{filler} {text} {filler}',
                              'final': f'{filler} {text}'}[pos]
-                memory.percibir_corto_plazo(node, formatted)
-                memory.consolidar_concepto(node)
+                formatted_texts[node] = formatted
+                memory.conn.execute("INSERT INTO largo_plazo(concepto, contenido, creado_en) VALUES (?, ?, ?)",
+                                    (node, formatted, 1735689600))
+            memory.conn.commit()
+            return formatted_texts
 
         def base(text):
             result, _ = memory.buscar_por_frase(text, limite=20, usar_inferencia=False,
@@ -126,16 +131,20 @@ def evaluate_partition(path, replicas):
             return [r[0] for r in result]
 
         for case in cases:
+            texts = seed(case)
             target = case['target']
             planned = case['planned']
             first, second, held, neg, nearby = (base(case[k]) for k in
                                                 ('failed', 'success', 'positive', 'negative', 'topic'))
             local_ids = {node for node, _ in case['documents']}
             neighbors = [n for n in dict.fromkeys(nearby) if n != target and n in local_ids][:planned[3]]
-            original = route_cues(case['documents'][0][1]); texts = dict(case['documents'])
+            original = route_cues(texts[target])
             other = route_cues(texts[neighbors[0]]) if neighbors else set()
             overlap = Fraction(len(original & other), len(original | other)) if neighbors else None
-            cell = str((*planned, str(overlap), len(neighbors)))
+            offset = texts[target].index(case['cue'])
+            realized_position = min(2, offset * 3 // len(texts[target]))
+            cell = str((*planned, str(overlap), realized_position, len(neighbors),
+                        similarity(case['positive'].split(), case['failed'].split())))
             cells[cell] += 1
             reasons = []
             if target in first[:5]: reasons.append('primera_ya_encuentra')

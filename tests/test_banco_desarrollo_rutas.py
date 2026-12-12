@@ -20,3 +20,16 @@ def test_missing_information_and_new_errors_do_not_pass():
     original = dict(actual=Outcomes(True, True, 2), C50=Outcomes(True, False, 1))
     assert not paired([original] * 9, 'C50')['enough']
     assert not paired([original] * 10 + [changed], 'C50')['passes']
+
+
+def test_generator_has_360_distinct_cases_and_balanced_disjoint_partitions():
+    from collections import Counter
+    from scripts.experimentos.evaluar_banco_desarrollo_rutas import generate
+
+    dev, sealed = list(generate(range(3))), list(generate(range(3, 5)))
+    assert (len(dev), len(sealed)) == (216, 144)
+    assert len({c['target'] for c in dev + sealed}) == 360
+    assert set(Counter(c['planned'] for c in dev).values()) == {3}
+    assert set(Counter(c['planned'] for c in sealed).values()) == {2}
+    assert len({c['planned'] for c in dev}) == 72
+    assert list(generate(range(3))) == dev

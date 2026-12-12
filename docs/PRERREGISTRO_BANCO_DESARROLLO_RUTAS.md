@@ -128,3 +128,30 @@ y declararlas también por separado. Reportar numerador y denominador,
 casos sin tarea verificable y huecos de parseo; no contar como «sin repetición»
 los casos cuyo horizonte no esté cubierto. Es alcance potencial, no precisión
 ni motivo para reajustar R90. No se envían consultas o identificadores.
+
+## Ejecución sintética y parada
+
+Desde la raíz, con las dependencias del proyecto instaladas:
+
+```bash
+OPENBLAS_NUM_THREADS=1 python scripts/experimentos/evaluar_banco_desarrollo_rutas.py > informe-sintetico.json
+```
+
+El generador cubre 72 celdas con 5 réplicas (360 pares); la prueba de
+estructura verifica 216/144 sin solape. El ejecutor genera y evalúa solo
+la división de desarrollo hasta que haya un candidato. Usa microcorpus
+SQLite descartables por caso y llamadas al buscador base para comprobar
+eligibilidad y congelar páginas; ningún brazo cambia esas páginas. Las
+rutas sintéticas se suministran al comparador como fixture, no se mide
+aprendizaje ni se infieren tasas de uso. El informe conserva niveles
+planeados y realizados, curvas y motivos de exclusión. Los resultados
+balanceados no incorporan ponderación de recuerdos reales.
+
+Dos ejecuciones consecutivas arrojaron JSON idéntico: 216 evaluados en
+desarrollo, 197 elegibles, 19 excluidos porque la segunda consulta no
+mostró el objetivo. Actual sugirió el objetivo en 132 positivos y erró
+145 negativos; C50 y C67 igualaron ambos conteos. R90 eliminó los 145
+negativos erróneos pero conservó 65/132 aciertos, por debajo del 90 %.
+**Ningún candidato avanzó y la división sellada no se abrió.** No ajustar
+los umbrales sobre este banco ni ejecutar la variante local como parte de
+esta comprobación.
