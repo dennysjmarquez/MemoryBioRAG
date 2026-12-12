@@ -33,3 +33,15 @@ def test_generator_has_360_distinct_cases_and_balanced_disjoint_partitions():
     assert set(Counter(c['planned'] for c in sealed).values()) == {2}
     assert len({c['planned'] for c in dev}) == 72
     assert list(generate(range(3))) == dev
+
+
+def test_graded_coverage_grid_and_fail_closed():
+    import pytest
+    from scripts.experimentos.evaluar_banco_desarrollo_rutas import coverage_precheck, generate_graded
+
+    cases = list(generate_graded(range(3)))
+    report = coverage_precheck(cases, range(3))
+    assert len(cases) == 330 and len(report) == 110
+    assert report['(4, 1, 1)'] == report['(5, 2, 2)'] == 3
+    with pytest.raises(ValueError, match='coverage grid'):
+        coverage_precheck(cases[:-1], range(3))

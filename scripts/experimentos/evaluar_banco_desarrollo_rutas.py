@@ -73,6 +73,56 @@ def generate(replicas):
                        planned=(overlap, position, rewrite, density), cue=original[1])
 
 
+SEED_GRADED = 217033
+
+
+def coverage_grid():
+    return [(length, positive, negative) for length in (4, 5, 6)
+            for positive in range(length + 1) for negative in range(length + 1)]
+
+
+def generate_graded(replicas):
+    from random import Random
+
+    for cell, (length, p, n) in enumerate(coverage_grid()):
+        for replica in replicas:
+            rng = Random(SEED_GRADED + 5 * cell + replica)
+            tokens = [f'v{rng.getrandbits(64):016x}' for _ in range(80)]
+            topic, *original_cues = tokens[:9]
+            form = tokens[9:9+length]
+            position = ('inicio', 'medio', 'final')[(cell + replica) % 3]
+            density = (2, 8)[(cell + replica) % 2]
+            shared = (cell + replica) % 5
+            documents = [(f'graded_{cell}_{replica}_0', ' '.join([topic, *original_cues]))]
+            for k in range(density):
+                documents.append((f'graded_{cell}_{replica}_{k+1}',
+                                  ' '.join([topic, *original_cues[:shared], *tokens[24+4*k:28+4*k]])))
+            positive = ' '.join(form[:p] + tokens[60:60+length-p])
+            negative = ' '.join(form[:n] + [tokens[24], tokens[25]])
+            yield dict(group=(cell, replica), documents=documents, target=documents[0][0], topic=topic,
+                       failed=' '.join(form), success=' '.join(original_cues[-3:]), positive=positive,
+                       negative=negative, planned=(shared, position, p, density), cue=original_cues[0],
+                       coverage_cell=(length, p, n))
+
+
+def realized_coverage(case):
+    from core.memory.correction_routes import route_cues
+
+    failed, success, positive, negative = (route_cues(case[k][:1024]) for k in
+                                          ('failed', 'success', 'positive', 'negative'))
+    if success & (positive | negative):
+        raise ValueError('unexpected coverage of successful form')
+    return len(failed), len(failed & positive), len(failed & negative)
+
+
+def coverage_precheck(cases, replicas):
+    expected = Counter({cell: len(replicas) for cell in coverage_grid()})
+    realized = Counter(realized_coverage(case) for case in cases)
+    if any(case['coverage_cell'] != realized_coverage(case) for case in cases) or realized != expected:
+        raise ValueError('coverage grid does not match preregistered multiplicities')
+    return {str(k): v for k, v in sorted(realized.items())}
+
+
 def similarity(a, b):
     if not a or not b:
         return Fraction(0)
@@ -103,11 +153,14 @@ def emit(case, query, page, policy):
     return [node for node in nodes if node not in page[:5]]
 
 
-def evaluate_partition(path, replicas):
+def evaluate_partition(path, replicas, *, graded=False):
     from core.memory.correction_routes import route_cues
     from scripts.experimentos.medir_injerto_lexico import store
 
-    cases = list(generate(replicas))
+    cases = list((generate_graded if graded else generate)(replicas))
+    planned_coverage = coverage_precheck(cases, replicas) if graded else None
+    eligible_coverage = Counter()
+    eligible = []
     rows, factors = [], []
     exclusions, cells = Counter(), Counter()
     with store(path) as memory:
@@ -156,6 +209,12 @@ def evaluate_partition(path, replicas):
             if reasons:
                 exclusions.update(reasons)
                 continue
+            if graded:
+                eligible_coverage[case['coverage_cell']] += 1
+            eligible.append((case, held, neg))
+    missing = sorted(set(coverage_grid()) - eligible_coverage.keys()) if graded else []
+    for case, held, neg in (() if missing else eligible):
+            target, planned = case['target'], case['planned']
             row = {}
             for policy in POLICIES:
                 hits = emit(case, case['positive'], held, policy)
@@ -168,8 +227,15 @@ def evaluate_partition(path, replicas):
     for index, name in enumerate(('solape_planeado', 'posicion', 'reformulacion', 'densidad', 'rango_base')):
         curves[name] = {str(level): {p: paired([r for r, f in zip(rows, factors) if f[index] == level], p)['counts']
                                     for p in POLICIES} for level in sorted({f[index] for f in factors})}
-    return rows, dict(generated=len(cases), eligible=len(rows), excluded=len(cases)-len(rows),
-                      exclusion_reasons=exclusions, planned_and_realized=cells, curves=curves)
+    if graded and not missing:
+        for index, name in enumerate(('formulation_length', 'positive_coverage', 'negative_coverage')):
+            values = [case['coverage_cell'][index] for case, _, _ in eligible]
+            curves[name] = {str(level): {p: paired([r for r, v in zip(rows, values) if v == level], p)['counts']
+                                         for p in POLICIES} for level in sorted(set(values))}
+    return rows, dict(generated=len(cases), eligible=len(eligible), excluded=len(cases)-len(eligible),
+                      exclusion_reasons=exclusions, planned_and_realized=cells, curves=curves,
+                      coverage_precheck=planned_coverage, coverage_eligible={str(k): v for k, v in sorted(eligible_coverage.items())},
+                      missing_coverage_cells=missing, aborted=bool(missing))
 
 
 def main():
@@ -180,17 +246,20 @@ def main():
     import sys
     from tempfile import TemporaryDirectory
 
+    if sys.argv[1:] not in ([], ['--graded']):
+        raise SystemExit('usage: evaluar_banco_desarrollo_rutas.py [--graded]')
+    graded = sys.argv[1:] == ['--graded']
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     os.environ.update(BIORAG_NO_LOG='1', BIORAG_NLTK_AUTO_DOWNLOAD='0')
     with TemporaryDirectory(prefix='ruta-desarrollo-') as root, redirect_stdout(sys.stderr):
-        development, summary = evaluate_partition(Path(root) / 'development.db', range(3))
-        winner, reports = choose(development)
-        report = dict(seed=217031, synthetic_only=True, planned=360,
+        development, summary = evaluate_partition(Path(root) / 'development.db', range(3), graded=graded)
+        winner, reports = (None, {}) if summary['aborted'] else choose(development)
+        report = dict(seed=SEED_GRADED if graded else 217031, synthetic_only=True, planned=550 if graded else 360,
                       development=summary, comparison=reports, candidate=winner, sealed=None)
         if winner:
-            holdout, summary = evaluate_partition(Path(root) / 'sealed.db', range(3, 5))
-            report['sealed'] = dict(summary=summary, comparison={p: paired(holdout, p) for p in POLICIES})
-            report['sealed']['candidate_passes'] = report['sealed']['comparison'][winner]['passes']
+            holdout, summary = evaluate_partition(Path(root) / 'sealed.db', range(3, 5), graded=graded)
+            report['sealed'] = dict(summary=summary, comparison={} if summary['aborted'] else {p: paired(holdout, p) for p in POLICIES})
+            report['sealed']['candidate_passes'] = None if summary['aborted'] else report['sealed']['comparison'][winner]['passes']
     print(json.dumps(report, sort_keys=True, default=str))
 
 

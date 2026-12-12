@@ -184,3 +184,13 @@ perdió por completo alguna celda o si falta algún nivel en las curvas
 marginales. Reportar exclusiones y niveles; no agregar casos ni retocar el
 banco. Los cuatro brazos, sus costos, selección y criterio de parada se
 mantienen. Ver los datos de desarrollo no autoriza regenerar una semilla.
+
+Ejecutar el reemplazo con `--graded`. En la corrida de desarrollo, la
+comprobación de cobertura encontró **110/110 celdas** con tres réplicas
+cada una; los **330/330** pares pasaron el filtro base, sin celdas perdidas.
+Actual conservó 276 aciertos y cometió 276 errores sobre los 330 pares;
+C50 conservó 183/276 y emitió 183 errores; C67 conservó 129/276 y emitió
+129 errores; R90 conservó 54/276 y emitió cero errores. Ningún candidato
+mantuvo el 90 % de los aciertos de Actual. La división sellada de este
+reemplazo tampoco se abrió. Estas tasas pertenecen al factorial artificial,
+no describen prevalencia ni utilidad real. No reajustar cortes con el banco.
