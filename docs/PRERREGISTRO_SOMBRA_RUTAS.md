@@ -77,3 +77,39 @@ ensayo local previo, sin cola ilimitada). No parar por la tasa observada.
 Menos de 20 etiquetas o menos de 20 % de cobertura: **no concluyente**;
 conservar conteos y cotas. Aun con más evidencia, el resultado es
 exploratorio y no autoriza mostrar sugerencias, fusionar ni publicar.
+
+## Adenda previa a datos: inventario y auditoría del propietario
+
+**Primero, inventario.** En el equipo local, contar sobre una copia
+consistente reciente de la base operativa, sin abrir su base activa desde el
+auditor: filas confirmadas no revocadas del ámbito local, y cuántas conservan
+original activo y sello válido. Reportar solo esos conteos y fecha de la copia;
+si el esquema falta, decir «no evaluable», no cero. Si no hay rutas utilizables,
+reportar **0** y no iniciar la observación ni crear rutas solo para habilitarla.
+Sin ese inventario no hay activación.
+
+**Dos etiquetas, dos denominadores.** `util=True` por recuperación base
+posterior excluye por construcción los rescates que sean **exclusivos** de la
+ruta durante toda la tarea: no ofrece etiqueta para ellos. Retirar el mínimo
+de cobertura del 20 %: no corrige ese sesgo. Mantener mínimo 20 etiquetadas
+para estimar la precisión condicionada; informar siempre la cobertura y las
+cotas. Aun con cobertura alta, el resultado no representa a todas las
+propuestas.
+
+**Muestra aleatoria independiente.** Tras el cierre, y solo con autorización
+expresa, el propietario revisa offline hasta 50 propuestas, muestreadas
+uniformemente sin reemplazo de todas las propuestas únicas (semilla `217032`,
+orden de eventos fijado antes del sorteo). Sin ver feedback o brazo, juzga
+según la intención registrada y el original: «corresponde», «no corresponde»
+o «no juzgable». No muestra propuestas durante el uso real ni modifica
+el feedback. El propietario resuelve localmente los originales y el contexto
+ya disponibles; no ampliar la telemetría ni persistir textos para cubrir
+faltantes. Reportar tamaño seleccionado, juzgable y sin juicio, proporción
+correcta entre juzgables (Wilson 95 %) y cotas sobre toda la muestra. No
+sustituir casos no juzgables. Con menos de 20 juzgables, solo conteos y cotas
+como resultado no concluyente. Mantener esta auditoría separada del feedback;
+puede revisar propuestas sin recuperación base posterior, pero no mide
+utilidad causal. El registro opaco queda privado hasta la revisión o como
+máximo siete días desde el cierre; luego borrar eventos y conservar agregados.
+Esta regla sustituye el plazo de borrado al cierre solo para esa revisión
+consentida. La parada temporal y los límites operativos no cambian.

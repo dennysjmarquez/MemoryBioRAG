@@ -87,3 +87,44 @@ ni abrir la división sellada si no hay candidato. Si falta evidencia, cerrar
 como no concluyente; si hay evidencia y falla el criterio, no hay candidato.
 No iniciar variante local hasta verificar el ejecutor y completar la fase
 sintética. Nada se fusiona ni cambia de valor por defecto.
+
+## Adenda previa a datos: representatividad y sensibilidad
+
+**Solape real como ponderación, no como etiqueta.** En copia local, entre los
+primeros 360 objetivos activos no expuestos ordenados por ID estable, obtener
+vecinos por el mismo Top 20 de contexto fijado antes de medir. Usar Jaccard
+entre `route_cues` de los primeros 512 caracteres de cada original y su
+primer vecino válido. Agrupar en `[0,.375)`, `[.375,.625)`, `[.625,.875)`,
+`[.875,1]` (nivel sintético más cercano; empate al superior). Registrar
+conteos por nivel, objetivos sin vecino y pares no medibles. Aplicar esos
+pesos marginales a las tasas sintéticas de cada nivel, conservando balance
+sobre los otros factores; publicar también los resultados sin ponderar.
+No imputar niveles con datos faltantes ni renormalizar celdas ausentes para
+obtener un ganador. Si falta un nivel con peso positivo, solo reporte
+parcial ponderado; la decisión primaria sigue siendo la comparación
+balanceada ya fijada. Los pesos no estiman la distribución conjunta.
+
+**Costos.** Además de la combinación primaria `(1,5,2)`, reportar
+`(1,2,2)`, `(1,10,2)`, `(1,5,1)` y `(1,5,5)` para revisión, negativo erróneo
+y pérdida de acierto, respectivamente. Mostrar si cambia el orden; no cambiar
+el candidato elegido por el costo primario. No interpretar como costos reales.
+
+**Consultas locales.** Reutilizar solo historial no expuesto con dos
+consultas reales de la misma tarea, evidencia de objetivo exacto y contexto
+previo verificable. Conservar literalmente primera consulta y reformulación.
+El operador redacta una sola reservada mirando el original y la intención,
+no resultados del buscador: conservar el dato pedido, cambiar la redacción y
+no copiar una frase identificadora del recuerdo. La negativa se toma de una
+consulta histórica de otro objetivo activo entre los vecinos mecánicos, con
+N1/N2 y orden cronológico allí fijado. Si no existe, marcar déficit. Sellar
+consultas, intención, contexto y etiquetas antes de las comprobaciones base.
+No editar una consulta tras ver su página. Usar solo conteos al exportar.
+
+**Frecuencia observada de repetición.** En historial local parseable y no
+expuesto, contar consultas fallidas con evidencia de objetivo ausente y, por
+separado, cuántas tienen una consulta posterior de la misma tarea en ≤60 min
+con R90. Cada fallo aporta como máximo un caso; incluir repeticiones exactas
+y declararlas también por separado. Reportar numerador y denominador,
+casos sin tarea verificable y huecos de parseo; no contar como «sin repetición»
+los casos cuyo horizonte no esté cubierto. Es alcance potencial, no precisión
+ni motivo para reajustar R90. No se envían consultas o identificadores.
