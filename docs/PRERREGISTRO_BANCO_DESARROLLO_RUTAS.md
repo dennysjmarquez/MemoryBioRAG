@@ -194,3 +194,18 @@ C50 conservó 183/276 y emitió 183 errores; C67 conservó 129/276 y emitió
 mantuvo el 90 % de los aciertos de Actual. La división sellada de este
 reemplazo tampoco se abrió. Estas tasas pertenecen al factorial artificial,
 no describen prevalencia ni utilidad real. No reajustar cortes con el banco.
+
+## Interpretación corregida del factorial simétrico
+
+En `generate_graded`, `form[:p]` y `form[:n]` recorren la misma rejilla
+completa e independiente para cada longitud. Con todas las celdas elegibles,
+positivos y negativos tienen la **misma distribución marginal** de cobertura.
+Como la formulación exitosa no coincide, un corte que solo mira cobertura
+admite la misma cantidad de positivos y negativos: C50 **183 y 183**,
+C67 **129 y 129**. Esto es una **diagonal nula de capacidad discriminativa
+por cobertura** (un caso de estrés sin señal de separación marginal), no
+una estimación de la distribución real ni un límite universal. Los recuentos
+quedan intactos y la división sellada de ambos bancos anteriores sigue cerrada.
+
+Siguiente experimento: [prerregistro separado](PRERREGISTRO_RUTAS_COBERTURA_Y_CONFIANZA.md),
+sin reusar familias ni resultados como parámetros.
