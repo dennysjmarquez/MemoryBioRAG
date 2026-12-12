@@ -127,3 +127,17 @@ para puntuar, no se ejecutó el desarrollo comparativo, no se abrió el sellado
 y no se añadieron casos. Se cierra la serie sintética según el prerregistro;
 el siguiente paso es el diseño de captura real con registro explícito de rutas,
 no otro banco sintético. No se toca motor ni v1.
+
+### Interpretación del cero de oportunidades
+
+El **100 % de las propuestas evaluables** dio `Δ < 0`. Jaccard divide la
+intersección de trigramas por la unión. Contra un documento completo más
+largo y léxicamente variado, los trigramas adicionales agrandan esa unión
+sin necesariamente añadir coincidencias con la consulta. La formulación
+fallida corta no sufre la misma penalización. Usar longitudes de notas más
+realistas introdujo y acentuó esa asimetría en vez de aliviarla; no fue un
+incumplimiento del generador. Es una propiedad estructural del comparador
+entre textos de tamaños distintos, **no** una demostración de que alargar
+cualquier texto reduzca siempre Jaccard ni una estimación del efecto de
+longitud aislado. El resultado no refuta la idea general de competencia.
+No cambiar la métrica, repetir el ensayo ni abrir otro banco sintético.
