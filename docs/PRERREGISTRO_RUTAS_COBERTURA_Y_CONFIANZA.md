@@ -114,3 +114,17 @@ elección válida en desarrollo; entonces evaluar una sola vez el mismo
 candidato, exigiendo los mismos criterios por separado en ambos escenarios.
 Si falla uno, no sustituir candidato ni ajustar umbrales. Sin cambios al
 motor, v1 o defaults activos.
+
+## Cierre del desarrollo sintético
+
+Se publicó el [preflight base](resultados_rutas/confianza_preflight.json) antes
+de puntuar (`0c188f3`): 540/540 elegibles, sin exclusiones ni parada;
+1/4 y 2/5 realizados en ambos signos, y niveles de confianza altos y no
+altos en ambos signos en el conjunto (algunas celdas por escenario son cero).
+Después se ejecutó una vez la comparación sobre el artefacto congelado.
+[Informe completo](resultados_rutas/confianza_desarrollo.json): ningún
+candidato pasó neutro y adverso. C50 solo pasó en favorable. **No activable
+todavía**; no se abrió el sellado. Las políticas consumieron páginas base
+inmutables y no cambiaron sus IDs/orden; no se hizo una comprobación de
+integración independiente de campos o paginación. No ajustar umbrales ni
+extrapolar a uso real.
