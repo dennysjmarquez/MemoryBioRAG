@@ -35,3 +35,15 @@ las rutas siguen experimentales en la rama, sin autorización de publicación.
 Si se plantea un v2, escribir antes de ver datos nuevos su hipótesis,
 criterios verificables, comparación y regla de parada. Conservar datos y
 copias en privado; no pedir otro informe externo para reanudar.
+
+## Cierre del diagnóstico v1
+
+La corrida diagnóstica local en `2065551` reprodujo 2 promociones, 2
+negativos y 1 sugerencia prohibida. Las dos entradas de evidencia de esa
+única sugerencia cubrieron **1/4 (25 %) y 2/5 (40 %)** de las pistas de sus
+formulaciones; ambas tenían 5 coincidencias de contexto. Esto demuestra
+cobertura parcial en ese caso, no que el contexto bastara por sí solo ni
+que un umbral concreto conserve rescates. Se cumple la regla de parada:
+no hay más corridas pendientes sobre v1 y su dictamen no cambia. El comando
+anterior queda como registro, no como instrucción para repetirlo. Cualquier
+regla nueva requerirá un protocolo y datos nuevos.
