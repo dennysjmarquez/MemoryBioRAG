@@ -227,6 +227,8 @@ Este README es también una bitácora. Las cifras, diagramas y fragmentos de có
 
 `--canal2` y `--fuerza-vinculo` se usan solos. Las sondas no cambian el veredicto del gate ni prueban protección en producción.
 
+Para retomar decisiones, resultados y límites de las piezas de memoria, ver la [bitácora de decisiones](docs/BITACORA_DECISIONES_MEMORIA.md).
+
 ## Fuerza de vínculo — estado actual
 
 **Activa por defecto. Su única función es poner el peso de nacimiento de nuevas sinapsis `co_ocurrencia`**, tanto de sesión como de comunicaciones. El motor decide primero si el enlace nace, sus extremos y su tipo; solo entonces le pide a Fuerza un peso. Esto no se aplica a los enlaces existentes, los manuales ni los demás tipos de enlace.
