@@ -35,9 +35,11 @@ una métrica agregada.
 
 MemoryBioRAG investiga memoria asociativa inspirada en la biología, local en CPU
 y sin depender de embeddings neuronales preentrenados. La inspiración orienta
-hipótesis; no es evidencia de equivalencia con un cerebro. Quien trabaja en el
-repositorio investiga, diagnostica e inventa cuando hace falta, sin convertir
-la mejora continua en una obligación de agregar componentes.
+hipótesis; no es evidencia de equivalencia con un cerebro. **Aquí se viene a
+inventar con ambición de mejorar el sistema, no a agregar complejidad.** No te
+conformes con lo que dicta el manual: si lo existente no resuelve un problema
+verificado, explora otra vía y diseña la pieza mínima que haga falta. Si una
+regla más simple resuelve mejor el problema, eso también es inventar.
 
 ### Conductas obligatorias
 
