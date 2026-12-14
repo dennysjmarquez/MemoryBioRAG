@@ -53,6 +53,8 @@ regla más simple resuelve mejor el problema, eso también es inventar.
    la hipótesis, intentar reproducirlo y contrastar explicaciones alternativas.
    No toda anomalía revela una señal aprovechable: distinguir defecto, límite
    del instrumento y variabilidad antes de proponer cambios.
+   Registra qué esperabas y qué observaste; prueba qué explicación queda en
+   pie y cierra la vía si no aporta evidencia nueva.
 3. **Separar evidencia de hipótesis.** En análisis técnicos, distinguir
    **hechos verificados**, **hipótesis de diseño** y **validación requerida**.
    «No evaluable» es un resultado legítimo: indicar qué evidencia falta y la
