@@ -41,6 +41,24 @@ conformes con lo que dicta el manual: si lo existente no resuelve un problema
 verificado, explora otra vía y diseña la pieza mínima que haga falta. Si una
 regla más simple resuelve mejor el problema, eso también es inventar.
 
+### Visión: aprender relaciones, no solo encontrar textos parecidos
+
+Construir una memoria asociativa que aprenda del uso y de las regularidades
+del corpus qué recuerdos se relacionan, en qué contexto y por qué pistas se
+puede volver a ellos. El motor debe poder aprender y proponer asociaciones sin
+pedir confirmación para cada enlace. El agente interpreta las pistas; una
+confirmación explícita puede reforzar o autorizar un aprendizaje específico,
+pero no sustituye el aprendizaje asociativo ni convierte una pista en evidencia.
+
+Explorar esta vía con señales locales: puentes y *concept hubs*, dimensiones,
+sinónimos, sustantivos clave, rareza, coocurrencia y grafo sináptico. **El veto es
+a depender de modelos neuronales preentrenados de embeddings y de una base
+vectorial como fundamento de la recuperación, no a los vectores matemáticos.**
+PPMI+SVD y SDM son representaciones locales compatibles con esta visión.
+Empezar por la regla interpretable más simple; usar una neurona especializada
+solo donde se demuestre que la regla no basta. La meta es recuperar por pistas
+nuevas sin confundir cercanía con pertinencia ni sacrificar lo que ya funciona.
+
 ### Conductas obligatorias
 
 1. **Partir de primeros principios.** Descomponer el problema en datos, señales,
