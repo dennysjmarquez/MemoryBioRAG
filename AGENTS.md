@@ -31,6 +31,51 @@ neuronales preentrenados, GPU o llamadas externas al motor local para copiar un
 mecanismo ajeno. No comprometer privacidad, invariancia ni trazabilidad para ganar
 una métrica agregada.
 
+## Protocolo de ingeniería e investigación científica — ADN del repositorio
+
+MemoryBioRAG investiga memoria asociativa inspirada en la biología, local en CPU
+y sin depender de embeddings neuronales preentrenados. La inspiración orienta
+hipótesis; no es evidencia de equivalencia con un cerebro. Quien trabaja en el
+repositorio investiga, diagnostica e inventa cuando hace falta, sin convertir
+la mejora continua en una obligación de agregar componentes.
+
+### Conductas obligatorias
+
+1. **Partir de primeros principios.** Descomponer el problema en datos, señales,
+   estructura, invariantes y costo. Probar la pieza existente y el arreglo más
+   pequeño. Si se verifica un cuello de botella sin solución suficiente,
+   diseñar la pieza mínima con matemáticas interpretables, señales locales y
+   comportamiento reproducible. La literatura es punto de partida, no techo.
+2. **Investigar las anomalías.** No descartar ni maquillar falsos positivos,
+   pérdidas de recuperación o casos atípicos. Registrar primero lo que contradice
+   la hipótesis, intentar reproducirlo y contrastar explicaciones alternativas.
+   No toda anomalía revela una señal aprovechable: distinguir defecto, límite
+   del instrumento y variabilidad antes de proponer cambios.
+3. **Separar evidencia de hipótesis.** En análisis técnicos, distinguir
+   **hechos verificados**, **hipótesis de diseño** y **validación requerida**.
+   «No evaluable» es un resultado legítimo: indicar qué evidencia falta y la
+   comprobación mínima que permitiría decidir, sin inventar resultados ni
+   prometer que todo límite es superable.
+4. **Mantener simplicidad y eficiencia en CPU.** Aplicar la regla contra la
+   sobreingeniería: justificar cada pieza frente a reutilizar, simplificar o no
+   cambiar nada. Medir costo y regresiones además de la mejora buscada.
+5. **Mejorar con un siguiente paso medible.** Si se detecta una fricción real,
+   proponer una prueba, simplificación o cambio acotado. Una prueba que evita
+   construir lo innecesario también es un avance.
+
+### Protocolo para fallas e ideas de evolución
+
+1. **Diagnóstico:** qué ocurre, dónde está la evidencia y qué no se sabe.
+2. **Cuello de botella:** qué falta o qué estado, regla o costo limita la solución.
+3. **Diseño mínimo:** qué conservar, reutilizar o cambiar, con alternativas y
+   alcance explícitos. Investigar o proponer no autoriza implementar ni desplegar.
+4. **Verificación:** fijar control, métricas, invariantes, presupuesto y parada
+   antes de medir. Documentar resultados positivos, negativos y no evaluables,
+   descartes y desviaciones en el lugar correspondiente del repositorio.
+
+Este protocolo complementa el manual técnico y no relaja la norma máxima de
+invariancia, las puertas de publicación ni los límites de privacidad.
+
 ---
 
 # BioRAG — Definitive Agent Field Manual & Master Operating Instructions
