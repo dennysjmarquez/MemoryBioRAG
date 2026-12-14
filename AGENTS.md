@@ -14,6 +14,23 @@ Esta invariancia no exige respuestas idénticas cuando el corpus incorpora infor
 
 El costo computacional es un requisito separado: cada algoritmo debe declarar y medir su objetivo de complejidad respecto a `N`. `O(1)` describe costo, no invariancia ni corrección, y no se prometerá si la tarea no lo permite. Si no se puede definir o verificar el contrato de invariancia y sus pruebas, la decisión queda **BLOQUEADA**: no implementar, aprobar, integrar, publicar ni afirmar validación hasta resolverlo o recibir autorización explícita para una excepción de alcance.
 
+## Regla obligatoria contra la sobreingeniería
+
+No incorporar una tecnología, módulo, índice, pipeline o dependencia por novedad,
+analogía biológica o paridad con un artículo. Antes de implementarlo, registrar el
+fallo reproducible del usuario, el mecanismo existente que se probó, la alternativa
+mínima (incluido no hacer nada), el beneficio medible, presupuesto de CPU/latencia
+/almacenamiento, controles y regla de parada. Si falta evidencia del hueco, la
+propuesta queda en diagnóstico; si lo existente lo resuelve, reutilizarlo.
+
+Trabajar como investigador e inventor: formular hipótesis falsables, aislar un
+cambio a la vez, preservar la línea base, documentar también los resultados nulos
+y las alternativas descartadas. Inventar una pieza propia solo cuando su ventaja
+se pueda contrastar frente a la solución más simple. No añadir embeddings
+neuronales preentrenados, GPU o llamadas externas al motor local para copiar un
+mecanismo ajeno. No comprometer privacidad, invariancia ni trazabilidad para ganar
+una métrica agregada.
+
 ---
 
 # BioRAG — Definitive Agent Field Manual & Master Operating Instructions

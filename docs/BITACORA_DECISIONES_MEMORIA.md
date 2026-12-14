@@ -21,3 +21,29 @@ Este índice permite retomar el trabajo sin el historial del chat. Enlaza la dec
 1. **Antes de ejecutar:** registrar pregunta, hipótesis, versión y entorno, insumos y controles, alternativas descartadas y por qué, métricas con denominadores, puertas y condición de parada. Si un insumo es privado, publicar su descripción y conservar su referencia detallada solo en el equipo autorizado.
 2. **Al cerrar:** añadir qué se ejecutó realmente, resultados agregados, fallos técnicos o desviaciones, qué no se pudo medir y qué decisión se tomó. Distinguir *fracaso* de *no evaluable*. No reescribir el criterio original para acomodar el resultado: enlazar una enmienda fechada.
 3. **Al cablear o proponer publicación:** enlazar implementación, tests, alcance y forma de desactivar o revocar; separar prueba de funcionamiento de evidencia de utilidad. Para distribución, verificar privacidad del árbol y de los paquetes finales. El manifiesto de Stable excluye bases y snapshots, pero eso no certifica el origen del snapshot QA versionado en el repositorio de desarrollo.
+
+## Comparación con otros sistemas neuro-inspirados
+
+**Decisión:** usar la auditoría comparativa como mapa de preguntas, no como lista
+de partes por implementar. No adoptar la hoja de ruta de seis fases como bloque.
+La arquitectura combina recuperación léxica, grafo sináptico y señales locales
+(PPMI+SVD y SDM); no necesita una base vectorial de embeddings preentrenados.
+Propagación asociativa, olvido y consolidación ya resuelven parte de los problemas
+que otros trabajos atacan con mecanismos distintos. Eso no implica equivalencia
+ni superioridad en benchmarks no comparables.
+
+- **Diagnóstico condicional:** si aparecen fallos reales de vigencia o conflicto,
+  empezar por las fechas, procedencia y correcciones explícitas ya existentes;
+  probar un caso con fuente verificable antes de proponer versionado general,
+  extracción de gist o propagación de contradicciones.
+- **No adoptar por ahora:** PPR como ruta principal (existe antecedente de
+  descarte interno), recuperación densa aprendida, resúmenes globales de
+  comunidades, prospección generativa, replay entrenable o memoria embodied.
+  Son mecanismos distintos, no obligaciones de una memoria asociativa local.
+- **Alternativa propia si se demuestra un hueco:** seguir una conexión acotada
+  con procedencia hasta un original verificable, como suplemento, sin sustituir
+  la página base. No añadirla antes de mostrar qué caso falla con la vía actual.
+
+Sin implementación ni cambio de pruebas en curso. Los nombres de artículos no
+son evidencia de utilidad para BioRAG. Ver la regla contra la sobreingeniería
+en [AGENTS.md](../AGENTS.md).
