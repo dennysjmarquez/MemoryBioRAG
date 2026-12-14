@@ -80,6 +80,26 @@ regla más simple resuelve mejor el problema, eso también es inventar.
 Este protocolo complementa el manual técnico y no relaja la norma máxima de
 invariancia, las puertas de publicación ni los límites de privacidad.
 
+### Arranque con contexto cero
+
+Antes de proponer arquitectura o editar código, leer [CONSTITUTION.md](CONSTITUTION.md)
+(principios y límites) y el resumen vigente de [README.md](README.md) (mapa del
+sistema). Para saber si una idea ya se probó, consultar [EXPERIMENTS.md](EXPERIMENTS.md),
+[CHANGELOG.md](CHANGELOG.md) y, para memoria asociativa, la
+[bitácora de decisiones](docs/BITACORA_DECISIONES_MEMORIA.md). Seguir los enlaces
+al protocolo y al ejecutor relevantes: buscar también intentos fallidos y
+alternativas descartadas antes de abrir otro experimento.
+
+### Regla obligatoria: no romper lo que ya funciona
+
+Antes de editar, revisar el estado de Git y rastrear quién usa lo que se va a
+tocar: llamadores, contratos, valores por defecto y otros flujos afectados.
+Fijar qué debe permanecer intacto y cómo verificarlo. Aplicar el cambio mínimo,
+sin pisar cambios ajenos ni reescribir piezas vecinas para resolver la tarea.
+Antes de darlo por terminado, revisar el diff y probar **tanto la mejora como
+los flujos existentes que comparten el código**. Si una comprobación relevante
+no se puede ejecutar, indicar qué queda sin verificar; no darla por aprobada.
+
 ### Ubicación de experimentos y documentación
 
 - El código canónico de un experimento del repositorio vive en
