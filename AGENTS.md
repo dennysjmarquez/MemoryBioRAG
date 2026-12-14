@@ -80,6 +80,18 @@ regla más simple resuelve mejor el problema, eso también es inventar.
 Este protocolo complementa el manual técnico y no relaja la norma máxima de
 invariancia, las puertas de publicación ni los límites de privacidad.
 
+### Ubicación de experimentos y documentación
+
+- El código canónico de un experimento del repositorio vive en
+  `scripts/experimentos/`; su protocolo, decisiones, fallos y cierre viven en
+  `docs/`. Enlazar el ejecutor desde el protocolo con rutas relativas al repo.
+- Mantener **una sola fuente canónica** por ejecutor o documento. Si hace falta
+  una copia para descarga, derivarla de esa fuente; no mantener dos versiones
+  a mano. No mover ni sustituir artefactos congelados de una corrida activa.
+- Versionar solo código y documentación aptos para publicación, y resultados
+  agregados autorizados. Bases, consultas privadas, manifiestos de casos,
+  credenciales y logs privados quedan fuera del repositorio.
+
 ---
 
 # BioRAG — Definitive Agent Field Manual & Master Operating Instructions
