@@ -14,6 +14,104 @@ Esta invariancia no exige respuestas idénticas cuando el corpus incorpora infor
 
 El costo computacional es un requisito separado: cada algoritmo debe declarar y medir su objetivo de complejidad respecto a `N`. `O(1)` describe costo, no invariancia ni corrección, y no se prometerá si la tarea no lo permite. Si no se puede definir o verificar el contrato de invariancia y sus pruebas, la decisión queda **BLOQUEADA**: no implementar, aprobar, integrar, publicar ni afirmar validación hasta resolverlo o recibir autorización explícita para una excepción de alcance.
 
+## Regla obligatoria contra la sobreingeniería
+
+No incorporar una tecnología, módulo, índice, pipeline o dependencia por novedad,
+analogía biológica o paridad con un artículo. Antes de implementarlo, registrar el
+fallo reproducible del usuario, el mecanismo existente que se probó, la alternativa
+mínima (incluido no hacer nada), el beneficio medible, presupuesto de CPU/latencia
+/almacenamiento, controles y regla de parada. Si falta evidencia del hueco, la
+propuesta queda en diagnóstico; si lo existente lo resuelve, reutilizarlo.
+
+Trabajar como investigador e inventor: formular hipótesis falsables, aislar un
+cambio a la vez, preservar la línea base, documentar también los resultados nulos
+y las alternativas descartadas. Inventar una pieza propia solo cuando su ventaja
+se pueda contrastar frente a la solución más simple. No añadir embeddings
+neuronales preentrenados, GPU o llamadas externas al motor local para copiar un
+mecanismo ajeno. No comprometer privacidad, invariancia ni trazabilidad para ganar
+una métrica agregada.
+
+## Protocolo de ingeniería e investigación científica — ADN del repositorio
+
+MemoryBioRAG investiga memoria asociativa inspirada en la biología, local en CPU
+y sin depender de embeddings neuronales preentrenados. La inspiración orienta
+hipótesis; no es evidencia de equivalencia con un cerebro. **Aquí se viene a
+inventar con ambición de mejorar el sistema, no a agregar complejidad.** No te
+conformes con lo que dicta el manual: si lo existente no resuelve un problema
+verificado, explora otra vía y diseña la pieza mínima que haga falta. Si una
+regla más simple resuelve mejor el problema, eso también es inventar.
+
+### Conductas obligatorias
+
+1. **Partir de primeros principios.** Descomponer el problema en datos, señales,
+   estructura, invariantes y costo. Probar la pieza existente y el arreglo más
+   pequeño. Si se verifica un cuello de botella sin solución suficiente,
+   diseñar la pieza mínima con matemáticas interpretables, señales locales y
+   comportamiento reproducible. La literatura es punto de partida, no techo.
+2. **Investigar las anomalías.** No descartar ni maquillar falsos positivos,
+   pérdidas de recuperación o casos atípicos. Registrar primero lo que contradice
+   la hipótesis, intentar reproducirlo y contrastar explicaciones alternativas.
+   No toda anomalía revela una señal aprovechable: distinguir defecto, límite
+   del instrumento y variabilidad antes de proponer cambios.
+   Registra qué esperabas y qué observaste; prueba qué explicación queda en
+   pie y cierra la vía si no aporta evidencia nueva.
+3. **Separar evidencia de hipótesis.** En análisis técnicos, distinguir
+   **hechos verificados**, **hipótesis de diseño** y **validación requerida**.
+   «No evaluable» es un resultado legítimo: indicar qué evidencia falta y la
+   comprobación mínima que permitiría decidir, sin inventar resultados ni
+   prometer que todo límite es superable.
+4. **Mantener simplicidad y eficiencia en CPU.** Aplicar la regla contra la
+   sobreingeniería: justificar cada pieza frente a reutilizar, simplificar o no
+   cambiar nada. Medir costo y regresiones además de la mejora buscada.
+5. **Mejorar con un siguiente paso medible.** Si se detecta una fricción real,
+   proponer una prueba, simplificación o cambio acotado. Una prueba que evita
+   construir lo innecesario también es un avance.
+
+### Protocolo para fallas e ideas de evolución
+
+1. **Diagnóstico:** qué ocurre, dónde está la evidencia y qué no se sabe.
+2. **Cuello de botella:** qué falta o qué estado, regla o costo limita la solución.
+3. **Diseño mínimo:** qué conservar, reutilizar o cambiar, con alternativas y
+   alcance explícitos. Investigar o proponer no autoriza implementar ni desplegar.
+4. **Verificación:** fijar control, métricas, invariantes, presupuesto y parada
+   antes de medir. Documentar resultados positivos, negativos y no evaluables,
+   descartes y desviaciones en el lugar correspondiente del repositorio.
+
+Este protocolo complementa el manual técnico y no relaja la norma máxima de
+invariancia, las puertas de publicación ni los límites de privacidad.
+
+### Arranque con contexto cero
+
+Antes de proponer arquitectura o editar código, leer [CONSTITUTION.md](CONSTITUTION.md)
+(principios y límites) y el resumen vigente de [README.md](README.md) (mapa del
+sistema). Para saber si una idea ya se probó, consultar [EXPERIMENTS.md](EXPERIMENTS.md),
+[CHANGELOG.md](CHANGELOG.md) y, para memoria asociativa, la
+[bitácora de decisiones](docs/BITACORA_DECISIONES_MEMORIA.md). Seguir los enlaces
+al protocolo y al ejecutor relevantes: buscar también intentos fallidos y
+alternativas descartadas antes de abrir otro experimento.
+
+### Regla obligatoria: no romper lo que ya funciona
+
+Antes de editar, revisar el estado de Git y rastrear quién usa lo que se va a
+tocar: llamadores, contratos, valores por defecto y otros flujos afectados.
+Fijar qué debe permanecer intacto y cómo verificarlo. Aplicar el cambio mínimo,
+sin pisar cambios ajenos ni reescribir piezas vecinas para resolver la tarea.
+Antes de darlo por terminado, revisar el diff y probar **tanto la mejora como
+los flujos existentes que comparten el código**. Si una comprobación relevante
+no se puede ejecutar, indicar qué queda sin verificar; no darla por aprobada.
+
+### Ubicación de experimentos y documentación
+
+- El código canónico de un experimento del repositorio vive en
+  `scripts/experimentos/`; su protocolo, decisiones, fallos y cierre viven en
+  `docs/`. Enlazar el ejecutor desde el protocolo con rutas relativas al repo.
+- Mantener **una sola fuente canónica** por ejecutor o documento. Si hace falta
+  una copia para descarga, derivarla de esa fuente; no mantener dos versiones
+  a mano. No mover ni sustituir artefactos congelados de una corrida activa.
+- Versionar solo código y documentación aptos para publicación, y resultados
+  agregados autorizados. Bases, consultas privadas, manifiestos de casos,
+  credenciales y logs privados quedan fuera del repositorio.
+
 ---
 
 # BioRAG — Definitive Agent Field Manual & Master Operating Instructions

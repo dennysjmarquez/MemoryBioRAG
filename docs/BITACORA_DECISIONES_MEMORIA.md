@@ -1,0 +1,49 @@
+# Bitácora de decisiones de memoria asociativa
+
+Este índice permite retomar el trabajo sin el historial del chat. Enlaza la decisión, su evidencia y sus límites. Una observación de laboratorio no es una autorización de despliegue.
+
+## Tres piezas que no se deben confundir
+
+| Pieza | Qué decide y por qué se conectó ahí | Evidencia y límite |
+|---|---|---|
+| **Fuerza de vínculo** | Solo escoge el peso inicial de nuevas aristas `co_ocurrencia` durante consolidación. Las reglas existentes deciden si nacen; peso inicial, refuerzo y poda son decisiones separadas. No se extendió el juez al guardado inmediato, a otros tipos ni a aristas existentes. Se conserva el peso histórico si el juez no puede decidir, no por el mero hecho de ver pocas señales. | [Contrato vigente y sonda previa](PROTOCOLO_COMPARACION_MEMORIA_ASOCIATIVA.md#peso-de-nacimiento-prueba-en-sombra-desarrollo), [cierre v36.3](CIERRE_VERSION_36_3.md#2-fuerza-de-vínculo-y-comunicaciones) y [piloto MCP](PILOTO_FUERZA_VINCULO_MCP.md): hubo rescates y una pérdida protegida. Dos aristas al tope en la prueba de cableado no demuestran saturación general. En `3fafc52`, el modelo con cinco señales nulas da aproximadamente 0,634; es un cálculo, no una frecuencia medida. [Comparación emparejada del peso de nacimiento](PRERREGISTRO_PESO_NACIMIENTO.md): diseñada, no ejecutada. |
+| **Selector cortical** | Propone recuerdos en un suplemento, separado de las rutas confirmadas y de la página base. La consulta no reconstruye la caché; al detectar una versión distinta de la base, el canal se abstiene en vez de usar un índice viejo. | [Diseño en sombra](NEURONA_CORTICAL_SOMBRA.md), [márgenes y calibración](MARGEN_CORTICAL_DESARROLLO.md), [QA previa a publicación](QA_CORTICAL_PREPUBLICACION.md). El rescate fuera de candidatos brutos no quedó evaluado: un denominador vacío no significa cero errores ni mejora demostrada. |
+| **Rutas de corrección** | Aprenden del par fallo → éxito con evidencia de una acción explícita. Son revocables y no reordenan la base. El suplemento y su diagnóstico no son otro motor de ranking. `error_lectura` distingue fallo interno de búsqueda sin coincidencias. | [Contrato y controles](RUTAS_CORRECCION.md#trazabilidad-de-rutas-confirmadas-en-mcp-local), [prerregistro v1](PROTOCOLO_RUTAS_EPISODICAS_PRERREGISTRO.md) y [cierre de v1](ESTADO_Y_SIGUIENTE_PASO.md). No se reutiliza v1 para ajustar umbrales. |
+
+## Rutas: qué se descartó, qué está abierto
+
+- **Captura natural:** [v2.1](PROTOCOLO_RUTAS_EPISODICAS_V2_1.md) quedó suspendida tras la [sonda de viabilidad](SONDA_VIABILIDAD_RUTAS_V2_1.md). El [diseño ulterior de observación](DISENO_CAPTURA_REAL_RUTAS.md) no implica activación: el último inventario informado fue cero confirmadas no revocadas y cero utilizables. No crear rutas artificiales para pasar esa puerta.
+- **Exploración sintética:** el [primer banco](PRERREGISTRO_BANCO_DESARROLLO_RUTAS.md) no permitió distinguir las coberturas requeridas; [cobertura y confianza](PRERREGISTRO_RUTAS_COBERTURA_Y_CONFIANZA.md) no pasó en los escenarios exigidos; la [competencia final](PRERREGISTRO_PUERTA_COMPETENCIA_RUTAS.md) tuvo cero oportunidades de veto en ambos escenarios obligatorios. No hubo puntuación comparativa final ni apertura de sello. No extender esos resultados a utilidad real.
+- **Banco real provocado, separado de lo natural:** sonda informada de 18/20 admitidas entre 1.359 elegibles. Se fijaron mínimos de admisión de 54/81 y mínimos con contexto de 45/68 para desarrollo/sello (80/120 casos). El desarrollo se lanzó una vez sobre copias desechables según el reporte del operador; aquí no se ha recibido un resultado final y el sello no está autorizado para apertura por este registro. El embudo es descriptivo y no cambia las puertas. El material local, el manifiesto, las huellas privadas, los identificadores, las consultas y la base no se incorporan al repositorio. No es una estimación de uso diario.
+
+## Cómo dejar una decisión reproducible
+
+1. **Antes de ejecutar:** registrar pregunta, hipótesis, versión y entorno, insumos y controles, alternativas descartadas y por qué, métricas con denominadores, puertas y condición de parada. Si un insumo es privado, publicar su descripción y conservar su referencia detallada solo en el equipo autorizado.
+2. **Al cerrar:** añadir qué se ejecutó realmente, resultados agregados, fallos técnicos o desviaciones, qué no se pudo medir y qué decisión se tomó. Distinguir *fracaso* de *no evaluable*. No reescribir el criterio original para acomodar el resultado: enlazar una enmienda fechada.
+3. **Al cablear o proponer publicación:** enlazar implementación, tests, alcance y forma de desactivar o revocar; separar prueba de funcionamiento de evidencia de utilidad. Para distribución, verificar privacidad del árbol y de los paquetes finales. El manifiesto de Stable excluye bases y snapshots, pero eso no certifica el origen del snapshot QA versionado en el repositorio de desarrollo.
+
+## Comparación con otros sistemas neuro-inspirados
+
+**Decisión:** usar la auditoría comparativa como mapa de preguntas, no como lista
+de partes por implementar. No adoptar la hoja de ruta de seis fases como bloque.
+La arquitectura combina recuperación léxica, grafo sináptico y señales locales
+(PPMI+SVD y SDM); no necesita una base vectorial de embeddings preentrenados.
+Propagación asociativa, olvido y consolidación ya resuelven parte de los problemas
+que otros trabajos atacan con mecanismos distintos. Eso no implica equivalencia
+ni superioridad en benchmarks no comparables.
+
+- **Diagnóstico condicional:** si aparecen fallos reales de vigencia o conflicto,
+  empezar por las fechas, procedencia y correcciones explícitas ya existentes;
+  probar un caso con fuente verificable antes de proponer versionado general,
+  extracción de gist o propagación de contradicciones.
+- **No adoptar por ahora:** PPR como ruta principal (existe antecedente de
+  descarte interno), recuperación densa aprendida, resúmenes globales de
+  comunidades, prospección generativa, replay entrenable o memoria embodied.
+  Son mecanismos distintos, no obligaciones de una memoria asociativa local.
+- **Alternativa propia si se demuestra un hueco:** seguir una conexión acotada
+  con procedencia hasta un original verificable, como suplemento, sin sustituir
+  la página base. No añadirla antes de mostrar qué caso falla con la vía actual.
+
+Sin implementación ni cambio de pruebas en curso. Los nombres de artículos no
+son evidencia de utilidad para BioRAG. Ver la regla contra la sobreingeniería
+en [AGENTS.md](../AGENTS.md).
