@@ -1566,6 +1566,10 @@ En el servidor MCP (`biorag_recordar`), cuando la confianza de la búsqueda dire
 
 ## 🧬 Canal 2 Integrado: Asociaciones Enriquecidas del Grafo Sináptico Real (v28.1)
 
+**Cómo un agente sigue un hilo.** `recordar` combina señales de recuperación para aterrizar en varios recuerdos de partida: texto y alias indexados, sustantivos clave, dimensiones y otras señales según el modo. Con `asociados=true`, la respuesta puede añadir el halo `asociaciones_enriquecidas` por resultado: vecinos del grafo con tipo y fuerza de vínculo. El agente puede usar una pista del halo para reformular y obtener un nuevo conjunto de partida, o reunir varios originales para reconstruir un concepto sin reescribir ningún nodo. No es un recorrido obligatorio nodo a nodo: cada nueva búsqueda vuelve a elegir sus entradas. «Consenso de señales» describe esta intuición, no un algoritmo de votación único ni un radio vectorial.
+
+Las [rutas de corrección](#neurona-cortical-hipocampal--recuperación-por-corrección) pueden aportar otra pista en un bloque separado cuando aplican; no sustituyen el Top 5 ni el halo. Este flujo explica cómo el agente puede encontrar más caminos, pero no atribuye una ganancia de recall a cada pieza sin medirla por separado. El diseño de vecindad por rasgos sin texto y sus límites están en la [bitácora](docs/BITACORA_DECISIONES_MEMORIA.md).
+
 **Problema:** el Canal 1 (ranking top-5 por `score_hibrido`) es un juego de suma cero y NO debe mezclarse con el halo asociativo. Lección del 13/08: la comunidad no sirve para re-rankear, sí para asociar. Antes de v28.0 el vecindario se exponía como CSV crudo (`largo_plazo.asociaciones`) sin fuerza de arista ni tipo de sinapsis.
 
 **Cambio (`core/memory_store.py` → `mcp_server.py`):**
