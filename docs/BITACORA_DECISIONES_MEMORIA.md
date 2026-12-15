@@ -49,3 +49,11 @@ son evidencia de utilidad para BioRAG. Ver la regla contra la sobreingeniería
 en [AGENTS.md](../AGENTS.md).
 
 - Diseño posterior al sello (no implementado): [confirmación explícita de candidatas en MCP](DISENO_CONFIRMAR_RUTA_MCP.md).
+
+### Idea para después del sello: vecindad por consenso de rasgos
+
+**Hipótesis, no tarea aprobada:** recuperar sin consulta textual por una combinación de rasgos compartidos —dimensiones, sustantivos clave y sinónimos— podría formar vecindades útiles y explicar qué pistas sostienen cada una. No es copiar el coseno: es buscar la misma capacidad de encontrar vecinos por otro camino. El modo actual sin texto admite dimensiones; no presupone que ya combine los tres tipos de señal. Revisar también islas, *concept hubs* y PPMI+SVD antes de inventar otra pieza.
+
+**Diagnóstico mínimo:** en una copia aislada, fijar de antemano ejemplos y vecinos pertinentes, incluidos vecinos engañosos. Comparar dimensiones solas contra coincidencia de familias de rasgos con etiquetas existentes, fuera del motor y sin índices nuevos. Medir vecinos pertinentes en Top 5 y rescates exclusivos sin pérdidas; solapamiento con islas y PPMI+SVD como diagnóstico, no como verdad. No contar un mismo término repetido entre campos como varias pruebas independientes.
+
+**Invariancia y parada:** congelar versión, ejemplos, configuración y conjunto irrelevante; comparar mismos vecinos y orden al añadir nodos irrelevantes, informando N antes/después. Presupuesto propuesto: hasta 20 casos pareados, CPU local, dos tamaños de corpus, sin barrer pesos ni umbrales; medir latencia y candidatos inspeccionados. Si falta evidencia de pertinencia, queda no evaluable; si no aporta vecinos útiles exclusivos, pierde vecinos pertinentes o cambia ante datos irrelevantes, no pasar a implementación. Una comparación con embeddings solo tendría sentido si se quiere sostener una ventaja frente a ellos; instrumento aislado, fuera del motor y con autorización previa. No correr nada durante el sello.
