@@ -47,3 +47,5 @@ ni superioridad en benchmarks no comparables.
 Sin implementación ni cambio de pruebas en curso. Los nombres de artículos no
 son evidencia de utilidad para BioRAG. Ver la regla contra la sobreingeniería
 en [AGENTS.md](../AGENTS.md).
+
+- Diseño posterior al sello (no implementado): [confirmación explícita de candidatas en MCP](DISENO_CONFIRMAR_RUTA_MCP.md).
