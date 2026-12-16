@@ -1137,6 +1137,7 @@ def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None, latent
         description=(
             "Consulta recuerdos y compara su contenido; no uses un resultado parecido como prueba de vigencia. Para un hecho vigente, añade contexto_vigencia. La búsqueda puede crear enlaces automáticos; no la trates como una operación garantizada de solo lectura.\n\n"
             "Evocá recuerdos de la memoria. Busca por texto, conexiones, relevancia y asociaciones.\n\n"
+            "Si un resultado o vecino encaja con una pista que tu hipótesis actual no explica, contrastalo con la pregunta original antes de repetir la búsqueda o responder.\n\n"
             "═══════════════════════════════════════════════════════\n"
             "MENTALIDAD FUNDAMENTAL — leer antes de usar este tool\n"
             "═══════════════════════════════════════════════════════\n"
