@@ -1,6 +1,6 @@
 # Prerregistro propuesto: señal explícita `confirmar_ruta` por MCP
 
-**Borrador para revisión.** No autoriza implementación, corridas, fusión del PR #57 ni publicación. El [diseño MCP](DISENO_CONFIRMAR_RUTA_MCP.md) define la interfaz. El [cierre anterior](CIERRE_BANCO_PROVOCADO_RUTAS.md) midió `vincular` con una regla mecánica: sus conteos no son una línea base de criterio del agente. No reutilizar sus episodios ni cambiar sus umbrales. El diagnóstico de guardas queda aparte.
+**Congelado para implementar la fase A en copias aisladas.** Base revisada: `b25a2bcc`, con las dos precisiones de contrato indicadas abajo. No autoriza el piloto con agentes, la fusión del PR #57 ni la publicación. El [diseño MCP](DISENO_CONFIRMAR_RUTA_MCP.md) define la interfaz. El [cierre anterior](CIERRE_BANCO_PROVOCADO_RUTAS.md) midió `vincular` con una regla mecánica: sus conteos no son una línea base de criterio del agente. No reutilizar sus episodios ni cambiar sus umbrales. El diagnóstico de guardas queda aparte.
 
 ## Identidad, vigencia y persistencia propuestas
 
@@ -35,6 +35,8 @@
 
 Propuesta de texto fijo: «🛤️ CANDIDATA DE RUTA — comprueba si responde la pregunta original antes de confirmar.» Solo en `recordar` (también al llamarlo por un alias de búsqueda, si existe), al emitir una candidata nueva y accionable: mostrar otra vez el mismo ID en JSON no repite el aviso. Ninguna llave en el prefijo; conservar el orden relativo de los demás avisos y la extracción del JSON. No repetir títulos, consultas ni argumentos del bloque `candidatas_ruta`; sin aviso para sugerencias ya aprendidas. Medir el costo incremental del aviso y del bloque por separado (tokens con el tokenizador del agente cuando esté disponible; si no, bytes UTF-8), y verificar cero texto nuevo en respuestas sin candidata.
 
-Publicar solo conteos agregados. Antes de implementar, revisar y congelar esta propuesta, los casos, el plan de comparación y los criterios de parada. Mantener abierto el PR #57 y trabajar posteriormente solo en copias aisladas. Superar el piloto no equivale a autorizar producción.
+Publicar solo conteos agregados. Antes de medir el piloto, congelar sus casos concretos y su configuración sin modificar los criterios de parada. Mantener abierto el PR #57 y trabajar posteriormente solo en copias aisladas. Superar el piloto no equivale a autorizar producción.
 
 **Compatibilidad con el flag apagado:** el `scope` de las rutas promovidas vía `confirmar_ruta` debe ser visible en `biorag rutas listar` y en la salida de `biorag rutas revocar`, sin exponer identidades internas; para cualquier tabla nueva, verificar `core/migrate.py`, `core/schema_status.py` y `core/lifecycle.py` incluso con el flag apagado, conforme a `AGENTS.md`.
+
+**Precisiones de contrato:** comprobar pertenencia y TTL antes de consultar si el nodo está activo o cambió de sello. Con `BIORAG_RUTAS_CORRECCION=0`, no emitir candidatas y rechazar `confirmar_ruta` sin mutar la base.

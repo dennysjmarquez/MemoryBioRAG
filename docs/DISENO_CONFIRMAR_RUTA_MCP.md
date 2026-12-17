@@ -1,8 +1,8 @@
 # Diseño pendiente: confirmar una candidata de ruta en MCP
 
-**Estado:** diseño para después del sello, no implementado ni prerregistrado. El sello actual prueba la señal de `vincular` y no valida esta interfaz. No cambiar ejecutores, banco, umbrales ni corrida. Antes de implementar, revisar resultados, dependencias y autorización; acordar criterios de evaluación antes de medir.
+**Estado:** diseño para después del sello, con prerregistro de fase A congelado, sin integración MCP. El sello actual prueba la señal de `vincular` y no valida esta interfaz. No cambiar ejecutores, banco, umbrales ni corrida. Antes de implementar, revisar resultados, dependencias y autorización; acordar criterios de evaluación antes de medir.
 
-Las precisiones de identidad, vigencia, atomicidad y evaluación están en el [prerregistro propuesto](PRERREGISTRO_CONFIRMAR_RUTA_MCP.md), pendiente de revisión.
+Las precisiones de identidad, vigencia, atomicidad y evaluación están en el [prerregistro propuesto](PRERREGISTRO_CONFIRMAR_RUTA_MCP.md), congelado para fase A.
 
 ## Por qué y para qué
 
