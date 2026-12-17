@@ -305,6 +305,24 @@ No reinventar un sistema de migración por módulo ni tocar `core/updater.py`:
      no lo cubre y obliga a parches paralelos incompletos.
    - Toda tabla nueva debe comprobarse con `expected_core_schema()` además de las suites
      de migración y lifecycle.
+4. **Un Step fallido nunca puede parecer éxito.** `prepare()` lanza `PreparationError`
+   con `failed_step` y los pasos completados; `core/lifecycle.py:main()` imprime JSON
+   `status=failed` y sale con código 1. El instalador (`install.py`) valida **solo el
+   exit code**; el actualizador (`core/updater.py`) exige además JSON `status=ok`,
+   `update_id` exacto y `database_status=ready`. Un componente que reportara fallo en
+   JSON con exit 0 pasaría el instalador: cualquier fallo = exit 1, sin excepción.
+5. **Dos rollbacks distintos, no confundirlos.** El `SAVEPOINT` del componente deshace
+   **solo su propia transacción** (esquema incompatible → cero cambios, datos
+   intactos). La restauración completa (git + pip + archivo de DB) existe **solo** en
+   `core/updater.py:rollback_update()`: `python -m core.lifecycle` directo, sin
+   actualizador, sale con exit 1 pero no restaura por sí solo (salvo dentro de
+   `core/migrate.py:_migrate`, dueño de su propio backup). Si el fallo ocurre en un
+   Step posterior a `database-schema`, se reintenta de forma idempotente: no deshacer
+   borrando tablas.
+6. **`STEPS` no es la única entrada de preparación.** `python -m core.migrate` y el
+   arranque del core (`core/memory/schema.py`) no ejecutan `STEPS`; un componente
+   preparado solo desde un Step queda sin preparar en esas rutas. Por eso el punto 3
+   exige invocar el mismo `ensure_*_schema` desde ambos caminos.
 
 **Límites actuales:** backend de aplicación para checkouts Git. Wheels/ZIP sin Git y
 instalaciones gestionadas requieren su gestor y lifecycle posterior; no inventar
