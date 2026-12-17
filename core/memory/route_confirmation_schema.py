@@ -9,17 +9,27 @@ DDL = (f'''CREATE TABLE {TABLE} (
     episode_id TEXT NOT NULL,
     target TEXT NOT NULL,
     stamp TEXT NOT NULL,
-    failed_query TEXT NOT NULL,
-    reformulation TEXT NOT NULL,
-    context TEXT NOT NULL,
+    failed_query TEXT,
+    reformulation TEXT,
+    context TEXT,
+    created_at REAL NOT NULL,
+    confirmed_at REAL,
     expires_at REAL NOT NULL,
     verdict TEXT CHECK(verdict IN ('confirmar', 'descartar')),
-    outcome TEXT CHECK(outcome IN ('promoted', 'abstained')),
-    CHECK(outcome IS NULL OR (verdict IS NOT NULL AND verdict = 'confirmar'))
+    outcome TEXT CHECK(outcome IN ('promoted', 'abstained', 'expired')),
+    CHECK((verdict IS 'confirmar') = (confirmed_at IS NOT NULL)),
+    CHECK(outcome IS NULL OR verdict IS 'confirmar' OR (outcome = 'expired' AND verdict IS NULL)),
+    CHECK(
+        (outcome IS NULL AND verdict IS NOT 'descartar'
+         AND failed_query IS NOT NULL AND reformulation IS NOT NULL AND context IS NOT NULL)
+        OR ((outcome IS NOT NULL OR verdict IS 'descartar')
+         AND failed_query IS NULL AND reformulation IS NULL AND context IS NULL)
+    )
 )''',)
 COLUMNS = {TABLE: (
     'candidate_id', 'memory_identity', 'connection_id', 'episode_id', 'target',
-    'stamp', 'failed_query', 'reformulation', 'context', 'expires_at', 'verdict', 'outcome',
+    'stamp', 'failed_query', 'reformulation', 'context', 'created_at', 'confirmed_at',
+    'expires_at', 'verdict', 'outcome',
 )}
 
 
