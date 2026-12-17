@@ -23,6 +23,8 @@ def _initialize(path):
     try:
         from core.contextual.schema import ensure_contextual_schema
         ensure_contextual_schema(memory.conn)
+        from core.memory.route_confirmation_schema import ensure_route_confirmation_schema
+        ensure_route_confirmation_schema(memory.conn)
         memory.conn.commit()
         from core.memory.correction_routes import CorrectionStore, verify_route_schema
         memory.conn.execute('BEGIN IMMEDIATE')
