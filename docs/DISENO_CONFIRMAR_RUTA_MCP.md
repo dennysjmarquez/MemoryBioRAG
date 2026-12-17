@@ -2,6 +2,8 @@
 
 **Estado:** diseño para después del sello, no implementado ni prerregistrado. El sello actual prueba la señal de `vincular` y no valida esta interfaz. No cambiar ejecutores, banco, umbrales ni corrida. Antes de implementar, revisar resultados, dependencias y autorización; acordar criterios de evaluación antes de medir.
 
+Las precisiones de identidad, vigencia, atomicidad y evaluación están en el [prerregistro propuesto](PRERREGISTRO_CONFIRMAR_RUTA_MCP.md), pendiente de revisión.
+
 ## Por qué y para qué
 
 Al reformular, `recordar` puede detectar que apareció un nodo nuevo, pero no saber si resuelve la pregunta original. Queremos que el agente pueda indicarlo sin molestar al usuario ni inventar un vínculo. `vincular` une recuerdos; `feedback` refuerza o debilita un recuerdo según su utilidad. Se descarta sobrecargar ambas herramientas: sus contratos quedan intactos. La herramienta nueva, `confirmar_ruta`, registra únicamente un veredicto sobre una candidata; no conecta nodos, no cambia pesos y no promueve al instante.
@@ -10,7 +12,7 @@ Al reformular, `recordar` puede detectar que apareció un nodo nuevo, pero no sa
 
 En `core/mcp_server/search.py`, `recordar` antepone los avisos de `_warnings` al JSON. Añadir a esa lista, solo cuando se emita una candidata nueva y una vez por ID, siguiendo el estilo español existente: emoji, etiqueta en mayúsculas y acción breve. Conservar los demás avisos, su orden relativo y el separador actual; anexar el nuevo aviso sin sustituir avisos de brecha, fecha u otros. No emitirlo en respuestas donde no haya candidata accionable. **Ninguna llave literal en el prefijo**, incluso si un título contiene llaves: usar un aviso fijo y dejar los datos variables en el JSON. Agrupar los textos en constantes para una traducción futura, sin introducir un sistema de traducción ahora.
 
-> 🛤️ CANDIDATA DE RUTA — AÚN NO APRENDIDA. Revisa si el recuerdo de candidatas_ruta responde tu pregunta original. Si responde, llama a confirmar_ruta con su candidata_id y veredicto confirmar: al consolidar, BioRAG puede aprender a sugerirlo ante una búsqueda parecida. Si no responde, usa descartar. Si no estás seguro, no confirmes.
+> 🛤️ CANDIDATA DE RUTA — comprueba si responde la pregunta original antes de confirmar.
 
 En el JSON local, `candidatas_ruta` acompaña a `sugerencias_confirmadas` sin alterar el Top 5, sus campos u orden. Cada entrada lleva el ID emitido por el servidor, referencia al recuerdo, consulta original, reformulación y argumentos de llamada para ambas opciones, sin un veredicto preseleccionado. No duplicar el cuerpo del recuerdo ni exportar consultas o IDs a registros, métricas o informes. Las sugerencias ya aprendidas son pistas y **no requieren confirmación**: identificarlo brevemente en los metadatos del suplemento, sin modificar resultados base ni romper consumidores. Repetir los términos `candidata`, `candidatas_ruta`, `confirmar_ruta` y `candidata_id` en el aviso, JSON y descripciones de ambas herramientas. Una pista no es evidencia.
 
