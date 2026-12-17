@@ -279,6 +279,33 @@ Checklist bloqueante para cada extensión:
 - Actualizar `docs/ACTUALIZACIONES_Y_CICLO_DE_VIDA.md` y documentación de la tool si cambia
   la interfaz. No atribuir pruebas históricas a código nuevo sin volver a ejecutarlas.
 
+#### Patrón canónico para tablas SQLite nuevas (cero ruedas nuevas)
+
+No reinventar un sistema de migración por módulo ni tocar `core/updater.py`:
+
+1. **`core/updater.py` y `core/lifecycle.py` (`STEPS`) ya orquestan el ciclo completo**
+   (`backup -> fast-forward -> pip -> python -m core.lifecycle -> inspect_database`).
+   No añadir lógica específica por tabla dentro del actualizador.
+2. **Seguir el patrón único de `core/contextual/schema.py` (`ensure_*_schema(conn)`):**
+   - Declarar `DDL` y `COLUMNS` en el módulo propietario del esquema.
+   - Usar `SAVEPOINT` (sin `executescript`, respetando transacciones externas o abriendo
+     `BEGIN IMMEDIATE` si no hay transacción activa).
+   - Verificar columnas existentes y fallar visiblemente ante esquema incompatible
+     (nunca borrar ni reconstruir silenciosamente una tabla con datos).
+   - Funcionar de forma idempotente incluso con todos los flags en `0`, y **nunca**
+     crearse ni migrarse desde lectores (`buscar`, `recordar`, `confirmar_ruta`).
+3. **Una sola fuente entre arranque, migración y `expected_core_schema()`:**
+   - Invocar la preparación aditiva tanto desde `core/memory/schema.py`
+     (`_crear_estructura_cerebral` y `_crear_tablas_nuevas_si_faltan`) como desde
+     `core/migrate.py`.
+   - `core/schema_status.py:expected_core_schema()` abre `SQLiteMemoryBioRAG(":memory:")`
+     para derivar automáticamente las tablas/índices/triggers esperados. Si un esquema
+     solo se llama en `core/migrate.py` y falta en `core/memory/schema.py` (brecha
+     detectada en `correction_routes_*` y `cortical_generation_v1`), `expected_core_schema()`
+     no lo cubre y obliga a parches paralelos incompletos.
+   - Toda tabla nueva debe comprobarse con `expected_core_schema()` además de las suites
+     de migración y lifecycle.
+
 **Límites actuales:** backend de aplicación para checkouts Git. Wheels/ZIP sin Git y
 instalaciones gestionadas requieren su gestor y lifecycle posterior; no inventar
 URLs de paquetes ni convertirlas a Git. No hay rollback global atómico entre Git,
