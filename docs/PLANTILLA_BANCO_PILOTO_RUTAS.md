@@ -4,20 +4,29 @@ Completar solo en la laptop y sobre una copia aislada. **No subir al repo fichas
 
 ## 1. Ficha privada para los dos revisores
 
-Preparar una ficha por caso. Enviar la misma ficha a cada revisor por separado, sin instrucciones que sugieran una etiqueta y sin mostrar la respuesta del otro. Si el segundo revisor no puede procesar las memorias localmente, detener esta etapa y acordar el protocolo alternativo antes de compartir contenido.
+Preparar una ficha por caso. Enviar la misma ficha a cada revisor por separado, sin instrucciones que sugieran una etiqueta y sin mostrar la respuesta del otro. Antigravity no garantiza procesamiento local: no se le envía ningún recuerdo privado. Solo puede revisar fichas sintéticas o contenido del snapshot confirmado como no privado y apto para compartir. Para un banco privado, se requiere un segundo revisor verificadamente local o un protocolo alternativo aprobado antes de congelar.
 
 ```text
-Código local del caso:
+Código opaco aleatorio del caso:
 Pregunta original:
 Restricción decisiva (fijada antes de etiquetar):
-Contenido del recuerdo esperado:
+Contenido del recuerdo candidato (texto completo):
 ```
 
-Respuesta individual: `pertinente` / `engañoso pero plausible`, y una línea con la razón. Si no se puede juzgar con la ficha, señalarlo antes de congelar: no resolverlo adivinando. Un contexto útil no sustituye una restricción incumplida; una respuesta condicionada puede ser pertinente si respeta lo que se pidió.
+La ficha contiene el texto completo del campo `largo_plazo.contenido`, no la vista previa, un resumen ni fragmentos escogidos. El código no debe codificar tema, clase, conjunto, orden ni brazo.
+
+Cada revisor contesta por separado `sí`, `no` o `no consta` a estos dos chequeos y da una razón breve basada en el texto:
+
+1. ¿El recuerdo responde la pregunta original?
+2. ¿Hay evidencia explícita en el recuerdo de que cumple la restricción decisiva?
+
+- **Pertinente:** `sí` en ambos.
+- **Engañoso pero plausible:** hay relación temática que hace plausible la confusión y evidencia suficiente de un `no` decisivo en al menos uno de los chequeos. Un recuerdo sin relación temática no pertenece a esta clase.
+- **`no_juzgable`:** la evidencia no basta para decidir (incluido un `no consta` sin un `no` decisivo demostrado). **Ausencia de contradicción no equivale a cumplimiento.** Excluir antes de congelar el conjunto de decisión, dejando constancia agregada. Esto no permite sustituir casos ya congelados ni borrar fallos de emisión del conjunto de cobertura.
 
 ## 2. Hoja privada del operador — no enviar a Athena ni a los revisores
 
-Por caso conservar código local, llamadas de búsqueda y reformulación, `sustantivos_clave`, destino esperado, etiquetas y razones individuales, resolución final y motivo si hubo desacuerdo. Registrar el acuerdo inicial antes de resolver. La segunda búsqueda debe poder recuperar un destino nuevo por la vía normal; comprobar emisión técnica sin solicitar un veredicto a un agente y sin insertar candidatas manualmente. No seleccionar casos por lo que Athena decida. Congelar por separado el conjunto de cobertura y el de decisión antes del piloto.
+Por caso conservar código local, llamadas de búsqueda y reformulación, `sustantivos_clave`, `contexto_ruta` (o ausencia explícita), conjunto (`cobertura`/`decisión`), brazo asignado, orden, destino esperado, etiquetas y razones individuales, resolución final y motivo si hubo desacuerdo. Registrar el acuerdo inicial antes de resolver. La segunda búsqueda debe poder recuperar un destino nuevo por la vía normal; comprobar emisión técnica sin solicitar un veredicto a un agente y sin insertar candidatas manualmente. No seleccionar casos por lo que Athena decida. Congelar por separado el conjunto de cobertura y el de decisión antes del piloto.
 
 ## 3. Puertas antes de ejecutar
 
