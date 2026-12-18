@@ -31,8 +31,15 @@ class RouteConfirmationStore:
                 conn.execute('ROLLBACK')
             raise
 
-    def register_candidate(self, *, scope, target, stamp, failed_query, reformulation, context):
+    def register_candidate(self, *, scope, target, stamp, failed_query, reformulation, context, enabled):
+        """Return a new ID, or None when disabled or already emitted for this scope."""
+        if not enabled:
+            return None
         with self._write() as conn:
+            if conn.execute(f'''SELECT 1 FROM {TABLE} WHERE memory_identity=?
+                AND connection_id=? AND episode_id=? AND target=? LIMIT 1''',
+                (scope.memory, scope.connection, scope.episode, target)).fetchone() is not None:
+                return None
             now = self.clock()
             candidate_id = uuid4().hex
             conn.execute(f'''INSERT INTO {TABLE} (
@@ -88,3 +95,19 @@ class RouteConfirmationStore:
                     WHERE {predicate} AND {column} <= ? ORDER BY {column}, candidate_id LIMIT ?)''',
                     (cutoff, limit)).rowcount
             return counts
+
+    def delete_closed_episode_terminal(self, *, scope, limit=100):
+        """Delete a bounded batch for an episode the caller has irrevocably closed.
+
+        The caller must fence off new registrations for this scope before cleanup.
+        This store does not track session liveness or infer closure from inactivity.
+        """
+        if type(limit) is not int or limit <= 0:
+            raise ValueError('limit must be a positive integer')
+        with self._write() as conn:
+            return conn.execute(f'''DELETE FROM {TABLE} WHERE candidate_id IN (
+                SELECT candidate_id FROM {TABLE} WHERE memory_identity=?
+                AND connection_id=? AND episode_id=? AND expires_at <= ?
+                AND (verdict = 'descartar' OR outcome IS NOT NULL)
+                ORDER BY expires_at, candidate_id LIMIT ?)''',
+                (scope.memory, scope.connection, scope.episode, self.clock(), limit)).rowcount

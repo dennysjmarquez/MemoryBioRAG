@@ -25,9 +25,9 @@ def setup_store(tmp_path):
         yield path, db, now, RouteConfirmationStore(db, clock=lambda: now[0])
 
 
-def emit(store, db):
-    return store.register_candidate(scope=SCOPE, target='target',
-        stamp=read_active_original(db, 'target')[1], failed_query='q', reformulation='r', context='c')
+def emit(store, db, target='target'):
+    return store.register_candidate(scope=SCOPE, target=target,
+        stamp=read_active_original(db, 'target')[1], failed_query='q', reformulation='r', context='c', enabled=True)
 
 
 def resolve(store, cid, verdict='confirmar', **kwargs):
@@ -58,7 +58,7 @@ def test_concurrent_verdicts(setup_store, pair):
 
 def test_expiry_boundaries_and_scrub(setup_store):
     _, db, now, store = setup_store
-    confirmed, pending, other = [emit(store, db) for _ in range(3)]
+    confirmed, pending, other = [emit(store, db, target) for target in ('target', 'pending', 'other')]
     assert resolve(store, confirmed) == 'registrar'
     now[0] = 1299
     assert store.purge_expired()['pending_expired'] == 0
@@ -138,3 +138,58 @@ def test_last_second_before_candidate_deadline(setup_store):
     now[0] = 1299
     assert resolve(store, cid) == 'registrar'
     assert db.execute(f'SELECT confirmed_at FROM {TABLE}').fetchone() == (1299,)
+
+
+def test_flag_and_concurrent_registration(setup_store):
+    path, db, now, store = setup_store
+    params = dict(scope=SCOPE, target='target', stamp=read_active_original(db, 'target')[1],
+                  failed_query='q', reformulation='r', context='c')
+    db.execute('BEGIN IMMEDIATE')
+    assert store.register_candidate(**params, enabled=False) is None
+    assert db.in_transaction
+    db.rollback()
+    barrier = Barrier(2, timeout=5)
+
+    def register(_):
+        with closing(sqlite3.connect(path, timeout=5)) as conn:
+            barrier.wait()
+            return RouteConfirmationStore(conn, clock=lambda: now[0]).register_candidate(
+                **params, enabled=True)
+
+    with ThreadPoolExecutor(2) as pool:
+        ids = list(pool.map(register, range(2)))
+    assert ids.count(None) == 1
+    now[0] += 300
+    assert store.register_candidate(**params, enabled=True) is None
+    assert db.execute(f'SELECT candidate_id, expires_at FROM {TABLE}').fetchall() == [
+        (next(cid for cid in ids if cid is not None), 1300)]
+    for scope in (CandidateScope('other', 'connection', 'episode'),
+                  CandidateScope('memory', 'other', 'episode'),
+                  CandidateScope('memory', 'connection', 'other')):
+        assert store.register_candidate(**(params | {'scope': scope}), enabled=True)
+    assert store.register_candidate(**(params | {'target': 'other'}), enabled=True)
+
+
+def test_closed_episode_cleanup_preserves_pending_confirmed_and_other_scopes(setup_store):
+    _, db, now, store = setup_store
+    def register(target, scope=SCOPE):
+        return store.register_candidate(scope=scope, target=target, enabled=True,
+            stamp=read_active_original(db, 'target')[1], failed_query='q', reformulation='r', context='c')
+
+    discarded = register('target')
+    assert resolve(store, discarded, 'descartar') == 'registrar'
+    expired = register('expired')
+    other = register('other', CandidateScope('memory', 'connection', 'other'))
+    db.execute("INSERT INTO largo_plazo VALUES (1, 0, 'c', 'á', 'confirmed', 'activo')")
+    db.commit()
+    signal = register('confirmed')
+    assert resolve(store, signal) == 'registrar'
+    now[0] = 1299
+    assert store.delete_closed_episode_terminal(scope=SCOPE) == 0
+    now[0] = 1300
+    assert store.purge_expired()['pending_expired'] == 2
+    assert store.delete_closed_episode_terminal(scope=SCOPE, limit=1) == 1
+    assert store.delete_closed_episode_terminal(scope=SCOPE, limit=1) == 1
+    assert store.delete_closed_episode_terminal(scope=SCOPE, limit=1) == 0
+    assert set(db.execute(f'SELECT candidate_id, outcome FROM {TABLE}')) == {
+        (signal, None), (other, 'expired')}
