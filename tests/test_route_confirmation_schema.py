@@ -52,7 +52,7 @@ class RouteConfirmationSchemaTests(TestCase):
                 db.execute(ddl)
                 before = list(db.iterdump())
                 with self.assertRaisesRegex(sqlite3.DatabaseError, 'ROUTE_CONFIRMATION_SCHEMA_INCOMPATIBLE'):
-                    ensure_route_confirmation_schema(db)
+                    ensure_route_confirmation_schema(db, migrate_empty_legacy=True)
                 self.assertEqual(list(db.iterdump()), before)
                 self.assertFalse(db.in_transaction)
 
@@ -140,3 +140,38 @@ class RouteConfirmationSchemaTests(TestCase):
             ensure_route_confirmation_schema(db)
             self.assertEqual(db.execute(f'SELECT episode_id, opened_at FROM {OPEN_EPISODES}').fetchone(),
                              ('episode', None))
+
+
+class LegacyCandidateMigrationTests(TestCase):
+    def test_exact_empty_variant_requires_explicit_migration_and_is_idempotent(self):
+        from core.memory.route_confirmation_schema import _LEGACY_CANDIDATE_DDL
+
+        with closing(sqlite3.connect(':memory:')) as db:
+            db.execute(_LEGACY_CANDIDATE_DDL)
+            before = list(db.iterdump())
+            with self.assertRaisesRegex(sqlite3.DatabaseError, 'ROUTE_CONFIRMATION_SCHEMA_INCOMPATIBLE'):
+                ensure_route_confirmation_schema(db)
+            self.assertEqual(list(db.iterdump()), before)
+            ensure_route_confirmation_schema(db, migrate_empty_legacy=True)
+            verify_route_confirmation_schema(db)
+            after = list(db.iterdump())
+            ensure_route_confirmation_schema(db, migrate_empty_legacy=True)
+            self.assertEqual(list(db.iterdump()), after)
+
+    def test_legacy_with_rows_or_dependencies_is_preserved(self):
+        from core.memory.route_confirmation_schema import _LEGACY_CANDIDATE_DDL
+
+        for mutation in (
+            f"INSERT INTO {TABLE} VALUES ('id','m','c','e','t','s','q','r','x',0,NULL,NULL)",
+            f'CREATE INDEX extra ON {TABLE}(expires_at)',
+            f'CREATE TRIGGER extra AFTER INSERT ON {TABLE} BEGIN SELECT 1; END',
+            f'CREATE TABLE dependent (id TEXT REFERENCES {TABLE}(candidate_id))',
+        ):
+            with self.subTest(mutation=mutation), closing(sqlite3.connect(':memory:')) as db:
+                db.execute(_LEGACY_CANDIDATE_DDL)
+                db.execute(mutation)
+                db.commit()
+                before = list(db.iterdump())
+                with self.assertRaisesRegex(sqlite3.DatabaseError, 'ROUTE_CONFIRMATION_SCHEMA_INCOMPATIBLE'):
+                    ensure_route_confirmation_schema(db, migrate_empty_legacy=True)
+                self.assertEqual(list(db.iterdump()), before)

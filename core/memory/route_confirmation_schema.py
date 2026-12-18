@@ -3,6 +3,22 @@ import sqlite3
 
 TABLE = 'route_confirmation_candidates_v1'
 OPEN_EPISODES = 'route_confirmation_open_episodes_v1'
+# Exact unpublished development schema. It cannot supply verdict timestamps.
+_LEGACY_CANDIDATE_DDL = f'''CREATE TABLE {TABLE} (
+    candidate_id TEXT NOT NULL PRIMARY KEY,
+    memory_identity TEXT NOT NULL,
+    connection_id TEXT NOT NULL,
+    episode_id TEXT NOT NULL,
+    target TEXT NOT NULL,
+    stamp TEXT NOT NULL,
+    failed_query TEXT NOT NULL,
+    reformulation TEXT NOT NULL,
+    context TEXT NOT NULL,
+    expires_at REAL NOT NULL,
+    verdict TEXT CHECK(verdict IN ('confirmar', 'descartar')),
+    outcome TEXT CHECK(outcome IN ('promoted', 'abstained')),
+    CHECK(outcome IS NULL OR (verdict IS NOT NULL AND verdict = 'confirmar'))
+)'''
 _PREVIOUS_EPISODE_DDL = f'''CREATE TABLE {OPEN_EPISODES} (
     episode_id TEXT NOT NULL PRIMARY KEY,
     memory_identity TEXT NOT NULL,
@@ -74,7 +90,25 @@ def verify_route_confirmation_schema(connection):
             raise sqlite3.DatabaseError(f'ROUTE_CONFIRMATION_SCHEMA_INCOMPATIBLE: {name}')
 
 
-def ensure_route_confirmation_schema(connection):
+def _replace_empty_legacy_candidates(connection):
+    # Do not implicitly discard auxiliary objects or accept foreign references.
+    associated = connection.execute(
+        "SELECT 1 FROM main.sqlite_schema WHERE tbl_name = ? "
+        "AND type IN ('index', 'trigger') AND sql IS NOT NULL LIMIT 1", (TABLE,),
+    ).fetchone()
+    referenced = connection.execute(
+        "SELECT 1 FROM main.sqlite_schema AS s "
+        "JOIN pragma_foreign_key_list(s.name, 'main') AS fk "
+        "WHERE s.type = 'table' AND fk.[table] = ? COLLATE NOCASE LIMIT 1", (TABLE,),
+    ).fetchone()
+    occupied = connection.execute(f'SELECT 1 FROM main.{TABLE} LIMIT 1').fetchone()
+    if associated or referenced or occupied:
+        raise sqlite3.DatabaseError(f'ROUTE_CONFIRMATION_SCHEMA_INCOMPATIBLE: {TABLE}')
+    connection.execute(f'DROP TABLE main.{TABLE}')
+    connection.execute(DDL[TABLE])
+
+
+def ensure_route_confirmation_schema(connection, *, migrate_empty_legacy=False):
     """Prepare only this component, preserving any transaction owned by the caller."""
     own_transaction = not connection.in_transaction
     if own_transaction:
@@ -87,6 +121,10 @@ def ensure_route_confirmation_schema(connection):
             definition = _definition(connection, name)
             if definition is None:
                 connection.execute(ddl)
+            elif name == TABLE and tuple(definition) != ('table', ddl):
+                if not migrate_empty_legacy or tuple(definition) != ('table', _LEGACY_CANDIDATE_DDL):
+                    raise sqlite3.DatabaseError(f'ROUTE_CONFIRMATION_SCHEMA_INCOMPATIBLE: {TABLE}')
+                _replace_empty_legacy_candidates(connection)
             elif name == OPEN_EPISODES and tuple(definition) == ('table', _PREVIOUS_EPISODE_DDL):
                 connection.execute(f'ALTER TABLE {OPEN_EPISODES} ADD COLUMN opened_at REAL')
             if name == OPEN_EPISODES and definition is not None and tuple(definition) in (
