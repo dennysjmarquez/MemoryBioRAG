@@ -2,10 +2,11 @@
 
 
 from collections import Counter, defaultdict
-import hashlib
 import json
 import re
 from uuid import uuid4
+
+from core.memory.route_target_stamp import read_active_original
 
 
 def words(text):
@@ -161,12 +162,7 @@ class CorrectionStore:
         return self.conn.execute('SELECT token FROM correction_routes_identity_v1 WHERE singleton=1').fetchone()[0]
 
     def _original(self, target):
-        row = self.conn.execute("""SELECT id, creado_en, categoria, contenido FROM largo_plazo
-                                   WHERE concepto=? AND estado='activo'""", (target,)).fetchone()
-        if row is None:
-            return None
-        stamp = hashlib.sha256(json.dumps(tuple(row), ensure_ascii=False).encode()).hexdigest()
-        return row[3], stamp
+        return read_active_original(self.conn, target)
 
     def _bump(self, scope):
         self.conn.execute('''INSERT INTO correction_routes_clock_v1 VALUES (?,1)
