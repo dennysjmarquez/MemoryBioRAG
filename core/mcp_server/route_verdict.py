@@ -54,7 +54,7 @@ class DedicatedRouteSession:
             return 'error_registro_veredicto'
 
 
-def build_dedicated_route_server(database, *, scope, instance, metrics=None):
+def build_dedicated_route_server(database, *, scope, instance, metrics=None, emit_route_warning=True):
     """Build only for an operator-provided dedicated stdio connection and isolated database.
 
     Does not launch a server, infer exclusivity, or register anything on the normal catalog.
@@ -78,7 +78,8 @@ def build_dedicated_route_server(database, *, scope, instance, metrics=None):
             if metrics is not None:
                 metrics['skipped_concurrent'] = dedicated.emitter.skipped_concurrent
 
-    register_search(mcp, local_stdio=True, route_emission=emit, verdict_preview=True)
+    register_search(mcp, local_stdio=True, route_emission=emit, verdict_preview=True,
+                    emit_route_warning=emit_route_warning)
     processing = RouteSignalProcessing(scope=scope, instance=instance, route_scope=SCOPE)
 
     def route_sleep(conn):

@@ -68,7 +68,7 @@ class RouteEmission:
             self.lock.release()
 
 
-def add_emission(payload, warnings, emit, *args, verdict_preview=False):
+def add_emission(payload, warnings, emit, *args, verdict_preview=False, emit_warning=True):
     """Degrade only the auxiliary operation; never swallow a retrieval failure."""
     try:
         candidates = emit(*args)
@@ -77,4 +77,5 @@ def add_emission(payload, warnings, emit, *args, verdict_preview=False):
         return
     if candidates:
         payload['candidatas_ruta'] = candidates
-        warnings.append(VERDICT_WARNING if verdict_preview else WARNING)
+        if emit_warning:
+            warnings.append(VERDICT_WARNING if verdict_preview else WARNING)

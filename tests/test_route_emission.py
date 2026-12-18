@@ -143,3 +143,25 @@ def test_no_matching_candidate_and_concurrent_observation_are_quiet(tmp_path):
             add_emission(payload, warnings, emitter, db, 'consulta', 'dominio', ['other'])
         assert payload == {} and warnings == []
         assert emitter.skipped_concurrent == 1
+
+
+def test_pilot_arms_change_only_candidate_notice():
+    from core.mcp_server.route_emission import VERDICT_WARNING
+
+    candidate = [{'candidata_id': 'a' * 32, 'concepto': 'fixture'}]
+    responses = []
+    for show_notice in (True, False):
+        payload, warnings = {'resultados': []}, ['aviso previo']
+        add_emission(payload, warnings, lambda: candidate, verdict_preview=True, emit_warning=show_notice)
+        responses.append((json.dumps(payload, ensure_ascii=False), warnings))
+    assert responses[0][0] == responses[1][0]
+    assert responses[0][1] == [*responses[1][1], VERDICT_WARNING]
+    assert responses[1][1] == ['aviso previo']
+
+    def fail():
+        raise sqlite3.OperationalError('private')
+
+    for show_notice in (True, False):
+        payload, warnings = {}, []
+        add_emission(payload, warnings, fail, emit_warning=show_notice)
+        assert payload == {} and warnings == [ERROR]
