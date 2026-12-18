@@ -8,6 +8,7 @@ from core.memory.correction_routes import CorrectionStore
 from core.memory.latent_routes import LatentRoutes
 from core.memory.route_confirmation_store import RouteConfirmationStore
 
+VERDICT_CAUTION = 'Si no puedes comprobarlo, no confirmes.'
 VERDICT_WARNING = ('🛤️ CANDIDATA DE RUTA — revisa la pregunta original. '
                    'candidatas_ruta contiene la candidata y su candidata_id para confirmar_ruta. Si no puedes comprobarlo, no confirmes.')
 WARNING = ('🛤️ CANDIDATA DE RUTA — revisa la pregunta original. '
@@ -76,6 +77,8 @@ def add_emission(payload, warnings, emit, *args, verdict_preview=False, emit_war
         warnings.append(ERROR)
         return
     if candidates:
-        payload['candidatas_ruta'] = candidates
+        payload['candidatas_ruta'] = [
+            {**candidate, 'instruccion': VERDICT_CAUTION} for candidate in candidates
+        ]
         if emit_warning:
             warnings.append(VERDICT_WARNING if verdict_preview else WARNING)

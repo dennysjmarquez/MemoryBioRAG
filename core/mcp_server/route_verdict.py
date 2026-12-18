@@ -68,6 +68,7 @@ def build_dedicated_route_server(database, *, scope, instance, metrics=None, emi
 
     if metrics is not None:
         metrics['skipped_concurrent'] = 0
+        metrics['error_procesamiento_rutas'] = 0
 
     def emit(*args):
         if not dedicated.accepts(mcp.get_context().session, bind=True):
@@ -87,7 +88,12 @@ def build_dedicated_route_server(database, *, scope, instance, metrics=None, emi
             return None
         if conn.in_transaction:
             return 'ruta_procesamiento_diferido_transaccion_abierta'
-        return processing(conn, enabled=enabled())
+        try:
+            return processing(conn, enabled=enabled())
+        except Exception:
+            if metrics is not None:
+                metrics['error_procesamiento_rutas'] += 1
+            raise  # The shared sleep boundary produces the stable public status.
 
     consolidation.register(mcp, route_sleep=route_sleep)
     session.register(mcp, route_sleep=route_sleep)

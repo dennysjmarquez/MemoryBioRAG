@@ -91,7 +91,7 @@ def _run_route_cycle(tmp_path, monkeypatch, capsys, *, expanded, source=None):
                 assert db.execute('SELECT count(*) FROM sinapsis WHERE (origen=? AND destino=?) '
                                   'OR (origen=? AND destino=?)', (target, peer, peer, target)).fetchone() == (2,)
                 assert db.execute('SELECT count(*) FROM correction_routes_v1').fetchone() == count
-                assert metrics == {'skipped_concurrent': 0}
+                assert metrics == {'skipped_concurrent': 0, 'error_procesamiento_rutas': 0}
                 comparable = {key: candidate[key] for key in ('concepto', 'consulta_original', 'reformulacion')}
                 return first['resultados'], second['resultados'][:5], comparable, before['resultados'], match[2:], disabled['resultados'][:5]
 

@@ -178,3 +178,45 @@ def test_empty_quarantine_purge_releases_only_its_own_transaction(tmp_path):
         assert writer.execute('SELECT count(*) FROM largo_plazo').fetchone() == (0,)
         assert db.execute('SELECT count(*) FROM largo_plazo').fetchone() == (1,)
         db.rollback()
+
+
+def test_dedicated_sleep_failure_counts_only_aggregate(tmp_path, monkeypatch):
+    import json
+    from core.memory_store import SQLiteMemoryBioRAG
+    from core.memory_service import reset_cerebro
+    from core.mcp_server import consolidation
+    from core.mcp_server.route_verdict import RouteSignalProcessing
+
+    path = tmp_path / 'sleep-metrics.db'
+    monkeypatch.setenv('BIORAG_PATH', str(path))
+    monkeypatch.setenv('BIORAG_RUTAS_CORRECCION', '1')
+    SQLiteMemoryBioRAG(str(path)).cerrar_sistema()
+    monkeypatch.setattr(consolidation, '_ULTIMO_SUENO_TS', consolidation.time.time())
+
+    def fail(*args, **kwargs):
+        raise sqlite3.OperationalError('private')
+
+    monkeypatch.setattr(RouteSignalProcessing, '__call__', fail)
+    with EpisodeInstance(path) as instance, closing(sqlite3.connect(path)) as db:
+        routes = CorrectionStore(db)
+        routes.install()
+        db.commit()
+        scope = RouteConfirmationStore(db, instance=instance).open_episode(
+            memory=routes._identity(), connection='dedicated')
+        metrics = {}
+        server = build_dedicated_route_server(path, scope=scope, instance=instance, metrics=metrics)
+
+        async def scenario():
+            async with create_connected_server_and_client_session(server) as owner:
+                for count in (1, 2):
+                    result = await owner.call_tool('consolidar', {})
+                    assert not result.isError
+                    text = result.content[0].text
+                    assert json.loads(text)['estado_rutas'] == 'error_procesamiento_rutas'
+                    assert 'private' not in text
+                    assert metrics == {'skipped_concurrent': 0, 'error_procesamiento_rutas': count}
+
+        try:
+            asyncio.run(scenario())
+        finally:
+            reset_cerebro()
