@@ -35,6 +35,7 @@ def _run_route_cycle(tmp_path, monkeypatch, capsys, *, expanded, source=None):
     monkeypatch.setenv('BIORAG_PATH', str(database))
     monkeypatch.setenv('BIORAG_RUTAS_CORRECCION', '1')
     monkeypatch.setenv('BIORAG_NEURONA', '0')
+    monkeypatch.setenv('BIORAG_NO_LOG', '1')
     reset_cerebro()
     with EpisodeInstance(database) as instance, closing(sqlite3.connect(database)) as db:
         scope = RouteConfirmationStore(db, instance=instance).open_episode(

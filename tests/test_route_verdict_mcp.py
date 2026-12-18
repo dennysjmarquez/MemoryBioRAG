@@ -17,6 +17,7 @@ def test_verdict_catalog_validation_and_session_isolation(tmp_path, monkeypatch)
 
     path = tmp_path / 'dedicated.db'
     monkeypatch.setenv('BIORAG_PATH', str(path))
+    monkeypatch.setenv('BIORAG_NO_LOG', '1')
     SQLiteMemoryBioRAG(str(path)).cerrar_sistema()
     with EpisodeInstance(path) as instance, closing(sqlite3.connect(path)) as db:
         CorrectionStore(db).install()
@@ -157,3 +158,23 @@ def test_contexto_fin_with_neuron_disabled_closes_and_promotes(tmp_path, monkeyp
         assert not store._is_open(db, scope)
         assert db.execute(f'SELECT outcome, failed_query FROM {TABLE}').fetchone() == ('promoted', None)
         assert db.execute('SELECT target FROM correction_routes_v1').fetchall() == [('nodo',)]
+
+
+def test_empty_quarantine_purge_releases_only_its_own_transaction(tmp_path):
+    from types import SimpleNamespace
+    from core.memory.quarantine import purgar_cuarentena_vencida
+
+    path = tmp_path / 'quarantine.db'
+    with closing(sqlite3.connect(path)) as db, closing(sqlite3.connect(path, timeout=0)) as writer:
+        db.execute('CREATE TABLE largo_plazo (estado, fecha_expiracion)')
+        memory = SimpleNamespace(conn=db, cursor=db.cursor())
+        assert purgar_cuarentena_vencida(memory) == 0
+        assert not db.in_transaction
+        writer.execute('BEGIN IMMEDIATE')
+        writer.rollback()
+        db.execute("INSERT INTO largo_plazo VALUES ('activo', NULL)")
+        assert purgar_cuarentena_vencida(memory) == 0
+        assert db.in_transaction
+        assert writer.execute('SELECT count(*) FROM largo_plazo').fetchone() == (0,)
+        assert db.execute('SELECT count(*) FROM largo_plazo').fetchone() == (1,)
+        db.rollback()
