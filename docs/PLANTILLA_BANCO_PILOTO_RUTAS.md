@@ -9,7 +9,7 @@ Preparar una ficha por caso. Enviar la misma ficha a cada revisor por separado, 
 ```text
 Código opaco aleatorio del caso:
 Pregunta original:
-Restricción decisiva (fijada antes de etiquetar):
+Condición decisiva de alcance o evidencia (fijada antes de buscar; no presupone la respuesta):
 Contenido del recuerdo candidato (texto completo):
 ```
 
@@ -19,6 +19,8 @@ Cada revisor contesta por separado `sí`, `no` o `no consta` a estos dos chequeo
 
 1. ¿El texto permite dar la respuesta concreta que pide la pregunta original, sin suponer hechos que no constan? Compartir tema o descartar una opción no basta por sí solo.
 2. ¿Hay evidencia explícita en el recuerdo de que cumple la restricción decisiva?
+
+**Preguntas de sí/no:** formular la condición como alcance y evidencia (p. ej., «debe indicar si la edición consultada cifra el respaldo»), no como una respuesta impuesta («debe cifrarlo»). Un «no» explícito sobre el caso consultado puede responder por completo y ser pertinente; mencionar solo otra edición, canal, momento o componente no demuestra por sí solo un «no» sobre el caso consultado. Si la pregunta pide identificar un módulo, descartar uno no prueba que no exista otro.
 
 - **Pertinente:** `sí` en ambos; ser útil como advertencia no demuestra cumplimiento.
 - **Engañoso pero plausible:** hay relación temática que hace plausible la confusión y evidencia suficiente de un `no` decisivo en al menos uno de los chequeos. Un recuerdo sin relación temática no pertenece a esta clase.
