@@ -3,7 +3,15 @@ import sqlite3
 
 TABLE = 'route_confirmation_candidates_v1'
 OPEN_EPISODES = 'route_confirmation_open_episodes_v1'
-DDL = (f'''CREATE TABLE {TABLE} (
+_PREVIOUS_EPISODE_DDL = f'''CREATE TABLE {OPEN_EPISODES} (
+    episode_id TEXT NOT NULL PRIMARY KEY,
+    memory_identity TEXT NOT NULL,
+    connection_id TEXT NOT NULL
+)'''
+# Match SQLite's exact ADD COLUMN representation for both fresh and upgraded v1.
+DDL = {
+    OPEN_EPISODES: _PREVIOUS_EPISODE_DDL[:-1] + ', opened_at REAL)',
+    TABLE: f'''CREATE TABLE {TABLE} (
     candidate_id TEXT NOT NULL PRIMARY KEY,
     memory_identity TEXT NOT NULL,
     connection_id TEXT NOT NULL,
@@ -26,11 +34,8 @@ DDL = (f'''CREATE TABLE {TABLE} (
         OR ((outcome IS NOT NULL OR verdict IS 'descartar')
          AND failed_query IS NULL AND reformulation IS NULL AND context IS NULL)
     )
-)''', f'''CREATE TABLE {OPEN_EPISODES} (
-    episode_id TEXT NOT NULL PRIMARY KEY,
-    memory_identity TEXT NOT NULL,
-    connection_id TEXT NOT NULL
-)''')
+)'''
+}
 PENDING_EXPIRY_INDEX = 'idx_route_confirmation_pending_expiry_v1'
 CONFIRMED_EXPIRY_INDEX = 'idx_route_confirmation_confirmed_expiry_v1'
 PENDING_FILTER = 'verdict IS NULL AND outcome IS NULL'
@@ -45,7 +50,7 @@ COLUMNS = {TABLE: (
     'candidate_id', 'memory_identity', 'connection_id', 'episode_id', 'target',
     'stamp', 'failed_query', 'reformulation', 'context', 'created_at', 'confirmed_at',
     'expires_at', 'verdict', 'outcome',
-), OPEN_EPISODES: ('episode_id', 'memory_identity', 'connection_id')}
+), OPEN_EPISODES: ('episode_id', 'memory_identity', 'connection_id', 'opened_at')}
 
 
 def _definition(connection, name=TABLE):
@@ -56,7 +61,7 @@ def _definition(connection, name=TABLE):
 
 def verify_route_confirmation_schema(connection):
     """Verify the canonical versioned definition without writing to the DB."""
-    for name, ddl in zip(COLUMNS, DDL):
+    for name, ddl in DDL.items():
         row = _definition(connection, name)
         columns = tuple(info[1] for info in connection.execute(f'PRAGMA main.table_xinfo({name})'))
         if row is None or tuple(row) != ('table', ddl) or columns != COLUMNS[name]:
@@ -77,9 +82,12 @@ def ensure_route_confirmation_schema(connection):
     try:
         connection.execute('SAVEPOINT biorag_route_confirmation_schema')
         savepoint_open = True
-        for name, ddl in zip(COLUMNS, DDL):
-            if _definition(connection, name) is None:
+        for name, ddl in DDL.items():
+            definition = _definition(connection, name)
+            if definition is None:
                 connection.execute(ddl)
+            elif name == OPEN_EPISODES and tuple(definition) == ('table', _PREVIOUS_EPISODE_DDL):
+                connection.execute(f'ALTER TABLE {OPEN_EPISODES} ADD COLUMN opened_at REAL')
         for name, ddl in INDEX_DDL.items():
             if _definition(connection, name) is None:
                 connection.execute(ddl)

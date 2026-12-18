@@ -28,7 +28,7 @@ class RouteConfirmationSchemaTests(TestCase):
 
     def test_same_columns_without_primary_key_fails_without_mutation(self):
         with closing(sqlite3.connect(':memory:')) as db:
-            db.execute(DDL[0].replace(' PRIMARY KEY', ''))
+            db.execute(DDL[TABLE].replace(' PRIMARY KEY', ''))
             before = list(db.iterdump())
             with self.assertRaisesRegex(sqlite3.DatabaseError, 'ROUTE_CONFIRMATION_SCHEMA_INCOMPATIBLE'):
                 ensure_route_confirmation_schema(db)
@@ -45,8 +45,8 @@ class RouteConfirmationSchemaTests(TestCase):
 
     def test_missing_column_and_changed_check_fail_without_mutation(self):
         for ddl in (
-            DDL[0].replace('    created_at REAL NOT NULL,\n', ''),
-            DDL[0].replace("'promoted', 'abstained'", "'promoted', 'abstained', 'unexpected'"),
+            DDL[TABLE].replace('    created_at REAL NOT NULL,\n', ''),
+            DDL[TABLE].replace("'promoted', 'abstained'", "'promoted', 'abstained', 'unexpected'"),
         ):
             with self.subTest(ddl=ddl), closing(sqlite3.connect(':memory:')) as db:
                 db.execute(ddl)
@@ -95,7 +95,7 @@ class RouteConfirmationSchemaTests(TestCase):
             CONFIRMED_EXPIRY_INDEX, CONFIRMED_FILTER, PENDING_EXPIRY_INDEX, PENDING_FILTER,
         )
         with closing(sqlite3.connect(':memory:')) as db:
-            db.execute(DDL[0])
+            db.execute(DDL[TABLE])
             ensure_route_confirmation_schema(db)
             for predicate, column, index in (
                 (PENDING_FILTER, 'expires_at', PENDING_EXPIRY_INDEX),
@@ -112,7 +112,7 @@ class RouteConfirmationSchemaTests(TestCase):
         from core.memory.route_confirmation_schema import CONFIRMED_EXPIRY_INDEX
 
         with closing(sqlite3.connect(':memory:')) as db:
-            db.execute(DDL[0])
+            db.execute(DDL[TABLE])
             db.execute(f'CREATE INDEX {CONFIRMED_EXPIRY_INDEX} ON {TABLE}(candidate_id)')
             before = list(db.iterdump())
             with self.assertRaisesRegex(sqlite3.DatabaseError, CONFIRMED_EXPIRY_INDEX):
@@ -123,9 +123,20 @@ class RouteConfirmationSchemaTests(TestCase):
         from core.memory.route_confirmation_schema import OPEN_EPISODES
 
         with closing(sqlite3.connect(':memory:')) as db:
-            db.execute(DDL[0])
-            db.execute(DDL[1].replace('PRIMARY KEY', ''))
+            db.execute(DDL[TABLE])
+            db.execute(DDL[OPEN_EPISODES].replace('PRIMARY KEY', ''))
             before = list(db.iterdump())
             with self.assertRaisesRegex(sqlite3.DatabaseError, OPEN_EPISODES):
                 ensure_route_confirmation_schema(db)
             self.assertEqual(list(db.iterdump()), before)
+
+    def test_previous_episode_schema_adds_timestamp_without_guessing_age(self):
+        from core.memory.route_confirmation_schema import OPEN_EPISODES, _PREVIOUS_EPISODE_DDL
+
+        with closing(sqlite3.connect(':memory:')) as db:
+            db.execute(_PREVIOUS_EPISODE_DDL)
+            db.execute(f"INSERT INTO {OPEN_EPISODES} VALUES ('episode', 'memory', 'connection')")
+            ensure_route_confirmation_schema(db)
+            ensure_route_confirmation_schema(db)
+            self.assertEqual(db.execute(f'SELECT episode_id, opened_at FROM {OPEN_EPISODES}').fetchone(),
+                             ('episode', None))

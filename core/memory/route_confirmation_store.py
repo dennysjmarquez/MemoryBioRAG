@@ -56,7 +56,9 @@ class RouteConfirmationStore:
     def open_episode(self, *, memory, connection):
         scope = CandidateScope(memory, connection, self.instance.new_episode_id())
         with self._write() as conn:
-            conn.execute(f'INSERT INTO {OPEN_EPISODES} VALUES (?, ?, ?)', self._scope_params(scope))
+            conn.execute(f'''INSERT INTO {OPEN_EPISODES}
+                (episode_id, memory_identity, connection_id, opened_at) VALUES (?, ?, ?, ?)''',
+                (*self._scope_params(scope), self.clock()))
         return scope
 
     def close_episode(self, *, scope):
