@@ -1,6 +1,7 @@
 import json
 import sqlite3
 from contextlib import closing
+from statistics import median
 from time import perf_counter
 
 from core.mcp_server.route_emission import ERROR, WARNING, RouteEmission, add_emission
@@ -23,8 +24,8 @@ def test_emission_transport_and_writer_contention(tmp_path):
         scope = store.open_episode(memory='memory', connection='dedicated')
         base = {'total': 1, 'resultados': [{'concepto': target}], 'sugerencias_confirmadas': []}
 
-        def attempt(locked):
-            emitter = RouteEmission(file, scope=scope, instance=instance)
+        def attempt(locked, current_scope=scope):
+            emitter = RouteEmission(file, scope=current_scope, instance=instance)
             assert emitter(reader, 'primera consulta', 'dominio común', []) == []
             payload, warnings = base.copy(), ['aviso temporal', 'aviso de brecha']
             if locked:
@@ -44,7 +45,20 @@ def test_emission_transport_and_writer_contention(tmp_path):
         assert reader.execute(f'SELECT count(*) FROM {TABLE}').fetchone() == (0,)
         assert .015 <= blocked < .5
         payload, warnings, released = attempt(False)
-        print(f'writer contention: {blocked * 1000:.1f} ms; released: {released * 1000:.1f} ms')
+        samples = {'blocked': [blocked], 'released': [released]}
+        for _ in range(9):
+            trial_scope = store.open_episode(memory='memory', connection='dedicated')
+            response, notices, duration = attempt(True, trial_scope)
+            assert response == base and notices[-1] == ERROR
+            assert reader.execute(f'SELECT count(*) FROM {TABLE} WHERE episode_id=?',
+                                  (trial_scope.episode,)).fetchone() == (0,)
+            samples['blocked'].append(duration)
+            response, notices, duration = attempt(False, trial_scope)
+            assert 'candidatas_ruta' in response and notices[-1] == WARNING
+            samples['released'].append(duration)
+        for label, times in samples.items():
+            print(f'{label} n={len(times)} min/median/max ms: '
+                  f'{min(times)*1000:.2f}/{median(times)*1000:.2f}/{max(times)*1000:.2f}')
         assert warnings[-1] == WARNING
         response = '\n'.join(warnings) + '\n\n' + json.dumps(payload, ensure_ascii=False)
         assert json.loads(response[response.index('{'):]) == payload
@@ -52,7 +66,7 @@ def test_emission_transport_and_writer_contention(tmp_path):
         assert payload == base
         assert candidate['concepto'] == target and 'privado' not in response
         assert set(candidate['argumentos']) == {'confirmar', 'descartar'}
-        assert reader.execute(f'SELECT candidate_id FROM {TABLE}').fetchone() == (candidate['candidata_id'],)
+        assert reader.execute(f'SELECT candidate_id FROM {TABLE} WHERE episode_id=?', (scope.episode,)).fetchone() == (candidate['candidata_id'],)
         assert attempt(False)[0] == base  # duplicate: no new candidate or warning
 
 
@@ -108,3 +122,23 @@ def test_recordar_tool_opt_out_and_auxiliary_failure(tmp_path, monkeypatch):
         assert 'private' not in after
     finally:
         reset_cerebro()
+
+
+def test_no_matching_candidate_and_concurrent_observation_are_quiet(tmp_path):
+    from types import SimpleNamespace
+
+    path = tmp_path / 'quiet.db'
+    with closing(sqlite3.connect(path)) as db:
+        db.execute('CREATE TABLE correction_routes_identity_v1 (singleton, token)')
+        db.execute("INSERT INTO correction_routes_identity_v1 VALUES (1, 'memory')")
+        instance = EpisodeInstance()
+        from core.memory.route_candidate_policy import CandidateScope
+        scope = CandidateScope('memory', 'connection', instance.new_episode_id())
+        emitter = RouteEmission(path, instance=instance, scope=scope)
+        emitter.observations = SimpleNamespace(observe=lambda *args, **kwargs: None,
+            pending={scope.episode: SimpleNamespace(candidates={'not-shown': 'stamp'})})
+        payload, warnings = {}, []
+        add_emission(payload, warnings, emitter, db, 'consulta', 'dominio', ['other'])
+        with emitter.lock:
+            add_emission(payload, warnings, emitter, db, 'consulta', 'dominio', ['other'])
+        assert payload == {} and warnings == []

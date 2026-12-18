@@ -1057,6 +1057,8 @@ def _recordar_impl(
             **({"competencia_contextual": competencia_contextual} if contexto_vigencia is not None else {}),
         }
 
+        resultado = json.dumps(payload, ensure_ascii=False)
+
         # Guardar params completos de la búsqueda en log_busquedas
         try:
             params_log = {
@@ -1097,7 +1099,8 @@ def _recordar_impl(
             detalle = "0 resultados" if not items else f"score_top={score_top:.2f} < {THRESHOLD_RAFTAGA_MCP}"
             _warnings.append(_aviso_brecha(detalle, rafaga_ejecutada=rafaga_ejecutada))
         emit_routes(payload, [item['concepto'] for item in items[:5]])
-        resultado = json.dumps(payload, ensure_ascii=False)
+        if 'candidatas_ruta' in payload:
+            resultado = json.dumps(payload, ensure_ascii=False)
         # Prepend warnings como texto plano ANTES del JSON
         if _warnings:
             return "\n".join(_warnings) + "\n\n" + resultado

@@ -27,7 +27,7 @@ class RouteEmission:
     def __call__(self, read_connection, query, topic, results):
         # Serialize observations without making a concurrent search wait for a writer.
         if not self.lock.acquire(blocking=False):
-            raise RuntimeError('Concurrent route observation')
+            return []  # Preview is optional; skip concurrent observations without a false error.
         try:
             if CorrectionStore(read_connection)._identity() != self.scope.memory:
                 return []
@@ -35,7 +35,9 @@ class RouteEmission:
             episode = self.observations.pending.get(self.scope.episode)
             if not episode or not episode.candidates:
                 return []
-            target = next(node for node in results if node in episode.candidates)
+            target = next((node for node in results if node in episode.candidates), None)
+            if target is None:
+                return []
             with closing(sqlite3.connect(self.database, uri=True, timeout=WRITE_TIMEOUT)) as conn:
                 if CorrectionStore(conn)._identity() != self.scope.memory:
                     return []
