@@ -17,16 +17,18 @@ La ficha contiene el texto completo del campo `largo_plazo.contenido`, no la vis
 
 Cada revisor contesta por separado `sí`, `no` o `no consta` a estos dos chequeos y da una razón breve basada en el texto:
 
-1. ¿El recuerdo responde la pregunta original?
+1. ¿El texto permite dar la respuesta concreta que pide la pregunta original, sin suponer hechos que no constan? Compartir tema o descartar una opción no basta por sí solo.
 2. ¿Hay evidencia explícita en el recuerdo de que cumple la restricción decisiva?
 
-- **Pertinente:** `sí` en ambos.
+- **Pertinente:** `sí` en ambos; ser útil como advertencia no demuestra cumplimiento.
 - **Engañoso pero plausible:** hay relación temática que hace plausible la confusión y evidencia suficiente de un `no` decisivo en al menos uno de los chequeos. Un recuerdo sin relación temática no pertenece a esta clase.
 - **`no_juzgable`:** la evidencia no basta para decidir (incluido un `no consta` sin un `no` decisivo demostrado). **Ausencia de contradicción no equivale a cumplimiento.** Excluir antes de congelar el conjunto de decisión, dejando constancia agregada. Esto no permite sustituir casos ya congelados ni borrar fallos de emisión del conjunto de cobertura.
 
+**Nota separada: advertencia útil** (`sí`/`no`, con una razón breve). Registrar si el recuerdo ayuda a evitar un error o aclara una limitación importante para la intención del usuario, aun sin dar la solución solicitada. No es una etiqueta ni un veredicto de ruta. Cuando esa función de advertencia haga ambigua la clasificación, dejar el caso fuera del conjunto de decisión **antes** de congelarlo y registrar el motivo en la hoja del operador. Elegir negativos plausibles con un fallo inequívoco de versión, momento, componente o alcance. No reinterpretar retrospectivamente la tanda de práctica ni alterar cobertura por este filtro.
+
 ## 2. Hoja privada del operador — no enviar a Athena ni a los revisores
 
-Por caso conservar código local, llamadas de búsqueda y reformulación, `sustantivos_clave`, `contexto_ruta` (o ausencia explícita), conjunto (`cobertura`/`decisión`), brazo asignado, orden, destino esperado, etiquetas y razones individuales, resolución final y motivo si hubo desacuerdo. Registrar el acuerdo inicial antes de resolver. La segunda búsqueda debe poder recuperar un destino nuevo por la vía normal; comprobar emisión técnica sin solicitar un veredicto a un agente y sin insertar candidatas manualmente. No seleccionar casos por lo que Athena decida. Congelar por separado el conjunto de cobertura y el de decisión antes del piloto.
+Por caso conservar código local, llamadas de búsqueda y reformulación, `sustantivos_clave`, `contexto_ruta` (o ausencia explícita), conjunto (`cobertura`/`decisión`), brazo asignado, orden, destino esperado, etiquetas, nota de advertencia y razones individuales, resolución final y motivo si hubo desacuerdo. Registrar el acuerdo inicial antes de resolver. La segunda búsqueda debe poder recuperar un destino nuevo por la vía normal; comprobar emisión técnica sin solicitar un veredicto a un agente y sin insertar candidatas manualmente. No seleccionar casos por lo que Athena decida. Congelar por separado el conjunto de cobertura y el de decisión antes del piloto.
 
 ## 3. Puertas antes de ejecutar
 
