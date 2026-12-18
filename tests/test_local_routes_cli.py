@@ -23,8 +23,9 @@ def test_cli_confirm_suggest_revoke(tmp_path, monkeypatch, capsys):
         assert main(['confirmar', 'objetivo', '--fallo', 'alerta espacio', '--exito', 'volumen agotado', '--contexto', 'servidor', '--db', str(path)]) == 0
         key = capsys.readouterr().out.strip().split()[-1]
         assert not configured.exists()
+        monkeypatch.setenv('BIORAG_RUTAS_CORRECCION', '0')
         assert main(['listar', '--db', str(path)]) == 0
-        assert key in capsys.readouterr().out
+        assert capsys.readouterr().out.strip().split('\t') == [key, 'objetivo', 'confirmada', 'local-cli']
         memory = SimpleNamespace(conn=conn, cursor=conn.cursor(), buscar_por_frase=lambda *a, **k: ([], 0))
         args = ['volumen nuevo', '--contexto-ruta', 'servidor']
         monkeypatch.setenv('BIORAG_RUTAS_CORRECCION', '0')
@@ -56,8 +57,11 @@ def test_cli_confirm_suggest_revoke(tmp_path, monkeypatch, capsys):
         assert cmd_buscar(memory, args) == 1
         with conn:
             conn.execute("UPDATE largo_plazo SET estado='activo'")
-        assert main(['revocar', key, '--db', str(path)]) == 0
+        monkeypatch.setenv('BIORAG_RUTAS_CORRECCION', '0')
         capsys.readouterr()
+        assert main(['revocar', key, '--db', str(path)]) == 0
+        assert capsys.readouterr().out.strip() == f'Revocada: {key} (scope: local-cli)'
+        monkeypatch.setenv('BIORAG_RUTAS_CORRECCION', '1')
         assert cmd_buscar(memory, args) == 1
         assert 'objetivo' not in capsys.readouterr().out
     finally:

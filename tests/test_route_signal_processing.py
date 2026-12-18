@@ -211,3 +211,26 @@ with EpisodeInstance(path) as instance, sqlite3.connect(path) as db:
                 if proc.poll() is None:
                     proc.kill()
                 proc.communicate(timeout=10)
+
+
+def test_backup_restore_does_not_resurrect_permission_or_replay_processed_signal(signals, tmp_path):
+    from core.database_backup import create_backup
+    from core.memory.route_candidate_policy import CandidateScope
+
+    file, db, _, scope, clock, processor = signals
+    before = create_backup(file, purpose='recovery')
+    assert processor(db, enabled=True)['promoted'] == 1
+    after = create_backup(file, purpose='recovery')
+    for name, backup, promoted in [('before', before, 0), ('after', after, 1)]:
+        restored = tmp_path / (name + '.db')
+        with closing(sqlite3.connect(backup)) as src, closing(sqlite3.connect(restored)) as dst:
+            src.backup(dst)
+        with EpisodeInstance(restored) as instance, closing(sqlite3.connect(restored)) as conn:
+            store = RouteConfirmationStore(conn, instance=instance)
+            new = store.open_episode(memory=scope.memory, connection='restored')
+            candidate, = conn.execute(f'SELECT candidate_id FROM {TABLE}').fetchone()
+            assert store.record_verdict(scope=CandidateScope(scope.memory, scope.connection, scope.episode),
+                                        candidate_id=candidate, verdict='confirmar', enabled=True) == 'no_disponible'
+            process = RouteSignalProcessing(scope=new, instance=instance, route_scope='local-cli', clock=lambda: clock[0])
+            assert process(conn, enabled=True)['promoted'] == 0
+            assert conn.execute('SELECT count(*) FROM correction_routes_v1').fetchone() == (promoted,)

@@ -50,7 +50,7 @@ def main(argv=None):
             if args.action == 'listar':
                 for key, target, revoked in conn.execute('''SELECT confirmation,target,revoked FROM
                         correction_routes_v1 WHERE scope=? ORDER BY confirmation''', (SCOPE,)):
-                    print(f'{key}\t{target}\t{"revocada" if revoked else "confirmada"}')
+                    print(f'{key}\t{target}\t{"revocada" if revoked else "confirmada"}\t{SCOPE}')
                 return 0
             with conn:
                 conn.execute('BEGIN IMMEDIATE')
@@ -67,7 +67,7 @@ def main(argv=None):
                 else:
                     if not store.revoke(confirmation=args.id, scope=SCOPE):
                         raise ValueError('No hay una confirmación activa con ese ID.')
-                    message = f'Revocada: {args.id}'
+                    message = f'Revocada: {args.id} (scope: {SCOPE})'
             print(message)
         return 0
     except (ValueError, OSError, RuntimeError, sqlite3.Error) as exc:
