@@ -9,9 +9,9 @@ from core.memory.latent_routes import LatentRoutes
 from core.memory.route_confirmation_store import RouteConfirmationStore
 
 VERDICT_WARNING = ('🛤️ CANDIDATA DE RUTA — revisa la pregunta original. '
-                   'candidatas_ruta contiene la candidata y su candidata_id para confirmar_ruta.')
+                   'candidatas_ruta contiene la candidata y su candidata_id para confirmar_ruta. Si no puedes comprobarlo, no confirmes.')
 WARNING = ('🛤️ CANDIDATA DE RUTA — revisa la pregunta original. '
-           'candidatas_ruta contiene la candidata y su candidata_id para confirmar_ruta. '
+           'candidatas_ruta contiene la candidata y su candidata_id para confirmar_ruta. Si no puedes comprobarlo, no confirmes. '
            'La herramienta de veredicto aún no está disponible en esta entrega.')
 ERROR = '⚠️ error_emision_candidatas — No se emitió una candidata; los resultados de búsqueda se conservan.'
 WRITE_TIMEOUT = 0.025

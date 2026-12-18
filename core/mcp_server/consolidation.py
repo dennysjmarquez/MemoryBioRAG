@@ -16,7 +16,7 @@ from core.mcp_server._shared import _get_cerebro, _interceptar
 _ULTIMO_SUENO_TS: float = 0.0
 
 
-def register(mcp: Any, *, cortical_cache=None, latent_routes=None) -> None:
+def register(mcp: Any, *, cortical_cache=None, latent_routes=None, route_sleep=None) -> None:
     @mcp.tool(
         name="consolidar",
         description=(
@@ -38,6 +38,8 @@ def register(mcp: Any, *, cortical_cache=None, latent_routes=None) -> None:
                 pass
 
             if n_pendientes == 0 and (ahora - _ULTIMO_SUENO_TS) < 15.0:
+                if route_sleep is not None:
+                    route_sleep(cerebro.conn)
                 return json.dumps({
                     "status": "ok",
                     "mensaje": "⚡ Consolidación omitida: No hay recuerdos nuevos en memoria temporal (corto_plazo) y el último ciclo de sueño ocurrió recientemente.",
@@ -50,6 +52,8 @@ def register(mcp: Any, *, cortical_cache=None, latent_routes=None) -> None:
             try:
                 cerebro.ciclo_sueno_consolidacion()
                 _ULTIMO_SUENO_TS = time.time()
+                if route_sleep is not None:
+                    route_sleep(cerebro.conn)
                 if cortical_cache is not None:
                     from core.local_routes_cli import enabled
                     if enabled():

@@ -9,10 +9,12 @@ from mcp.server.fastmcp import Context, FastMCP
 from mcp.server.session import ServerSession
 from pydantic import Field
 
-from core.local_routes_cli import enabled
+from core.local_routes_cli import SCOPE, enabled
 from core.paths import resolve_db_path
 from core.memory.correction_routes import CorrectionStore
 from core.memory.route_confirmation_store import RouteConfirmationStore
+from core.memory.route_signal_processing import RouteSignalProcessing
+from core.mcp_server import consolidation, session
 from core.mcp_server.route_emission import RouteEmission, WRITE_TIMEOUT
 from core.mcp_server.search import register as register_search
 
@@ -68,6 +70,15 @@ def build_dedicated_route_server(database, *, scope, instance):
         return []
 
     register_search(mcp, local_stdio=True, route_emission=emit, verdict_preview=True)
+    processing = RouteSignalProcessing(scope=scope, instance=instance, route_scope=SCOPE)
+
+    def route_sleep(conn):
+        if dedicated.accepts(mcp.get_context().session):
+            processing(conn, enabled=enabled())
+
+    consolidation.register(mcp, route_sleep=route_sleep)
+    session.register(mcp, route_sleep=route_sleep)
+
     if not enabled():
         return mcp
 

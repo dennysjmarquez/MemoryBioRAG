@@ -52,7 +52,10 @@ def test_verdict_catalog_validation_and_session_isolation(tmp_path, monkeypatch)
                 schema = next(t.inputSchema for t in (await owner.list_tools()).tools if t.name == 'confirmar_ruta')
                 assert schema['additionalProperties'] is False
                 assert set(schema['required']) == set(schema['properties']) == set(params)
-                for invalid in ({}, params | {'extra': 1}, params | {'veredicto': 'sí'},
+                # Extra with otherwise valid fields must fail before the handler.
+                assert (await owner.call_tool('confirmar_ruta', params | {'extra': 1})).isError
+                assert calls == []
+                for invalid in ({}, params | {'veredicto': 'sí'},
                                 params | {'candidata_id': 4}, params | {'candidata_id': 'mal'}):
                     assert (await owner.call_tool('confirmar_ruta', invalid)).isError
                 assert calls == []
