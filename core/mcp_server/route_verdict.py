@@ -61,6 +61,8 @@ def build_dedicated_route_server(database, *, scope, instance):
     """
     if Path(database).resolve() != Path(resolve_db_path()).resolve():
         raise ValueError('Dedicated preview and recordar must use the same configured database')
+    if instance.database != Path(database).resolve():
+        raise ValueError('Dedicated preview requires a database-bound episode instance')
     mcp = FastMCP('biorag-rutas-preview')
     dedicated = DedicatedRouteSession(RouteEmission(database, scope=scope, instance=instance))
 

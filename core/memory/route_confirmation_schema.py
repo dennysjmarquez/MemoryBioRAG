@@ -8,9 +8,10 @@ _PREVIOUS_EPISODE_DDL = f'''CREATE TABLE {OPEN_EPISODES} (
     memory_identity TEXT NOT NULL,
     connection_id TEXT NOT NULL
 )'''
+_TIMESTAMPED_EPISODE_DDL = _PREVIOUS_EPISODE_DDL[:-1] + ', opened_at REAL)'
 # Match SQLite's exact ADD COLUMN representation for both fresh and upgraded v1.
 DDL = {
-    OPEN_EPISODES: _PREVIOUS_EPISODE_DDL[:-1] + ', opened_at REAL)',
+    OPEN_EPISODES: _TIMESTAMPED_EPISODE_DDL[:-1] + ', lock_owner TEXT)',
     TABLE: f'''CREATE TABLE {TABLE} (
     candidate_id TEXT NOT NULL PRIMARY KEY,
     memory_identity TEXT NOT NULL,
@@ -50,7 +51,7 @@ COLUMNS = {TABLE: (
     'candidate_id', 'memory_identity', 'connection_id', 'episode_id', 'target',
     'stamp', 'failed_query', 'reformulation', 'context', 'created_at', 'confirmed_at',
     'expires_at', 'verdict', 'outcome',
-), OPEN_EPISODES: ('episode_id', 'memory_identity', 'connection_id', 'opened_at')}
+), OPEN_EPISODES: ('episode_id', 'memory_identity', 'connection_id', 'opened_at', 'lock_owner')}
 
 
 def _definition(connection, name=TABLE):
@@ -88,6 +89,10 @@ def ensure_route_confirmation_schema(connection):
                 connection.execute(ddl)
             elif name == OPEN_EPISODES and tuple(definition) == ('table', _PREVIOUS_EPISODE_DDL):
                 connection.execute(f'ALTER TABLE {OPEN_EPISODES} ADD COLUMN opened_at REAL')
+            if name == OPEN_EPISODES and definition is not None and tuple(definition) in (
+                ('table', _PREVIOUS_EPISODE_DDL), ('table', _TIMESTAMPED_EPISODE_DDL),
+            ):
+                connection.execute(f'ALTER TABLE {OPEN_EPISODES} ADD COLUMN lock_owner TEXT')
         for name, ddl in INDEX_DDL.items():
             if _definition(connection, name) is None:
                 connection.execute(ddl)

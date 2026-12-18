@@ -137,3 +137,77 @@ def test_enabled_sleep_scrubs_pending_and_respects_revoked_successful_form(signa
     assert db.execute(f'SELECT outcome, failed_query, reformulation, context FROM {TABLE} WHERE candidate_id=?',
                       (pending,)).fetchone() == ('expired', None, None, None)
     assert db.execute('SELECT count(*) FROM correction_routes_v1').fetchone() == (1,)
+
+
+def test_sigkill_recovers_dead_owner_without_touching_live_owner(tmp_path):
+    import json
+    import os
+    import signal
+    import subprocess
+    import sys
+
+    if os.name != 'posix':
+        pytest.skip('SIGKILL and flock integration test')
+    file = tmp_path / 'processes.db'
+    with closing(sqlite3.connect(file)) as db:
+        ensure_route_confirmation_schema(db)
+        routes = CorrectionStore(db)
+        routes.install()
+        db.execute('CREATE TABLE largo_plazo (id, creado_en, categoria, contenido, concepto, estado)')
+        db.execute("INSERT INTO largo_plazo VALUES (1, 0, 'cat', 'texto muerto', 'dead', 'activo')")
+        db.execute("INSERT INTO largo_plazo VALUES (2, 0, 'cat', 'texto vivo', 'live', 'activo')")
+        db.commit()
+        identity = routes._identity()
+        child = r'''
+import json, sqlite3, sys
+from core.memory.route_confirmation_store import EpisodeInstance, RouteConfirmationStore
+from core.memory.route_target_stamp import read_active_original
+path, target, memory = sys.argv[1:]
+with EpisodeInstance(path) as instance, sqlite3.connect(path) as db:
+    store = RouteConfirmationStore(db, instance=instance)
+    scope = store.open_episode(memory=memory, connection=target)
+    cid = store.register_candidate(scope=scope, target=target, stamp=read_active_original(db, target)[1],
+        failed_query='primera ' + target, reformulation='segunda ' + target, context='contexto ' + target, enabled=True)
+    assert store.record_verdict(scope=scope, candidate_id=cid, verdict='confirmar', enabled=True) == 'registrar'
+    print(json.dumps([scope.episode, cid]), flush=True)
+    sys.stdin.read(1)
+'''
+        children = []
+        try:
+            for name in ('dead', 'live'):
+                proc = subprocess.Popen([sys.executable, '-c', child, str(file), name, identity],
+                                        stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+                children.append(proc)
+            # Both publish a committed verdict before the first process is killed.
+            import select
+            assert all(select.select([process.stdout], [], [], 15)[0] for process in children)
+            (dead_episode, dead_id), (live_episode, live_id) = [json.loads(p.stdout.readline()) for p in children]
+            os.kill(children[0].pid, signal.SIGKILL)
+            assert children[0].wait(timeout=10) == -signal.SIGKILL
+            with EpisodeInstance(file) as recovery:
+                scope = RouteConfirmationStore(db, instance=recovery).open_episode(memory=identity, connection='recovery')
+                process = RouteSignalProcessing(scope=scope, instance=recovery, route_scope='local-cli')
+                assert process(db, enabled=True)['promoted'] == 1
+                assert process(db, enabled=True)['promoted'] == 0
+                assert db.execute('SELECT target FROM correction_routes_v1').fetchall() == [('dead',)]
+                assert db.execute(f'SELECT episode_id FROM {OPEN_EPISODES}').fetchall() == [(live_episode,)]
+                assert db.execute(f'SELECT outcome, failed_query FROM {TABLE} WHERE candidate_id=?',
+                                  (dead_id,)).fetchone() == ('promoted', None)
+                assert db.execute(f'SELECT outcome, failed_query FROM {TABLE} WHERE candidate_id=?',
+                                  (live_id,)).fetchone() == (None, 'primera live')
+                assert children[1].poll() is None
+                # A missing proof file must not be recreated or treated as a dead owner.
+                incomplete = recovery.new_episode_id()
+                prefix = incomplete.split(':')[1]  # valid ID with no lock file
+                db.execute(f'''INSERT INTO {OPEN_EPISODES}
+                    (episode_id, memory_identity, connection_id, lock_owner)
+                    VALUES (?, ?, 'unknown', ?)''', (prefix + ':unknown', identity, prefix))
+                db.commit()
+                assert process(db, enabled=True)['promoted'] == 0
+                assert db.execute(f'SELECT 1 FROM {OPEN_EPISODES} WHERE lock_owner=?', (prefix,)).fetchone()
+                assert not (file.with_name(file.name + '.route-owners') / prefix).exists()
+        finally:
+            for proc in children:
+                if proc.poll() is None:
+                    proc.kill()
+                proc.communicate(timeout=10)

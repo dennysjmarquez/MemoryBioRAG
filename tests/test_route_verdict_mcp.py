@@ -18,11 +18,10 @@ def test_verdict_catalog_validation_and_session_isolation(tmp_path, monkeypatch)
     path = tmp_path / 'dedicated.db'
     monkeypatch.setenv('BIORAG_PATH', str(path))
     SQLiteMemoryBioRAG(str(path)).cerrar_sistema()
-    with closing(sqlite3.connect(path)) as db:
+    with EpisodeInstance(path) as instance, closing(sqlite3.connect(path)) as db:
         CorrectionStore(db).install()
         db.execute("INSERT INTO largo_plazo (concepto, contenido, categoria, estado) VALUES ('nodo', 'sintético', 1, 'activo')")
         db.commit()
-        instance = EpisodeInstance()
         store = RouteConfirmationStore(db, instance=instance)
         scope = store.open_episode(memory=CorrectionStore(db)._identity(), connection='dedicated')
         candidate = store.register_candidate(scope=scope, target='nodo',
@@ -87,12 +86,11 @@ def test_first_sleep_binds_even_with_flag_disabled(tmp_path, monkeypatch):
     monkeypatch.setenv('BIORAG_PATH', str(path))
     monkeypatch.setenv('BIORAG_RUTAS_CORRECCION', '0')
     SQLiteMemoryBioRAG(str(path)).cerrar_sistema()
-    with closing(sqlite3.connect(path)) as db:
+    with EpisodeInstance(path) as instance, closing(sqlite3.connect(path)) as db:
         routes = CorrectionStore(db)
         routes.install()
         db.execute("INSERT INTO largo_plazo (concepto, contenido, categoria, estado) VALUES ('nodo', 'sintético', 1, 'activo')")
         db.commit()
-        instance = EpisodeInstance()
         store = RouteConfirmationStore(db, instance=instance, clock=lambda: 1)
         scope = store.open_episode(memory=routes._identity(), connection='dedicated')
         cid = store.register_candidate(scope=scope, target='nodo', stamp=read_active_original(db, 'nodo')[1],
@@ -132,12 +130,11 @@ def test_contexto_fin_with_neuron_disabled_closes_and_promotes(tmp_path, monkeyp
     monkeypatch.setenv('BIORAG_RUTAS_CORRECCION', '1')
     monkeypatch.setenv('BIORAG_NEURONA', '0')
     SQLiteMemoryBioRAG(str(path)).cerrar_sistema()
-    with closing(sqlite3.connect(path)) as db:
+    with EpisodeInstance(path) as instance, closing(sqlite3.connect(path)) as db:
         routes = CorrectionStore(db)
         routes.install()
         db.execute("INSERT INTO largo_plazo (concepto, contenido, categoria, estado) VALUES ('nodo', 'sintético', 1, 'activo')")
         db.commit()
-        instance = EpisodeInstance()
         store = RouteConfirmationStore(db, instance=instance)
         scope = store.open_episode(memory=routes._identity(), connection='dedicated')
         cid = store.register_candidate(scope=scope, target='nodo', stamp=read_active_original(db, 'nodo')[1],

@@ -1,4 +1,5 @@
 """Atomic processing of closed route episodes, invoked only by sleep entry points."""
+from contextlib import ExitStack
 from time import time
 from uuid import uuid4
 
@@ -38,13 +39,14 @@ class RouteSignalProcessing:
         counts = dict(promoted=0, abstained=0, expired=0)
         if type(limit) is not int or limit <= 0:
             raise ValueError('limit must be a positive integer')
-        with store._write() as conn:
+        with ExitStack() as locks, store._write() as conn:
             routes = CorrectionStore(conn)
             if routes._identity() != self.scope.memory or not self.instance.owns(self.scope):
                 return counts
             now = self.clock()
             conn.execute(f'''DELETE FROM {OPEN_EPISODES} WHERE episode_id=?
                 AND memory_identity=? AND connection_id=?''', store._scope_params(self.scope))
+            store.recover_orphan_permits(conn, memory=self.scope.memory, locks=locks, limit=limit)
             counts['expired'] = store._purge_expired(conn, now, limit)['confirmed_expired']
             if not enabled:
                 return counts
