@@ -242,7 +242,7 @@ def _recordar_impl(
     contexto_vigencia: Optional[dict] = None,
     usar_correcciones: bool = True,
     contexto_ruta: Optional[str] = None,
-    *, local_stdio: bool = False, cortical_cache=None, latent_routes=None,
+    *, local_stdio: bool = False, cortical_cache=None, latent_routes=None, route_emission=None,
 ) -> str:
     # Gate experimental: mismo servidor real, sin cambiar el contrato estable.
     temporal_prototype = os.environ.get('BIORAG_TEMPORAL_PROTOTYPE', '0') == '1'
@@ -819,16 +819,29 @@ def _recordar_impl(
                 except (sqlite3.Error, TypeError):
                     pass
 
+        def emit_routes(payload, shown):
+            if route_emission is not None and local_stdio and usar_correcciones and pagina == 1:
+                from core.local_routes_cli import enabled
+                if enabled() and not (any(x is not None for x in (dias, desde, hasta, autor, contexto_vigencia))
+                                      or dimensiones or cat or deep or buscar_por_rol or modo_estricto
+                                      or ordenar_por != 'relevancia'):
+                    from core.mcp_server.route_emission import add_emission
+                    add_emission(payload, _warnings, route_emission, cerebro.conn, query or '',
+                                 sustantivos_clave_exactos if sustantivos_clave_norm else '',
+                                 shown)
+
         if not resultados:
             if query and str(query).strip():
                 _warnings.append(_aviso_brecha("0 resultados", rafaga_ejecutada=rafaga_ejecutada))
-            resultado = json.dumps({
+            payload = {
                 "total": 0,
                 "resultados": [],
                 "contingencia_contexto": True,
                 "mensaje": "No se encontraron recuerdos en la corteza. Busca en tu historial de conversacion o contexto actual.",
                 **correction_block(()),
-            }, ensure_ascii=False)
+            }
+            emit_routes(payload, [])
+            resultado = json.dumps(payload, ensure_ascii=False)
             if _warnings:
                 return "\n".join(_warnings) + "\n\n" + resultado
             return resultado
@@ -1030,7 +1043,7 @@ def _recordar_impl(
 
         corrections = correction_block((*resultados, *contexto_expandido))
         trazabilidad.update(corrections.pop("trazabilidad", {}))
-        resultado = json.dumps({
+        payload = {
             "total": total,
             "pagina_actual": pagina,
             "paginas_totales": paginas_totales,
@@ -1042,7 +1055,7 @@ def _recordar_impl(
             **corrections,
             "advertencia_temporal": ordenar_por in ("recencia", "antiguedad"),
             **({"competencia_contextual": competencia_contextual} if contexto_vigencia is not None else {}),
-        }, ensure_ascii=False)
+        }
 
         # Guardar params completos de la búsqueda en log_busquedas
         try:
@@ -1083,6 +1096,8 @@ def _recordar_impl(
         if query and str(query).strip() and (not items or score_top < THRESHOLD_RAFTAGA_MCP):
             detalle = "0 resultados" if not items else f"score_top={score_top:.2f} < {THRESHOLD_RAFTAGA_MCP}"
             _warnings.append(_aviso_brecha(detalle, rafaga_ejecutada=rafaga_ejecutada))
+        emit_routes(payload, [item['concepto'] for item in items[:5]])
+        resultado = json.dumps(payload, ensure_ascii=False)
         # Prepend warnings como texto plano ANTES del JSON
         if _warnings:
             return "\n".join(_warnings) + "\n\n" + resultado
@@ -1131,7 +1146,7 @@ SUSTANTIVOS_CLAVE_BUSQUEDA_DESCRIPTION = (
 )
 
 
-def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None, latent_routes=None) -> None:
+def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None, latent_routes=None, route_emission=None) -> None:
     @mcp.tool(
         name="recordar",
         description=(
@@ -1598,6 +1613,7 @@ def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None, latent
             ordenar_por=ordenar_por, sustantivos_clave=sustantivos_clave,
             contexto_vigencia=contexto_vigencia, usar_correcciones=usar_correcciones,
             contexto_ruta=contexto_ruta, local_stdio=local_stdio, cortical_cache=cortical_cache, latent_routes=latent_routes,
+            route_emission=route_emission,
         )
 
     @mcp.tool(
