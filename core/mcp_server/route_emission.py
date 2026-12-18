@@ -8,6 +8,8 @@ from core.memory.correction_routes import CorrectionStore
 from core.memory.latent_routes import LatentRoutes
 from core.memory.route_confirmation_store import RouteConfirmationStore
 
+VERDICT_WARNING = ('🛤️ CANDIDATA DE RUTA — revisa la pregunta original. '
+                   'candidatas_ruta contiene la candidata y su candidata_id para confirmar_ruta.')
 WARNING = ('🛤️ CANDIDATA DE RUTA — revisa la pregunta original. '
            'candidatas_ruta contiene la candidata y su candidata_id para confirmar_ruta. '
            'La herramienta de veredicto aún no está disponible en esta entrega.')
@@ -23,11 +25,20 @@ class RouteEmission:
         self.instance = instance
         self.observations = LatentRoutes()
         self.lock = Lock()
+        self._counts_lock = Lock()
+        self._skipped_concurrent = 0
+
+    @property
+    def skipped_concurrent(self):
+        with self._counts_lock:
+            return self._skipped_concurrent
 
     def __call__(self, read_connection, query, topic, results):
         # Serialize observations without making a concurrent search wait for a writer.
         if not self.lock.acquire(blocking=False):
-            return []  # Preview is optional; skip concurrent observations without a false error.
+            with self._counts_lock:
+                self._skipped_concurrent += 1
+            return []  # Preview is optional; no false error for concurrent observation.
         try:
             if CorrectionStore(read_connection)._identity() != self.scope.memory:
                 return []
@@ -57,7 +68,7 @@ class RouteEmission:
             self.lock.release()
 
 
-def add_emission(payload, warnings, emit, *args):
+def add_emission(payload, warnings, emit, *args, verdict_preview=False):
     """Degrade only the auxiliary operation; never swallow a retrieval failure."""
     try:
         candidates = emit(*args)
@@ -66,4 +77,4 @@ def add_emission(payload, warnings, emit, *args):
         return
     if candidates:
         payload['candidatas_ruta'] = candidates
-        warnings.append(WARNING)
+        warnings.append(VERDICT_WARNING if verdict_preview else WARNING)

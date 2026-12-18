@@ -242,7 +242,7 @@ def _recordar_impl(
     contexto_vigencia: Optional[dict] = None,
     usar_correcciones: bool = True,
     contexto_ruta: Optional[str] = None,
-    *, local_stdio: bool = False, cortical_cache=None, latent_routes=None, route_emission=None,
+    *, local_stdio: bool = False, cortical_cache=None, latent_routes=None, route_emission=None, verdict_preview=False,
 ) -> str:
     # Gate experimental: mismo servidor real, sin cambiar el contrato estable.
     temporal_prototype = os.environ.get('BIORAG_TEMPORAL_PROTOTYPE', '0') == '1'
@@ -828,7 +828,7 @@ def _recordar_impl(
                     from core.mcp_server.route_emission import add_emission
                     add_emission(payload, _warnings, route_emission, cerebro.conn, query or '',
                                  sustantivos_clave_exactos if sustantivos_clave_norm else '',
-                                 shown)
+                                 shown, verdict_preview=verdict_preview)
 
         if not resultados:
             if query and str(query).strip():
@@ -1149,7 +1149,7 @@ SUSTANTIVOS_CLAVE_BUSQUEDA_DESCRIPTION = (
 )
 
 
-def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None, latent_routes=None, route_emission=None) -> None:
+def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None, latent_routes=None, route_emission=None, verdict_preview=False) -> None:
     @mcp.tool(
         name="recordar",
         description=(
@@ -1616,7 +1616,7 @@ def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None, latent
             ordenar_por=ordenar_por, sustantivos_clave=sustantivos_clave,
             contexto_vigencia=contexto_vigencia, usar_correcciones=usar_correcciones,
             contexto_ruta=contexto_ruta, local_stdio=local_stdio, cortical_cache=cortical_cache, latent_routes=latent_routes,
-            route_emission=route_emission,
+            route_emission=route_emission, verdict_preview=verdict_preview,
         )
 
     @mcp.tool(

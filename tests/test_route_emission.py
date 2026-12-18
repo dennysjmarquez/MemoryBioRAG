@@ -142,3 +142,4 @@ def test_no_matching_candidate_and_concurrent_observation_are_quiet(tmp_path):
         with emitter.lock:
             add_emission(payload, warnings, emitter, db, 'consulta', 'dominio', ['other'])
         assert payload == {} and warnings == []
+        assert emitter.skipped_concurrent == 1
