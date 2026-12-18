@@ -2,6 +2,7 @@
 import sqlite3
 
 TABLE = 'route_confirmation_candidates_v1'
+OPEN_EPISODES = 'route_confirmation_open_episodes_v1'
 DDL = (f'''CREATE TABLE {TABLE} (
     candidate_id TEXT NOT NULL PRIMARY KEY,
     memory_identity TEXT NOT NULL,
@@ -25,7 +26,11 @@ DDL = (f'''CREATE TABLE {TABLE} (
         OR ((outcome IS NOT NULL OR verdict IS 'descartar')
          AND failed_query IS NULL AND reformulation IS NULL AND context IS NULL)
     )
-)''',)
+)''', f'''CREATE TABLE {OPEN_EPISODES} (
+    episode_id TEXT NOT NULL PRIMARY KEY,
+    memory_identity TEXT NOT NULL,
+    connection_id TEXT NOT NULL
+)''')
 PENDING_EXPIRY_INDEX = 'idx_route_confirmation_pending_expiry_v1'
 CONFIRMED_EXPIRY_INDEX = 'idx_route_confirmation_confirmed_expiry_v1'
 PENDING_FILTER = 'verdict IS NULL AND outcome IS NULL'
@@ -40,7 +45,7 @@ COLUMNS = {TABLE: (
     'candidate_id', 'memory_identity', 'connection_id', 'episode_id', 'target',
     'stamp', 'failed_query', 'reformulation', 'context', 'created_at', 'confirmed_at',
     'expires_at', 'verdict', 'outcome',
-)}
+), OPEN_EPISODES: ('episode_id', 'memory_identity', 'connection_id')}
 
 
 def _definition(connection, name=TABLE):
@@ -51,12 +56,11 @@ def _definition(connection, name=TABLE):
 
 def verify_route_confirmation_schema(connection):
     """Verify the canonical versioned definition without writing to the DB."""
-    row = _definition(connection)
-    columns = tuple(info[1] for info in connection.execute(f'PRAGMA main.table_xinfo({TABLE})'))
-    # Verify constraints too, not only names; unknown DDL requires an explicit migration.
-    if (row is None or row[0] != 'table' or columns != COLUMNS[TABLE]
-            or row[1] != DDL[0]):
-        raise sqlite3.DatabaseError(f'ROUTE_CONFIRMATION_SCHEMA_INCOMPATIBLE: {TABLE}')
+    for name, ddl in zip(COLUMNS, DDL):
+        row = _definition(connection, name)
+        columns = tuple(info[1] for info in connection.execute(f'PRAGMA main.table_xinfo({name})'))
+        if row is None or tuple(row) != ('table', ddl) or columns != COLUMNS[name]:
+            raise sqlite3.DatabaseError(f'ROUTE_CONFIRMATION_SCHEMA_INCOMPATIBLE: {name}')
 
     for name, ddl in INDEX_DDL.items():
         index = _definition(connection, name)
@@ -73,9 +77,9 @@ def ensure_route_confirmation_schema(connection):
     try:
         connection.execute('SAVEPOINT biorag_route_confirmation_schema')
         savepoint_open = True
-        if _definition(connection) is None:
-            for statement in DDL:
-                connection.execute(statement)
+        for name, ddl in zip(COLUMNS, DDL):
+            if _definition(connection, name) is None:
+                connection.execute(ddl)
         for name, ddl in INDEX_DDL.items():
             if _definition(connection, name) is None:
                 connection.execute(ddl)

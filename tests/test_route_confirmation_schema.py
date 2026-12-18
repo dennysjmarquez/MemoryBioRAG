@@ -118,3 +118,14 @@ class RouteConfirmationSchemaTests(TestCase):
             with self.assertRaisesRegex(sqlite3.DatabaseError, CONFIRMED_EXPIRY_INDEX):
                 ensure_route_confirmation_schema(db)
             self.assertEqual(list(db.iterdump()), before)
+
+    def test_incompatible_episode_permit_ddl_rolls_back_migration(self):
+        from core.memory.route_confirmation_schema import OPEN_EPISODES
+
+        with closing(sqlite3.connect(':memory:')) as db:
+            db.execute(DDL[0])
+            db.execute(DDL[1].replace('PRIMARY KEY', ''))
+            before = list(db.iterdump())
+            with self.assertRaisesRegex(sqlite3.DatabaseError, OPEN_EPISODES):
+                ensure_route_confirmation_schema(db)
+            self.assertEqual(list(db.iterdump()), before)
