@@ -234,3 +234,55 @@ def test_backup_restore_does_not_resurrect_permission_or_replay_processed_signal
             process = RouteSignalProcessing(scope=new, instance=instance, route_scope='local-cli', clock=lambda: clock[0])
             assert process(conn, enabled=True)['promoted'] == 0
             assert conn.execute('SELECT count(*) FROM correction_routes_v1').fetchone() == (promoted,)
+
+
+def test_auxiliary_failure_preserves_sleep_and_existing_postprocessing(monkeypatch):
+    import asyncio
+    import json
+    from types import SimpleNamespace
+    from mcp.server.fastmcp import FastMCP
+    from mcp.shared.memory import create_connected_server_and_client_session
+    from core.mcp_server import consolidation, session
+
+    events = []
+    fake = SimpleNamespace(
+        cursor=SimpleNamespace(execute=lambda *_: fake.cursor, fetchone=lambda: (0,)),
+        conn=object(), ciclo_sueno_consolidacion=lambda: events.append('cycle'),
+        cerrar_sistema=lambda: None,
+    )
+    monkeypatch.setenv('BIORAG_RUTAS_CORRECCION', '1')
+    monkeypatch.setattr(consolidation, '_get_cerebro', lambda: fake)
+    monkeypatch.setattr(consolidation, '_interceptar', lambda *args: None)
+    monkeypatch.setattr(consolidation, '_ULTIMO_SUENO_TS', 0)
+    monkeypatch.setattr(session, '_get_cerebro', lambda: fake)
+    monkeypatch.setattr(session, 'registrar_accion', lambda *args: None)
+    monkeypatch.setattr(session, 'autoguardar_fin_sesion', lambda *args: None)
+
+    def fail(conn):
+        assert conn is fake.conn
+        events.append('routes')
+        raise sqlite3.OperationalError('private details')
+
+    mcp = FastMCP('sleep-errors')
+    consolidation.register(mcp, route_sleep=fail,
+        cortical_cache=SimpleNamespace(refresh=lambda _: events.append('cortical')),
+        latent_routes=SimpleNamespace(consolidate=lambda *_: events.append('latent')))
+    session.register(mcp, route_sleep=fail)
+
+    async def scenario():
+        async with create_connected_server_and_client_session(mcp) as client:
+            for name, params in [('consolidar', {}), ('sueno', {}), ('contexto_fin', {'agente': 'fixture'})]:
+                result = await client.call_tool(name, params)
+                assert not result.isError
+                text = result.content[0].text
+                payload = json.loads(text)
+                assert payload['status'] == 'ok'
+                assert payload['estado_rutas'] == 'error_procesamiento_rutas'
+                assert 'private details' not in text
+                if name == 'sueno':
+                    assert payload['guardrail_activo']
+                if name == 'contexto_fin':
+                    assert payload['auto_guardado'] is None
+
+    asyncio.run(scenario())
+    assert events == ['cycle', 'routes', 'latent', 'cortical', 'routes', 'routes']

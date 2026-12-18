@@ -11,7 +11,7 @@ import sys
 import time
 from typing import Any
 
-from core.mcp_server._shared import _get_cerebro, _interceptar
+from core.mcp_server._shared import _procesar_rutas_de_sueno, _get_cerebro, _interceptar
 
 _ULTIMO_SUENO_TS: float = 0.0
 
@@ -38,7 +38,7 @@ def register(mcp: Any, *, cortical_cache=None, latent_routes=None, route_sleep=N
                 pass
 
             if n_pendientes == 0 and (ahora - _ULTIMO_SUENO_TS) < 15.0:
-                route_status = route_sleep(cerebro.conn) if route_sleep is not None else None
+                route_status = _procesar_rutas_de_sueno(route_sleep, cerebro.conn)
                 return json.dumps({
                     "status": "ok",
                     "mensaje": "⚡ Consolidación omitida: No hay recuerdos nuevos en memoria temporal (corto_plazo) y el último ciclo de sueño ocurrió recientemente.",
@@ -52,7 +52,7 @@ def register(mcp: Any, *, cortical_cache=None, latent_routes=None, route_sleep=N
             try:
                 cerebro.ciclo_sueno_consolidacion()
                 _ULTIMO_SUENO_TS = time.time()
-                route_status = route_sleep(cerebro.conn) if route_sleep is not None else None
+                route_status = _procesar_rutas_de_sueno(route_sleep, cerebro.conn)
                 if cortical_cache is not None:
                     from core.local_routes_cli import enabled
                     if enabled():
