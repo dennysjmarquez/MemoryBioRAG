@@ -26,6 +26,16 @@ DDL = (f'''CREATE TABLE {TABLE} (
          AND failed_query IS NULL AND reformulation IS NULL AND context IS NULL)
     )
 )''',)
+PENDING_EXPIRY_INDEX = 'idx_route_confirmation_pending_expiry_v1'
+CONFIRMED_EXPIRY_INDEX = 'idx_route_confirmation_confirmed_expiry_v1'
+PENDING_FILTER = 'verdict IS NULL AND outcome IS NULL'
+CONFIRMED_FILTER = "verdict = 'confirmar' AND outcome IS NULL"
+INDEX_DDL = {
+    PENDING_EXPIRY_INDEX: f'CREATE INDEX {PENDING_EXPIRY_INDEX} ON {TABLE}'
+    f'(expires_at, candidate_id) WHERE {PENDING_FILTER}',
+    CONFIRMED_EXPIRY_INDEX: f'CREATE INDEX {CONFIRMED_EXPIRY_INDEX} ON {TABLE}'
+    f'(confirmed_at, candidate_id) WHERE {CONFIRMED_FILTER}',
+}
 COLUMNS = {TABLE: (
     'candidate_id', 'memory_identity', 'connection_id', 'episode_id', 'target',
     'stamp', 'failed_query', 'reformulation', 'context', 'created_at', 'confirmed_at',
@@ -33,9 +43,9 @@ COLUMNS = {TABLE: (
 )}
 
 
-def _definition(connection):
+def _definition(connection, name=TABLE):
     return connection.execute(
-        'SELECT type, sql FROM main.sqlite_schema WHERE name = ?', (TABLE,),
+        'SELECT type, sql FROM main.sqlite_schema WHERE name = ?', (name,),
     ).fetchone()
 
 
@@ -47,6 +57,11 @@ def verify_route_confirmation_schema(connection):
     if (row is None or row[0] != 'table' or columns != COLUMNS[TABLE]
             or row[1] != DDL[0]):
         raise sqlite3.DatabaseError(f'ROUTE_CONFIRMATION_SCHEMA_INCOMPATIBLE: {TABLE}')
+
+    for name, ddl in INDEX_DDL.items():
+        index = _definition(connection, name)
+        if index is None or tuple(index) != ('index', ddl):
+            raise sqlite3.DatabaseError(f'ROUTE_CONFIRMATION_SCHEMA_INCOMPATIBLE: {name}')
 
 
 def ensure_route_confirmation_schema(connection):
@@ -61,6 +76,9 @@ def ensure_route_confirmation_schema(connection):
         if _definition(connection) is None:
             for statement in DDL:
                 connection.execute(statement)
+        for name, ddl in INDEX_DDL.items():
+            if _definition(connection, name) is None:
+                connection.execute(ddl)
         verify_route_confirmation_schema(connection)
         connection.execute('RELEASE SAVEPOINT biorag_route_confirmation_schema')
         savepoint_open = False

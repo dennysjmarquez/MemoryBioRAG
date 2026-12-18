@@ -89,3 +89,32 @@ class RouteConfirmationSchemaTests(TestCase):
                 reformulation, context FROM {TABLE}''').fetchone(),
                 ('confirmar', 'expired', None, None, None))
             self.assertEqual(db.execute(f"SELECT count(*) FROM {TABLE} WHERE outcome='abstained'").fetchone(), (0,))
+
+    def test_existing_v1_adds_indexes_and_expiry_queries_use_range_search(self):
+        from core.memory.route_confirmation_schema import (
+            CONFIRMED_EXPIRY_INDEX, CONFIRMED_FILTER, PENDING_EXPIRY_INDEX, PENDING_FILTER,
+        )
+        with closing(sqlite3.connect(':memory:')) as db:
+            db.execute(DDL[0])
+            ensure_route_confirmation_schema(db)
+            for predicate, column, index in (
+                (PENDING_FILTER, 'expires_at', PENDING_EXPIRY_INDEX),
+                (CONFIRMED_FILTER, 'confirmed_at', CONFIRMED_EXPIRY_INDEX),
+            ):
+                with self.subTest(index=index):
+                    plan = db.execute(f'''EXPLAIN QUERY PLAN SELECT candidate_id FROM {TABLE}
+                        WHERE {predicate} AND {column} <= ? ORDER BY {column}, candidate_id LIMIT ?''',
+                        (1000, 20)).fetchall()
+                    self.assertTrue(any('SEARCH' in row[3] and index in row[3] for row in plan), plan)
+                    self.assertFalse(any('TEMP B-TREE' in row[3] for row in plan), plan)
+
+    def test_incompatible_index_rolls_back_additions(self):
+        from core.memory.route_confirmation_schema import CONFIRMED_EXPIRY_INDEX
+
+        with closing(sqlite3.connect(':memory:')) as db:
+            db.execute(DDL[0])
+            db.execute(f'CREATE INDEX {CONFIRMED_EXPIRY_INDEX} ON {TABLE}(candidate_id)')
+            before = list(db.iterdump())
+            with self.assertRaisesRegex(sqlite3.DatabaseError, CONFIRMED_EXPIRY_INDEX):
+                ensure_route_confirmation_schema(db)
+            self.assertEqual(list(db.iterdump()), before)
