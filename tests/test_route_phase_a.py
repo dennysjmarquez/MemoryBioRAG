@@ -14,10 +14,11 @@ from core.memory.route_confirmation_store import EpisodeInstance, RouteConfirmat
 from core.mcp_server.route_verdict import build_dedicated_route_server
 
 
-def _run_route_cycle(tmp_path, monkeypatch, capsys, *, expanded):
+def _run_route_cycle(tmp_path, monkeypatch, capsys, *, expanded, source=None):
     from core.memory_service import reset_cerebro
 
-    source = Path(__file__).resolve().parents[1] / 'snapshots/qa_escape_qcr_20260811.db'
+    if source is None:
+        source = Path(__file__).resolve().parents[1] / 'snapshots/qa_escape_qcr_20260811.db'
     database = tmp_path / ('expanded.db' if expanded else 'baseline.db')
     with closing(sqlite3.connect(source.as_uri() + '?mode=ro&immutable=1', uri=True)) as src:
         with closing(sqlite3.connect(database)) as dst:
@@ -92,3 +93,25 @@ def _run_route_cycle(tmp_path, monkeypatch, capsys, *, expanded):
 
 def test_route_cycle_from_real_search_through_revocation(tmp_path, monkeypatch, capsys):
     _run_route_cycle(tmp_path, monkeypatch, capsys, expanded=False)
+
+
+def test_prepared_reference_survives_irrelevant_growth(tmp_path, monkeypatch, capsys):
+    from core.memory.growth_stable_fts import REFERENCE_FTS
+    from core.memory_store import SQLiteMemoryBioRAG
+
+    snapshot = Path(__file__).resolve().parents[1] / 'snapshots/qa_escape_qcr_20260811.db'
+    prepared = tmp_path / 'prepared.db'
+    with closing(sqlite3.connect(snapshot.as_uri() + '?mode=ro&immutable=1', uri=True)) as src:
+        with closing(sqlite3.connect(prepared)) as dst:
+            src.backup(dst)
+    SQLiteMemoryBioRAG(str(prepared)).cerrar_sistema()
+    n_base, baseline = _run_route_cycle(tmp_path, monkeypatch, capsys, expanded=False, source=prepared)
+    n_expanded, expanded = _run_route_cycle(tmp_path, monkeypatch, capsys, expanded=True, source=prepared)
+    assert n_base == n_expanded
+    totals = []
+    for filename in ('baseline.db', 'expanded.db'):
+        with closing(sqlite3.connect(tmp_path / filename)) as db:
+            assert db.execute(f'SELECT count(*) FROM {REFERENCE_FTS}').fetchone() == (n_base,)
+            totals.append(db.execute('SELECT count(*) FROM largo_plazo').fetchone()[0])
+    assert totals[1] - totals[0] == 3  # contexto_fin can add the same session summary in both runs.
+    assert expanded == baseline
