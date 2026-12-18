@@ -122,7 +122,7 @@ def test_first_sleep_binds_even_with_flag_disabled(tmp_path, monkeypatch):
         assert not store._is_open(db, scope)
 
 
-def test_contexto_fin_with_neuron_disabled_does_not_commit_foreign_transaction(tmp_path, monkeypatch):
+def test_contexto_fin_with_neuron_disabled_closes_and_promotes(tmp_path, monkeypatch):
     import json
     from core.memory_store import SQLiteMemoryBioRAG
     from core.memory_service import reset_cerebro
@@ -135,10 +135,15 @@ def test_contexto_fin_with_neuron_disabled_does_not_commit_foreign_transaction(t
     with closing(sqlite3.connect(path)) as db:
         routes = CorrectionStore(db)
         routes.install()
+        db.execute("INSERT INTO largo_plazo (concepto, contenido, categoria, estado) VALUES ('nodo', 'sintético', 1, 'activo')")
         db.commit()
         instance = EpisodeInstance()
         store = RouteConfirmationStore(db, instance=instance)
         scope = store.open_episode(memory=routes._identity(), connection='dedicated')
+        cid = store.register_candidate(scope=scope, target='nodo', stamp=read_active_original(db, 'nodo')[1],
+                                      failed_query='pregunta original', reformulation='otra formulación',
+                                      context='dominio', enabled=True)
+        assert store.record_verdict(scope=scope, candidate_id=cid, verdict='confirmar', enabled=True) == 'registrar'
         server = build_dedicated_route_server(path, scope=scope, instance=instance)
 
         async def scenario():
@@ -146,10 +151,12 @@ def test_contexto_fin_with_neuron_disabled_does_not_commit_foreign_transaction(t
                 result = await owner.call_tool('contexto_fin', {'agente': 'a', 'resumen': 'cierre de sesión real'})
                 assert not result.isError
                 payload = json.loads(result.content[0].text)
-                assert payload['estado_rutas'] == 'ruta_procesamiento_diferido_transaccion_abierta'
+                assert payload['estado_rutas']['promoted'] == 1
 
         try:
             asyncio.run(scenario())
         finally:
             reset_cerebro()
-        assert store._is_open(db, scope)
+        assert not store._is_open(db, scope)
+        assert db.execute(f'SELECT outcome, failed_query FROM {TABLE}').fetchone() == ('promoted', None)
+        assert db.execute('SELECT target FROM correction_routes_v1').fetchall() == [('nodo',)]
