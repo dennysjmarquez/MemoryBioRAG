@@ -2,7 +2,6 @@
 
 
 from collections import Counter, defaultdict
-import json
 import re
 from uuid import uuid4
 

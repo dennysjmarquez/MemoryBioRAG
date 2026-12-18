@@ -119,3 +119,22 @@ def test_confirmation_racing_purge_at_deadline(setup_store):
     assert expired == {'pending_expired': 1, 'confirmed_expired': 0}
     assert db.execute(f'SELECT verdict, outcome, failed_query FROM {TABLE}').fetchone() == (
         None, 'expired', None)
+
+
+@pytest.mark.parametrize('change', ["contenido='nuevo'", "estado='dormido'"])
+def test_changed_or_inactive_target_does_not_mutate_candidate(setup_store, change):
+    _, db, _, store = setup_store
+    cid = emit(store, db)
+    db.execute(f'UPDATE largo_plazo SET {change}')
+    db.commit()
+    before = list(db.iterdump())
+    assert resolve(store, cid) == 'no_disponible'
+    assert list(db.iterdump()) == before
+
+
+def test_last_second_before_candidate_deadline(setup_store):
+    _, db, now, store = setup_store
+    cid = emit(store, db)
+    now[0] = 1299
+    assert resolve(store, cid) == 'registrar'
+    assert db.execute(f'SELECT confirmed_at FROM {TABLE}').fetchone() == (1299,)
