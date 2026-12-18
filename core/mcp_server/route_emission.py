@@ -10,10 +10,9 @@ from core.memory.route_confirmation_store import RouteConfirmationStore
 
 VERDICT_CAUTION = 'Si no puedes comprobarlo, no confirmes.'
 VERDICT_WARNING = ('🛤️ CANDIDATA DE RUTA — revisa la pregunta original. '
-                   'candidatas_ruta contiene la candidata y su candidata_id para confirmar_ruta. Si no puedes comprobarlo, no confirmes.')
-WARNING = ('🛤️ CANDIDATA DE RUTA — revisa la pregunta original. '
-           'candidatas_ruta contiene la candidata y su candidata_id para confirmar_ruta. Si no puedes comprobarlo, no confirmes. '
-           'La herramienta de veredicto aún no está disponible en esta entrega.')
+                   'candidatas_ruta contiene la candidata y su candidata_id para confirmar_ruta. '
+                   f'{VERDICT_CAUTION}')
+WARNING = f'{VERDICT_WARNING} La herramienta de veredicto aún no está disponible en esta entrega.'
 ERROR = '⚠️ error_emision_candidatas — No se emitió una candidata; los resultados de búsqueda se conservan.'
 WRITE_TIMEOUT = 0.025
 
