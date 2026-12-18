@@ -14,7 +14,7 @@ from core.paths import resolve_db_path
 from core.memory.correction_routes import CorrectionStore
 from core.memory.route_confirmation_store import RouteConfirmationStore
 from core.memory.route_signal_processing import RouteSignalProcessing
-from core.mcp_server import consolidation, session
+from core.mcp_server import consolidation, session, synapses
 from core.mcp_server.route_emission import RouteEmission, WRITE_TIMEOUT
 from core.mcp_server.search import register as register_search
 
@@ -54,7 +54,7 @@ class DedicatedRouteSession:
             return 'error_registro_veredicto'
 
 
-def build_dedicated_route_server(database, *, scope, instance):
+def build_dedicated_route_server(database, *, scope, instance, metrics=None):
     """Build only for an operator-provided dedicated stdio connection and isolated database.
 
     Does not launch a server, infer exclusivity, or register anything on the normal catalog.
@@ -66,10 +66,17 @@ def build_dedicated_route_server(database, *, scope, instance):
     mcp = FastMCP('biorag-rutas-preview')
     dedicated = DedicatedRouteSession(RouteEmission(database, scope=scope, instance=instance))
 
+    if metrics is not None:
+        metrics['skipped_concurrent'] = 0
+
     def emit(*args):
-        if dedicated.accepts(mcp.get_context().session, bind=True):
+        if not dedicated.accepts(mcp.get_context().session, bind=True):
+            return []
+        try:
             return dedicated.emitter(*args)
-        return []
+        finally:
+            if metrics is not None:
+                metrics['skipped_concurrent'] = dedicated.emitter.skipped_concurrent
 
     register_search(mcp, local_stdio=True, route_emission=emit, verdict_preview=True)
     processing = RouteSignalProcessing(scope=scope, instance=instance, route_scope=SCOPE)
@@ -83,6 +90,7 @@ def build_dedicated_route_server(database, *, scope, instance):
 
     consolidation.register(mcp, route_sleep=route_sleep)
     session.register(mcp, route_sleep=route_sleep)
+    synapses.register(mcp)
 
     if not enabled():
         return mcp

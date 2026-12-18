@@ -39,7 +39,8 @@ def _run_route_cycle(tmp_path, monkeypatch, capsys, *, expanded, source=None):
     with EpisodeInstance(database) as instance, closing(sqlite3.connect(database)) as db:
         scope = RouteConfirmationStore(db, instance=instance).open_episode(
             memory=CorrectionStore(db)._identity(), connection='phase-a')
-        server = build_dedicated_route_server(database, scope=scope, instance=instance)
+        metrics = {}
+        server = build_dedicated_route_server(database, scope=scope, instance=instance, metrics=metrics)
 
         async def call(client, name, args):
             result = await client.call_tool(name, args)
@@ -81,6 +82,15 @@ def _run_route_cycle(tmp_path, monkeypatch, capsys, *, expanded, source=None):
                 revoked = await call(client, 'recordar', lookup)
                 assert revoked['resultados'] == before['resultados']
                 assert target not in [row['concepto'] for row in revoked['sugerencias_confirmadas']]
+                # Exercise both legacy contracts without learning another explicit route.
+                peer = next(row['concepto'] for row in second['resultados'] if row['concepto'] != target)
+                count = db.execute('SELECT count(*) FROM correction_routes_v1').fetchone()
+                assert (await call(client, 'feedback', {'concepto': target, 'util': True}))['status'] == 'ok'
+                assert (await call(client, 'vincular', {'a': target, 'b': peer}))['status'] == 'ok'
+                assert db.execute('SELECT count(*) FROM sinapsis WHERE (origen=? AND destino=?) '
+                                  'OR (origen=? AND destino=?)', (target, peer, peer, target)).fetchone() == (2,)
+                assert db.execute('SELECT count(*) FROM correction_routes_v1').fetchone() == count
+                assert metrics == {'skipped_concurrent': 0}
                 comparable = {key: candidate[key] for key in ('concepto', 'consulta_original', 'reformulacion')}
                 return first['resultados'], second['resultados'][:5], comparable, before['resultados'], match[2:], disabled['resultados'][:5]
 
