@@ -128,16 +128,20 @@ class RouteConfirmationStore:
             raise ValueError('limit must be a positive integer')
         with self._write() as conn:
             now = self.clock()
-            counts = {}
-            for key, predicate, column, cutoff in (
-                ('pending_expired', PENDING_FILTER, 'expires_at', now),
-                ('confirmed_expired', CONFIRMED_FILTER, 'confirmed_at', now - CONFIRMED_TTL),
-            ):
-                counts[key] = conn.execute(f'''UPDATE {TABLE} SET outcome='expired', {SCRUB}
-                    WHERE candidate_id IN (SELECT candidate_id FROM {TABLE}
-                    WHERE {predicate} AND {column} <= ? ORDER BY {column}, candidate_id LIMIT ?)''',
-                    (cutoff, limit)).rowcount
-            return counts
+            return self._purge_expired(conn, now, limit)
+
+    @staticmethod
+    def _purge_expired(conn, now, limit):
+        counts = {}
+        for key, predicate, column, cutoff in (
+            ('pending_expired', PENDING_FILTER, 'expires_at', now),
+            ('confirmed_expired', CONFIRMED_FILTER, 'confirmed_at', now - CONFIRMED_TTL),
+        ):
+            counts[key] = conn.execute(f'''UPDATE {TABLE} SET outcome='expired', {SCRUB}
+                WHERE candidate_id IN (SELECT candidate_id FROM {TABLE}
+                WHERE {predicate} AND {column} <= ? ORDER BY {column}, candidate_id LIMIT ?)''',
+                (cutoff, limit)).rowcount
+        return counts
 
     def delete_closed_episode_terminal(self, *, scope, limit=100):
         """Delete a bounded batch for an episode the caller has irrevocably closed.

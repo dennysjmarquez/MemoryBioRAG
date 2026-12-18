@@ -116,3 +116,24 @@ def test_shared_sleep_callback_and_existing_short_cycle_guard(monkeypatch):
     assert events == ['cycle', 'signals', 'signals']
     tools['contexto_fin']('fixture')
     assert events == ['cycle', 'signals', 'signals', 'signals']
+
+
+def test_enabled_sleep_scrubs_pending_and_respects_revoked_successful_form(signals):
+    _, db, instance, scope, clock, process = signals
+    db.execute("UPDATE largo_plazo SET contenido='otro' WHERE concepto='node'")
+    db.commit()
+    stamp = read_active_original(db, 'node')[1]
+    db.execute(f"UPDATE {TABLE} SET stamp=?, failed_query='gamma delta', context='servidor'", (stamp,))
+    routes = CorrectionStore(db)
+    routes.confirm(confirmation='old', scope='local-cli', target='node', failed='alpha beta',
+                   successful='gamma delta', context='otro contexto')
+    assert routes.revoke(confirmation='old', scope='local-cli')
+    db.commit()
+    store = RouteConfirmationStore(db, instance=instance, clock=lambda: clock[0])
+    pending = store.register_candidate(scope=scope, target='otro', stamp='stamp', failed_query='pendiente',
+                                      reformulation='reformulación', context='contexto', enabled=True)
+    clock[0] += 300
+    assert process(db, enabled=True)['abstained'] == 1
+    assert db.execute(f'SELECT outcome, failed_query, reformulation, context FROM {TABLE} WHERE candidate_id=?',
+                      (pending,)).fetchone() == ('expired', None, None, None)
+    assert db.execute('SELECT count(*) FROM correction_routes_v1').fetchone() == (1,)

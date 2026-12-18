@@ -73,8 +73,11 @@ def build_dedicated_route_server(database, *, scope, instance):
     processing = RouteSignalProcessing(scope=scope, instance=instance, route_scope=SCOPE)
 
     def route_sleep(conn):
-        if dedicated.accepts(mcp.get_context().session):
-            processing(conn, enabled=enabled())
+        if not dedicated.accepts(mcp.get_context().session, bind=True):
+            return None
+        if conn.in_transaction:
+            return 'ruta_procesamiento_diferido_transaccion_abierta'
+        return processing(conn, enabled=enabled())
 
     consolidation.register(mcp, route_sleep=route_sleep)
     session.register(mcp, route_sleep=route_sleep)

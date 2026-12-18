@@ -77,3 +77,79 @@ def test_verdict_catalog_validation_and_session_isolation(tmp_path, monkeypatch)
         finally:
             reset_cerebro()
         assert db.execute(f'SELECT verdict, outcome FROM {TABLE}').fetchone() == ('confirmar', None)
+
+
+def test_first_sleep_binds_even_with_flag_disabled(tmp_path, monkeypatch):
+    from core.memory_store import SQLiteMemoryBioRAG
+    from core.memory_service import reset_cerebro
+
+    path = tmp_path / 'expiry.db'
+    monkeypatch.setenv('BIORAG_PATH', str(path))
+    monkeypatch.setenv('BIORAG_RUTAS_CORRECCION', '0')
+    SQLiteMemoryBioRAG(str(path)).cerrar_sistema()
+    with closing(sqlite3.connect(path)) as db:
+        routes = CorrectionStore(db)
+        routes.install()
+        db.execute("INSERT INTO largo_plazo (concepto, contenido, categoria, estado) VALUES ('nodo', 'sintético', 1, 'activo')")
+        db.commit()
+        instance = EpisodeInstance()
+        store = RouteConfirmationStore(db, instance=instance, clock=lambda: 1)
+        scope = store.open_episode(memory=routes._identity(), connection='dedicated')
+        cid = store.register_candidate(scope=scope, target='nodo', stamp=read_active_original(db, 'nodo')[1],
+                                      failed_query='q', reformulation='r', context='c', enabled=True)
+        assert store.record_verdict(scope=scope, candidate_id=cid, verdict='confirmar', enabled=True) == 'registrar'
+        server = build_dedicated_route_server(path, scope=scope, instance=instance)
+
+        async def scenario():
+            import json
+            from core.mcp_server import consolidation
+            monkeypatch.setattr(consolidation, '_ULTIMO_SUENO_TS', consolidation.time.time())
+            async with create_connected_server_and_client_session(server) as owner:
+                result = await owner.call_tool('consolidar', {})
+                assert not result.isError
+                payload = json.loads(result.content[0].text)
+                assert payload['guardrail_activo']
+                assert payload['estado_rutas']['expired'] == 1
+                async with create_connected_server_and_client_session(server) as other:
+                    result = await other.call_tool('consolidar', {})
+                    assert 'estado_rutas' not in json.loads(result.content[0].text)
+
+        try:
+            asyncio.run(scenario())
+        finally:
+            reset_cerebro()
+        assert db.execute(f'SELECT outcome, failed_query FROM {TABLE}').fetchone() == ('expired', None)
+        assert not store._is_open(db, scope)
+
+
+def test_contexto_fin_with_neuron_disabled_does_not_commit_foreign_transaction(tmp_path, monkeypatch):
+    import json
+    from core.memory_store import SQLiteMemoryBioRAG
+    from core.memory_service import reset_cerebro
+
+    path = tmp_path / 'closing.db'
+    monkeypatch.setenv('BIORAG_PATH', str(path))
+    monkeypatch.setenv('BIORAG_RUTAS_CORRECCION', '1')
+    monkeypatch.setenv('BIORAG_NEURONA', '0')
+    SQLiteMemoryBioRAG(str(path)).cerrar_sistema()
+    with closing(sqlite3.connect(path)) as db:
+        routes = CorrectionStore(db)
+        routes.install()
+        db.commit()
+        instance = EpisodeInstance()
+        store = RouteConfirmationStore(db, instance=instance)
+        scope = store.open_episode(memory=routes._identity(), connection='dedicated')
+        server = build_dedicated_route_server(path, scope=scope, instance=instance)
+
+        async def scenario():
+            async with create_connected_server_and_client_session(server) as owner:
+                result = await owner.call_tool('contexto_fin', {'agente': 'a', 'resumen': 'cierre de sesión real'})
+                assert not result.isError
+                payload = json.loads(result.content[0].text)
+                assert payload['estado_rutas'] == 'ruta_procesamiento_diferido_transaccion_abierta'
+
+        try:
+            asyncio.run(scenario())
+        finally:
+            reset_cerebro()
+        assert store._is_open(db, scope)

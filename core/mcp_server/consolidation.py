@@ -38,13 +38,13 @@ def register(mcp: Any, *, cortical_cache=None, latent_routes=None, route_sleep=N
                 pass
 
             if n_pendientes == 0 and (ahora - _ULTIMO_SUENO_TS) < 15.0:
-                if route_sleep is not None:
-                    route_sleep(cerebro.conn)
+                route_status = route_sleep(cerebro.conn) if route_sleep is not None else None
                 return json.dumps({
                     "status": "ok",
                     "mensaje": "⚡ Consolidación omitida: No hay recuerdos nuevos en memoria temporal (corto_plazo) y el último ciclo de sueño ocurrió recientemente.",
                     "nodos_pendientes": 0,
-                    "guardrail_activo": True
+                    "guardrail_activo": True,
+                    **({"estado_rutas": route_status} if route_status is not None else {}),
                 }, ensure_ascii=False)
 
             old_stdout = sys.stdout
@@ -52,8 +52,7 @@ def register(mcp: Any, *, cortical_cache=None, latent_routes=None, route_sleep=N
             try:
                 cerebro.ciclo_sueno_consolidacion()
                 _ULTIMO_SUENO_TS = time.time()
-                if route_sleep is not None:
-                    route_sleep(cerebro.conn)
+                route_status = route_sleep(cerebro.conn) if route_sleep is not None else None
                 if cortical_cache is not None:
                     from core.local_routes_cli import enabled
                     if enabled():
@@ -73,6 +72,7 @@ def register(mcp: Any, *, cortical_cache=None, latent_routes=None, route_sleep=N
             return json.dumps({
                 "status": "ok",
                 "mensaje": output.strip(),
+                **({"estado_rutas": route_status} if route_status is not None else {}),
             }, ensure_ascii=False)
         finally:
             cerebro.cerrar_sistema()

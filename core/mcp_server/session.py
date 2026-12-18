@@ -92,13 +92,13 @@ def register(mcp: Any, *, route_sleep=None) -> None:
                 sleep_output = captured.getvalue().strip()
                 msg += f" | Auto-sueño: {n_corto} nodo(s) consolidado(s)."
 
-            if route_sleep is not None:
-                route_sleep(cerebro.conn)
+            route_status = route_sleep(cerebro.conn) if route_sleep is not None else None
 
             return json.dumps({
                 "status": "ok",
                 "mensaje": msg,
                 "auto_guardado": resultado,
+                **({"estado_rutas": route_status} if route_status is not None else {}),
             }, ensure_ascii=False)
         finally:
             cerebro.cerrar_sistema()
