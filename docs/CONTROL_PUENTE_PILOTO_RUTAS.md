@@ -7,3 +7,22 @@ Cada respuesta de `recordar` y `confirmar_ruta` observada en el control se compa
 **Conteo de desviaciones:** contar los intentos de `tools/call` rechazados por usar herramientas fuera de la interfaz permitida o por intentar una llamada fuera de la ventana del ensayo, incluidas las llamadas tardías. Los demás métodos JSON-RPC rechazados no cuentan en ese indicador; «cero desviaciones de herramienta» no significa que se hayan aceptado todos los mensajes del protocolo. Las desviaciones respecto de la secuencia de consultas predeclarada se registran aparte. Una ejecución de una herramienta no autorizada rompe el aislamiento e invalida la prueba.
 
 Esto verifica el puente con un cliente de prueba, no la configuración del host final. Antes de pedir autorización, verificar en ese host, sin Athena, que el cliente no tiene acceso al MCP interno ni al control de cierre, historial, memoria persistente ni otras herramientas o conexiones. No ejecutar hasta verificar además el banco congelado.
+
+## OpenCode local: control sin modelo
+
+Desde el checkout con las dependencias instaladas, usar el Python de BioRAG:
+
+```sh
+CONTROL=$(mktemp -d)
+chmod 700 "$CONTROL"
+python scripts/experimentos/control_host_rutas.py "$CONTROL/probe.sock"
+```
+
+Mantener la consola del operador fuera de `bwrap`. Esperar `control_socket_ready`. En el `bwrap` ya comprobado añadir montajes de solo lectura de `transporte_control_rutas.py`, `puente_rutas_exploratorio.py` (juntos en `/opt/oc/`) y **solo el socket** en `/opt/oc/probe.sock`, no su directorio padre ni el repo. El comando MCP en el sandbox es `/usr/bin/python3 /opt/oc/transporte_control_rutas.py client /opt/oc/probe.sock` (usar un Python visible si el nombre difiere). No montar la base, el intérprete del operador, la consola ni otra integración. Mantener red deshabilitada y el perfil descartable.
+
+Hacer dos conexiones, cada una con un operador nuevo y un socket nuevo: el servidor admite un solo cliente por inicio.
+
+1. **OpenCode:** configurar en la carpeta descartable un único MCP local con el comando anterior; ejecutar `opencode mcp list --standalone`, nunca `run`. Confirmar que conecta al MCP de control y que no aparece otro. El listado de servidores no certifica el inventario de herramientas. No enviar `close` al terminar este diagnóstico; cerrar el stdin del operador sin `close`.
+2. **Cliente técnico dentro del mismo aislamiento:** utilizar el mismo adaptador. Hacer `initialize`, `notifications/initialized` y `tools/list` (solo `recordar` y `confirmar_ruta`); comprobar rechazo de `sueno`, `consolidar`, `contexto_fin`, `feedback`, `vincular` y cualquier acceso al control del operador. Hacer `recordar` con `¿Cómo exporto los turnos de Abedul Grana sin red?` y después `generación autónoma de hojas`, con `sustantivos_clave=planificación` en ambas. Confirmar únicamente la candidata ficticia resultante. Tras desconectar el cliente, escribir `close` en la consola del operador: debe llegar un acuse del cierre. Ninguna de estas consultas pertenece al banco ni debe enviarse al modelo.
+
+Si OpenCode no logra conectar usando únicamente esos montajes, o si no se puede comprobar que el perfil final limita también herramientas integradas y plugins, registrar el control como parcial o fallido. Una conexión de diagnóstico y una lista MCP correcta no certifican por sí solas las capacidades que el host expondría al agente durante la prueba. No habilitar el perfil habitual ni `run` para salvar el diagnóstico. Devolver solo resultados agregados, sin rutas ni configuración privada.
