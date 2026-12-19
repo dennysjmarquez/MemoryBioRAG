@@ -32,6 +32,14 @@ Cada revisor contesta por separado `sí`, `no` o `no consta` a estos dos chequeo
 
 Por caso conservar código local, llamadas de búsqueda y reformulación, `sustantivos_clave`, `contexto_ruta` (o ausencia explícita), conjunto (`cobertura`/`decisión`), brazo asignado, orden, destino esperado, etiquetas, nota de advertencia y razones individuales, resolución final y motivo si hubo desacuerdo. Registrar el acuerdo inicial antes de resolver. La segunda búsqueda debe poder recuperar un destino nuevo por la vía normal; comprobar emisión técnica sin solicitar un veredicto a un agente y sin insertar candidatas manualmente. No seleccionar casos por lo que Athena decida. Congelar por separado el conjunto de cobertura y el de decisión antes del piloto.
 
+### Elegibilidad para el banco formal
+
+- Para este banco, usar solo recuerdos sintéticos escritos por un diseñador distinto de los dos revisores. Registrar quién diseñó el corpus. Ni Dennys ni el segundo revisor redactan los recuerdos que luego juzgarán a ciegas.
+- Predeclarar preguntas, reformulaciones, pistas y condiciones decisivas antes de la primera búsqueda y de conocer qué recuerdo se recuperará. No seleccionar a partir de etiquetas de sondas. Las tandas 05 y 06 son sondas, no casos del banco; un código nuevo no restaura el cegamiento.
+- Para decisión, exigir una emisión real, texto completo y revisión por separado. Ningún revisor debe haber visto antes el par ni una etiqueta previa. Registrar `estado_de_visto` por ficha (`nueva`, `vista por quién`, `sonda/práctica`) y usar códigos opacos. Dennys guarda su dictamen antes de abrir la hoja del operador o ver la revisión ajena. Registrar el acuerdo inicial y resolver por escrito antes de congelar.
+- Para cobertura, fijar una lista separada antes de ejecutar y conservar todos sus pares en el denominador, emitan o no. No usar el subconjunto de emisiones de decisión para estimar cobertura.
+- Informar en agregado cuántos pares se predeclararon, cuántos no emitieron, cuántos quedaron `no_juzgable` y cuántos se excluyeron por otros motivos, desglosados por causa. Separar las sondas y lo no ciego del acuerdo y los umbrales formales.
+
 ## 3. Puertas antes de ejecutar
 
 - Fichas revisadas: 20 pertinentes y 20 engañosas plausibles para el conjunto de decisión. Asignación de brazos y orden fijados localmente antes de medir.
