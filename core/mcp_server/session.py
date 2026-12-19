@@ -12,11 +12,11 @@ import time
 from typing import Annotated, Any
 from pydantic import Field
 
-from core.mcp_server._shared import _get_cerebro, _sesiones_activas
+from core.mcp_server._shared import _procesar_rutas_de_sueno, _get_cerebro, _sesiones_activas
 from middleware.auto_guardado import registrar_accion, autoguardar_fin_sesion
 
 
-def register(mcp: Any) -> None:
+def register(mcp: Any, *, route_sleep=None) -> None:
     @mcp.tool(
         name="contexto_inicio",
         description=(
@@ -92,10 +92,13 @@ def register(mcp: Any) -> None:
                 sleep_output = captured.getvalue().strip()
                 msg += f" | Auto-sueño: {n_corto} nodo(s) consolidado(s)."
 
+            route_status = _procesar_rutas_de_sueno(route_sleep, cerebro.conn)
+
             return json.dumps({
                 "status": "ok",
                 "mensaje": msg,
                 "auto_guardado": resultado,
+                **({"estado_rutas": route_status} if route_status is not None else {}),
             }, ensure_ascii=False)
         finally:
             cerebro.cerrar_sistema()

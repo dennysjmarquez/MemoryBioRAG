@@ -225,6 +225,8 @@ def consolidar_concepto(self, concepto):
     self.cursor.execute(
         "DELETE FROM corto_plazo_predicados WHERE concepto = ?", (key,)
     )
+    # La propagación de predicados no depende de que la neurona escriba.
+    self.conn.commit()
     # Neurona: este recuerdo se hace sus propias preguntas y la neurona aprende
     # en vivo (costo fijo, en silencio). Nunca rompe la escritura.
     try:

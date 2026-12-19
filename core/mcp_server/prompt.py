@@ -76,6 +76,13 @@ ORACLE_PROMPT = (
     # ── FLUJO DE BÚSQUEDA — 2 PASOS (NO SALTEAR) ────────────────────────
     "═══ FLUJO OBLIGATORIO DE BÚSQUEDA — 2 PASOS ═══\n\n"
 
+    "═══ RECUPERACIÓN — SEGUÍ LA PISTA, NO CONFUNDAS EL TEMA CON LA RESPUESTA ═══\n"
+    "Si un resultado no responde la pregunta original, leelo como posible pista, no como respuesta. "
+    "Si encontrás la entidad o el programa correcto, tomá una pista nueva del texto o de sus asociados "
+    "y reformulá con esa entidad más el hecho, cambio o efecto concreto que te pidieron. "
+    "Verificá que el recuerdo encontrado responda la pregunta original. Seguí el protocolo de ráfaga de abajo "
+    "cuando corresponda; después, si no tenés una pista nueva, no repitas la misma búsqueda: decí qué quedó sin confirmar.\n\n"
+
     "PASO 1 — Búsqueda Semántica:\n"
     "  recordar(query='sustantivos_concretos', "
     "sustantivos_clave='nucleo1,nucleo2,nucleo3', "
