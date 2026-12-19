@@ -34,7 +34,7 @@ Por caso conservar código local, llamadas de búsqueda y reformulación, `susta
 
 ### Elegibilidad para el banco formal
 
-- Para este banco, usar solo recuerdos sintéticos escritos por un diseñador distinto de los dos revisores. Registrar quién diseñó el corpus. Ni Dennys ni el segundo revisor redactan los recuerdos que luego juzgarán a ciegas.
+- Para este banco, usar solo recuerdos sintéticos escritos por un diseñador distinto de los dos revisores. Registrar quién diseñó el corpus. Ni Dennys ni el segundo revisor redactan los recuerdos que luego juzgarán a ciegas. El diseñador no recibe las etiquetas ni las razones de los revisores hasta que el banco esté congelado; el operador custodia ese registro por separado.
 - Predeclarar preguntas, reformulaciones, pistas y condiciones decisivas antes de la primera búsqueda y de conocer qué recuerdo se recuperará. No seleccionar a partir de etiquetas de sondas. Las tandas 05 y 06 son sondas, no casos del banco; un código nuevo no restaura el cegamiento.
 - Para decisión, exigir una emisión real, texto completo y revisión por separado. Ningún revisor debe haber visto antes el par ni una etiqueta previa. Registrar `estado_de_visto` por ficha (`nueva`, `vista por quién`, `sonda/práctica`) y usar códigos opacos. Dennys guarda su dictamen antes de abrir la hoja del operador o ver la revisión ajena. Registrar el acuerdo inicial y resolver por escrito antes de congelar.
 - Para cobertura, fijar una lista separada antes de ejecutar y conservar todos sus pares en el denominador, emitan o no. No usar el subconjunto de emisiones de decisión para estimar cobertura.
