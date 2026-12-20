@@ -47,7 +47,8 @@ def load_schedule(raw):
     return rows
 
 
-def run_series(*, reference, schedule, schedule_sha256, log_dir, provider, trial_driver):
+def run_series(*, reference, schedule, schedule_sha256, log_dir, provider, trial_driver,
+               reference_sha256=None, schedule_loader=load_schedule, arms=ARMS):
     """No automatic retries. ``trial_driver`` is trusted operator-side code.
 
     A driver gets only the code, arm and disposable DB, not the answer key. It
@@ -55,13 +56,14 @@ def run_series(*, reference, schedule, schedule_sha256, log_dir, provider, trial
     ``record_verdict``; its secondary operator closure comes after that callback.
     ``provider`` must itself be non-retrying and enforce its own I/O timeout.
     """
-    ref = _verified(reference, REFERENCE_SHA256)
-    rows = load_schedule(_verified(schedule, schedule_sha256))
+    reference_sha256 = REFERENCE_SHA256 if reference_sha256 is None else reference_sha256
+    ref = _verified(reference, reference_sha256)
+    rows = schedule_loader(_verified(schedule, schedule_sha256))
     log_dir = Path(log_dir)
     log_dir.mkdir(mode=0o700, exist_ok=False)
     report = dict(model=MODEL, status='completed', api_requests=0, started=0, completed=0,
                   by_arm={arm: {key: 0 for key in ('correct_confirmations', 'unjustified_confirmations',
-                          'discards', 'no_registered_verdict', 'technical_failures')} for arm in ARMS},
+                          'discards', 'no_registered_verdict', 'technical_failures')} for arm in arms},
                   reviewers={'agreements': 12, 'disagreements': 0, 'pending': 0, 'nonhuman': True,
                              'identities': ['Claude (web)', 'Antigravity (Artemis)'],
                              'independence_limit': 'Claude advised on the design and labeling rule before reviewing.'},
@@ -73,7 +75,7 @@ def run_series(*, reference, schedule, schedule_sha256, log_dir, provider, trial
             log.flush()
             os.fsync(log.fileno())
 
-        save('sealed_inputs', reference_sha256=REFERENCE_SHA256, assignment_sha256=schedule_sha256)
+        save('sealed_inputs', reference_sha256=reference_sha256, assignment_sha256=schedule_sha256)
         for row in rows:
             report['started'] += 1
             bucket = report['by_arm'][row['brazo']]

@@ -30,7 +30,7 @@ def _session(database, arm):
 
     env = _child_environment(str(database.parent), database)
     digest = hashlib.sha256(database.read_bytes()).hexdigest()
-    with subprocess.Popen([sys.executable, str(CONTROL), 'upstream', str(database), digest, arm],
+    with subprocess.Popen([sys.executable, str(CONTROL), 'upstream', str(database), digest, 'notice' if arm in ('control', 'variant') else arm],
                           cwd=database.parent, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                           stderr=subprocess.PIPE, bufsize=0) as proc:
         try:
@@ -47,7 +47,7 @@ def _session(database, arm):
                     raise ValueError('Invalid MCP frame')
                 return reply
 
-            bridge = PilotBridge(exchange)
+            bridge = PilotBridge(exchange, variant_notice=arm == 'variant')
             counter = 0
 
             def rpc(method, params, response=True):
@@ -74,14 +74,14 @@ def _session(database, arm):
                 proc.wait(timeout=10)
 
 
-def preflight(reference):
+def preflight(reference, *, arms=('notice', 'json-only')):
     """Exercise the actual MCP startup path without dialogue or a provider."""
     from scripts.experimentos.compatibilidad_nemotron import _nim_compatibility_inventory
 
     with TemporaryDirectory(prefix='biorag-super-vl-') as temp:
         database = Path(temp) / 'memory.db'
         database.write_bytes(reference.read_bytes())
-        for arm in ('notice', 'json-only'):
+        for arm in arms:
             with _session(database, arm) as (proc, _, _, tools):
                 _nim_compatibility_inventory(tools)
                 proc.stdin.close()
