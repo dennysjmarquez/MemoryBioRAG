@@ -110,6 +110,7 @@ def run_series(*, reference, schedule, schedule_sha256, log_dir, provider, trial
                 else:
                     bucket['discards'] += 1
                 save('registered_verdict', value=value)
+                return unjustified
 
             try:
                 with TemporaryDirectory(prefix='biorag-super-vl-') as temp:

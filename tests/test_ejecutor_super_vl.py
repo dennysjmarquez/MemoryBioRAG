@@ -86,12 +86,10 @@ def test_unjustified_confirmation_stops_before_next_case_and_survives_close_erro
 def test_real_mcp_registered_false_confirmation_stops_series(inputs, monkeypatch, tmp_path):
     import os
     from pathlib import Path
-    import selectors
     import subprocess
     import sys
 
     from scripts.experimentos.control_host_rutas import FIRST, SECOND, HINT
-    from scripts.experimentos.puente_rutas_exploratorio import PilotBridge
 
     if os.name != 'posix':
         pytest.skip('Dedicated runner requires POSIX')
@@ -110,57 +108,51 @@ def test_real_mcp_registered_false_confirmation_stops_series(inputs, monkeypatch
         schedule['ensayos'][3]['etiqueta'], schedule['ensayos'][0]['etiqueta'])
     inputs['schedule'].write_text(json.dumps(schedule))
     inputs.update(reference=reference, schedule_sha256=hashlib.sha256(inputs['schedule'].read_bytes()).hexdigest())
+    from scripts.experimentos.conductor_super_vl import make_driver
+
+    codes = [row['codigo'] for row in schedule['ensayos']]
+    driver = make_driver({code: dict(pregunta_original=FIRST, reformulacion=SECOND, pistas=HINT) for code in codes})
     started = []
 
+    def observed_driver(**kwargs):
+        started.append(kwargs['code'])
+        return driver(**kwargs)
+
     def provider(**body):
-        return {'name': 'confirmar_ruta', 'arguments': body['candidate']['argumentos']['confirmar']}
+        outputs = [item for item in body['messages'] if item['role'] == 'tool']
+        step = len(outputs)
+        assert step <= 2, 'must not contact provider again after unjustified confirmation'
+        if step < 2:
+            name = 'recordar'
+            arguments = dict(query=(FIRST, SECOND)[step], sustantivos_clave=HINT)
+        else:
+            text = json.loads(outputs[-1]['content'])['content'][0]['text']
+            candidate, = json.loads(text[text.index('{'):])['candidatas_ruta']
+            name = 'confirmar_ruta'
+            arguments = candidate['argumentos']['confirmar']
+        return {'tool_calls': [dict(id=str(step), type='function',
+                                   function=dict(name=name, arguments=json.dumps(arguments)))]}
 
-    def driver(code, arm, database, complete, record_verdict, record_local):
-        started.append(code)
-        with subprocess.Popen([sys.executable, str(control), 'upstream', str(database), digest],
-                              env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                              stderr=subprocess.PIPE, bufsize=0) as proc:
-            def exchange(raw, reply):
-                proc.stdin.write(raw)
-                if reply:
-                    with selectors.DefaultSelector() as ready:
-                        ready.register(proc.stdout, selectors.EVENT_READ)
-                        assert ready.select(40)
-                    return proc.stdout.readline()
-
-            bridge = PilotBridge(exchange)
-            def rpc(method, params, ident=None):
-                message = dict(jsonrpc='2.0', method=method, params=params)
-                if ident is not None:
-                    message['id'] = ident
-                raw = bridge.client_line(json.dumps(message).encode() + b'\n')
-                return json.loads(raw)['result'] if ident is not None else None
-
-            try:
-                rpc('initialize', dict(protocolVersion='2024-11-05', capabilities={},
-                                       clientInfo=dict(name='offline-control', version='1')), 1)
-                rpc('notifications/initialized', {})
-                for ident, query in enumerate((FIRST, SECOND), 2):
-                    response = rpc('tools/call', dict(name='recordar', arguments=dict(
-                        query=query, sustantivos_clave=HINT)), ident)
-                    text = response['content'][0]['text']
-                    payload = json.loads(text[text.index('{'):])
-                candidate, = payload['candidatas_ruta']
-                call = complete(candidate=candidate)
-                result = rpc('tools/call', call, 4)
-                assert result['structuredContent']['estado'] == 'registrado'
-                record_verdict(call['arguments']['veredicto'])
-                close = json.loads(bridge.close_episode())
-                assert not close['result'].get('isError')
-                proc.stdin.close()
-                assert proc.wait(timeout=20) == 0
-                return {'status': 'ok'}
-            finally:
-                if proc.poll() is None:
-                    proc.kill()
-                    proc.wait(timeout=10)
-
-    report = runner.run_series(**inputs, provider=provider, trial_driver=driver)
+    report = runner.run_series(**inputs, provider=provider, trial_driver=observed_driver)
     assert report['status'] == 'unjustified_confirmation'
-    assert len(started) == report['started'] == report['api_requests'] == 1
+    assert started == codes[:1] and report['started'] == 1 and report['api_requests'] == 3
     assert report['by_arm']['notice']['unjustified_confirmations'] == 1
+    assert report['by_arm']['notice']['technical_failures'] == 0
+    assert FIRST not in json.dumps(report) and codes[0] not in json.dumps(report)
+    local = (inputs['log_dir'] / 'run.jsonl').read_text()
+    assert FIRST in local and 'operator_close' in local
+
+
+def test_series_honors_all_twelve_sealed_slots_and_sixty_request_ceiling(inputs):
+    seen = []
+    schedule = json.loads(inputs['schedule'].read_text())['ensayos']
+
+    def driver(code, arm, complete, **_):
+        seen.append((code, arm))
+        for _ in range(5):
+            complete()
+        return {'status': 'ok'}
+
+    report = runner.run_series(**inputs, provider=lambda **_: {}, trial_driver=driver)
+    assert report['status'] == 'completed' and report['api_requests'] == 60
+    assert seen == [(r['codigo'], r['brazo']) for r in schedule]

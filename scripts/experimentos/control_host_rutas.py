@@ -18,7 +18,7 @@ SECOND = 'generación autónoma de hojas'
 HINT = 'planificación'
 
 
-def child(source, digest):
+def child(source, digest, arm='json-only'):
     from scripts.experimentos import piloto_rutas_stdio as launcher
 
     def copy(dest):
@@ -28,7 +28,7 @@ def child(source, digest):
             raise ValueError('Synthetic control fingerprint mismatch')
 
     launcher.verified_copy = copy
-    return launcher.main(['--arm', 'json-only'])
+    return launcher.main(['--arm', arm])
 
 
 def main():
@@ -63,7 +63,7 @@ def fixture(source):
 if __name__ == '__main__':
     if len(sys.argv) == 3 and sys.argv[1] == 'fixture':
         fixture(Path(sys.argv[2]))
-    elif len(sys.argv) == 4 and sys.argv[1] == 'upstream':
-        raise SystemExit(child(Path(sys.argv[2]), sys.argv[3]))
+    elif len(sys.argv) in (4, 5) and sys.argv[1] == 'upstream':
+        raise SystemExit(child(Path(sys.argv[2]), *sys.argv[3:]))
     else:
         main()
