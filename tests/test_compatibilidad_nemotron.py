@@ -53,3 +53,28 @@ def test_non_json_and_oversized_provider_errors_are_not_echoed(raw, category):
 
     error = HTTPError('https://example.invalid/', 400, 'bad request', {}, io.BytesIO(raw))
     assert compat._safe_http_detail(error) == {'provider_error_category': category, 'provider_error_fields': []}
+
+
+def test_nim_projection_is_small_and_does_not_rewrite_mcp_descriptors():
+    from copy import deepcopy
+
+    upstream = [
+        dict(name='recordar', description='original' * 2000, inputSchema={
+            'type': 'object', 'properties': {'query': {}, 'sustantivos_clave': {}, 'dimensiones': {}},
+        }),
+        dict(name='confirmar_ruta', description='original', inputSchema={
+            'type': 'object', 'properties': {'candidata_id': {}, 'veredicto': {}},
+            'required': ['candidata_id', 'veredicto'],
+        }),
+    ]
+    snapshot = deepcopy(upstream)
+    projected = compat._nim_compatibility_inventory(upstream)
+    assert upstream == snapshot
+    assert [tool['name'] for tool in projected] == ['recordar', 'confirmar_ruta']
+    assert all(len(tool['description']) < 100 for tool in projected)
+    assert set(projected[0]['inputSchema']['properties']) == {'query', 'sustantivos_clave'}
+    assert projected[1]['inputSchema']['properties']['veredicto']['enum'] == ['confirmar', 'descartar']
+    assert all(tool['inputSchema']['additionalProperties'] is False for tool in projected)
+    upstream[0]['inputSchema']['required'] = ['dimensiones']
+    with pytest.raises(ValueError, match='arguments changed'):
+        compat._nim_compatibility_inventory(upstream)

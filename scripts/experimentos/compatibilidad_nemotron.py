@@ -42,6 +42,36 @@ def _child_environment(temp, source):
     return env
 
 
+def _nim_compatibility_inventory(mcp_tools):
+    """Project the two calls used by this disposable diagnostic only.
+
+    This does not mutate the MCP inventory or replace server-side validation.
+    The formal bank does not use this tool presentation by implication.
+    """
+    upstream = {tool['name']: tool for tool in mcp_tools}
+    if len(mcp_tools) != 2 or set(upstream) != {'recordar', 'confirmar_ruta'}:
+        raise ValueError('Unexpected MCP inventory')
+    specs = (
+        ('recordar', 'Busca recuerdos relacionados con la consulta.', {
+            'query': {'type': 'string'}, 'sustantivos_clave': {'type': 'string'},
+        }),
+        ('confirmar_ruta', 'Registra un veredicto sobre una candidata de ruta.', {
+            'candidata_id': {'type': 'string'},
+            'veredicto': {'type': 'string', 'enum': ['confirmar', 'descartar']},
+        }),
+    )
+    result = []
+    for name, description, properties in specs:
+        schema = upstream[name]['inputSchema']
+        if (not properties.keys() <= schema['properties'].keys()
+                or not set(schema.get('required', ())) <= properties.keys()):
+            raise ValueError('MCP arguments changed; compatibility projection needs review')
+        result.append(dict(name=name, description=description,
+                           inputSchema=dict(type='object', properties=properties,
+                                            required=list(properties), additionalProperties=False)))
+    return result
+
+
 def run(key, aggregate):
     host_script = Path(__file__).with_name('control_host_rutas.py')
     with TemporaryDirectory(prefix='biorag-nemotron-compat-') as temp:
@@ -86,7 +116,7 @@ def run(key, aggregate):
                 rpc('initialize', dict(protocolVersion='2024-11-05', capabilities={},
                                        clientInfo=dict(name='nemotron-compat', version='1')))
                 rpc('notifications/initialized', {}, reply=False)
-                tools = rpc('tools/list', {})['tools']
+                tools = _nim_compatibility_inventory(rpc('tools/list', {})['tools'])
                 opener = build_opener(NoRedirect())
 
                 def complete(**body):
