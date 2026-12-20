@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import selectors
+import site
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -27,13 +28,24 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
+def _child_environment(temp, source):
+    env = {k: os.environ[k] for k in ('PATH', 'LANG', 'SYSTEMROOT') if k in os.environ}
+    # Resolve the active interpreter's package location before replacing HOME.
+    # Never enable user-site packages if this interpreter disabled them.
+    if site.ENABLE_USER_SITE is True and site.USER_BASE:
+        env['PYTHONUSERBASE'] = site.USER_BASE
+    else:
+        env['PYTHONNOUSERSITE'] = '1'
+    env.update(HOME=temp, TMPDIR=temp, PYTHONPATH=str(ROOT), PYTHONHASHSEED='0',
+               BIORAG_PATH=str(source), BIORAG_NO_LOG='1', BIORAG_NLTK_AUTO_DOWNLOAD='0')
+    return env
+
+
 def run(key, aggregate):
     host_script = Path(__file__).with_name('control_host_rutas.py')
     with TemporaryDirectory(prefix='biorag-nemotron-compat-') as temp:
         source = Path(temp) / 'control.db'
-        env = {k: os.environ[k] for k in ('PATH', 'LANG', 'SYSTEMROOT') if k in os.environ}
-        env.update(HOME=temp, TMPDIR=temp, PYTHONPATH=str(ROOT), PYTHONHASHSEED='0',
-                   BIORAG_PATH=str(source), BIORAG_NO_LOG='1', BIORAG_NLTK_AUTO_DOWNLOAD='0')
+        env = _child_environment(temp, source)
         subprocess.run([sys.executable, str(host_script), 'fixture', str(source)], cwd=temp,
                        env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True, timeout=60)
         fingerprint = hashlib.sha256(source.read_bytes()).hexdigest()
