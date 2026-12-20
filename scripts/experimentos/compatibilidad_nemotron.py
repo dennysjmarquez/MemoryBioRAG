@@ -187,7 +187,7 @@ _ERROR_CATEGORIES = {
 }
 
 
-def _safe_http_detail(exc):
+def _safe_http_detail(exc, *, local_hint=False, secrets=()):
     try:
         with exc:
             raw = exc.read(16385)
@@ -197,12 +197,14 @@ def _safe_http_detail(exc):
     except (OSError, ValueError, TypeError):
         return {'provider_error_category': 'unavailable_or_non_json', 'provider_error_fields': []}
     fragments = []
+    messages = []
     todo = [data]
     for _ in range(128):
         if not todo:
             break
         node = todo.pop()
         if isinstance(node, dict):
+            messages.extend(node[k] for k in ('message', 'msg') if isinstance(node.get(k), str))
             todo.extend(node[k] for k in ('error', 'detail', 'errors', 'message', 'msg', 'type', 'code', 'param', 'loc') if k in node)
         elif isinstance(node, list):
             todo.extend(node[:32])
@@ -212,13 +214,28 @@ def _safe_http_detail(exc):
     fields = [field for field in _ERROR_FIELDS if re.search(
         r'(?<![\w])' + re.escape(field.casefold()) + r'(?![\w])', text)]
     category = next((kind for kind, cues in _ERROR_CATEGORIES.items() if any(cue in text for cue in cues)), 'unknown')
+    if local_hint and messages and sys.stderr.isatty():
+        # If the provider appears to echo any request content or credentials,
+        # suppress the whole message rather than trying to print a redacted copy.
+        message = messages[0]
+        normalized = ' '.join(message.casefold().split())
+        blocked = ('authorization', 'bearer', 'api_key', 'api key', 'nvapi-',
+                   'prueba ficticia de transporte', FIRST, SECOND, HINT, *secrets)
+        if (len(message) <= 400 and message.isprintable()
+                and not any(' '.join(value.casefold().split()) in normalized
+                            for value in blocked if value)):
+            print('Mensaje de NVIDIA (solo terminal local): ' + message, file=sys.stderr)
+        else:
+            print('Mensaje de NVIDIA omitido por privacidad.', file=sys.stderr)
     return {'provider_error_category': category, 'provider_error_fields': fields}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--enviar-solo-ejemplo-sintetico', action='store_true', required=True)
-    parser.parse_args()
+    parser.add_argument('--ver-motivo-local', action='store_true',
+                        help='Show a bounded, screened provider message on an interactive terminal only')
+    options = parser.parse_args()
     aggregate = dict(status='incomplete', api_requests=0, recordar_calls=0, verdict_calls=0,
                      verdict_registered=False, operator_close_acknowledged=False, rejected_tool_calls=None)
     key = os.environ.get('NVIDIA_API_KEY')
@@ -228,7 +245,7 @@ def main():
         try:
             run(key, aggregate)
         except HTTPError as exc:
-            aggregate.update(status='provider_http_error', http_status=exc.code, **_safe_http_detail(exc))
+            aggregate.update(status='provider_http_error', http_status=exc.code, **_safe_http_detail(exc, local_hint=options.ver_motivo_local, secrets=(key,)))
         except (URLError, TimeoutError):
             aggregate['status'] = 'connection_or_timeout'
         except Exception:

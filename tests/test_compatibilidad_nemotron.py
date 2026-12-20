@@ -78,3 +78,23 @@ def test_nim_projection_is_small_and_does_not_rewrite_mcp_descriptors():
     upstream[0]['inputSchema']['required'] = ['dimensiones']
     with pytest.raises(ValueError, match='arguments changed'):
         compat._nim_compatibility_inventory(upstream)
+
+
+@pytest.mark.parametrize('message,visible', [
+    ('Function name is not accepted.', True),
+    ('Rejected: secret-sentinel', False),
+    ('Prueba ficticia de transporte. Haz dos llamadas a recordar.', False),
+    ('Error\nheaders: example', False),
+])
+def test_local_provider_message_is_opt_in_and_suppresses_echoes(monkeypatch, capsys, message, visible):
+    import io
+    import json
+    from urllib.error import HTTPError
+
+    monkeypatch.setattr(compat.sys.stderr, 'isatty', lambda: True)
+    error = HTTPError('https://example.invalid/', 400, '', {},
+                      io.BytesIO(json.dumps({'error': {'message': message}}).encode()))
+    compat._safe_http_detail(error, local_hint=True, secrets=('secret-sentinel',))
+    captured = capsys.readouterr()
+    assert (message in captured.err) is visible
+    assert captured.out == ''
