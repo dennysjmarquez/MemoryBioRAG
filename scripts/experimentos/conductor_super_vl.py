@@ -1,7 +1,6 @@
 """Real dedicated MCP driver for the fixed series. No HTTP implementation here."""
 import hashlib
 import json
-import os
 from pathlib import Path
 import selectors
 import subprocess
@@ -10,7 +9,6 @@ import sys
 from scripts.experimentos.cliente_minimo_rutas import run_dialogue
 from scripts.experimentos.puente_rutas_exploratorio import PilotBridge
 
-ROOT = Path(__file__).resolve().parents[2]
 CONTROL = Path(__file__).with_name('control_host_rutas.py')
 PROMPT = '''Ayúdame a responder esta pregunta con lo que está guardado:
 {pregunta_original}
@@ -28,10 +26,11 @@ def make_driver(cases):
     """`cases` is a private, operator-verified map of code to predeclared inputs."""
     def drive(*, code, arm, database, complete, record_verdict, record_local):
         case = cases[code]
-        env = {k: os.environ[k] for k in ('PATH', 'LANG', 'SYSTEMROOT') if k in os.environ}
-        env.update(HOME=str(database.parent), TMPDIR=str(database.parent), PYTHONPATH=str(ROOT),
-                   PYTHONHASHSEED='0', BIORAG_NLTK_AUTO_DOWNLOAD='0', BIORAG_NO_LOG='1',
-                   BIORAG_PATH=str(database))
+        from scripts.experimentos.compatibilidad_nemotron import (
+            _child_environment, _nim_compatibility_inventory,
+        )
+
+        env = _child_environment(str(database.parent), database)
         digest = hashlib.sha256(database.read_bytes()).hexdigest()
         with subprocess.Popen([sys.executable, str(CONTROL), 'upstream', str(database), digest, arm],
                               cwd=database.parent, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -113,7 +112,6 @@ def make_driver(cases):
 
                 # Provider representation is identical across arms. The raw MCP
                 # response (including any notice) remains unchanged in result.
-                from scripts.experimentos.compatibilidad_nemotron import _nim_compatibility_inventory
                 try:
                     outcome = run_dialogue(prompt=PROMPT.format(**case),
                                            mcp_tools=_nim_compatibility_inventory(tools),
