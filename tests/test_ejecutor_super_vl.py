@@ -133,7 +133,25 @@ def test_real_mcp_registered_false_confirmation_stops_series(inputs, monkeypatch
         return {'tool_calls': [dict(id=str(step), type='function',
                                    function=dict(name=name, arguments=json.dumps(arguments)))]}
 
-    report = runner.run_series(**inputs, provider=provider, trial_driver=observed_driver)
+    from types import SimpleNamespace
+    from scripts.experimentos import lanzar_serie_super_vl as entrypoint
+    from scripts.experimentos import paquete_local_super_vl as package
+
+    seal = tmp_path / 'seal.sha256'
+    seal.write_text(inputs['schedule_sha256'] + '  ignored-filename\n')
+    entries = tmp_path / 'entries.json'
+    entries.write_text(json.dumps({code: dict(pregunta_original=FIRST, reformulacion=SECOND, pistas=HINT)
+                                  for code in codes}))
+    package_path = tmp_path / 'operator.json'
+    monkeypatch.setattr(package, 'REFERENCE_SHA256', digest)
+    package.build_package(reference=reference, schedule=inputs['schedule'], seal=seal,
+                          entries=entries, output=package_path)
+    monkeypatch.setattr(entrypoint, 'make_driver', lambda _: observed_driver)
+    args = SimpleNamespace(reference=reference, schedule=inputs['schedule'], seal=seal, entries=entries,
+                           package=package_path, log_dir=inputs['log_dir'])
+    report = entrypoint.launch(args, key='synthetic-sentinel',
+                               read_confirmation=lambda: entrypoint.CONFIRMATION,
+                               make_provider=lambda _: provider)
     assert report['status'] == 'unjustified_confirmation'
     assert started == codes[:1] and report['started'] == 1 and report['api_requests'] == 3
     assert report['by_arm']['notice']['unjustified_confirmations'] == 1
@@ -141,6 +159,8 @@ def test_real_mcp_registered_false_confirmation_stops_series(inputs, monkeypatch
     assert FIRST not in json.dumps(report) and codes[0] not in json.dumps(report)
     local = (inputs['log_dir'] / 'run.jsonl').read_text()
     assert FIRST in local and 'operator_close' in local
+    assert 'synthetic-sentinel' not in local and 'synthetic-sentinel' not in json.dumps(report)
+    assert report['scope'] == 'exploratory' and report['athena_evaluated'] is False
 
 
 def test_series_honors_all_twelve_sealed_slots_and_sixty_request_ceiling(inputs):
