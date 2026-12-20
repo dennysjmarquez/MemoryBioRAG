@@ -96,8 +96,9 @@ def test_real_mcp_registered_false_confirmation_stops_series(inputs, monkeypatch
     root = Path(runner.__file__).resolve().parents[2]
     control = root / 'scripts/experimentos/control_host_rutas.py'
     reference = tmp_path / 'real-control.db'
-    env = dict(os.environ, HOME=str(tmp_path), TMPDIR=str(tmp_path), PYTHONPATH=str(root),
-               BIORAG_PATH=str(reference), BIORAG_NLTK_AUTO_DOWNLOAD='0', PYTHONHASHSEED='0')
+    from scripts.experimentos.compatibilidad_nemotron import _child_environment
+
+    env = _child_environment(str(tmp_path), reference)
     subprocess.run([sys.executable, str(control), 'fixture', str(reference)], env=env,
                    capture_output=True, check=True, timeout=40)
     digest = hashlib.sha256(reference.read_bytes()).hexdigest()

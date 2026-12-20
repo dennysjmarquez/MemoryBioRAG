@@ -5,7 +5,6 @@ from pathlib import Path
 from contextlib import closing
 from scripts.experimentos.puente_rutas_exploratorio import PilotBridge
 CHILD = "import hashlib,shutil,sys\nfrom pathlib import Path\nfrom scripts.experimentos import piloto_rutas_stdio as l\nsource,digest=sys.argv[1:]\ndef copy(dst):\n shutil.copyfile(source,dst)\n if hashlib.sha256(dst.read_bytes()).hexdigest()!=digest: raise ValueError('fixture mismatch')\nl.verified_copy=copy\nraise SystemExit(l.main(['--arm','json-only']))\n"
-ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.mark.parametrize('arm', ['notice', 'json-only'])
@@ -25,7 +24,8 @@ def test_filtered_bridge_real_stdio(tmp_path, monkeypatch, arm):
   rows=[(r,body),(q,d)]+[(f'{q}: {f}',f'Ayuda de {f}. Tema de referencia: {q}. La opción {f} solo cambia la vista del panel.') for f in ('pestañas','color','tamaño','fuente','orden','filtros','navegación','ayuda')]
   db.executemany("INSERT INTO largo_plazo(concepto,contenido,categoria,estado) VALUES (?,?,1,'activo')",rows);db.commit()
  digest=hashlib.sha256(source.read_bytes()).hexdigest()
- p=subprocess.Popen([sys.executable,'-c',CHILD.replace("'json-only'",repr(arm)),str(source),digest],cwd=tmp,env=dict(os.environ,TMPDIR=tmp,PYTHONHASHSEED='0',PYTHONPATH=str(ROOT)),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,bufsize=0)
+ from scripts.experimentos.compatibilidad_nemotron import _child_environment
+ p=subprocess.Popen([sys.executable,'-c',CHILD.replace("'json-only'",repr(arm)),str(source),digest],cwd=tmp,env=_child_environment(tmp, source),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,bufsize=0)
  try:
   upstream=[]
   def exchange(raw,reply):
