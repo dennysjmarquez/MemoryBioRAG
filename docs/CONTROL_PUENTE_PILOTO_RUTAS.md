@@ -56,3 +56,20 @@ Los controles sin red de Super VL prueban ambas decisiones con el MCP real: las 
 El límite es cinco solicitudes por ensayo y sesenta para la serie como máximo. Un fallo del proveedor cierra el límite de ese ensayo; no hay reintentos y la serie se detiene. **Regla actualizada:** una confirmación injustificada registrada detiene la serie sin arrancar otro caso; se cuenta aunque falle el cierre secundario. La confirmación ya registrada cierra también el paso de nuevas solicitudes al proveedor en ese ensayo. El informe identifica Super VL, 12/12 de concordancia entre dos revisores no humanos y la limitación de señales de estilo.
 
 Los tests de `test_ejecutor_super_vl.py` usan proveedores inyectados sin red. El núcleo no tiene adaptador de ejecución para los 12; antes de autorizar faltan el cableado y la prueba sin red de la integración completa con el MCP real, así como la custodia local del sello de la asignación ya repartida. El adaptador futuro debe ser no-reintentable y tener timeout propio.
+
+### Sello del reparto ya fijado (solo operador)
+
+1. Usar el reparto privado existente; no volver a sortear, abrir la base ni abrir los dictámenes.
+2. Crear una carpeta de custodia separada del reparto y fuera del repo. En Bash, ajustar `reparto` si su ruta local difiere:
+
+```bash
+reparto="$HOME/notas/Verificacion-prueba-pequena/reparto-privado-prueba-pequena.json"
+custodia="$HOME/notas/Sello-prueba-pequena"
+(umask 077; mkdir -p -m 700 -- "$custodia" &&
+  set -o noclobber &&
+  sha256sum -- "$reparto" > "$custodia/reparto.sha256")
+```
+
+3. Verificar el sello ya guardado, sin mostrar nombres de archivos: `sha256sum --status -c "$custodia/reparto.sha256" && echo 'Sello verificado'`. Si existe un sello previo o la comprobación falla, detenerse; no regenerar ni sobrescribir. Comunicar únicamente si quedó verificado. No entregar la carpeta al diseñador ni a Athena.
+
+El control de integración usa el MCP real dedicado y un proveedor simulado que pide confirmar una candidata de un caso negativo de control. Comprueba `registrado` antes de contabilizar la confirmación, acusa el cierre con el operador y verifica que no se inicia un segundo caso. Los revisores del banco fueron Claude (web) y Antigravity (Artemis), no humanos; la independencia es limitada porque Claude asesoró previamente sobre diseño y regla de etiquetado.

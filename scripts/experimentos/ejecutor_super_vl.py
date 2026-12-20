@@ -62,7 +62,9 @@ def run_series(*, reference, schedule, schedule_sha256, log_dir, provider, trial
     report = dict(model=MODEL, status='completed', api_requests=0, started=0, completed=0,
                   by_arm={arm: {key: 0 for key in ('correct_confirmations', 'unjustified_confirmations',
                           'discards', 'no_registered_verdict', 'technical_failures')} for arm in ARMS},
-                  reviewers={'agreements': 12, 'disagreements': 0, 'pending': 0, 'nonhuman': True},
+                  reviewers={'agreements': 12, 'disagreements': 0, 'pending': 0, 'nonhuman': True,
+                             'identities': ['Claude (web)', 'Antigravity (Artemis)'],
+                             'independence_limit': 'Claude advised on the design and labeling rule before reviewing.'},
                   style_limit='Explicit scope wording may make some cases easier; not ruled out.')
     marker = log_dir / 'run.jsonl'
     with os.fdopen(os.open(marker, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), 'w', encoding='utf-8') as log:
