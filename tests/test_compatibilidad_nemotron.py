@@ -26,3 +26,30 @@ def test_disposable_home_preserves_only_enabled_python_user_site(tmp_path, monke
     else:
         assert 'PYTHONUSERBASE' not in env
         assert env['PYTHONNOUSERSITE'] == '1'
+
+
+def test_provider_error_only_returns_allowlisted_technical_hints():
+    import io
+    import json
+    from urllib.error import HTTPError
+
+    body = {'detail': [{'loc': ['body', 'tools', 0, 'function', 'parameters', '$ref'],
+                        'msg': 'not supported; Bearer secret-sentinel and private-prompt',
+                        'input': 'private-prompt'}]}
+    error = HTTPError('https://example.invalid/', 400, 'bad request', {},
+                      io.BytesIO(json.dumps(body).encode()))
+    result = compat._safe_http_detail(error)
+    assert result == {'provider_error_category': 'unsupported',
+                      'provider_error_fields': ['tools', 'function', 'parameters', '$ref']}
+    assert 'secret-sentinel' not in json.dumps(result)
+    assert 'private-prompt' not in json.dumps(result)
+
+
+@pytest.mark.parametrize('raw,category', [(b'private-prompt', 'unavailable_or_non_json'),
+                                         (b'x' * 16385, 'oversized_body')])
+def test_non_json_and_oversized_provider_errors_are_not_echoed(raw, category):
+    import io
+    from urllib.error import HTTPError
+
+    error = HTTPError('https://example.invalid/', 400, 'bad request', {}, io.BytesIO(raw))
+    assert compat._safe_http_detail(error) == {'provider_error_category': category, 'provider_error_fields': []}

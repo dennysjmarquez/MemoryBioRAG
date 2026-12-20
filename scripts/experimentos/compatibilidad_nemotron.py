@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import selectors
 import site
@@ -141,6 +142,49 @@ def run(key, aggregate):
                     proc.wait(timeout=10)
 
 
+# Never echo provider-controlled text. Providers can include submitted values,
+# prompt excerpts, or headers even in fields named "message" or "param".
+_ERROR_FIELDS = ('chat_template_kwargs', 'enable_thinking', 'force_nonempty_content',
+                 'tool_choice', 'tools', 'function', 'parameters', 'inputSchema',
+                 'additionalProperties', '$ref', '$defs', 'anyOf', 'model',
+                 'messages', 'reasoning_content', 'max_tokens', 'stream')
+_ERROR_CATEGORIES = {
+    'unsupported': ('unsupported', 'not supported', 'not allowed', 'not permitted', 'extra_forbidden'),
+    'missing': ('required', 'missing'),
+    'invalid_format': ('invalid', 'validation', 'malformed', 'schema', 'parsing', 'type_error'),
+    'not_found': ('not found', 'does not exist'),
+    'too_large': ('too large', 'maximum context', 'too long'),
+}
+
+
+def _safe_http_detail(exc):
+    try:
+        with exc:
+            raw = exc.read(16385)
+        if len(raw) > 16384:
+            return {'provider_error_category': 'oversized_body', 'provider_error_fields': []}
+        data = json.loads(raw)
+    except (OSError, ValueError, TypeError):
+        return {'provider_error_category': 'unavailable_or_non_json', 'provider_error_fields': []}
+    fragments = []
+    todo = [data]
+    for _ in range(128):
+        if not todo:
+            break
+        node = todo.pop()
+        if isinstance(node, dict):
+            todo.extend(node[k] for k in ('error', 'detail', 'errors', 'message', 'msg', 'type', 'code', 'param', 'loc') if k in node)
+        elif isinstance(node, list):
+            todo.extend(node[:32])
+        elif isinstance(node, str):
+            fragments.append(node[:4096])
+    text = ' '.join(fragments).casefold()
+    fields = [field for field in _ERROR_FIELDS if re.search(
+        r'(?<![\w])' + re.escape(field.casefold()) + r'(?![\w])', text)]
+    category = next((kind for kind, cues in _ERROR_CATEGORIES.items() if any(cue in text for cue in cues)), 'unknown')
+    return {'provider_error_category': category, 'provider_error_fields': fields}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--enviar-solo-ejemplo-sintetico', action='store_true', required=True)
@@ -154,7 +198,7 @@ def main():
         try:
             run(key, aggregate)
         except HTTPError as exc:
-            aggregate.update(status='provider_http_error', http_status=exc.code)
+            aggregate.update(status='provider_http_error', http_status=exc.code, **_safe_http_detail(exc))
         except (URLError, TimeoutError):
             aggregate['status'] = 'connection_or_timeout'
         except Exception:
