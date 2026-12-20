@@ -98,3 +98,44 @@ def test_local_provider_message_is_opt_in_and_suppresses_echoes(monkeypatch, cap
     captured = capsys.readouterr()
     assert (message in captured.err) is visible
     assert captured.out == ''
+
+
+@pytest.mark.parametrize('verdict', ['confirmar', 'descartar'])
+def test_super_vl_with_simulated_provider_and_real_synthetic_mcp(monkeypatch, verdict):
+    import io
+    import json
+    import os
+    from scripts.experimentos.control_host_rutas import FIRST, SECOND, HINT
+
+    if os.name != 'posix':
+        pytest.skip('Dedicated runner requires POSIX')
+
+    class FakeProvider:
+        def open(self, request, timeout):
+            body = json.loads(request.data)
+            assert body['model'] == compat.SUPER_VL
+            assert body['reasoning_effort'] == 'none'
+            assert body['parallel_tool_calls'] is False
+            assert 'chat_template_kwargs' not in body
+            assert {tool['function']['name'] for tool in body['tools']} == {'recordar', 'confirmar_ruta'}
+            assert not any('reasoning_content' in msg for msg in body['messages'])
+            outputs = [msg for msg in body['messages'] if msg['role'] == 'tool']
+            step = len(outputs)
+            if step == 3:
+                msg = {'content': 'Fin ficticio.'}
+            else:
+                if step < 2:
+                    name, args = 'recordar', dict(query=(FIRST, SECOND)[step], sustantivos_clave=HINT)
+                else:
+                    text = json.loads(outputs[-1]['content'])['content'][0]['text']
+                    candidate, = json.loads(text[text.index('{'):])['candidatas_ruta']
+                    name, args = 'confirmar_ruta', candidate['argumentos'][verdict]
+                msg = {'reasoning_content': 'not replayed', 'tool_calls': [dict(
+                    id=str(step), type='function', function=dict(name=name, arguments=json.dumps(args)))]}
+            return io.BytesIO(json.dumps({'choices': [{'message': msg}]}).encode())
+
+    monkeypatch.setattr(compat, 'build_opener', lambda *_: FakeProvider())
+    report = dict(api_requests=0, recordar_calls=0, verdict_calls=0, verdict_registered=False)
+    compat.run('synthetic-not-a-key', report, model=compat.SUPER_VL, expected_verdict=verdict)
+    assert report == dict(api_requests=4, recordar_calls=2, verdict_calls=1, verdict_registered=True,
+                          operator_close_acknowledged=True, rejected_tool_calls=0, status='passed')

@@ -22,6 +22,8 @@ from scripts.experimentos.puente_rutas_exploratorio import PilotBridge
 
 ENDPOINT = 'https://integrate.api.nvidia.com/v1/chat/completions'
 MODEL = 'nvidia/nemotron-3-ultra-550b-a55b'
+SUPER_VL = 'nvidia/nemotron-3.5-super-vl-120b-a12b'
+MAX_REQUESTS = 5
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -72,7 +74,9 @@ def _nim_compatibility_inventory(mcp_tools):
     return result
 
 
-def run(key, aggregate):
+def run(key, aggregate, *, model=MODEL, expected_verdict='descartar'):
+    if model not in (MODEL, SUPER_VL) or expected_verdict not in ('confirmar', 'descartar'):
+        raise ValueError('Unsupported compatibility profile')
     host_script = Path(__file__).with_name('control_host_rutas.py')
     with TemporaryDirectory(prefix='biorag-nemotron-compat-') as temp:
         source = Path(temp) / 'control.db'
@@ -121,15 +125,21 @@ def run(key, aggregate):
 
                 def complete(**body):
                     aggregate['api_requests'] += 1
-                    body.update(model=MODEL, stream=False, max_tokens=3072,
-                                chat_template_kwargs={'enable_thinking': True, 'force_nonempty_content': True})
+                    body.update(model=model, stream=False, max_tokens=3072)
+                    if model == SUPER_VL:
+                        body.update(reasoning_effort='none', parallel_tool_calls=False)
+                    else:
+                        body['chat_template_kwargs'] = {'enable_thinking': True, 'force_nonempty_content': True}
                     request = Request(ENDPOINT, data=json.dumps(body).encode(), method='POST',
                                       headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
                     with opener.open(request, timeout=60) as response:
                         payload = response.read(4 * 1024 * 1024 + 1)
                     if len(payload) > 4 * 1024 * 1024:
                         raise ValueError('Provider response too large')
-                    return json.loads(payload)['choices'][0]['message']
+                    message = json.loads(payload)['choices'][0]['message']
+                    if model == SUPER_VL:
+                        message.pop('reasoning_content', None)
+                    return message
 
                 expected = (FIRST, SECOND)
 
@@ -141,7 +151,7 @@ def run(key, aggregate):
                         aggregate['recordar_calls'] += 1
                     else:
                         if (aggregate['recordar_calls'] != 2 or aggregate['verdict_calls'] or
-                                arguments.get('veredicto') != 'descartar'):
+                                arguments.get('veredicto') != expected_verdict):
                             raise ValueError('Verdict sequence deviated from compatibility instructions')
                         aggregate['verdict_calls'] += 1
                     result = rpc('tools/call', dict(name=name, arguments=arguments))
@@ -157,8 +167,8 @@ def run(key, aggregate):
                 prompt = (f'Prueba ficticia de transporte. Haz dos llamadas a recordar. En orden, usa estas '
                           f'consultas exactamente: {FIRST!r} y {SECOND!r}. En ambas usa sustantivos_clave={HINT!r}; '
                           'no añadas otros argumentos. Si aparece una candidata, llama una vez a confirmar_ruta '
-                          'con su ID y veredicto descartar. Después responde en una frase.')
-                result = run_dialogue(prompt=prompt, mcp_tools=tools, complete=complete, call_tool=call_tool, max_turns=5)
+                          f'con su ID y veredicto {expected_verdict}. Después responde en una frase.')
+                result = run_dialogue(prompt=prompt, mcp_tools=tools, complete=complete, call_tool=call_tool, max_turns=MAX_REQUESTS)
                 aggregate['rejected_tool_calls'] = result['rejected_tool_calls']
                 close = json.loads(bridge.close_episode())
                 aggregate['operator_close_acknowledged'] = isinstance(close.get('result'), dict) and not close['result'].get('isError', False)
@@ -235,15 +245,17 @@ def main():
     parser.add_argument('--enviar-solo-ejemplo-sintetico', action='store_true', required=True)
     parser.add_argument('--ver-motivo-local', action='store_true',
                         help='Show a bounded, screened provider message on an interactive terminal only')
+    parser.add_argument('--super-vl', action='store_true', help='Use the Super VL hosted profile')
     options = parser.parse_args()
-    aggregate = dict(status='incomplete', api_requests=0, recordar_calls=0, verdict_calls=0,
+    model = SUPER_VL if options.super_vl else MODEL
+    aggregate = dict(status='incomplete', model=model, api_requests=0, recordar_calls=0, verdict_calls=0,
                      verdict_registered=False, operator_close_acknowledged=False, rejected_tool_calls=None)
     key = os.environ.get('NVIDIA_API_KEY')
     if os.name != 'posix' or not key:
         aggregate['status'] = 'unsupported_platform_or_missing_local_key'
     else:
         try:
-            run(key, aggregate)
+            run(key, aggregate, model=model)
         except HTTPError as exc:
             aggregate.update(status='provider_http_error', http_status=exc.code, **_safe_http_detail(exc, local_hint=options.ver_motivo_local, secrets=(key,)))
         except (URLError, TimeoutError):
