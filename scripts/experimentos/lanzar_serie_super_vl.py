@@ -10,7 +10,7 @@ from urllib.request import ProxyHandler, Request, build_opener
 
 from scripts.experimentos import ejecutor_super_vl as runner
 from scripts.experimentos.compatibilidad_nemotron import ENDPOINT, NoRedirect
-from scripts.experimentos.conductor_super_vl import make_driver
+from scripts.experimentos.conductor_super_vl import make_driver, preflight
 from scripts.experimentos.paquete_local_super_vl import FIELDS
 
 CONFIRMATION = 'AUTORIZO LOS 12 ENSAYOS SINTETICOS CON SUPER VL'
@@ -71,6 +71,11 @@ def launch(args, *, key, read_confirmation, make_provider=provider_for):
             return {'status': 'already_started_or_log_exists', 'api_requests': 0}
         if read_confirmation() != CONFIRMATION:
             return {'status': 'not_authorized', 'api_requests': 0}
+        try:
+            preflight(args.reference)
+        except Exception as exc:
+            return {'status': 'mcp_preflight_failed', 'api_requests': 0,
+                    'error_type': type(exc).__name__}
         # Never clear this marker, including after interruption or failure.
         with os.fdopen(os.open(lock, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), 'w') as f:
             f.write(digest + '\n')

@@ -23,6 +23,7 @@ def test_interrupted_run_never_automatically_resumes_or_records_credential(tmp_p
     args = SimpleNamespace(reference=tmp_path / 'reference', schedule=tmp_path / 'schedule',
                            log_dir=tmp_path / 'logs')
     monkeypatch.setattr(launch, '_inputs', lambda _: ('b' * 64, {}))
+    monkeypatch.setattr(launch, 'preflight', lambda _: None)
     launched = []
 
     def simulate(**kwargs):
@@ -37,3 +38,19 @@ def test_interrupted_run_never_automatically_resumes_or_records_credential(tmp_p
     assert launch.launch(args, **call)['status'] == 'already_started_or_log_exists'
     assert len(launched) == 1
     assert all(b'synthetic-secret-sentinel' not in p.read_bytes() for p in tmp_path.iterdir())
+
+
+def test_invalid_mcp_frame_leaves_no_attempt_marker(tmp_path, monkeypatch):
+    args = SimpleNamespace(reference=tmp_path / 'ref', schedule=tmp_path / 'schedule',
+                           log_dir=tmp_path / 'logs')
+    monkeypatch.setattr(launch, '_inputs', lambda _: ('c' * 64, {}))
+
+    def fail(reference):
+        raise ValueError('Invalid MCP frame')
+
+    providers = []
+    monkeypatch.setattr(launch, 'preflight', fail)
+    result = launch.launch(args, key='synthetic', read_confirmation=lambda: launch.CONFIRMATION,
+                           make_provider=lambda key: providers.append(key))
+    assert result == {'status': 'mcp_preflight_failed', 'api_requests': 0, 'error_type': 'ValueError'}
+    assert not providers and not list(tmp_path.iterdir())
