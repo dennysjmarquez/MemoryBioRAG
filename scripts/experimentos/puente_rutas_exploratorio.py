@@ -14,9 +14,58 @@ def _line(message):
     return json.dumps(message, ensure_ascii=False, separators=(',', ':')).encode() + b'\n'
 
 
+_VARIANT_NOTICE = (
+    '🛤️ CANDIDATA DE RUTA — antes de responder, contrasta el recuerdo candidato con la pregunta original. '
+    'Si el recuerdo establece la respuesta dentro del alcance pedido, llama una vez a confirmar_ruta '
+    'con su candidata_id y el veredicto confirmar, aunque la respuesta a la pregunta sea «no». '
+    'Si hay una discrepancia decisiva de alcance, llama una vez con el veredicto descartar. '
+    'Descartar es una respuesta válida. Si no puedes determinar si el recuerdo encaja, no confirmes.'
+)
+
+
+def _variant_reply(raw):
+    from core.mcp_server.route_emission import VERDICT_WARNING
+
+    reply = json.loads(raw)
+    result = reply.get('result', {})
+    if result.get('isError'):
+        return raw
+    content = result.get('content', [])
+    if not content or content[0].get('type') != 'text':
+        raise ValueError('Unexpected pilot retrieval response')
+    text = content[0]['text']
+    boundary = text.find('{')
+    if boundary < 0:
+        raise ValueError('Missing pilot retrieval JSON')
+    prefix, payload = text[:boundary], text[boundary:]
+    lines = prefix.splitlines(keepends=True)
+    matches = [i for i, line in enumerate(lines) if line == VERDICT_WARNING + '\n']
+    has_candidate = bool(json.loads(payload).get('candidatas_ruta'))
+    if not has_candidate and not matches:
+        return raw
+    if len(matches) != 1 or not has_candidate:
+        raise ValueError('Expected one current notice accompanying the candidate')
+    lines[matches[0]] = _VARIANT_NOTICE + '\n'
+    content[0]['text'] = ''.join(lines) + payload
+    structured = result.get('structuredContent', {})
+    occurrences = 1
+    if structured.get('result') == text:
+        structured['result'] = content[0]['text']
+        occurrences += 1
+    for ascii_only in (False, True):
+        before = json.dumps(VERDICT_WARNING, ensure_ascii=ascii_only)[1:-1].encode()
+        after = json.dumps(_VARIANT_NOTICE, ensure_ascii=ascii_only)[1:-1].encode()
+        if raw.count(before) == occurrences:
+            changed = raw.replace(before, after)
+            if json.loads(changed) == reply:
+                return changed
+    raise ValueError('Cannot replace the pilot notice without altering the frame')
+
+
 class PilotBridge:
-    def __init__(self, exchange):
+    def __init__(self, exchange, *, variant_notice=False):
         self._exchange = exchange  # One private serialized stdio session.
+        self._variant_notice = variant_notice
         self._lock = Lock()
         self._state = 'new'
         self.denied_calls = 0
@@ -55,7 +104,10 @@ class PilotBridge:
             if self._state != 'open' or ident is None or not isinstance(params, dict):
                 return reject()
             if method == 'tools/call' and isinstance(params.get('name'), str) and params['name'] in ALLOWED:
-                return self._exchange(raw, True)  # Preserve every upstream byte.
+                reply = self._exchange(raw, True)
+                if self._variant_notice and params['name'] == 'recordar':
+                    return _variant_reply(reply)
+                return reply  # Preserve every upstream byte.
             if method == 'tools/list' and not params:
                 upstream = self._exchange(raw, True)
                 reply = json.loads(upstream)
