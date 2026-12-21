@@ -81,7 +81,9 @@ def add_emission(payload, warnings, emit, *args, verdict_preview=False, emit_war
 
             payload['candidatas_ruta'] = candidates
             if emit_warning:
-                warnings.append(DETECTION_NOTICE)
+                warnings.append(DETECTION_NOTICE if candidates[0]['modo'] == 'deteccion' else
+                                '🛤️ CANDIDATA DE RUTA — comprueba si responde la pregunta original. '
+                                'Usa confirmar_ruta solo con una respuesta humana inequívoca.')
             return
         payload['candidatas_ruta'] = [
             {**candidate, 'instruccion': VERDICT_CAUTION} for candidate in candidates

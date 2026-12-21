@@ -92,8 +92,8 @@ _LEGACY_ALIASES = ("buscar", "guardar", "asociar", "estado", "corteza")
 
 def _build_server(*, corrections_stdio=False, warm_cortical=False):
     routes_mode = os.environ.get('BIORAG_RUTAS_MODO', 'off') if corrections_stdio else 'off'
-    if routes_mode not in ('off', 'deteccion'):
-        raise ValueError('BIORAG_RUTAS_MODO no disponible: usa off o deteccion.')
+    if routes_mode not in ('off', 'deteccion', 'sombra', 'promocion'):
+        raise ValueError('BIORAG_RUTAS_MODO no disponible.')
     try:
         from mcp.server.fastmcp import FastMCP
     except ImportError as exc:
@@ -144,7 +144,7 @@ def _build_server(*, corrections_stdio=False, warm_cortical=False):
     _mcp_catalog.register(mcp)
     _mcp_concept_hub_tools.register(mcp)
     _mcp_introspection.register(mcp)
-    cortical_cache = latent_routes = route_detection = None
+    cortical_cache = latent_routes = route_detection = route_pilot = None
     if corrections_stdio:
         from core.memory.cortical_cache import CorticalCache
         from core.memory.latent_routes import LatentRoutes
@@ -152,6 +152,10 @@ def _build_server(*, corrections_stdio=False, warm_cortical=False):
         if routes_mode == 'deteccion':
             from core.mcp_server.route_detection import RouteDetection
             route_detection = RouteDetection(mcp.get_context)
+        elif routes_mode in ('sombra', 'promocion'):
+            from core.mcp_server.route_pilot import RoutePilot, register
+            route_pilot = route_detection = RoutePilot(mcp.get_context, routes_mode)
+            register(mcp, route_pilot)
         else:
             latent_routes = LatentRoutes()
         if warm_cortical:
@@ -167,19 +171,22 @@ def _build_server(*, corrections_stdio=False, warm_cortical=False):
                 except (OSError, sqlite3.Error):
                     pass
     _mcp_synapses.register(mcp, latent_routes=latent_routes)
-    _mcp_consolidation.register(mcp, cortical_cache=cortical_cache, latent_routes=latent_routes)
+    route_sleep = route_pilot.close if route_pilot else None
+    _mcp_consolidation.register(mcp, cortical_cache=cortical_cache, latent_routes=latent_routes, route_sleep=route_sleep)
     _mcp_daemon.register(mcp)
-    _mcp_session.register(mcp)
+    _mcp_session.register(mcp, route_sleep=route_sleep)
     _mcp_oracle.register(mcp)
-    _mcp_sync.register(mcp)
+    if route_pilot is None:
+        _mcp_sync.register(mcp)
     _mcp_calibrar.register(mcp)
     _mcp_resources.register(mcp)
-    _mcp_updates.register(mcp, update_checker)
+    if route_pilot is None:
+        _mcp_updates.register(mcp, update_checker)
     _mcp_prompt.register(mcp)
     _mcp_write.register(mcp)
     _mcp_search.register(mcp, local_stdio=corrections_stdio, cortical_cache=cortical_cache,
                          latent_routes=latent_routes, route_emission=route_detection,
-                         detection_only=route_detection is not None)
+                         detection_only=route_detection is not None, route_shown=route_pilot.shown if route_pilot else None)
     # Keep existing clients working unless the operator opts into the smaller catalog.
     if os.environ.get("BIORAG_MCP_LEGACY_ALIASES", "1") == "0":
         for alias in ("buscar", "guardar"):
@@ -272,7 +279,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         return 2
 
     update_checker = getattr(server, "update_checker", None)
-    if update_checker is not None:
+    copy_pilot = not use_sse and os.environ.get('BIORAG_RUTAS_MODO') in ('sombra', 'promocion')
+    if update_checker is not None and not copy_pilot:
         update_checker.start()  # petición remota en background; no retrasa initialize
 
     # El MCP es el guardián del daemon: al arrancar cualquier consola,
@@ -301,7 +309,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         # para que server.run(transport="stdio") arranque a responder de
         # inmediato; el daemon igual queda spawneado (proceso detachado,
         # no depende de que este hilo termine).
-        threading.Thread(target=_spawn_daemon_bg, daemon=True).start()
+        if not copy_pilot:
+            threading.Thread(target=_spawn_daemon_bg, daemon=True).start()
     except Exception as exc:
         logger.warning("No se pudo verificar/spawnear el daemon: %s", exc)
 

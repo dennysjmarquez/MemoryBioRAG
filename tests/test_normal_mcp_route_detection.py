@@ -123,5 +123,6 @@ def test_unimplemented_modes_fail_closed(mode, monkeypatch):
     from core.mcp_server.server import _build_server
 
     monkeypatch.setenv('BIORAG_RUTAS_MODO', mode)
-    with pytest.raises(ValueError, match='no disponible'):
+    monkeypatch.delenv('BIORAG_PATH', raising=False)
+    with pytest.raises(ValueError, match='no disponible|requiere BIORAG_PATH'):
         _build_server(corrections_stdio=True)

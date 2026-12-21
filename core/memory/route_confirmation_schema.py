@@ -2,6 +2,7 @@
 import sqlite3
 
 TABLE = 'route_confirmation_candidates_v1'
+PILOT = 'route_pilot_evidence_v1'
 OPEN_EPISODES = 'route_confirmation_open_episodes_v1'
 # Exact unpublished development schema. It cannot supply verdict timestamps.
 _LEGACY_CANDIDATE_DDL = f'''CREATE TABLE {TABLE} (
@@ -27,6 +28,15 @@ _PREVIOUS_EPISODE_DDL = f'''CREATE TABLE {OPEN_EPISODES} (
 _TIMESTAMPED_EPISODE_DDL = _PREVIOUS_EPISODE_DDL[:-1] + ', opened_at REAL)'
 # Match SQLite's exact ADD COLUMN representation for both fresh and upgraded v1.
 DDL = {
+    PILOT: f'''CREATE TABLE {PILOT} (
+    candidate_id TEXT NOT NULL PRIMARY KEY,
+    mode TEXT NOT NULL CHECK(mode IN ('sombra', 'promocion')),
+    decision TEXT NOT NULL CHECK(decision IN ('confirmar', 'descartar')),
+    evidence TEXT NOT NULL,
+    outcome TEXT NOT NULL CHECK(outcome IN ('sombra', 'descartada', 'pendiente', 'promovida', 'abstenida')),
+    shown INTEGER NOT NULL DEFAULT 0 CHECK(shown >= 0),
+    incorrect INTEGER NOT NULL DEFAULT 0 CHECK(incorrect IN (0,1))
+)''',
     OPEN_EPISODES: _TIMESTAMPED_EPISODE_DDL[:-1] + ', lock_owner TEXT)',
     TABLE: f'''CREATE TABLE {TABLE} (
     candidate_id TEXT NOT NULL PRIMARY KEY,
@@ -63,7 +73,7 @@ INDEX_DDL = {
     CONFIRMED_EXPIRY_INDEX: f'CREATE INDEX {CONFIRMED_EXPIRY_INDEX} ON {TABLE}'
     f'(confirmed_at, candidate_id) WHERE {CONFIRMED_FILTER}',
 }
-COLUMNS = {TABLE: (
+COLUMNS = {PILOT: ('candidate_id', 'mode', 'decision', 'evidence', 'outcome', 'shown', 'incorrect'), TABLE: (
     'candidate_id', 'memory_identity', 'connection_id', 'episode_id', 'target',
     'stamp', 'failed_query', 'reformulation', 'context', 'created_at', 'confirmed_at',
     'expires_at', 'verdict', 'outcome',

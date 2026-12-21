@@ -242,7 +242,7 @@ def _recordar_impl(
     contexto_vigencia: Optional[dict] = None,
     usar_correcciones: bool = True,
     contexto_ruta: Optional[str] = None,
-    *, local_stdio: bool = False, cortical_cache=None, latent_routes=None, route_emission=None, verdict_preview=False, emit_route_warning=True, detection_only=False,
+    *, local_stdio: bool = False, cortical_cache=None, latent_routes=None, route_emission=None, verdict_preview=False, emit_route_warning=True, detection_only=False, route_shown=None,
 ) -> str:
     # Gate experimental: mismo servidor real, sin cambiar el contrato estable.
     temporal_prototype = os.environ.get('BIORAG_TEMPORAL_PROTOTYPE', '0') == '1'
@@ -790,6 +790,13 @@ def _recordar_impl(
                     return text
                 return text[:preview_chars] + ('...' if len(text) > preview_chars else '')
 
+            if suggestions and route_shown is not None:
+                try:
+                    if not route_shown(suggestions):
+                        raise ValueError('Route delivery is disabled')
+                except (ValueError, OSError, sqlite3.Error):
+                    suggestions = []
+                    trace['estado'] = 'error_registro_entrega'
             if suggestions:
                 trace.update(estado='con_sugerencias', aportadas=len(suggestions))
             block['sugerencias_confirmadas'] = [
@@ -1150,7 +1157,7 @@ SUSTANTIVOS_CLAVE_BUSQUEDA_DESCRIPTION = (
 )
 
 
-def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None, latent_routes=None, route_emission=None, verdict_preview=False, emit_route_warning=True, detection_only=False) -> None:
+def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None, latent_routes=None, route_emission=None, verdict_preview=False, emit_route_warning=True, detection_only=False, route_shown=None) -> None:
     @mcp.tool(
         name="recordar",
         description=(
@@ -1618,7 +1625,7 @@ def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None, latent
             contexto_vigencia=contexto_vigencia, usar_correcciones=usar_correcciones,
             contexto_ruta=contexto_ruta, local_stdio=local_stdio, cortical_cache=cortical_cache, latent_routes=latent_routes,
             route_emission=route_emission, verdict_preview=verdict_preview, emit_route_warning=emit_route_warning,
-            detection_only=detection_only,
+            detection_only=detection_only, route_shown=route_shown,
         )
 
     @mcp.tool(
@@ -1728,4 +1735,5 @@ def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None, latent
             sustantivos_clave=sustantivos_clave,
             contexto_vigencia=contexto_vigencia, usar_correcciones=usar_correcciones,
             contexto_ruta=contexto_ruta, local_stdio=local_stdio, cortical_cache=cortical_cache, latent_routes=latent_routes,
+            route_shown=route_shown,
         )
