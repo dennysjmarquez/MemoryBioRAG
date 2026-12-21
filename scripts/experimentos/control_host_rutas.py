@@ -3,7 +3,6 @@
 import argparse
 from contextlib import closing
 import hashlib
-import os
 from pathlib import Path
 import shutil
 import sqlite3
@@ -33,18 +32,20 @@ def child(source, digest, arm='json-only'):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--retrieval-only', action='store_true')
     parser.add_argument('socket', type=Path)
     args = parser.parse_args()
     with TemporaryDirectory(prefix='biorag-host-control-') as temp:
         directory = Path(temp)
         source = directory / 'control.db'
-        env = {k: v for k, v in os.environ.items() if not k.startswith(('BIORAG_', 'XDG_'))}
-        env.update(HOME=temp, TMPDIR=temp, PYTHONPATH=str(ROOT), PYTHONHASHSEED='0',
-                   BIORAG_PATH=str(source), BIORAG_NO_LOG='1', BIORAG_NLTK_AUTO_DOWNLOAD='0')
+        from scripts.experimentos.compatibilidad_nemotron import _child_environment
+
+        env = _child_environment(temp, source)
         subprocess.run([sys.executable, __file__, 'fixture', str(source)], cwd=temp, env=env,
                        stdout=subprocess.DEVNULL, check=True)
         digest = hashlib.sha256(source.read_bytes()).hexdigest()
         subprocess.run([sys.executable, str(HERE / 'transporte_control_rutas.py'), 'operator',
+                        *(['--retrieval-only'] if args.retrieval_only else []),
                         str(args.socket.resolve()), sys.executable, __file__, 'upstream',
                         str(source), digest], cwd=temp, env=env, check=True)
 

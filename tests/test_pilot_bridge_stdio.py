@@ -7,7 +7,7 @@ from scripts.experimentos.puente_rutas_exploratorio import PilotBridge
 CHILD = "import hashlib,shutil,sys\nfrom pathlib import Path\nfrom scripts.experimentos import piloto_rutas_stdio as l\nsource,digest=sys.argv[1:]\ndef copy(dst):\n shutil.copyfile(source,dst)\n if hashlib.sha256(dst.read_bytes()).hexdigest()!=digest: raise ValueError('fixture mismatch')\nl.verified_copy=copy\nraise SystemExit(l.main(['--arm','json-only']))\n"
 
 
-@pytest.mark.parametrize('arm', ['notice', 'variant', 'json-only'])
+@pytest.mark.parametrize('arm', ['notice', 'variant', 'json-only', 'retrieval-only'])
 @pytest.mark.skipif(os.name != 'posix', reason='Dedicated runner requires POSIX')
 def test_filtered_bridge_real_stdio(tmp_path, monkeypatch, arm):
  tmp = str(tmp_path)
@@ -25,7 +25,7 @@ def test_filtered_bridge_real_stdio(tmp_path, monkeypatch, arm):
   db.executemany("INSERT INTO largo_plazo(concepto,contenido,categoria,estado) VALUES (?,?,1,'activo')",rows);db.commit()
  digest=hashlib.sha256(source.read_bytes()).hexdigest()
  from scripts.experimentos.compatibilidad_nemotron import _child_environment
- p=subprocess.Popen([sys.executable,'-c',CHILD.replace("'json-only'",repr('notice' if arm == 'variant' else arm)),str(source),digest],cwd=tmp,env=_child_environment(tmp, source),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,bufsize=0)
+ p=subprocess.Popen([sys.executable,'-c',CHILD.replace("'json-only'",repr('notice' if arm in ('variant', 'retrieval-only') else arm)),str(source),digest],cwd=tmp,env=_child_environment(tmp, source),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,bufsize=0)
  try:
   upstream=[]
   downstream=[]
@@ -35,7 +35,7 @@ def test_filtered_bridge_real_stdio(tmp_path, monkeypatch, arm):
     with selectors.DefaultSelector() as sel:
      sel.register(p.stdout,selectors.EVENT_READ);assert sel.select(60)
     upstream.append(p.stdout.readline());return upstream[-1]
-  bridge=PilotBridge(exchange, variant_notice=arm == 'variant')
+  bridge=PilotBridge(exchange, variant_notice=arm == 'variant', retrieval_only=arm == 'retrieval-only')
   def call(method, params, ident=None, same=False):
    request=dict(jsonrpc='2.0',method=method,params=params)
    if ident is not None:request['id']=ident
@@ -44,8 +44,9 @@ def test_filtered_bridge_real_stdio(tmp_path, monkeypatch, arm):
    if same: assert raw==upstream[-1]
    return None if raw is None else json.loads(raw)
   call('initialize',dict(protocolVersion='2024-11-05',capabilities={},clientInfo=dict(name='control',version='1')),1);call('notifications/initialized',{})
-  tools=call('tools/list',{},2)['result']['tools']; assert {t['name'] for t in tools}=={'recordar','confirmar_ruta'}
-  direct=json.loads(upstream[-1])['result']['tools']; assert tools==[t for t in direct if t['name'] in {'recordar','confirmar_ruta'}]
+  allowed={'recordar'} if arm=='retrieval-only' else {'recordar','confirmar_ruta'}
+  tools=call('tools/list',{},2)['result']['tools']; assert {t['name'] for t in tools}==allowed
+  direct=json.loads(upstream[-1])['result']['tools']; assert tools==[t for t in direct if t['name'] in allowed]
   count=len(upstream); assert 'error' in call('ping',{},9); assert len(upstream)==count and bridge.denied_calls==0
   for tool in tools:
    names=('listar_dimensiones','listar_categorias','consolidar','sueno','contexto_fin','feedback','vincular','aprender')
@@ -66,6 +67,16 @@ def test_filtered_bridge_real_stdio(tmp_path, monkeypatch, arm):
    assert downstream[-1].replace(_VARIANT_NOTICE.encode(), VERDICT_WARNING.encode()) == upstream[-1]
   elif arm == 'notice':
    assert VERDICT_WARNING in text
+  if arm == 'retrieval-only':
+   count=len(upstream)
+   assert 'error' in call('tools/call',dict(name='confirmar_ruta',arguments=candidate['argumentos']['confirmar']),22)
+   assert len(upstream)==count
+   with pytest.raises(RuntimeError): bridge.close_episode()
+   path,=root.glob('biorag-route-trial-*/memory.db')
+   with closing(sqlite3.connect(path.as_uri()+'?mode=ro',uri=True)) as db:
+    assert db.execute(f'SELECT verdict,outcome FROM {TABLE}').fetchall()==[(None,None)]
+   p.stdin.close();assert p.wait(timeout=30)==0;assert json.loads(p.stderr.read())==dict(status='ok',skipped_concurrent=0,error_procesamiento_rutas=0)
+   return
   verdict=call('tools/call',dict(name='confirmar_ruta',arguments=candidate['argumentos']['confirmar']),22,same=True)['result'];assert 'registrado' in json.dumps(verdict)
   path,=root.glob('biorag-route-trial-*/memory.db')
   with closing(sqlite3.connect(path.as_uri()+'?mode=ro',uri=True)) as db:

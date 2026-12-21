@@ -44,7 +44,7 @@ def client(path):
                         sys.stdout.buffer.flush()
 
 
-def operator(path, command):
+def operator(path, command, *, retrieval_only=False):
     parent = path.parent
     details = parent.stat()
     if (details.st_uid != os.getuid() or stat.S_IMODE(details.st_mode) != 0o700
@@ -73,7 +73,7 @@ def operator(path, command):
                             raise ValueError('Invalid upstream frame')
                         return output
 
-                    bridge = PilotBridge(exchange)
+                    bridge = PilotBridge(exchange, retrieval_only=retrieval_only)
                     peer.settimeout(120)
                     with peer.makefile('rb') as inbox:
                         while raw := inbox.readline(MAX_LINE + 1):
@@ -85,7 +85,7 @@ def operator(path, command):
                     peer.shutdown(socket.SHUT_WR)
                     print(json.dumps({'client_finished': True, 'denied_tool_calls': bridge.denied_calls}),
                           flush=True)
-                    if sys.stdin.readline().strip() == 'close':
+                    if not retrieval_only and sys.stdin.readline().strip() == 'close':
                         answer = json.loads(bridge.close_episode())
                         ok = isinstance(answer.get('result'), dict) and not answer['result'].get('isError')
                         print(json.dumps({'operator_close_acknowledged': ok}), flush=True)
@@ -107,12 +107,13 @@ def main():
         sub = modes.add_parser(mode)
         sub.add_argument('socket', type=Path)
         if mode == 'operator':
+            sub.add_argument('--retrieval-only', action='store_true')
             sub.add_argument('upstream', nargs=argparse.REMAINDER)
     args = parser.parse_args()
     if args.mode == 'client':
         client(args.socket)
     elif args.upstream:
-        operator(args.socket, args.upstream)
+        operator(args.socket, args.upstream, retrieval_only=args.retrieval_only)
     else:
         parser.error('operator requires a dedicated synthetic upstream command')
 

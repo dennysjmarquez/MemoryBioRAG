@@ -63,8 +63,9 @@ def _variant_reply(raw):
 
 
 class PilotBridge:
-    def __init__(self, exchange, *, variant_notice=False):
+    def __init__(self, exchange, *, variant_notice=False, retrieval_only=False):
         self._exchange = exchange  # One private serialized stdio session.
+        self._tools = frozenset({'recordar'}) if retrieval_only else ALLOWED
         self._variant_notice = variant_notice
         self._lock = Lock()
         self._state = 'new'
@@ -103,7 +104,7 @@ class PilotBridge:
                 return None
             if self._state != 'open' or ident is None or not isinstance(params, dict):
                 return reject()
-            if method == 'tools/call' and isinstance(params.get('name'), str) and params['name'] in ALLOWED:
+            if method == 'tools/call' and isinstance(params.get('name'), str) and params['name'] in self._tools:
                 reply = self._exchange(raw, True)
                 if self._variant_notice and params['name'] == 'recordar':
                     return _variant_reply(reply)
@@ -113,8 +114,8 @@ class PilotBridge:
                 reply = json.loads(upstream)
                 if 'result' not in reply:
                     return upstream
-                tools = [tool for tool in reply['result']['tools'] if tool['name'] in ALLOWED]
-                if len(tools) != len(ALLOWED) or {tool['name'] for tool in tools} != ALLOWED:
+                tools = [tool for tool in reply['result']['tools'] if tool['name'] in self._tools]
+                if len(tools) != len(self._tools) or {tool['name'] for tool in tools} != self._tools:
                     raise RuntimeError('Dedicated tool inventory did not match the pilot')
                 reply['result'] = {'tools': tools}
                 return _line(reply)
@@ -123,7 +124,7 @@ class PilotBridge:
     def close_episode(self):
         """Terminal, operator-only action. A failed acknowledgement is not retried."""
         with self._lock:
-            if self._state != 'open':
+            if self._tools != ALLOWED or self._state != 'open':
                 raise RuntimeError('No open pilot episode')
             self._state = 'closed'
             return self._exchange(_line({'jsonrpc': '2.0', 'id': uuid4().hex,
