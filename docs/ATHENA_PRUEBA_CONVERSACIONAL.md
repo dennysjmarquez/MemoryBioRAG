@@ -26,3 +26,7 @@ Las transcripciones originales quedan en local. Como los casos son inventados, s
 ## Aviso futuro, fuera de esta fase
 
 Informar **una sola vez por cada guardado efectivamente confirmado como promovido**, en una frase natural y sin fórmula obligatoria. Por ejemplo: «Ya guardé una forma más fácil de volver a encontrar este recuerdo». No confundir encontrarlo, recibir una candidata o registrar un veredicto con completar el guardado. No prometer recordarlo al instante. Dar detalles solo si la persona pregunta. Aquí no hay promoción y no se emite ese aviso.
+
+## Orden sellado de las 12 sesiones
+
+Antes de abrir la prueba, el operador asigna códigos neutros a los seis guiones congelados y genera **dos bloques**: cada uno contiene exactamente una sesión de cada guion. Sortea una sola vez el orden dentro de cada bloque; si el último código del primer bloque coincide con el primero del segundo, intercambia el primero y el segundo del segundo bloque como parte de la regla previa al sello. No se cambia el orden a partir de respuestas. El manifiesto local registra posición 1–12, código y bloque, e identifica la versión fija de guiones, instrucción y rúbrica. Guardar el manifiesto y su sello SHA-256 separado en local. Comprobar antes de comenzar que la huella coincide, hay doce posiciones consecutivas y cada código aparece una vez en cada bloque. Si no coincide, detenerse; no volver a sortear ni sustituir el sello durante la prueba. Los revisores reciben sus copias por separado, sin el juicio del otro. Solo se reporta el estado del sello y conteos agregados.
