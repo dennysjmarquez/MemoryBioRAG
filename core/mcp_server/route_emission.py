@@ -68,7 +68,7 @@ class RouteEmission:
             self.lock.release()
 
 
-def add_emission(payload, warnings, emit, *args, verdict_preview=False, emit_warning=True):
+def add_emission(payload, warnings, emit, *args, verdict_preview=False, emit_warning=True, detection_only=False):
     """Degrade only the auxiliary operation; never swallow a retrieval failure."""
     try:
         candidates = emit(*args)
@@ -76,6 +76,13 @@ def add_emission(payload, warnings, emit, *args, verdict_preview=False, emit_war
         warnings.append(ERROR)
         return
     if candidates:
+        if detection_only:
+            from core.mcp_server.route_detection import DETECTION_NOTICE
+
+            payload['candidatas_ruta'] = candidates
+            if emit_warning:
+                warnings.append(DETECTION_NOTICE)
+            return
         payload['candidatas_ruta'] = [
             {**candidate, 'instruccion': VERDICT_CAUTION} for candidate in candidates
         ]
