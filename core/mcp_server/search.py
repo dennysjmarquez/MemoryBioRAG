@@ -838,6 +838,16 @@ def _recordar_impl(
                                  shown, verdict_preview=verdict_preview, emit_warning=emit_route_warning,
                                  detection_only=detection_only)
 
+        def provisional_block(payload):
+            if provisional_routes is None:
+                return
+            if (query and local_stdio and usar_correcciones and pagina == 1 and ordenar_por == 'relevancia'
+                    and not (dimensiones or cat or deep or buscar_por_rol or modo_estricto)
+                    and all(x is None for x in (dias, desde, hasta, autor, contexto_vigencia))):
+                provisional_routes.supplement(cerebro.conn, payload, query,
+                                              preview_chars=None if completo else preview_chars)
+            provisional_routes.offer(cerebro.conn, payload, query)
+
         if not resultados:
             if query and str(query).strip():
                 _warnings.append(_aviso_brecha("0 resultados", rafaga_ejecutada=rafaga_ejecutada))
@@ -848,8 +858,7 @@ def _recordar_impl(
                 "mensaje": "No se encontraron recuerdos en la corteza. Busca en tu historial de conversacion o contexto actual.",
                 **correction_block(()),
             }
-            if provisional_routes is not None:
-                provisional_routes.offer(cerebro.conn, payload, query)
+            provisional_block(payload)
             emit_routes(payload, [])
             resultado = json.dumps(payload, ensure_ascii=False)
             if _warnings:
@@ -1109,8 +1118,7 @@ def _recordar_impl(
             detalle = "0 resultados" if not items else f"score_top={score_top:.2f} < {THRESHOLD_RAFTAGA_MCP}"
             _warnings.append(_aviso_brecha(detalle, rafaga_ejecutada=rafaga_ejecutada))
         emit_routes(payload, [item['concepto'] for item in items[:5]])
-        if provisional_routes is not None:
-            provisional_routes.offer(cerebro.conn, payload, query)
+        provisional_block(payload)
         if 'candidatas_ruta' in payload or provisional_routes is not None:
             resultado = json.dumps(payload, ensure_ascii=False)
         # Prepend warnings como texto plano ANTES del JSON
