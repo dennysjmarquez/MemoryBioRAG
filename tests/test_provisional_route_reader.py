@@ -212,3 +212,21 @@ def test_rejection_is_not_revocation_and_mcp_tool_requires_attribution(sample):
         assert 'aporte_ruta' not in other_request
         assert conn.execute('SELECT contenido FROM largo_plazo').fetchone() == ('detalle',)
         assert conn.execute('SELECT veredicto FROM provisional_route_delivery_v1').fetchall() == [('rechazo',)]
+
+
+def test_no_empty_or_duplicate_route_across_sessions(sample):
+    db, routes, ctx, offer = sample
+    hit = dict(resultados=[{'concepto': 'target'}])
+    first = offer('rol predicado', **hit)
+    assert routes.confirm(ctx.session, first, 'target')['estado'] == 'intentos_invalidos'
+    ctx.session = object()
+    miss = offer('cruce de filtros')
+    saved = offer('rol predicado', **hit)
+    assert routes.confirm(ctx.session, saved, 'target', [miss])['estado'] == 'guardada_en_observacion'
+    ctx.session = object()
+    duplicate = offer('Cruce de filtros')
+    again = offer('otra reformulación', **hit)
+    assert routes.confirm(ctx.session, again, 'target', [duplicate]) == {
+        'estado': 'ruta_ya_registrada', 'referencias': [saved]}
+    with closing(sqlite3.connect(db)) as conn:
+        assert conn.execute('SELECT count(*) FROM provisional_routes_shadow_v1').fetchone() == (1,)

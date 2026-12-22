@@ -107,7 +107,7 @@ class ProvisionalRoutes:
             _, _, query, shown, _, _ = entry
             if not query or target not in shown:
                 return {'estado': 'destino_no_devuelto'}
-            if len(attempts) > 5 or len(set(attempts)) != len(attempts):
+            if not attempts or len(attempts) > 5 or len(set(attempts)) != len(attempts):
                 return {'estado': 'intentos_invalidos'}
             prior = []
             order = list(self.entries)
@@ -128,13 +128,25 @@ class ProvisionalRoutes:
                 if row and row[0] != target:
                     return {'estado': 'referencia_consumida'}
                 if not row:
+                    pending = {}
+                    existing = set()
+                    for text in prior:
+                        key = normalized(text)
+                        match = db.execute('SELECT referencia FROM provisional_route_attempts_v1 '
+                                           'WHERE destino=? AND normalizada=?', (target, key)).fetchone()
+                        if match:
+                            existing.add(match[0])
+                        else:
+                            pending.setdefault(key, text)
+                    if not pending:
+                        return {'estado': 'ruta_ya_registrada', 'referencias': sorted(existing)}
                     db.execute('INSERT INTO provisional_routes_shadow_v1 '
                                '(referencia,consulta,destino,origen) VALUES (?,?,?,?)',
                                (ref, query, target, shown[target]))
-                    for text in prior:
-                        db.execute('INSERT OR IGNORE INTO provisional_route_attempts_v1 '
+                    for key, text in pending.items():
+                        db.execute('INSERT INTO provisional_route_attempts_v1 '
                                    '(referencia,consulta,normalizada,destino,sello) VALUES (?,?,?,?,?)',
-                                   (ref, text, normalized(text), target, original[1]))
+                                   (ref, text, key, target, original[1]))
             return {'estado': 'guardada_en_observacion', 'referencia': ref,
                     'destino': target, 'origen': shown[target]}
 
