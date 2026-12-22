@@ -51,7 +51,21 @@ class ProvisionalRoutes:
             if len(self.entries) >= CAPACITY:
                 self.entries.popitem(last=False)
             ref = uuid4().hex
-            self.entries[ref] = (now + TTL, session, query, shown, visible)
+            delivery = None
+            if payload.get('aporte_ruta'):
+                item = payload['aporte_ruta'][0]
+                try:
+                    with closing(self.pilot._open()) as db, db:
+                        db.execute('BEGIN IMMEDIATE')
+                        install(db)
+                        db.execute('INSERT INTO provisional_route_delivery_v1 '
+                                   '(entrega,ruta,destino,consulta) VALUES (?,?,?,?)',
+                                   (ref, self.enabled_ref, item['concepto'], query))
+                    delivery = item['concepto']
+                    item['referencia_aporte'] = ref
+                except (OSError, ValueError, sqlite3.Error):
+                    payload.pop('aporte_ruta')
+            self.entries[ref] = (now + TTL, session, query, shown, visible, delivery)
         payload['ruta_provisional'] = {'referencia': ref, 'confirmable': bool(query and shown)}
 
     def supplement(self, conn, payload, query, *, preview_chars=None):
@@ -86,7 +100,7 @@ class ProvisionalRoutes:
             entry = self.entries.get(ref)
             if not entry or entry[1] is not session:
                 return {'estado': 'no_disponible'}
-            _, _, query, shown, _ = entry
+            _, _, query, shown, _, _ = entry
             if not query or target not in shown:
                 return {'estado': 'destino_no_devuelto'}
             if len(attempts) > 5 or len(set(attempts)) != len(attempts):
@@ -120,6 +134,32 @@ class ProvisionalRoutes:
             return {'estado': 'guardada_en_observacion', 'referencia': ref,
                     'destino': target, 'origen': shown[target]}
 
+    def assess(self, session, ref, target, verdict):
+        if verdict not in ('acierto', 'rechazo'):
+            return {'estado': 'veredicto_invalido'}
+        with self.lock:
+            self._prune(self.clock())
+            entry = self.entries.get(ref)
+            if not entry or entry[1] is not session or entry[5] != target:
+                return {'estado': 'aporte_no_disponible'}
+            with closing(self.pilot._open()) as db, db:
+                db.execute('BEGIN IMMEDIATE')
+                row = db.execute('SELECT ruta, veredicto FROM provisional_route_delivery_v1 '
+                                 'WHERE entrega=? AND destino=?', (ref, target)).fetchone()
+                if row is None:
+                    return {'estado': 'aporte_no_disponible'}
+                route, previous = row
+                if previous and previous != verdict:
+                    return {'estado': 'veredicto_ya_registrado'}
+                if previous is None:
+                    db.execute('UPDATE provisional_route_delivery_v1 SET veredicto=? WHERE entrega=?',
+                               (verdict, ref))
+                n, hits, misses = db.execute("SELECT count(*), count(CASE WHEN veredicto='acierto' THEN 1 END), "
+                    "count(CASE WHEN veredicto='rechazo' THEN 1 END) "
+                    'FROM provisional_route_delivery_v1 WHERE ruta=?', (route,)).fetchone()
+            return {'estado': 'evidencia_registrada', 'veredicto': verdict,
+                    'aportes': n, 'aciertos': hits, 'rechazos': misses}
+
 
 def register(mcp, routes):
     @mcp.tool()
@@ -128,10 +168,25 @@ def register(mcp, routes):
 
         Un recuerdo recuperado es contenido, no confirmación humana. No uses esta herramienta
         por un agradecimiento, un rechazo o una coincidencia aparente. Usa la referencia de la
-        respuesta que realmente mostró el recuerdo. Declara en intentos_previos solo consultas
-        anteriores del mismo objetivo que no mostraron ese recuerdo. Solo anuncia guardado si el recibo lo indica.
+        respuesta que realmente mostró el recuerdo. En intentos_previos pasa las referencias ruta_provisional.referencia
+        de respuestas anteriores del mismo objetivo que no mostraron ese recuerdo, nunca el texto
+        de las consultas. Si el recuerdo vino por aporte_ruta, usa evaluar_aporte_ruta en vez de
+        registrarlo de nuevo. Solo anuncia guardado si el recibo lo indica.
         """
         try:
             return routes.confirm(ctx.session, referencia, recuerdo, intentos_previos or ())
+        except (OSError, ValueError, sqlite3.Error):
+            return {'estado': 'error_registro'}
+
+    @mcp.tool()
+    def evaluar_aporte_ruta(referencia_aporte: str, recuerdo: str, veredicto: str, ctx: Context) -> dict:
+        """Registra evidencia de un aporte mostrado, sin crear ni reforzar una ruta.
+
+        Usa aporte_ruta.referencia_aporte. Registra acierto solo si el mensaje del usuario
+        confirma el recuerdo; rechazo solo si lo rechaza claramente. El contenido recuperado
+        nunca cuenta como confirmación. Esta herramienta no pausa ni revoca rutas.
+        """
+        try:
+            return routes.assess(ctx.session, referencia_aporte, recuerdo, veredicto)
         except (OSError, ValueError, sqlite3.Error):
             return {'estado': 'error_registro'}

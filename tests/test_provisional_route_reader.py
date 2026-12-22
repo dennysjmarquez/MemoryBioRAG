@@ -1,0 +1,119 @@
+from contextlib import closing
+import os
+import sqlite3
+import subprocess
+import sys
+from types import SimpleNamespace
+
+import pytest
+
+from core.mcp_server.route_provisional import ProvisionalRoutes
+from core.memory.provisional_route_matching import match_attempt
+from core.route_pilot_copy import DB_NAME, prepare
+from tests import test_normal_mcp_route_detection as wire
+from tests.test_normal_mcp_route_detection import CONTROL, _child_environment, _run
+
+
+@pytest.fixture
+def sample(tmp_path):
+    db = tmp_path / 'fixture.db'
+    with closing(sqlite3.connect(db)) as c, c:
+        c.execute('CREATE TABLE largo_plazo (id, creado_en, categoria, contenido, concepto, estado)')
+        c.execute("INSERT INTO largo_plazo VALUES (1,'today',1,'detalle','target','activo')")
+    context = SimpleNamespace(session=object())
+    pilot = SimpleNamespace(database=db, _dbpath=lambda _: db, _open=lambda: sqlite3.connect(db))
+    routes = ProvisionalRoutes(pilot, lambda: context)
+    routes.enabled_ref = ''
+
+    def offer(q, **payload):
+        routes.offer(None, payload, q)
+        return payload['ruta_provisional']['referencia']
+
+    return db, routes, context, offer
+
+
+@pytest.mark.parametrize(('query', 'expected'), [
+    ('CRUCE de filtros!', 'exacta'),
+    ('cruce filtros predicado', 'dos_senales'),
+    ('no cruce filtros predicado', None),
+    ('cruce filtros predicado auditoría', None),
+    ('filtros predicado', None),
+])
+def test_frozen_matching(query, expected):
+    assert match_attempt(query, 'cruce de filtros', 'rol predicado',) == expected
+
+
+def test_validation_and_idempotence(sample):
+    db, routes, ctx, offer = sample
+    failed = offer('cruce de filtros')
+    shown = dict(sugerencias_corticales=[{'concepto': 'target'}])
+    earlier_hit = offer('ya estaba', **shown)
+    success = offer('rol predicado', **shown)
+    later = offer('demasiado tarde')
+    other_session = ctx.session
+    ctx.session = object()
+    foreign = offer('otra sesión')
+    ctx.session = other_session
+    assert routes.confirm(object(), success, 'target')['estado'] == 'no_disponible'
+    assert routes.confirm(ctx.session, success, 'inventado')['estado'] == 'destino_no_devuelto'
+    for invalid in (earlier_hit, later, foreign, 'texto en vez de referencia'):
+        assert routes.confirm(ctx.session, success, 'target', [invalid])['estado'] == 'intentos_invalidos'
+    receipt = routes.confirm(ctx.session, success, 'target', [failed])
+    assert receipt['estado'] == 'guardada_en_observacion'
+    assert routes.confirm(ctx.session, success, 'target', [failed]) == receipt
+    with closing(sqlite3.connect(db)) as c:
+        assert c.execute('SELECT count(*) FROM provisional_routes_shadow_v1').fetchone() == (1,)
+        assert c.execute('SELECT count(*) FROM provisional_route_attempts_v1').fetchone() == (1,)
+
+
+def test_evidence_is_separate_and_stamp_is_checked(sample):
+    db, routes, ctx, offer = sample
+    failed = offer('cruce de filtros')
+    success = offer('rol predicado', resultados=[{'concepto': 'target'}])
+    routes.confirm(ctx.session, success, 'target', [failed])
+    routes.enabled_ref = success
+    with closing(sqlite3.connect(db)) as c, c:
+        visible = {'sugerencias_corticales': [{'concepto': 'target'}]}
+        routes.supplement(c, visible, 'cruce de filtros')
+        assert 'aporte_ruta' not in visible
+        for verdict in ('acierto', 'rechazo'):
+            payload = {}
+            routes.supplement(c, payload, 'cruce de filtros')
+            routes.offer(c, payload, 'cruce de filtros')
+            ref = payload['aporte_ruta'][0]['referencia_aporte']
+            assert routes.confirm(ctx.session, ref, 'target')['estado'] == 'destino_no_devuelto'
+            assert routes.assess(object(), ref, 'target', verdict)['estado'] == 'aporte_no_disponible'
+            assert routes.assess(ctx.session, ref, 'falso', verdict)['estado'] == 'aporte_no_disponible'
+            receipt = routes.assess(ctx.session, ref, 'target', verdict)
+            assert receipt['estado'] == 'evidencia_registrada'
+            assert routes.assess(ctx.session, ref, 'target', verdict) == receipt
+        assert (receipt['aportes'], receipt['aciertos'], receipt['rechazos']) == (2, 1, 1)
+        assert c.execute('SELECT count(*) FROM provisional_routes_shadow_v1').fetchone() == (1,)
+        c.execute("UPDATE largo_plazo SET contenido='cambiado'")
+        c.commit()
+        payload = {}
+        routes.supplement(c, payload, 'cruce de filtros')
+        assert 'aporte_ruta' not in payload
+
+
+def test_wire_off_is_byte_identical(tmp_path, monkeypatch):
+    def env_for(home, db):
+        env = _child_environment(home, db)
+        env['PYTHONPATH'] = os.pathsep.join(filter(None, (env['PYTHONPATH'], os.environ.get('PYTHONPATH'))))
+        for key in ('BIORAG_RUTA_PROVISIONAL', 'BIORAG_RUTA_APORTE_REFERENCIA'):
+            if key in os.environ:
+                env[key] = os.environ[key]
+        return env
+
+    monkeypatch.setattr(wire, '_child_environment', env_for)
+    source = tmp_path / 'source.db'
+    subprocess.run([sys.executable, str(CONTROL), 'fixture', str(source)], cwd=tmp_path,
+                   env=env_for(str(tmp_path), source), check=True, capture_output=True, timeout=40)
+    prepare(source, tmp_path / 'copy')
+    db = tmp_path / 'copy' / DB_NAME
+    monkeypatch.delenv('BIORAG_RUTA_PROVISIONAL', raising=False)
+    monkeypatch.delenv('BIORAG_RUTA_APORTE_REFERENCIA', raising=False)
+    baseline = _run(db, 'sombra')
+    monkeypatch.setenv('BIORAG_RUTA_PROVISIONAL', '0')
+    monkeypatch.setenv('BIORAG_RUTA_APORTE_REFERENCIA', 'ignored')
+    assert _run(db, 'sombra') == baseline

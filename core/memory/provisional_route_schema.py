@@ -9,3 +9,6 @@ def install(conn):
         referencia TEXT NOT NULL, consulta TEXT NOT NULL, normalizada TEXT NOT NULL,
         destino TEXT NOT NULL, sello TEXT NOT NULL,
         PRIMARY KEY (referencia, normalizada), UNIQUE (destino, normalizada))''')
+    conn.execute('''CREATE TABLE IF NOT EXISTS provisional_route_delivery_v1 (
+        entrega TEXT PRIMARY KEY, ruta TEXT NOT NULL, destino TEXT NOT NULL,
+        consulta TEXT NOT NULL, veredicto TEXT CHECK (veredicto IN ('acierto', 'rechazo')))''')
