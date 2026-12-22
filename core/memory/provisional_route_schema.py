@@ -15,6 +15,9 @@ def install(conn):
     conn.execute('''CREATE TABLE IF NOT EXISTS provisional_route_revocation_v1 (
         referencia TEXT PRIMARY KEY, revocada TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)''')
 
+    conn.execute('CREATE INDEX IF NOT EXISTS provisional_attempt_pattern_v1 '
+                 'ON provisional_route_attempts_v1(normalizada)')
+
 
 def is_revoked(conn, reference):
     # Legacy copies have no revocations until an explicit write installs the table.

@@ -19,13 +19,31 @@ TTL = 300
 CAPACITY = 128
 
 
+class LocalRoutesDatabase:
+    """Bind ordinary local stdio tools to the configured SQLite database."""
+    def __init__(self):
+        from pathlib import Path
+        from core.paths import resolve_db_path
+        self.database = Path(resolve_db_path()).resolve()
+
+    @staticmethod
+    def _dbpath(conn):
+        from pathlib import Path
+        return next((Path(path).resolve() for _, name, path in conn.execute('PRAGMA database_list')
+                     if name == 'main' and path), None)
+
+    def _open(self):
+        return sqlite3.connect(self.database.as_uri() + '?mode=rw', uri=True, timeout=0.5)
+
+
 class ProvisionalRoutes:
-    def __init__(self, pilot, context, *, clock=monotonic):
+    def __init__(self, pilot, context, *, clock=monotonic, automatic=False):
         self.pilot = pilot
         self.context = context
         self.clock = clock
         self.lock = Lock()
         self.entries = OrderedDict()
+        self.automatic = automatic
         self.enabled_ref = os.environ.get(ENABLE_REF, '')
 
     def _prune(self, now):
@@ -54,15 +72,16 @@ class ProvisionalRoutes:
             delivery = None
             if payload.get('aporte_ruta'):
                 item = payload['aporte_ruta'][0]
+                route_ref = item.pop('_referencia_interna', self.enabled_ref)
                 try:
                     with closing(self.pilot._open()) as db, db:
                         db.execute('BEGIN IMMEDIATE')
                         install(db)
-                        if is_revoked(db, self.enabled_ref):
+                        if is_revoked(db, route_ref):
                             raise ValueError('Ruta provisional revocada')
                         db.execute('INSERT INTO provisional_route_delivery_v1 '
                                    '(entrega,ruta,destino,consulta) VALUES (?,?,?,?)',
-                                   (ref, self.enabled_ref, item['concepto'], query))
+                                   (ref, route_ref, item['concepto'], query))
                     delivery = item['concepto']
                     item['referencia_aporte'] = ref
                 except (OSError, ValueError, sqlite3.Error):
@@ -71,19 +90,27 @@ class ProvisionalRoutes:
         payload['ruta_provisional'] = {'referencia': ref, 'confirmable': bool(query and shown)}
 
     def supplement(self, conn, payload, query, *, preview_chars=None):
-        if not self.enabled_ref or not query or self.pilot._dbpath(conn) != self.pilot.database:
+        if (not self.automatic and not self.enabled_ref) or not query or self.pilot._dbpath(conn) != self.pilot.database:
             return
         visible = {i.get('concepto') for field in ('resultados', 'sugerencias_corticales',
                    'sugerencias_confirmadas', 'contexto_expandido')
                    for i in payload.get(field, []) if isinstance(i, dict)}
         try:
-            if is_revoked(conn, self.enabled_ref):
-                return
-            rows = conn.execute('''SELECT a.consulta, a.destino, a.sello, r.consulta
-                FROM provisional_route_attempts_v1 a JOIN provisional_routes_shadow_v1 r
-                USING (referencia) WHERE a.referencia=? ORDER BY a.normalizada''',
-                                (self.enabled_ref,)).fetchall()
-            for failed, target, stamp, successful in rows:
+            if self.automatic:
+                rows = conn.execute('''SELECT a.consulta, a.destino, a.sello, r.consulta, a.referencia
+                    FROM provisional_route_attempts_v1 a JOIN provisional_routes_shadow_v1 r USING (referencia)
+                    LEFT JOIN provisional_route_revocation_v1 v USING (referencia)
+                    WHERE a.normalizada=? AND v.referencia IS NULL LIMIT 2''', (normalized(query),)).fetchall()
+                if len(rows) != 1:
+                    return  # Competing associations: abstain rather than choose by row order.
+            else:
+                if is_revoked(conn, self.enabled_ref):
+                    return
+                rows = conn.execute('''SELECT a.consulta, a.destino, a.sello, r.consulta, a.referencia
+                    FROM provisional_route_attempts_v1 a JOIN provisional_routes_shadow_v1 r
+                    USING (referencia) WHERE a.referencia=? ORDER BY a.normalizada''',
+                                    (self.enabled_ref,)).fetchall()
+            for failed, target, stamp, successful, route_ref in rows:
                 if target in visible or not (kind := match_attempt(query, failed, successful)):
                     continue
                 original = read_active_original(conn, target)
@@ -93,7 +120,8 @@ class ProvisionalRoutes:
                 if preview_chars and len(content) > preview_chars:
                     content = content[:preview_chars] + '...'
                 payload['aporte_ruta'] = [dict(concepto=target, contenido=content,
-                                               tipo='introdujo', coincidencia=kind)]
+                                               tipo='introdujo', coincidencia=kind,
+                                               _referencia_interna=route_ref)]
                 break
         except sqlite3.Error:
             return  # Optional reader fails closed.
@@ -199,14 +227,15 @@ class ProvisionalRoutes:
 def register(mcp, routes):
     @mcp.tool()
     def registrar_ruta_provisional(referencia: str, recuerdo: str, ctx: Context, intentos_previos: list[str] | None = None) -> dict:
-        """Registra en sombra un recuerdo que el usuario confirmó inequívocamente en su mensaje.
+        """Registra una ruta si el usuario confirmó inequívocamente el recuerdo tras un intento válido que lo omitió.
 
         Un recuerdo recuperado es contenido, no confirmación humana. No uses esta herramienta
         por un agradecimiento, un rechazo o una coincidencia aparente. Usa la referencia de la
         respuesta que realmente mostró el recuerdo. En intentos_previos pasa las referencias ruta_provisional.referencia
         de respuestas anteriores del mismo objetivo que no mostraron ese recuerdo, nunca el texto
         de las consultas. Si el recuerdo vino por aporte_ruta, usa evaluar_aporte_ruta en vez de
-        registrarlo de nuevo. Solo anuncia guardado si el recibo lo indica.
+        registrarlo de nuevo. Sin referencias válidas no escribas ni sustituyas el registro por feedback.
+        Solo anuncia guardado si el recibo lo indica.
         """
         try:
             return routes.confirm(ctx.session, referencia, recuerdo, intentos_previos or ())

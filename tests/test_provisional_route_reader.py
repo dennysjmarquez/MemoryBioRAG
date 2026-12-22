@@ -120,6 +120,14 @@ def test_wire_off_is_byte_identical(tmp_path, monkeypatch):
     assert 'revocar_ruta_provisional' not in str(baseline)
     monkeypatch.setenv('BIORAG_RUTA_PROVISIONAL', '1')
     assert 'revocar_ruta_provisional' in str(_run(db, 'sombra'))
+    monkeypatch.delenv('BIORAG_RUTA_PROVISIONAL')
+    monkeypatch.delenv('BIORAG_RUTA_APORTE_REFERENCIA')
+    _, inventory, first, second, _ = _run(source, 'off')
+    for name in ('registrar_ruta_provisional', 'evaluar_aporte_ruta', 'revocar_ruta_provisional'):
+        assert name.encode() in inventory
+    assert wire._payload(first)['ruta_provisional']['referencia']
+    assert wire._payload(second)['ruta_provisional']['referencia']
+
 
 
 @pytest.mark.parametrize(('query', 'failed', 'successful', 'expected'), [
@@ -230,3 +238,23 @@ def test_no_empty_or_duplicate_route_across_sessions(sample):
         'estado': 'ruta_ya_registrada', 'referencias': [saved]}
     with closing(sqlite3.connect(db)) as conn:
         assert conn.execute('SELECT count(*) FROM provisional_routes_shadow_v1').fetchone() == (1,)
+
+
+def test_normal_routes_read_automatically_and_stop_after_revocation(sample):
+    db, routes, ctx, offer = sample
+    miss = offer('cruce de filtros')
+    hit = offer('rol predicado', resultados=[{'concepto': 'target'}])
+    assert routes.confirm(ctx.session, hit, 'target', [miss])['estado'] == 'guardada_en_observacion'
+    ctx.session = object()
+    normal = ProvisionalRoutes(routes.pilot, lambda: ctx, automatic=True)
+    normal.enabled_ref = ''
+    with closing(sqlite3.connect(db)) as conn:
+        payload = {}
+        normal.supplement(conn, payload, 'cruce de filtros')
+        normal.offer(conn, payload, 'cruce de filtros')
+        item = payload['aporte_ruta'][0]
+        assert '_referencia_interna' not in item
+        assert normal.revoke(ctx.session, item['referencia_aporte'], 'target')['estado'] == 'ruta_revocada'
+        payload = {}
+        normal.supplement(conn, payload, 'cruce de filtros')
+        assert 'aporte_ruta' not in payload

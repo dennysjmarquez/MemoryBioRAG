@@ -190,6 +190,12 @@ def _build_server(*, corrections_stdio=False, warm_cortical=False):
         if os.environ.get(route_provisional.FLAG) == '1':
             provisional_routes = route_provisional.ProvisionalRoutes(route_pilot, mcp.get_context)
             route_provisional.register(mcp, provisional_routes)
+    elif corrections_stdio and routes_mode == 'off':
+        from core.mcp_server import route_provisional
+        if os.environ.get(route_provisional.FLAG, '1') == '1':
+            provisional_routes = route_provisional.ProvisionalRoutes(
+                route_provisional.LocalRoutesDatabase(), mcp.get_context, automatic=True)
+            route_provisional.register(mcp, provisional_routes)
     _mcp_search.register(mcp, local_stdio=corrections_stdio, cortical_cache=cortical_cache,
                          latent_routes=latent_routes, route_emission=route_detection,
                          detection_only=route_detection is not None, route_shown=route_pilot.shown if route_pilot else None,

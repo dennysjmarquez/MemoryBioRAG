@@ -20,7 +20,7 @@ def register(mcp: Any, *, latent_routes=None) -> None:
         description=(
             "Registra si un recuerdo fue útil. No confirma hechos ni reemplaza una corrección.\n\n"
             "Refuerzo Dopaminérgico por Error de Predicción de Recompensa (RPE v20.0 - Schultz 1997).\n"
-            "HÁBITO OBLIGATORIO (no excepción): usá esta tool cada vez que un recuerdo recuperado con recordar() INFLUYA en tu respuesta — marcá util=True si sirvió, util=False si fue ruido.\n"
+            "Escribe refuerzo sináptico. No usar como sustituto del registro o evaluación de rutas, ni si el usuario limitó las escrituras.\n"
             "Casos activables: 1) confirmación explícita del usuario, 2) verificación por test/build, 3) tras usar un recuerdo en la respuesta (caso más común), 4) al cierre de sesión, 5) excepción única: duda real sin evidencia → no disparar.\n"
             "Aplica el Factor de Inercia Sináptica: nodos consolidados con historial de éxitos resisten fallos aislados, mientras que nodos nuevos son corregibles al instante."
         ),

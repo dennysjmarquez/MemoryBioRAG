@@ -83,7 +83,14 @@ def _payload(reply):
 
 
 @pytest.mark.skipif(os.name != 'posix', reason='POSIX stdio fixture')
-def test_observation_only_and_default_wire_invariance(tmp_path):
+def test_observation_only_and_default_wire_invariance(tmp_path, monkeypatch):
+    # Isolate the legacy detector from the independent default provisional reader.
+    original_environment = _child_environment
+    def detector_environment(home, database):
+        env = original_environment(home, database)
+        env['BIORAG_RUTA_PROVISIONAL'] = '0'
+        return env
+    monkeypatch.setitem(globals(), '_child_environment', detector_environment)
     source = tmp_path / 'reference.db'
     subprocess.run([sys.executable, str(CONTROL), 'fixture', str(source)], cwd=tmp_path,
                    env=_child_environment(str(tmp_path), source), capture_output=True, check=True, timeout=40)
