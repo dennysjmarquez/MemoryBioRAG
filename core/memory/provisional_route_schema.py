@@ -12,3 +12,14 @@ def install(conn):
     conn.execute('''CREATE TABLE IF NOT EXISTS provisional_route_delivery_v1 (
         entrega TEXT PRIMARY KEY, ruta TEXT NOT NULL, destino TEXT NOT NULL,
         consulta TEXT NOT NULL, veredicto TEXT CHECK (veredicto IN ('acierto', 'rechazo')))''')
+    conn.execute('''CREATE TABLE IF NOT EXISTS provisional_route_revocation_v1 (
+        referencia TEXT PRIMARY KEY, revocada TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)''')
+
+
+def is_revoked(conn, reference):
+    # Legacy copies have no revocations until an explicit write installs the table.
+    present = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' "
+                           "AND name='provisional_route_revocation_v1'").fetchone()
+    return bool(present and conn.execute(
+        'SELECT 1 FROM provisional_route_revocation_v1 WHERE referencia=?', (reference,)
+    ).fetchone())

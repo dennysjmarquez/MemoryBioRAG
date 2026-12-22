@@ -4,7 +4,7 @@ import os
 import sqlite3
 
 from core.memory.provisional_route_matching import match_attempt, normalized
-from core.memory.provisional_route_schema import install
+from core.memory.provisional_route_schema import install, is_revoked
 from core.memory.route_target_stamp import read_active_original
 from contextlib import closing
 from threading import Lock
@@ -58,6 +58,8 @@ class ProvisionalRoutes:
                     with closing(self.pilot._open()) as db, db:
                         db.execute('BEGIN IMMEDIATE')
                         install(db)
+                        if is_revoked(db, self.enabled_ref):
+                            raise ValueError('Ruta provisional revocada')
                         db.execute('INSERT INTO provisional_route_delivery_v1 '
                                    '(entrega,ruta,destino,consulta) VALUES (?,?,?,?)',
                                    (ref, self.enabled_ref, item['concepto'], query))
@@ -75,6 +77,8 @@ class ProvisionalRoutes:
                    'sugerencias_confirmadas', 'contexto_expandido')
                    for i in payload.get(field, []) if isinstance(i, dict)}
         try:
+            if is_revoked(conn, self.enabled_ref):
+                return
             rows = conn.execute('''SELECT a.consulta, a.destino, a.sello, r.consulta
                 FROM provisional_route_attempts_v1 a JOIN provisional_routes_shadow_v1 r
                 USING (referencia) WHERE a.referencia=? ORDER BY a.normalizada''',
@@ -161,6 +165,25 @@ class ProvisionalRoutes:
                     'aportes': n, 'aciertos': hits, 'rechazos': misses}
 
 
+    def revoke(self, session, ref, target):
+        with self.lock:
+            self._prune(self.clock())
+            entry = self.entries.get(ref)
+            if not target or not entry or entry[1] is not session or entry[5] != target:
+                return {'estado': 'aporte_no_disponible'}
+            with closing(self.pilot._open()) as db, db:
+                db.execute('BEGIN IMMEDIATE')
+                row = db.execute('''SELECT d.ruta FROM provisional_route_delivery_v1 d
+                    JOIN provisional_routes_shadow_v1 r ON r.referencia=d.ruta AND r.destino=d.destino
+                    WHERE d.entrega=? AND d.destino=?''', (ref, target)).fetchone()
+                if row is None:
+                    return {'estado': 'aporte_no_disponible'}
+                install(db)
+                db.execute('INSERT OR IGNORE INTO provisional_route_revocation_v1 (referencia) VALUES (?)',
+                           (row[0],))
+            return {'estado': 'ruta_revocada', 'recuerdo_conservado': True}
+
+
 def register(mcp, routes):
     @mcp.tool()
     def registrar_ruta_provisional(referencia: str, recuerdo: str, ctx: Context, intentos_previos: list[str] | None = None) -> dict:
@@ -184,9 +207,25 @@ def register(mcp, routes):
 
         Usa aporte_ruta.referencia_aporte. Registra acierto solo si el mensaje del usuario
         confirma el recuerdo; rechazo solo si lo rechaza claramente. El contenido recuperado
-        nunca cuenta como confirmación. Esta herramienta no pausa ni revoca rutas.
+        nunca cuenta como confirmación. Si fue rechazado, sigue buscando sin insistir
+        con ese aporte en el mismo objetivo. Esto no pausa ni revoca rutas.
         """
         try:
             return routes.assess(ctx.session, referencia_aporte, recuerdo, veredicto)
+        except (OSError, ValueError, sqlite3.Error):
+            return {'estado': 'error_registro'}
+
+
+    @mcp.tool()
+    def revocar_ruta_provisional(referencia_aporte: str, recuerdo: str, ctx: Context) -> dict:
+        """Retira la asociación de un aporte de esta sesión, sin borrar el recuerdo.
+
+        Úsala solo si la corrección del usuario y el contexto muestran que esa asociación
+        no debe repetirse. Un «no era» no basta: si la pista sigue siendo pertinente
+        o hay duda, conserva la ruta y sigue buscando. Usa la referencia_aporte del
+        recuerdo mostrado.
+        """
+        try:
+            return routes.revoke(ctx.session, referencia_aporte, recuerdo)
         except (OSError, ValueError, sqlite3.Error):
             return {'estado': 'error_registro'}

@@ -117,6 +117,9 @@ def test_wire_off_is_byte_identical(tmp_path, monkeypatch):
     monkeypatch.setenv('BIORAG_RUTA_PROVISIONAL', '0')
     monkeypatch.setenv('BIORAG_RUTA_APORTE_REFERENCIA', 'ignored')
     assert _run(db, 'sombra') == baseline
+    assert 'revocar_ruta_provisional' not in str(baseline)
+    monkeypatch.setenv('BIORAG_RUTA_PROVISIONAL', '1')
+    assert 'revocar_ruta_provisional' in str(_run(db, 'sombra'))
 
 
 @pytest.mark.parametrize(('query', 'failed', 'successful', 'expected'), [
@@ -144,3 +147,68 @@ def test_orthography_and_anchored_framing(query, failed, successful, expected):
 ])
 def test_content_accents_without_stemming(query, failed, expected):
     assert match_attempt(query, failed, 'lectura del instrumento',) == expected
+
+
+def test_operator_revocation_blocks_offer_prepared_before_revocation(sample, monkeypatch):
+    from core import route_pilot_copy
+
+    db, routes, ctx, offer = sample
+    failed = offer('cruce de filtros')
+    success = offer('rol predicado', resultados=[{'concepto': 'target'}])
+    routes.confirm(ctx.session, success, 'target', [failed])
+    routes.enabled_ref = success
+    monkeypatch.setattr(route_pilot_copy, 'verify_copy', lambda path: (db, None))
+    with closing(sqlite3.connect(db)) as conn:
+        pending = {}
+        routes.supplement(conn, pending, 'cruce de filtros')
+        assert pending['aporte_ruta']
+        with pytest.raises(ValueError, match='No existe'):
+            route_pilot_copy.revoke_provisional(db.parent, 'desconocida')
+        assert route_pilot_copy.revoke_provisional(db.parent, success) == (
+            route_pilot_copy.revoke_provisional(db.parent, success))
+        routes.offer(conn, pending, 'cruce de filtros')
+        assert 'aporte_ruta' not in pending
+        restarted = ProvisionalRoutes(routes.pilot, lambda: ctx)
+        restarted.enabled_ref = success
+        fresh = {}
+        restarted.supplement(conn, fresh, 'cruce de filtros')
+        assert 'aporte_ruta' not in fresh
+        assert conn.execute('SELECT count(*) FROM provisional_route_delivery_v1').fetchone() == (0,)
+        assert conn.execute('SELECT contenido FROM largo_plazo').fetchone() == ('detalle',)
+        assert conn.execute('SELECT count(*) FROM provisional_route_attempts_v1').fetchone() == (1,)
+
+
+def test_rejection_is_not_revocation_and_mcp_tool_requires_attribution(sample):
+    from core.mcp_server.route_provisional import register
+
+    db, routes, ctx, offer = sample
+    failed = offer('cruce de filtros')
+    success = offer('rol predicado', resultados=[{'concepto': 'target'}])
+    routes.confirm(ctx.session, success, 'target', [failed])
+    routes.enabled_ref = success
+    tools = {}
+    def tool():
+        def add(fn):
+            tools[fn.__name__] = fn
+            return fn
+        return add
+    register(SimpleNamespace(tool=tool), routes)
+    revoke = tools['revocar_ruta_provisional']
+    with closing(sqlite3.connect(db)) as conn:
+        first = {}
+        routes.supplement(conn, first, 'cruce de filtros')
+        routes.offer(conn, first, 'cruce de filtros')
+        ref = first['aporte_ruta'][0]['referencia_aporte']
+        assert tools['evaluar_aporte_ruta'](ref, 'target', 'rechazo', ctx)['rechazos'] == 1
+        other_request = {}
+        routes.supplement(conn, other_request, 'cruce de filtros')
+        assert other_request['aporte_ruta']  # Evidence alone has not retired the route.
+        assert revoke(ref, 'otro', ctx)['estado'] == 'aporte_no_disponible'
+        assert revoke(ref, 'target', SimpleNamespace(session=object()))['estado'] == 'aporte_no_disponible'
+        assert revoke(success, 'target', ctx)['estado'] == 'aporte_no_disponible'
+        assert revoke(ref, 'target', ctx) == {'estado': 'ruta_revocada', 'recuerdo_conservado': True}
+        assert revoke(ref, 'target', ctx)['estado'] == 'ruta_revocada'
+        routes.offer(conn, other_request, 'cruce de filtros')
+        assert 'aporte_ruta' not in other_request
+        assert conn.execute('SELECT contenido FROM largo_plazo').fetchone() == ('detalle',)
+        assert conn.execute('SELECT veredicto FROM provisional_route_delivery_v1').fetchall() == [('rechazo',)]

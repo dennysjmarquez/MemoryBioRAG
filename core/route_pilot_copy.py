@@ -96,6 +96,22 @@ def review(directory, action, ident=None, *, incorrect=False):
         return {'status': 'revoked'}
 
 
+def revoke_provisional(directory, reference):
+    """Retire a route on the verified pilot copy, keeping memory and evidence."""
+    from core.memory.provisional_route_schema import install
+
+    database, _ = verify_copy(Path(directory) / DB_NAME)
+    with closing(sqlite3.connect(database.as_uri() + '?mode=rw', uri=True, timeout=0.5)) as conn, conn:
+        conn.execute('BEGIN IMMEDIATE')
+        install(conn)
+        if not conn.execute('SELECT 1 FROM provisional_routes_shadow_v1 WHERE referencia=?',
+                            (reference,)).fetchone():
+            raise ValueError('No existe esa referencia de ruta provisional')
+        conn.execute('INSERT OR IGNORE INTO provisional_route_revocation_v1 (referencia) VALUES (?)',
+                     (reference,))
+    return {'status': 'revoked', 'reference': reference}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action', required=True)
@@ -107,7 +123,13 @@ def main():
     revoke.add_argument('directory', type=Path)
     revoke.add_argument('ident')
     revoke.add_argument('--incorrecta', action='store_true')
+    provisional = sub.add_parser('revocar-provisional')
+    provisional.add_argument('directory', type=Path)
+    provisional.add_argument('reference')
     args = parser.parse_args()
+    if args.action == 'revocar-provisional':
+        print(json.dumps(revoke_provisional(args.directory, args.reference), ensure_ascii=False))
+        return
     result = prepare(args.backup, args.directory) if args.action == 'preparar' else review(
         args.directory, args.action, getattr(args, 'ident', None), incorrect=getattr(args, 'incorrecta', False))
     print(json.dumps(result, ensure_ascii=False))
