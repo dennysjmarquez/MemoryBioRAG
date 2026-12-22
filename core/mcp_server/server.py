@@ -184,9 +184,16 @@ def _build_server(*, corrections_stdio=False, warm_cortical=False):
         _mcp_updates.register(mcp, update_checker)
     _mcp_prompt.register(mcp)
     _mcp_write.register(mcp)
+    provisional_routes = None
+    if route_pilot is not None and routes_mode == 'sombra':
+        from core.mcp_server import route_provisional
+        if os.environ.get(route_provisional.FLAG) == '1':
+            provisional_routes = route_provisional.ProvisionalRoutes(route_pilot, mcp.get_context)
+            route_provisional.register(mcp, provisional_routes)
     _mcp_search.register(mcp, local_stdio=corrections_stdio, cortical_cache=cortical_cache,
                          latent_routes=latent_routes, route_emission=route_detection,
-                         detection_only=route_detection is not None, route_shown=route_pilot.shown if route_pilot else None)
+                         detection_only=route_detection is not None, route_shown=route_pilot.shown if route_pilot else None,
+                         provisional_routes=provisional_routes)
     # Keep existing clients working unless the operator opts into the smaller catalog.
     if os.environ.get("BIORAG_MCP_LEGACY_ALIASES", "1") == "0":
         for alias in ("buscar", "guardar"):

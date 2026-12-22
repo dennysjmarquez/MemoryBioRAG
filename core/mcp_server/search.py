@@ -242,7 +242,7 @@ def _recordar_impl(
     contexto_vigencia: Optional[dict] = None,
     usar_correcciones: bool = True,
     contexto_ruta: Optional[str] = None,
-    *, local_stdio: bool = False, cortical_cache=None, latent_routes=None, route_emission=None, verdict_preview=False, emit_route_warning=True, detection_only=False, route_shown=None,
+    *, local_stdio: bool = False, cortical_cache=None, latent_routes=None, route_emission=None, verdict_preview=False, emit_route_warning=True, detection_only=False, route_shown=None, provisional_routes=None,
 ) -> str:
     # Gate experimental: mismo servidor real, sin cambiar el contrato estable.
     temporal_prototype = os.environ.get('BIORAG_TEMPORAL_PROTOTYPE', '0') == '1'
@@ -848,6 +848,8 @@ def _recordar_impl(
                 "mensaje": "No se encontraron recuerdos en la corteza. Busca en tu historial de conversacion o contexto actual.",
                 **correction_block(()),
             }
+            if provisional_routes is not None:
+                provisional_routes.offer(cerebro.conn, payload, query)
             emit_routes(payload, [])
             resultado = json.dumps(payload, ensure_ascii=False)
             if _warnings:
@@ -1107,7 +1109,9 @@ def _recordar_impl(
             detalle = "0 resultados" if not items else f"score_top={score_top:.2f} < {THRESHOLD_RAFTAGA_MCP}"
             _warnings.append(_aviso_brecha(detalle, rafaga_ejecutada=rafaga_ejecutada))
         emit_routes(payload, [item['concepto'] for item in items[:5]])
-        if 'candidatas_ruta' in payload:
+        if provisional_routes is not None:
+            provisional_routes.offer(cerebro.conn, payload, query)
+        if 'candidatas_ruta' in payload or provisional_routes is not None:
             resultado = json.dumps(payload, ensure_ascii=False)
         # Prepend warnings como texto plano ANTES del JSON
         if _warnings:
@@ -1157,7 +1161,7 @@ SUSTANTIVOS_CLAVE_BUSQUEDA_DESCRIPTION = (
 )
 
 
-def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None, latent_routes=None, route_emission=None, verdict_preview=False, emit_route_warning=True, detection_only=False, route_shown=None) -> None:
+def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None, latent_routes=None, route_emission=None, verdict_preview=False, emit_route_warning=True, detection_only=False, route_shown=None, provisional_routes=None) -> None:
     @mcp.tool(
         name="recordar",
         description=(
@@ -1625,7 +1629,7 @@ def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None, latent
             contexto_vigencia=contexto_vigencia, usar_correcciones=usar_correcciones,
             contexto_ruta=contexto_ruta, local_stdio=local_stdio, cortical_cache=cortical_cache, latent_routes=latent_routes,
             route_emission=route_emission, verdict_preview=verdict_preview, emit_route_warning=emit_route_warning,
-            detection_only=detection_only, route_shown=route_shown,
+            detection_only=detection_only, route_shown=route_shown, provisional_routes=provisional_routes,
         )
 
     @mcp.tool(
