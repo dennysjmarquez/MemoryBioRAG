@@ -117,3 +117,18 @@ def test_wire_off_is_byte_identical(tmp_path, monkeypatch):
     monkeypatch.setenv('BIORAG_RUTA_PROVISIONAL', '0')
     monkeypatch.setenv('BIORAG_RUTA_APORTE_REFERENCIA', 'ignored')
     assert _run(db, 'sombra') == baseline
+
+
+@pytest.mark.parametrize(('query', 'failed', 'successful', 'expected'), [
+    ('Como calculamos la latencia', '¿Cómo calculamos la latencia?', 'medir muestras', 'exacta'),
+    ('Oye, ¿recuerdas qué pasó con el búfer de audio y la saturación?',
+     'fallo en búfer de audio', 'saturación de entrada', 'dos_senales'),
+    ('¿Recuerdas qué pasó con el búfer de vídeo y la saturación?',
+     'fallo en búfer de audio', 'saturación de entrada', None),
+    ('¿Recuerdas qué pasó sin el búfer de audio y la saturación?',
+     'fallo en búfer de audio', 'saturación de entrada', None),
+    ('estado del canon de audio', 'estado del cañon de audio', 'amplificador', None),
+    ('la válvula no cerró', 'la válvula no cierro', 'presión', None),
+])
+def test_orthography_and_anchored_framing(query, failed, successful, expected):
+    assert match_attempt(query, failed, successful) == expected
