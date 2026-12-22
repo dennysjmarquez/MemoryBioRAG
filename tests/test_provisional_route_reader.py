@@ -132,3 +132,15 @@ def test_wire_off_is_byte_identical(tmp_path, monkeypatch):
 ])
 def test_orthography_and_anchored_framing(query, failed, successful, expected):
     assert match_attempt(query, failed, successful) == expected
+
+
+@pytest.mark.parametrize(('query', 'failed', 'expected'), [
+    ('Oye, que tal la revision del túnel', 'qué tal la revisión del tunel', 'exacta'),
+    ('me acuerdo que salió la medicion del caudal', 'salió la medición del caudal', 'exacta'),
+    ('salió la medición sin caudal', 'salió la medición del caudal', None),
+    ('comprobó el circuito práctico', 'comprobó el circuito practicó', None),
+    ('si revisamos el módulo', 'sí revisamos el módulo', None),
+    ('revisó el esquema', 'revisaba el esquema', None),
+])
+def test_content_accents_without_stemming(query, failed, expected):
+    assert match_attempt(query, failed, 'lectura del instrumento',) == expected
