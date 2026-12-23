@@ -61,3 +61,26 @@ El servidor rechaza registros sin intentos previos. Si todas las pistas normaliz
 El servidor local stdio en modo normal (`BIORAG_RUTAS_MODO` omitido u `off`) registra por defecto las tres herramientas provisionales y emite referencias en las respuestas de búsqueda que pasan por el bloque provisional. No requiere otro namespace, copia certificada por el piloto ni habilitación manual de una referencia. El apagado explícito es `BIORAG_RUTA_PROVISIONAL=0`. El selector normal usa solo la pista fallida normalizada exacta mediante índice, conserva los vetos existentes y se abstiene ante destinos en competencia. No activa promoción, variantes semánticas ni detectores experimentales; el matcher de piloto conserva su política anterior. La revocación no borra el recuerdo. `feedback` no sustituye las herramientas de evidencia o registro.
 
 Verificación del árbol completo con cambios superpuestos: `python -m pytest -q tests/test_provisional_route_reader.py tests/test_normal_mcp_route_detection.py --tb=short`, **28 pasaron, salida 0**. Stdio verificó el catálogo y las referencias del arranque normal; el ciclo automático y la revocación se ejercitaron con SQLite y contexto controlado. Primera corrida conjunta: salida 1 por dependencias del subproceso; se usó el userbase de QA para la corrida válida. No se certificó el Gate general, actualización/rollback de una instalación previa ni interacción humana completa. Es una candidata de prueba DEV, no un corte Stable.
+
+### Registro integrado en feedback (candidato DEV)
+
+Stdio normal: `feedback(..., confirmar_ruta=True)` solicita el registro interno; el
+refuerzo conserva su resultado propio. Sin el parámetro se conserva la respuesta
+habitual; apagado no anuncia el parámetro ni añade instrucciones de rutas. El
+catálogo normal retira el registro separado, no la evaluación ni la revocación;
+el piloto histórico mantiene su interfaz. El refuerzo no prueba asentimiento humano.
+
+El registro considera solo el par adyacente más reciente de la misma sesión, con
+omisión no visible (incluidos asociados), intento inicial reutilizable, límite de
+atribución de 120 s y un sustantivo compartido presente en ambas consultas. Es un
+criterio conservador, no una prueba semántica de identidad del objetivo; el recibo
+marca la atribución como inferida. No se reusan confirmaciones antiguas ni se
+amplía el detector semántico. Se conserva el ranking normal.
+
+Exportación aislada de cac08479 con cambios de este candidato, sin base habitual:
+`python -m pytest -q tests/test_provisional_route_reader.py tests/test_normal_mcp_route_detection.py --tb=short`
+(MCP 1.30.0 vía dependencias aisladas): exit 0, 32 pruebas en 43.47 s. Cobertura:
+llamada feedback real por stdio, esquema normal, recibo separado de abstención,
+catálogo piloto apagado, positivos de registro y aporte en SQLite, visibilidad por
+asociados, incompatibilidad de consulta, separación de sesión y deduplicación.
+No equivale a una prueba de asentimiento humano ni al Gate congelado del candidato.

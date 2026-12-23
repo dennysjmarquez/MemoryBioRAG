@@ -841,12 +841,14 @@ def _recordar_impl(
         def provisional_block(payload):
             if provisional_routes is None:
                 return
-            if (query and local_stdio and usar_correcciones and pagina == 1 and ordenar_por == 'relevancia'
+            eligible = bool(query and local_stdio and usar_correcciones and pagina == 1 and ordenar_por == 'relevancia'
                     and not (dimensiones or cat or deep or buscar_por_rol or modo_estricto)
-                    and all(x is None for x in (dias, desde, hasta, autor, contexto_vigencia))):
+                    and all(x is None for x in (dias, desde, hasta, autor, contexto_vigencia)))
+            if eligible:
                 provisional_routes.supplement(cerebro.conn, payload, query,
                                               preview_chars=None if completo else preview_chars)
-            provisional_routes.offer(cerebro.conn, payload, query)
+            provisional_routes.offer(cerebro.conn, payload, query, eligible=eligible,
+                                     nouns=sustantivos_clave_exactos if sustantivos_clave_norm else "")
 
         if not resultados:
             if query and str(query).strip():

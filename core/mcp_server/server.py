@@ -65,7 +65,7 @@ from core.mcp_server import update_checker as _mcp_updates
 from core.mcp_server import prompt as _mcp_prompt
 from core.mcp_server import write as _mcp_write
 from core.mcp_server import search as _mcp_search
-from core.mcp_server.prompt import MEMORY_BRIEF, ORACLE_PROMPT
+from core.mcp_server.prompt import MEMORY_BRIEF, instructions_for
 
 
 # Editorial order for an agent's daily work, not measured call frequency.
@@ -102,6 +102,8 @@ def _build_server(*, corrections_stdio=False, warm_cortical=False):
             f"  pip install 'mcp>=1.0.0,<2'\n  ({exc})"
         ) from exc
 
+    normal_routes = (corrections_stdio and routes_mode == "off"
+                     and os.environ.get("BIORAG_RUTA_PROVISIONAL", "1") == "1")
     update_checker = _mcp_updates.UpdateChecker()
 
     VersionAwareFastMCP = _mcp_updates.version_aware_server_class(
@@ -120,7 +122,7 @@ def _build_server(*, corrections_stdio=False, warm_cortical=False):
         "Notify the user, then handle their request as usual. "
         "The notice repeats on later tool calls while the database stays out of sync — "
         "do not treat it as already reported after the first time.\n\n"
-        + ORACLE_PROMPT
+        + instructions_for(routes_active=normal_routes)
         + "\n\nWhen you receive a BioRAG stable-update notice, tell the user and ask for "
         "explicit authorization before applying it. Use planificar_actualizacion_sistema "
         "to inspect the plan, then run its returned CLI command in a separate terminal "
@@ -170,7 +172,6 @@ def _build_server(*, corrections_stdio=False, warm_cortical=False):
                         cortical_cache.refresh(conn)
                 except (OSError, sqlite3.Error):
                     pass
-    _mcp_synapses.register(mcp, latent_routes=latent_routes)
     route_sleep = route_pilot.close if route_pilot else None
     _mcp_consolidation.register(mcp, cortical_cache=cortical_cache, latent_routes=latent_routes, route_sleep=route_sleep)
     _mcp_daemon.register(mcp)
@@ -182,7 +183,7 @@ def _build_server(*, corrections_stdio=False, warm_cortical=False):
     _mcp_resources.register(mcp)
     if route_pilot is None:
         _mcp_updates.register(mcp, update_checker)
-    _mcp_prompt.register(mcp)
+    _mcp_prompt.register(mcp, routes_active=normal_routes)
     _mcp_write.register(mcp)
     provisional_routes = None
     if route_pilot is not None and routes_mode == 'sombra':
@@ -196,6 +197,7 @@ def _build_server(*, corrections_stdio=False, warm_cortical=False):
             provisional_routes = route_provisional.ProvisionalRoutes(
                 route_provisional.LocalRoutesDatabase(), mcp.get_context, automatic=True)
             route_provisional.register(mcp, provisional_routes)
+    _mcp_synapses.register(mcp, latent_routes=latent_routes, provisional_routes=provisional_routes)
     _mcp_search.register(mcp, local_stdio=corrections_stdio, cortical_cache=cortical_cache,
                          latent_routes=latent_routes, route_emission=route_detection,
                          detection_only=route_detection is not None, route_shown=route_pilot.shown if route_pilot else None,

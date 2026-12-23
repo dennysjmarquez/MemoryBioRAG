@@ -122,8 +122,15 @@ def test_wire_off_is_byte_identical(tmp_path, monkeypatch):
     assert 'revocar_ruta_provisional' in str(_run(db, 'sombra'))
     monkeypatch.delenv('BIORAG_RUTA_PROVISIONAL')
     monkeypatch.delenv('BIORAG_RUTA_APORTE_REFERENCIA')
-    _, inventory, first, second, _ = _run(source, 'off')
-    for name in ('registrar_ruta_provisional', 'evaluar_aporte_ruta', 'revocar_ruta_provisional'):
+    initialize, inventory, first, second, (ordinary, requested) = _run(source, 'off', feedback=True)
+    assert b'CONFIRMAR UNA RUTA' in initialize
+    assert wire._payload(ordinary)['status'] == 'ok'
+    assert 'ruta' not in wire._payload(ordinary)
+    assert wire._payload(requested)['status'] == 'ok'
+    assert wire._payload(requested)['ruta']['estado'] != 'guardada_en_observacion'
+    assert b'registrar_ruta_provisional' not in inventory
+    assert b'confirmar_ruta' in inventory
+    for name in ('evaluar_aporte_ruta', 'revocar_ruta_provisional'):
         assert name.encode() in inventory
     assert wire._payload(first)['ruta_provisional']['referencia']
     assert wire._payload(second)['ruta_provisional']['referencia']
@@ -258,3 +265,30 @@ def test_normal_routes_read_automatically_and_stop_after_revocation(sample):
         payload = {}
         normal.supplement(conn, payload, 'cruce de filtros')
         assert 'aporte_ruta' not in payload
+
+
+@pytest.mark.parametrize(('miss', 'eligible', 'query', 'expected'), [
+    ({}, True, 'target filtros', 'guardada_en_observacion'),
+    ({}, False, 'target filtros', 'intento_no_reutilizable'),
+    ({}, True, 'target planos', 'objetivo_no_atribuible'),
+    ({'resultados': [{'concepto': 'otro', 'asociaciones': {'items': ['target']}}]},
+     True, 'target filtros', 'destino_visible_antes'),
+])
+def test_feedback_attribution(sample, miss, eligible, query, expected):
+    db, routes, ctx, _ = sample
+    routes.offer(None, miss, 'cruce filtros', eligible=eligible, nouns='filtros')
+    hit = {'resultados': [{'concepto': 'target'}]}
+    routes.offer(None, hit, query, nouns='filtros')
+    assert routes.confirm_recent(object(), 'target')['estado'] == 'sin_recuperacion_reciente'
+    result = routes.confirm_recent(ctx.session, 'target')
+    assert result['estado'] == expected
+    if expected == 'guardada_en_observacion':
+        assert result['atribucion'] == 'inferida'
+        assert routes.confirm_recent(ctx.session, 'target')['referencia'] == result['referencia']
+        with closing(sqlite3.connect(db)) as conn:
+            assert conn.execute('SELECT count(*) FROM provisional_routes_shadow_v1').fetchone() == (1,)
+            routes.automatic = True
+            routes.supplement(conn, {}, 'consulta inconexa')
+            payload = {}
+            routes.supplement(conn, payload, 'cruce filtros')
+            assert payload['aporte_ruta'][0]['concepto'] == 'target'

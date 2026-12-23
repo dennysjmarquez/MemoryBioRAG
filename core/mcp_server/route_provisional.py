@@ -7,7 +7,7 @@ from core.memory.provisional_route_matching import match_attempt, normalized
 from core.memory.provisional_route_schema import install, is_revoked
 from core.memory.route_target_stamp import read_active_original
 from contextlib import closing
-from threading import Lock
+from threading import RLock
 from time import monotonic
 from uuid import uuid4
 
@@ -17,6 +17,22 @@ FLAG = 'BIORAG_RUTA_PROVISIONAL'
 ENABLE_REF = 'BIORAG_RUTA_APORTE_REFERENCIA'
 TTL = 300
 CAPACITY = 128
+ATTRIBUTION_TTL = 120
+
+
+def visible_concepts(payload):
+    visible = set()
+    for field in ('resultados', 'sugerencias_corticales', 'sugerencias_confirmadas',
+                  'contexto_expandido', 'aporte_ruta', 'candidatas_ruta'):
+        for item in payload.get(field, []):
+            if not isinstance(item, dict):
+                continue
+            visible.add(item.get('concepto'))
+            visible.update(x for x in (item.get('asociaciones') or {}).get('items', [])
+                           if isinstance(x, str))
+            visible.update(x.get('concepto') for x in item.get('asociaciones_enriquecidas', [])
+                           if isinstance(x, dict))
+    return visible
 
 
 class LocalRoutesDatabase:
@@ -41,7 +57,7 @@ class ProvisionalRoutes:
         self.pilot = pilot
         self.context = context
         self.clock = clock
-        self.lock = Lock()
+        self.lock = RLock()
         self.entries = OrderedDict()
         self.automatic = automatic
         self.enabled_ref = os.environ.get(ENABLE_REF, '')
@@ -50,7 +66,7 @@ class ProvisionalRoutes:
         while self.entries and next(iter(self.entries.values()))[0] <= now:
             self.entries.popitem(last=False)
 
-    def offer(self, conn, payload, query):
+    def offer(self, conn, payload, query, *, eligible=True, nouns=""):
         if self.pilot._dbpath(conn) != self.pilot.database:
             return
         session = self.context().session
@@ -60,9 +76,7 @@ class ProvisionalRoutes:
             for item in payload.get(field, []):
                 if item.get('concepto'):
                     shown.setdefault(item['concepto'], field)
-        visible = set(shown)
-        for field in ('sugerencias_confirmadas', 'contexto_expandido', 'aporte_ruta'):
-            visible.update(i.get('concepto') for i in payload.get(field, []) if isinstance(i, dict))
+        visible = visible_concepts(payload)
         with self.lock:
             now = self.clock()
             self._prune(now)
@@ -86,15 +100,13 @@ class ProvisionalRoutes:
                     item['referencia_aporte'] = ref
                 except (OSError, ValueError, sqlite3.Error):
                     payload.pop('aporte_ruta')
-            self.entries[ref] = (now + TTL, session, query, shown, visible, delivery)
+            self.entries[ref] = (now + TTL, session, query, shown, visible, delivery, eligible, frozenset(nouns.split(",")) - {""})
         payload['ruta_provisional'] = {'referencia': ref, 'confirmable': bool(query and shown)}
 
     def supplement(self, conn, payload, query, *, preview_chars=None):
         if (not self.automatic and not self.enabled_ref) or not query or self.pilot._dbpath(conn) != self.pilot.database:
             return
-        visible = {i.get('concepto') for field in ('resultados', 'sugerencias_corticales',
-                   'sugerencias_confirmadas', 'contexto_expandido')
-                   for i in payload.get(field, []) if isinstance(i, dict)}
+        visible = visible_concepts(payload)
         try:
             if self.automatic:
                 rows = conn.execute('''SELECT a.consulta, a.destino, a.sello, r.consulta, a.referencia
@@ -126,13 +138,42 @@ class ProvisionalRoutes:
         except sqlite3.Error:
             return  # Optional reader fails closed.
 
+    def confirm_recent(self, session, target):
+        """Resolve only the latest adjacent pair; never mine older misses."""
+        with self.lock:
+            self._prune(self.clock())
+            recent = [(ref, entry) for ref, entry in self.entries.items() if entry[1] is session]
+            if not recent:
+                return {'estado': 'sin_recuperacion_reciente'}
+            ref, hit = recent[-1]
+            if hit[5] == target:
+                return {'estado': 'llego_por_aporte'}
+            if target not in hit[3] or len(recent) < 2:
+                return {'estado': 'sin_par_verificable'}
+            prior_ref, prior = recent[-2]
+            if target in prior[4]:
+                return {'estado': 'destino_visible_antes'}
+            if prior[0] - TTL + ATTRIBUTION_TTL <= self.clock():
+                return {'estado': 'intento_caducado'}
+            shared = prior[7] & hit[7]
+            prior_words = set(normalized(prior[2]).replace('_', ' ').split())
+            hit_words = set(normalized(hit[2]).replace('_', ' ').split())
+            if not (shared & prior_words & hit_words):
+                return {'estado': 'objetivo_no_atribuible'}
+            if not prior[6] or not match_attempt(prior[2], prior[2], hit[2]):
+                return {'estado': 'intento_no_reutilizable'}
+            result = self.confirm(session, ref, target, (prior_ref,))
+            if result['estado'] == 'guardada_en_observacion':
+                result['atribucion'] = 'inferida'
+            return result
+
     def confirm(self, session, ref, target, attempts=()):
         with self.lock:
             self._prune(self.clock())
             entry = self.entries.get(ref)
             if not entry or entry[1] is not session:
                 return {'estado': 'no_disponible'}
-            _, _, query, shown, _, _ = entry
+            _, _, query, shown, _, _, _, _ = entry
             if not query or target not in shown:
                 return {'estado': 'destino_no_devuelto'}
             if not attempts or len(attempts) > 5 or len(set(attempts)) != len(attempts):
@@ -225,7 +266,6 @@ class ProvisionalRoutes:
 
 
 def register(mcp, routes):
-    @mcp.tool()
     def registrar_ruta_provisional(referencia: str, recuerdo: str, ctx: Context, intentos_previos: list[str] | None = None) -> dict:
         """Registra una ruta si el usuario confirmó inequívocamente el recuerdo tras un intento válido que lo omitió.
 
@@ -241,6 +281,9 @@ def register(mcp, routes):
             return routes.confirm(ctx.session, referencia, recuerdo, intentos_previos or ())
         except (OSError, ValueError, sqlite3.Error):
             return {'estado': 'error_registro'}
+
+    if not routes.automatic:
+        mcp.tool()(registrar_ruta_provisional)
 
     @mcp.tool()
     def evaluar_aporte_ruta(referencia_aporte: str, recuerdo: str, veredicto: str, ctx: Context) -> dict:

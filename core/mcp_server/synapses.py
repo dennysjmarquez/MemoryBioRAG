@@ -8,23 +8,22 @@ Exposes tools:
 """
 
 import json
+import sqlite3
+from mcp.server.fastmcp import Context
 from typing import Annotated, Optional, Any
 from pydantic import Field
 
 from core.mcp_server._shared import _get_cerebro, _interceptar
 
 
-def register(mcp: Any, *, latent_routes=None) -> None:
-    @mcp.tool(
-        name="feedback",
-        description=(
+def register(mcp: Any, *, latent_routes=None, provisional_routes=None) -> None:
+    description = (
             "Registra si un recuerdo fue útil. No confirma hechos ni reemplaza una corrección.\n\n"
             "Refuerzo Dopaminérgico por Error de Predicción de Recompensa (RPE v20.0 - Schultz 1997).\n"
             "Escribe refuerzo sináptico. No usar como sustituto del registro o evaluación de rutas, ni si el usuario limitó las escrituras.\n"
             "Casos activables: 1) confirmación explícita del usuario, 2) verificación por test/build, 3) tras usar un recuerdo en la respuesta (caso más común), 4) al cierre de sesión, 5) excepción única: duda real sin evidencia → no disparar.\n"
             "Aplica el Factor de Inercia Sináptica: nodos consolidados con historial de éxitos resisten fallos aislados, mientras que nodos nuevos son corregibles al instante."
-        ),
-    )
+        )
     def biorag_feedback(
         concepto: Annotated[str, Field(description="Nombre del concepto/nodo a retroalimentar (snake_case).")],
         util: Annotated[bool, Field(description="True si la memoria fue útil para resolver la tarea; False si fue irrelevante o errónea.")],
@@ -39,6 +38,35 @@ def register(mcp: Any, *, latent_routes=None) -> None:
             return json.dumps({"status": "ok", "mensaje": f"Feedback dopaminérgico aplicado a '{concepto}': {accion}"}, ensure_ascii=False)
         finally:
             cerebro.cerrar_sistema()
+
+    if provisional_routes is None or not provisional_routes.automatic:
+        mcp.tool(name="feedback", description=description)(biorag_feedback)
+    else:
+        @mcp.tool(name="feedback", description=description.split("\n\n")[0] +
+                  " Refuerza el recuerdo. Con confirmar_ruta, valida y registra por separado una recuperación confirmada.")
+        def feedback_con_ruta(
+            concepto: Annotated[str, Field(description="Nombre del concepto/nodo (snake_case).")],
+            util: Annotated[bool, Field(description="True si fue útil; False si fue irrelevante o erróneo.")],
+            ctx: Context,
+            motivo: Annotated[Optional[str], Field(description="Motivo del feedback.")] = None,
+            confirmar_ruta: Annotated[bool, Field(description=(
+                "True solo si en su último mensaje la persona confirmó que era el recuerdo buscado, "
+                "recuperado después de una omisión del mismo objetivo. La utilidad sola no confirma identidad."
+            ))] = False,
+        ) -> str:
+            raw = biorag_feedback(concepto, util, motivo)
+            if not confirmar_ruta:
+                return raw
+            result = json.loads(raw)
+            if not util or result['status'] != 'ok':
+                route = {'estado': 'feedback_no_positivo'}
+            else:
+                try:
+                    route = provisional_routes.confirm_recent(ctx.session, concepto.lower().strip())
+                except (OSError, ValueError, sqlite3.Error):
+                    route = {'estado': 'error_registro'}
+            result['ruta'] = route
+            return json.dumps(result, ensure_ascii=False)
 
     @mcp.tool(
         name="vincular",

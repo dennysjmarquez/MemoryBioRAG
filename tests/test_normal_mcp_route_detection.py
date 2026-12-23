@@ -35,7 +35,7 @@ def _request(method, params, ident=None):
     return json.dumps(row).encode() + b'\n'
 
 
-def _run(database, mode=None, flag='1'):
+def _run(database, mode=None, flag='1', feedback=False):
     env = _child_environment(str(database.parent), database)
     env['BIORAG_RUTAS_CORRECCION'] = flag
     if mode is not None:
@@ -68,6 +68,12 @@ def _run(database, mode=None, flag='1'):
             retrievals = [call('tools/call', dict(name='recordar', arguments=dict(query=q, sustantivos_clave=HINT)), i)
                           for i, q in enumerate((FIRST, SECOND), 3)]
             blocked = call('tools/call', dict(name='confirmar_ruta', arguments={}), 5)
+            if feedback:
+                target = _payload(retrievals[-1])['resultados'][0]['concepto']
+                ordinary = call('tools/call', dict(name='feedback', arguments=dict(concepto=target, util=True)), 6)
+                requested = call('tools/call', dict(name='feedback', arguments=dict(
+                    concepto=target, util=True, confirmar_ruta=True)), 7)
+                blocked = ordinary, requested
             proc.stdin.close()
             assert proc.wait(timeout=30) == 0
             return initialize, inventory, *retrievals, blocked

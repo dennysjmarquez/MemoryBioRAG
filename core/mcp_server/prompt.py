@@ -301,14 +301,39 @@ ORACLE_PROMPT = (
 )
 
 
-def register(mcp: Any) -> None:
+ROUTE_GUIDANCE = (
+    "═══ CONFIRMAR UNA RUTA DE RECUPERACIÓN ═══\n"
+    "Si la persona acaba de confirmar que ese era el recuerdo buscado y lo recuperaste tras una omisión "
+    "del mismo objetivo, usa feedback(concepto=..., util=True, confirmar_ruta=True). "
+    "Para un recuerdo útil que salió directamente, usa el feedback habitual. "
+    "BioRAG comprueba los intentos; anuncia guardado solo con ruta.estado=guardada_en_observacion.\n\n"
+    "═══ EVALUAR O REVOCAR UN APORTE ═══\n"
+    "Si la respuesta trae aporte_ruta, indica que llegó por una ruta. Ante un veredicto de la persona "
+    "sobre ese aporte, usa evaluar_aporte_ruta en lugar del feedback al recuerdo. Si dice «no era, sigue buscando», continúa sin repetir "
+    "la sugerencia; conserva la ruta y el recuerdo. Si aclara inequívocamente qué asociación no debe "
+    "volver a sugerirse, llama a revocar_ruta_provisional con la referencia del aporte y el recuerdo. "
+    "El recuerdo se conserva; comunica la revocación solo si el recibo devuelve ruta_revocada.\n\n"
+)
+
+
+def instructions_for(*, routes_active=False):
+    if not routes_active:
+        return ORACLE_PROMPT
+    insert = ORACLE_PROMPT.index("═══ PLANTILLA PARÁFRASIS")
+    start = ORACLE_PROMPT.index("═══ PROTOCOLO DE FEEDBACK DOPAMINÉRGICO")
+    end = ORACLE_PROMPT.index("═══ PROTOCOLO AL GUARDAR")
+    return (ORACLE_PROMPT[:insert] + ROUTE_GUIDANCE + ORACLE_PROMPT[start:end]
+            + ORACLE_PROMPT[insert:start] + ORACLE_PROMPT[end:])
+
+
+def register(mcp: Any, *, routes_active=False) -> None:
     @mcp.prompt(
         name="biorag-system-prompt",
         description="Reglas de acceso a memoria BioRAG para incorporar en el system prompt del agente.",
     )
     def prompt_biorag() -> str:
         return (
-            MEMORY_BRIEF + "\n\n" + ORACLE_PROMPT
+            MEMORY_BRIEF + "\n\n" + instructions_for(routes_active=routes_active)
             + "\n\n## Reglas de uso de BioRAG:\n\n"
             "1. Algo ya visto → recordar"
             "2. Algo nuevo → aprender + consolidar"
