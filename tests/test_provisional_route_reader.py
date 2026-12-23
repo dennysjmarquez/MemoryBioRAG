@@ -303,3 +303,40 @@ def test_feedback_attribution(sample, miss, eligible, query, expected):
             payload = {}
             routes.supplement(conn, payload, 'cruce filtros')
             assert payload['aporte_ruta'][0]['concepto'] == 'target'
+
+
+def test_chronological_clue_bridges_disjoint_queries(sample):
+    db, routes, ctx, offer = sample
+    routes.automatic = True
+    unrelated = offer('tema ajeno')
+    miss = {}
+    routes.offer(None, miss, 'depurar filtros', nouns='filtros')
+    prior = miss['ruta_provisional']['referencia']
+    clue = {'modo': 'cronologico', 'resultados': [
+        {'concepto': 'patron_filtros', 'asociaciones': {'items': ['target']}}]}
+    routes.offer(None, clue, None, eligible=False)
+    assert clue['ruta_provisional']['tipo'] == 'pista'
+    assert not clue['ruta_provisional']['confirmable']
+    ref = clue['ruta_provisional']['referencia']
+    hit = {'resultados': [{'concepto': 'target'}]}
+    routes.offer(None, hit, 'revisar target', nouns='target')
+    recovery = hit['ruta_provisional']['referencia']
+    assert routes.confirm_selected(ctx.session, 'target', prior, recovery)['estado'] == 'objetivo_no_atribuible'
+    assert routes.confirm_selected(ctx.session, 'target', unrelated, recovery, ref)['estado'] == 'pista_no_verificable'
+    late = dict(clue)
+    routes.offer(None, late, None, eligible=False)
+    assert routes.confirm_selected(ctx.session, 'target', prior, recovery, late['ruta_provisional']['referencia'])['estado'] == 'pista_no_verificable'
+    assert routes.confirm_selected(ctx.session, 'target', prior, recovery, ref)['estado'] == 'guardada_en_observacion'
+    ctx.session = object()
+    assert routes.confirm_selected(ctx.session, 'target', prior, recovery, ref)['estado'] == 'sin_par_verificable'
+    with closing(sqlite3.connect(db)) as conn:
+        payload = {}
+        routes.supplement(conn, payload, 'depurar filtros')
+        routes.offer(conn, payload, 'depurar filtros')
+        delivery = payload['aporte_ruta'][0]['referencia_aporte']
+        assert routes.assess(ctx.session, delivery, 'target', 'acierto')['estado'] == 'evidencia_registrada'
+        assert routes.revoke(ctx.session, delivery, 'target')['recuerdo_conservado']
+        later = {}
+        routes.supplement(conn, later, 'depurar filtros')
+        assert 'aporte_ruta' not in later
+        assert conn.execute("SELECT concepto FROM largo_plazo WHERE concepto='target'").fetchone() == ('target',)

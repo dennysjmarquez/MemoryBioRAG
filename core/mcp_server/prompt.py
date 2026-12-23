@@ -307,6 +307,8 @@ ROUTE_GUIDANCE = (
     "del mismo objetivo, usa feedback(concepto=..., util=True, confirmar_ruta=True, intento_ruta=..., recuperacion_ruta=...). "
     "Selecciona las referencias ruta_provisional.referencia del intento omitido y de la recuperación "
     "del mismo objetivo; pueden estar separados por otros temas o lecturas. No inventes referencias. "
+    "Si seguiste una asociación de una respuesta intermedia con tipo=pista, incluye también su referencia "
+    "como pista_ruta; nunca la uses como intento omitido. "
     "Para un recuerdo útil que salió directamente, usa el feedback habitual. "
     "BioRAG comprueba los intentos; anuncia guardado solo con ruta.estado=guardada_en_observacion.\n\n"
     "═══ EVALUAR O REVOCAR UN APORTE ═══\n"

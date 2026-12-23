@@ -55,6 +55,7 @@ def register(mcp: Any, *, latent_routes=None, provisional_routes=None) -> None:
             ))] = False,
             intento_ruta: Annotated[Optional[str], Field(description="Referencia de la búsqueda que omitió el recuerdo.")] = None,
             recuperacion_ruta: Annotated[Optional[str], Field(description="Referencia de la búsqueda que recuperó el recuerdo.")] = None,
+            pista_ruta: Annotated[Optional[str], Field(description="Referencia opcional de la respuesta cronológica cuya asociación condujo al recuerdo.")] = None,
         ) -> str:
             raw = biorag_feedback(concepto, util, motivo)
             if not confirmar_ruta:
@@ -65,7 +66,7 @@ def register(mcp: Any, *, latent_routes=None, provisional_routes=None) -> None:
             else:
                 try:
                     route = provisional_routes.confirm_selected(
-                        ctx.session, concepto.lower().strip(), intento_ruta, recuperacion_ruta)
+                        ctx.session, concepto.lower().strip(), intento_ruta, recuperacion_ruta, pista_ruta)
                 except (OSError, ValueError, sqlite3.Error):
                     route = {'estado': 'error_registro'}
             saved = route['estado'] == 'guardada_en_observacion'

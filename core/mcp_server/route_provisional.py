@@ -78,6 +78,13 @@ class ProvisionalRoutes:
                 if item.get('concepto'):
                     shown.setdefault(item['concepto'], field)
         visible = visible_concepts(payload)
+        clue = payload.get('modo') == 'cronologico' and not query
+        links = frozenset(
+            (item['concepto'], dest) for item in payload.get('resultados', [])
+            if clue and item.get('concepto')
+            for dest in (item.get('asociaciones') or {}).get('items', [])
+            if isinstance(dest, str)
+        )
         with self.lock:
             now = self.clock()
             self._prune(now)
@@ -101,8 +108,11 @@ class ProvisionalRoutes:
                     item['referencia_aporte'] = ref
                 except (OSError, ValueError, sqlite3.Error):
                     payload.pop('aporte_ruta')
-            self.entries[ref] = (now + TTL, session, query, shown, visible, delivery, eligible, frozenset(nouns.split(",")) - {""})
+            self.entries[ref] = (now + TTL, session, query, shown, visible, delivery, eligible, frozenset(nouns.split(",")) - {""}, links)
         payload['ruta_provisional'] = {'referencia': ref, 'confirmable': bool(query and shown)}
+
+        if clue:
+            payload['ruta_provisional']['tipo'] = 'pista'
 
     def supplement(self, conn, payload, query, *, preview_chars=None):
         if (not self.automatic and not self.enabled_ref) or not query or self.pilot._dbpath(conn) != self.pilot.database:
@@ -139,7 +149,7 @@ class ProvisionalRoutes:
         except sqlite3.Error:
             return  # Optional reader fails closed.
 
-    def confirm_selected(self, session, target, intento, recuperacion):
+    def confirm_selected(self, session, target, intento, recuperacion, pista=None):
         """Validate the agent-selected evidence, not the last two searches."""
         with self.lock:
             prior = self.entries.get(intento)
@@ -155,7 +165,24 @@ class ProvisionalRoutes:
             shared = prior[7] & hit[7]
             prior_words = set(normalized(prior[2]).replace('_', ' ').split())
             hit_words = set(normalized(hit[2]).replace('_', ' ').split())
-            if not (shared & prior_words & hit_words):
+            bridge = False
+            if pista is not None:
+                clue = self.entries.get(pista)
+                order = list(self.entries)
+                if (not clue or clue[1] is not session
+                        or not order.index(intento) < order.index(pista) < order.index(recuperacion)):
+                    return {'estado': 'pista_no_verificable'}
+                def words(concept):
+                    return set(normalized(concept).replace('_', ' ').split())
+
+                bridge = bool(hit[7] & hit_words & words(target)) and any(
+                    dest == target and source != target and (
+                        source in prior[4] or bool(prior[7] & prior_words & words(source)))
+                    for source, dest in clue[8]
+                )
+                if not bridge:
+                    return {'estado': 'pista_no_verificable'}
+            if not (shared & prior_words & hit_words) and not bridge:
                 return {'estado': 'objetivo_no_atribuible'}
             return self.confirm(session, recuperacion, target, (intento,))
 
@@ -165,7 +192,7 @@ class ProvisionalRoutes:
             entry = self.entries.get(ref)
             if not entry or entry[1] is not session:
                 return {'estado': 'no_disponible'}
-            _, _, query, shown, _, _, _, _ = entry
+            _, _, query, shown, _, _, _, _, _ = entry
             if not query or target not in shown:
                 return {'estado': 'destino_no_devuelto'}
             if not attempts or len(attempts) > 5 or len(set(attempts)) != len(attempts):

@@ -491,13 +491,16 @@ def _recordar_impl(
                  )}
                 for r in filas
             ]
-            return json.dumps({
+            payload = {
                 "total": total,
                 "pagina_actual": 1,
                 "paginas_totales": 1,
                 "resultados": items,
                 "modo": "cronologico",
-            }, ensure_ascii=False)
+            }
+            if provisional_routes is not None and provisional_routes.automatic and local_stdio:
+                provisional_routes.offer(cerebro.conn, payload, None, eligible=False)
+            return json.dumps(payload, ensure_ascii=False)
 
         rafaga_list = [w.strip() for w in rafaga_palabras.split(",")] if rafaga_palabras else None
 
