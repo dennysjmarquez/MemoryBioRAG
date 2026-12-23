@@ -17,7 +17,6 @@ FLAG = 'BIORAG_RUTA_PROVISIONAL'
 ENABLE_REF = 'BIORAG_RUTA_APORTE_REFERENCIA'
 TTL = 300
 CAPACITY = 128
-ATTRIBUTION_TTL = 120
 
 
 def visible_concepts(payload):
@@ -63,6 +62,8 @@ class ProvisionalRoutes:
         self.enabled_ref = os.environ.get(ENABLE_REF, '')
 
     def _prune(self, now):
+        if self.automatic:
+            return  # bounded by capacity, not wall-clock time
         while self.entries and next(iter(self.entries.values()))[0] <= now:
             self.entries.popitem(last=False)
 
@@ -138,34 +139,25 @@ class ProvisionalRoutes:
         except sqlite3.Error:
             return  # Optional reader fails closed.
 
-    def confirm_recent(self, session, target):
-        """Resolve only the latest adjacent pair; never mine older misses."""
+    def confirm_selected(self, session, target, intento, recuperacion):
+        """Validate the agent-selected evidence, not the last two searches."""
         with self.lock:
-            self._prune(self.clock())
-            recent = [(ref, entry) for ref, entry in self.entries.items() if entry[1] is session]
-            if not recent:
-                return {'estado': 'sin_recuperacion_reciente'}
-            ref, hit = recent[-1]
+            prior = self.entries.get(intento)
+            hit = self.entries.get(recuperacion)
+            if not prior or not hit or prior[1] is not session or hit[1] is not session:
+                return {'estado': 'sin_par_verificable'}
             if hit[5] == target:
                 return {'estado': 'llego_por_aporte'}
-            if target not in hit[3] or len(recent) < 2:
-                return {'estado': 'sin_par_verificable'}
-            prior_ref, prior = recent[-2]
             if target in prior[4]:
                 return {'estado': 'destino_visible_antes'}
-            if prior[0] - TTL + ATTRIBUTION_TTL <= self.clock():
-                return {'estado': 'intento_caducado'}
+            if not prior[6] or not hit[6]:
+                return {'estado': 'intento_no_reutilizable'}
             shared = prior[7] & hit[7]
             prior_words = set(normalized(prior[2]).replace('_', ' ').split())
             hit_words = set(normalized(hit[2]).replace('_', ' ').split())
             if not (shared & prior_words & hit_words):
                 return {'estado': 'objetivo_no_atribuible'}
-            if not prior[6] or not match_attempt(prior[2], prior[2], hit[2]):
-                return {'estado': 'intento_no_reutilizable'}
-            result = self.confirm(session, ref, target, (prior_ref,))
-            if result['estado'] == 'guardada_en_observacion':
-                result['atribucion'] = 'inferida'
-            return result
+            return self.confirm(session, recuperacion, target, (intento,))
 
     def confirm(self, session, ref, target, attempts=()):
         with self.lock:

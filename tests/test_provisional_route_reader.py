@@ -281,13 +281,21 @@ def test_feedback_attribution(sample, miss, eligible, query, expected):
     db, routes, ctx, _ = sample
     routes.offer(None, miss, 'cruce filtros', eligible=eligible, nouns='filtros')
     hit = {'resultados': [{'concepto': 'target'}]}
+    routes.automatic = True
+    prior = miss['ruta_provisional']['referencia']
+    unrelated = {}
+    routes.offer(None, unrelated, 'tema ajeno', nouns='tema')
     routes.offer(None, hit, query, nouns='filtros')
-    assert routes.confirm_recent(object(), 'target')['estado'] == 'sin_recuperacion_reciente'
-    result = routes.confirm_recent(ctx.session, 'target')
+    recovery = hit['ruta_provisional']['referencia']
+    routes.offer(None, {'resultados': [{'concepto': 'target'}]}, 'lectura completa')
+    now = routes.clock()
+    routes.clock = lambda: now + 3600
+    assert routes.confirm_selected(object(), 'target', prior, recovery)['estado'] == 'sin_par_verificable'
+    assert routes.confirm_selected(ctx.session, 'target', unrelated['ruta_provisional']['referencia'], recovery)['estado'] == 'objetivo_no_atribuible'
+    result = routes.confirm_selected(ctx.session, 'target', prior, recovery)
     assert result['estado'] == expected
     if expected == 'guardada_en_observacion':
-        assert result['atribucion'] == 'inferida'
-        assert routes.confirm_recent(ctx.session, 'target')['referencia'] == result['referencia']
+        assert routes.confirm_selected(ctx.session, 'target', prior, recovery)['referencia'] == result['referencia']
         with closing(sqlite3.connect(db)) as conn:
             assert conn.execute('SELECT count(*) FROM provisional_routes_shadow_v1').fetchone() == (1,)
             routes.automatic = True
