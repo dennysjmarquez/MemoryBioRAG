@@ -65,6 +65,16 @@ def register(mcp: Any, *, latent_routes=None, provisional_routes=None) -> None:
                     route = provisional_routes.confirm_recent(ctx.session, concepto.lower().strip())
                 except (OSError, ValueError, sqlite3.Error):
                     route = {'estado': 'error_registro'}
+            saved = route['estado'] == 'guardada_en_observacion'
+            route['guardada'] = saved
+            if saved:
+                route['mensaje'] = 'Ruta guardada en observación.'
+            elif route['estado'] == 'destino_visible_antes':
+                route['mensaje'] = ('No se guardó una ruta nueva: el recuerdo ya era visible en la búsqueda anterior. '
+                                    'El estado general del feedback solo corresponde al refuerzo.')
+            else:
+                route['mensaje'] = ('No se guardó una ruta nueva. '
+                                    'El estado general del feedback solo corresponde al refuerzo.')
             result['ruta'] = route
             return json.dumps(result, ensure_ascii=False)
 

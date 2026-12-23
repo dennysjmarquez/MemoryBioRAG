@@ -127,7 +127,10 @@ def test_wire_off_is_byte_identical(tmp_path, monkeypatch):
     assert wire._payload(ordinary)['status'] == 'ok'
     assert 'ruta' not in wire._payload(ordinary)
     assert wire._payload(requested)['status'] == 'ok'
-    assert wire._payload(requested)['ruta']['estado'] != 'guardada_en_observacion'
+    receipt = wire._payload(requested)['ruta']
+    assert receipt['estado'] != 'guardada_en_observacion'
+    assert receipt['guardada'] is False
+    assert receipt['mensaje'].startswith('No se guardó una ruta nueva')
     assert b'registrar_ruta_provisional' not in inventory
     assert b'confirmar_ruta' in inventory
     for name in ('evaluar_aporte_ruta', 'revocar_ruta_provisional'):
