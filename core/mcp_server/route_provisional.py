@@ -79,12 +79,6 @@ class ProvisionalRoutes:
                     shown.setdefault(item['concepto'], field)
         visible = visible_concepts(payload)
         clue = payload.get('modo') == 'cronologico' and not query
-        links = frozenset(
-            (item['concepto'], dest) for item in payload.get('resultados', [])
-            if clue and item.get('concepto')
-            for dest in (item.get('asociaciones') or {}).get('items', [])
-            if isinstance(dest, str)
-        )
         with self.lock:
             now = self.clock()
             self._prune(now)
@@ -108,7 +102,7 @@ class ProvisionalRoutes:
                     item['referencia_aporte'] = ref
                 except (OSError, ValueError, sqlite3.Error):
                     payload.pop('aporte_ruta')
-            self.entries[ref] = (now + TTL, session, query, shown, visible, delivery, eligible, frozenset(nouns.split(",")) - {""}, links)
+            self.entries[ref] = (now + TTL, session, query, shown, visible, delivery, eligible)
         payload['ruta_provisional'] = {'referencia': ref, 'confirmable': bool(query and shown)}
 
         if clue:
@@ -162,28 +156,7 @@ class ProvisionalRoutes:
                 return {'estado': 'destino_visible_antes'}
             if not prior[6] or not hit[6]:
                 return {'estado': 'intento_no_reutilizable'}
-            shared = prior[7] & hit[7]
-            prior_words = set(normalized(prior[2]).replace('_', ' ').split())
-            hit_words = set(normalized(hit[2]).replace('_', ' ').split())
-            bridge = False
-            if pista is not None:
-                clue = self.entries.get(pista)
-                order = list(self.entries)
-                if (not clue or clue[1] is not session
-                        or not order.index(intento) < order.index(pista) < order.index(recuperacion)):
-                    return {'estado': 'pista_no_verificable'}
-                def words(concept):
-                    return set(normalized(concept).replace('_', ' ').split())
-
-                bridge = bool(hit[7] & hit_words & words(target)) and any(
-                    dest == target and source != target and (
-                        source in prior[4] or bool(prior[7] & prior_words & words(source)))
-                    for source, dest in clue[8]
-                )
-                if not bridge:
-                    return {'estado': 'pista_no_verificable'}
-            if not (shared & prior_words & hit_words) and not bridge:
-                return {'estado': 'objetivo_no_atribuible'}
+            # The agent selects the objective; the server verifies tool evidence.
             return self.confirm(session, recuperacion, target, (intento,))
 
     def confirm(self, session, ref, target, attempts=()):
@@ -192,7 +165,7 @@ class ProvisionalRoutes:
             entry = self.entries.get(ref)
             if not entry or entry[1] is not session:
                 return {'estado': 'no_disponible'}
-            _, _, query, shown, _, _, _, _, _ = entry
+            _, _, query, shown, _, _, _ = entry
             if not query or target not in shown:
                 return {'estado': 'destino_no_devuelto'}
             if not attempts or len(attempts) > 5 or len(set(attempts)) != len(attempts):

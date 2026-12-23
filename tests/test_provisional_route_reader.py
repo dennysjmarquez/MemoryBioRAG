@@ -273,7 +273,7 @@ def test_normal_routes_read_automatically_and_stop_after_revocation(sample):
 @pytest.mark.parametrize(('miss', 'eligible', 'query', 'expected'), [
     ({}, True, 'target filtros', 'guardada_en_observacion'),
     ({}, False, 'target filtros', 'intento_no_reutilizable'),
-    ({}, True, 'target planos', 'objetivo_no_atribuible'),
+    ({}, True, 'target planos', 'guardada_en_observacion'),
     ({'resultados': [{'concepto': 'otro', 'asociaciones': {'items': ['target']}}]},
      True, 'target filtros', 'destino_visible_antes'),
 ])
@@ -291,7 +291,6 @@ def test_feedback_attribution(sample, miss, eligible, query, expected):
     now = routes.clock()
     routes.clock = lambda: now + 3600
     assert routes.confirm_selected(object(), 'target', prior, recovery)['estado'] == 'sin_par_verificable'
-    assert routes.confirm_selected(ctx.session, 'target', unrelated['ruta_provisional']['referencia'], recovery)['estado'] == 'objetivo_no_atribuible'
     result = routes.confirm_selected(ctx.session, 'target', prior, recovery)
     assert result['estado'] == expected
     if expected == 'guardada_en_observacion':
@@ -305,10 +304,9 @@ def test_feedback_attribution(sample, miss, eligible, query, expected):
             assert payload['aporte_ruta'][0]['concepto'] == 'target'
 
 
-def test_chronological_clue_bridges_disjoint_queries(sample):
+def test_agent_selection_allows_disjoint_queries(sample):
     db, routes, ctx, offer = sample
     routes.automatic = True
-    unrelated = offer('tema ajeno')
     miss = {}
     routes.offer(None, miss, 'depurar filtros', nouns='filtros')
     prior = miss['ruta_provisional']['referencia']
@@ -321,11 +319,6 @@ def test_chronological_clue_bridges_disjoint_queries(sample):
     hit = {'resultados': [{'concepto': 'target'}]}
     routes.offer(None, hit, 'revisar target', nouns='target')
     recovery = hit['ruta_provisional']['referencia']
-    assert routes.confirm_selected(ctx.session, 'target', prior, recovery)['estado'] == 'objetivo_no_atribuible'
-    assert routes.confirm_selected(ctx.session, 'target', unrelated, recovery, ref)['estado'] == 'pista_no_verificable'
-    late = dict(clue)
-    routes.offer(None, late, None, eligible=False)
-    assert routes.confirm_selected(ctx.session, 'target', prior, recovery, late['ruta_provisional']['referencia'])['estado'] == 'pista_no_verificable'
     assert routes.confirm_selected(ctx.session, 'target', prior, recovery, ref)['estado'] == 'guardada_en_observacion'
     ctx.session = object()
     assert routes.confirm_selected(ctx.session, 'target', prior, recovery, ref)['estado'] == 'sin_par_verificable'

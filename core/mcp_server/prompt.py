@@ -310,7 +310,7 @@ ROUTE_GUIDANCE = (
     "Si seguiste una asociación de una respuesta intermedia con tipo=pista, incluye también su referencia "
     "como pista_ruta; nunca la uses como intento omitido. "
     "Para un recuerdo útil que salió directamente, usa el feedback habitual. "
-    "BioRAG comprueba los intentos; anuncia guardado solo con ruta.estado=guardada_en_observacion.\n\n"
+    "Tú decides si los intentos persiguen el mismo objetivo, aunque no compartan vocabulario. BioRAG comprueba las referencias y los resultados; anuncia guardado solo con ruta.estado=guardada_en_observacion.\n\n"
     "═══ EVALUAR O REVOCAR UN APORTE ═══\n"
     "Si la respuesta trae aporte_ruta, indica que llegó por una ruta. Ante un veredicto de la persona "
     "sobre ese aporte, usa evaluar_aporte_ruta en lugar del feedback al recuerdo. Si dice «no era, sigue buscando», continúa sin repetir "
