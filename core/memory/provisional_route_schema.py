@@ -15,6 +15,9 @@ def install(conn):
     conn.execute('''CREATE TABLE IF NOT EXISTS provisional_route_revocation_v1 (
         referencia TEXT PRIMARY KEY, revocada TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)''')
 
+    conn.execute('''CREATE TABLE IF NOT EXISTS provisional_route_questions_v1 (
+        pregunta TEXT NOT NULL, referencia TEXT NOT NULL, sello TEXT NOT NULL,
+        PRIMARY KEY (pregunta, referencia))''')
     conn.execute('CREATE INDEX IF NOT EXISTS provisional_attempt_pattern_v1 '
                  'ON provisional_route_attempts_v1(normalizada)')
 

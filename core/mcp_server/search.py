@@ -242,6 +242,7 @@ def _recordar_impl(
     contexto_vigencia: Optional[dict] = None,
     usar_correcciones: bool = True,
     contexto_ruta: Optional[str] = None,
+    pregunta_original: Optional[str] = None,
     *, local_stdio: bool = False, cortical_cache=None, latent_routes=None, route_emission=None, verdict_preview=False, emit_route_warning=True, detection_only=False, route_shown=None, provisional_routes=None,
 ) -> str:
     # Gate experimental: mismo servidor real, sin cambiar el contrato estable.
@@ -849,9 +850,11 @@ def _recordar_impl(
                     and all(x is None for x in (dias, desde, hasta, autor, contexto_vigencia)))
             if eligible:
                 provisional_routes.supplement(cerebro.conn, payload, query,
-                                              preview_chars=None if completo else preview_chars)
+                                              preview_chars=None if completo else preview_chars,
+                                              pregunta_original=pregunta_original)
             provisional_routes.offer(cerebro.conn, payload, query, eligible=eligible,
-                                     nouns=sustantivos_clave_exactos if sustantivos_clave_norm else "")
+                                     nouns=sustantivos_clave_exactos if sustantivos_clave_norm else "",
+                                     pregunta_original=pregunta_original)
 
         if not resultados:
             if query and str(query).strip():
@@ -1632,6 +1635,11 @@ def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None, latent
         )] = None,
         usar_correcciones: Annotated[bool, Field(description=CORRECTION_ROUTE_DESCRIPTION)] = True,
         contexto_ruta: Annotated[Optional[str], Field(description=CORRECTION_CONTEXT_DESCRIPTION)] = None,
+        pregunta_original: Annotated[Optional[str], Field(description=(
+            "Para rutas locales, copia literal de la pregunta de recuerdo del usuario antes de buscar. "
+            "No reformules ni incluyas otros mensajes. No interviene en el ranking normal. "
+            "Solo se guarda como clave de ruta si el usuario confirma la recuperación."
+        ))] = None,
     ) -> str:
         return _recordar_impl(
             query, deep, cat, completo, asociados, limite, preview_chars,
@@ -1640,7 +1648,7 @@ def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None, latent
             buscar_por_rol=buscar_por_rol, usar_inferencia=usar_inferencia,
             ordenar_por=ordenar_por, sustantivos_clave=sustantivos_clave,
             contexto_vigencia=contexto_vigencia, usar_correcciones=usar_correcciones,
-            contexto_ruta=contexto_ruta, local_stdio=local_stdio, cortical_cache=cortical_cache, latent_routes=latent_routes,
+            pregunta_original=pregunta_original, contexto_ruta=contexto_ruta, local_stdio=local_stdio, cortical_cache=cortical_cache, latent_routes=latent_routes,
             route_emission=route_emission, verdict_preview=verdict_preview, emit_route_warning=emit_route_warning,
             detection_only=detection_only, route_shown=route_shown, provisional_routes=provisional_routes,
         )

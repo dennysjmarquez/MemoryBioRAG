@@ -333,3 +333,31 @@ def test_agent_selection_allows_disjoint_queries(sample):
         routes.supplement(conn, later, 'depurar filtros')
         assert 'aporte_ruta' not in later
         assert conn.execute("SELECT concepto FROM largo_plazo WHERE concepto='target'").fetchone() == ('target',)
+
+
+def test_original_question_delivers_with_different_query_and_shares_revocation(sample):
+    db, routes, ctx, offer = sample
+    routes.automatic = True
+    question = '¿Qué armé en dos semanas cuando cambié de rumbo?'
+    miss = {}
+    routes.offer(None, miss, 'proyecto inicial', pregunta_original=question)
+    hit = offer('origen del sistema', resultados=[{'concepto': 'target'}])
+    assert routes.confirm_selected(ctx.session, 'target', miss['ruta_provisional']['referencia'],
+                                   hit)['estado'] == 'guardada_en_observacion'
+    ctx.session = object()
+    normal = ProvisionalRoutes(routes.pilot, lambda: ctx, automatic=True)
+    with closing(sqlite3.connect(db)) as conn:
+        control = {}
+        normal.supplement(conn, control, 'proteccion personal')
+        assert 'aporte_ruta' not in control
+        payload = {'resultados': [{'concepto': 'otro'}]}
+        normal.supplement(conn, payload, 'proteccion personal', pregunta_original=question)
+        assert payload['resultados'] == [{'concepto': 'otro'}]
+        normal.offer(conn, payload, 'proteccion personal')
+        item = payload['aporte_ruta'][0]
+        assert (item['concepto'], item['coincidencia']) == ('target', 'pregunta_original')
+        assert normal.revoke(ctx.session, item['referencia_aporte'], 'target')['estado'] == 'ruta_revocada'
+        for query in ('proteccion personal', 'proyecto inicial'):
+            after = {}
+            normal.supplement(conn, after, query, pregunta_original=question)
+            assert 'aporte_ruta' not in after

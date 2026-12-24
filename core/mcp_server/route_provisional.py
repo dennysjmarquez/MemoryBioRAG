@@ -51,6 +51,11 @@ class LocalRoutesDatabase:
         return sqlite3.connect(self.database.as_uri() + '?mode=rw', uri=True, timeout=0.5)
 
 
+def question_key(text):
+    # Exact wording, with only case and whitespace canonicalized.
+    return ' '.join(text.lower().split()) if text and len(text) <= 1000 else ''
+
+
 class ProvisionalRoutes:
     def __init__(self, pilot, context, *, clock=monotonic, automatic=False):
         self.pilot = pilot
@@ -67,7 +72,7 @@ class ProvisionalRoutes:
         while self.entries and next(iter(self.entries.values()))[0] <= now:
             self.entries.popitem(last=False)
 
-    def offer(self, conn, payload, query, *, eligible=True, nouns=""):
+    def offer(self, conn, payload, query, *, eligible=True, nouns="", pregunta_original=None):
         if self.pilot._dbpath(conn) != self.pilot.database:
             return
         session = self.context().session
@@ -102,13 +107,14 @@ class ProvisionalRoutes:
                     item['referencia_aporte'] = ref
                 except (OSError, ValueError, sqlite3.Error):
                     payload.pop('aporte_ruta')
-            self.entries[ref] = (now + TTL, session, query, shown, visible, delivery, eligible)
+            self.entries[ref] = (now + TTL, session, query, shown, visible, delivery, eligible,
+                                 question_key(pregunta_original) if eligible and self.automatic else '')
         payload['ruta_provisional'] = {'referencia': ref, 'confirmable': bool(query and shown)}
 
         if clue:
             payload['ruta_provisional']['tipo'] = 'pista'
 
-    def supplement(self, conn, payload, query, *, preview_chars=None):
+    def supplement(self, conn, payload, query, *, preview_chars=None, pregunta_original=None):
         if (not self.automatic and not self.enabled_ref) or not query or self.pilot._dbpath(conn) != self.pilot.database:
             return
         visible = visible_concepts(payload)
@@ -118,6 +124,15 @@ class ProvisionalRoutes:
                     FROM provisional_route_attempts_v1 a JOIN provisional_routes_shadow_v1 r USING (referencia)
                     LEFT JOIN provisional_route_revocation_v1 v USING (referencia)
                     WHERE a.normalizada=? AND v.referencia IS NULL LIMIT 2''', (normalized(query),)).fetchall()
+                key = question_key(pregunta_original)
+                if key and conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' "
+                                        "AND name='provisional_route_questions_v1'").fetchone():
+                    aliases = conn.execute('''SELECT '', r.destino, q.sello, r.consulta, r.referencia
+                        FROM provisional_route_questions_v1 q JOIN provisional_routes_shadow_v1 r USING (referencia)
+                        LEFT JOIN provisional_route_revocation_v1 v USING (referencia)
+                        WHERE q.pregunta=? AND v.referencia IS NULL LIMIT 2''', (key,)).fetchall()
+                    refs = {row[4] for row in aliases}
+                    rows = [row for row in rows if row[4] not in refs] + aliases
                 if len(rows) != 1:
                     return  # Competing associations: abstain rather than choose by row order.
             else:
@@ -128,7 +143,7 @@ class ProvisionalRoutes:
                     USING (referencia) WHERE a.referencia=? ORDER BY a.normalizada''',
                                     (self.enabled_ref,)).fetchall()
             for failed, target, stamp, successful, route_ref in rows:
-                if target in visible or not (kind := match_attempt(query, failed, successful)):
+                if target in visible or not (kind := ('pregunta_original' if not failed else match_attempt(query, failed, successful))):
                     continue
                 original = read_active_original(conn, target)
                 if original is None or original[1] != stamp:
@@ -165,12 +180,13 @@ class ProvisionalRoutes:
             entry = self.entries.get(ref)
             if not entry or entry[1] is not session:
                 return {'estado': 'no_disponible'}
-            _, _, query, shown, _, _, _ = entry
+            _, _, query, shown, _, _, _, _ = entry
             if not query or target not in shown:
                 return {'estado': 'destino_no_devuelto'}
             if not attempts or len(attempts) > 5 or len(set(attempts)) != len(attempts):
                 return {'estado': 'intentos_invalidos'}
             prior = []
+            questions = set()
             order = list(self.entries)
             for attempt in attempts:
                 item = self.entries.get(attempt)
@@ -178,6 +194,8 @@ class ProvisionalRoutes:
                         or order.index(attempt) >= order.index(ref)):
                     return {'estado': 'intentos_invalidos'}
                 prior.append(item[2])
+                if item[7]:
+                    questions.add(item[7])
             with closing(self.pilot._open()) as db, db:
                 db.execute('BEGIN IMMEDIATE')
                 install(db)
@@ -199,16 +217,23 @@ class ProvisionalRoutes:
                             existing.add(match[0])
                         else:
                             pending.setdefault(key, text)
-                    if not pending:
+                    if not pending and not (questions and len(existing) == 1):
                         return {'estado': 'ruta_ya_registrada', 'referencias': sorted(existing)}
-                    db.execute('INSERT INTO provisional_routes_shadow_v1 '
+                    if pending:
+                        db.execute('INSERT INTO provisional_routes_shadow_v1 '
                                '(referencia,consulta,destino,origen) VALUES (?,?,?,?)',
                                (ref, query, target, shown[target]))
                     for key, text in pending.items():
                         db.execute('INSERT INTO provisional_route_attempts_v1 '
                                    '(referencia,consulta,normalizada,destino,sello) VALUES (?,?,?,?,?)',
                                    (ref, text, key, target, original[1]))
-            return {'estado': 'guardada_en_observacion', 'referencia': ref,
+                route_ref = next(iter(existing)) if not row and not pending else ref
+                if not is_revoked(db, route_ref):
+                    db.executemany('INSERT OR IGNORE INTO provisional_route_questions_v1 VALUES (?,?,?)',
+                                   [(key, route_ref, original[1]) for key in questions])
+                elif route_ref != ref:
+                    return {'estado': 'ruta_ya_registrada', 'referencias': [route_ref]}
+            return {'estado': 'guardada_en_observacion', 'referencia': route_ref,
                     'destino': target, 'origen': shown[target]}
 
     def assess(self, session, ref, target, verdict):

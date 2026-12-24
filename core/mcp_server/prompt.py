@@ -303,6 +303,7 @@ ORACLE_PROMPT = (
 
 ROUTE_GUIDANCE = (
     "═══ CONFIRMAR UNA RUTA DE RECUPERACIÓN ═══\n"
+    "En el primer recordar de una evocación, pasa pregunta_original con las palabras literales de la persona, separadas de query. "
     "Si la persona acaba de confirmar que ese era el recuerdo buscado y lo recuperaste tras una omisión "
     "del mismo objetivo, usa feedback(concepto=..., util=True, confirmar_ruta=True, intento_ruta=..., recuperacion_ruta=...). "
     "Selecciona las referencias ruta_provisional.referencia del intento omitido y de la recuperación "
