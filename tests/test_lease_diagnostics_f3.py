@@ -146,7 +146,9 @@ class LeaseDiagnosticsF3Tests(unittest.TestCase):
             with redirect_stderr(stderr_buf):
                 rc = updater.main(["--db", "/tmp/dummy.db", "--wait", "0"])
         self.assertEqual(rc, 1)
-        payload = json.loads(stderr_buf.getvalue().strip())
+        lines = stderr_buf.getvalue().splitlines()
+        self.assertIn("BioRAG: starting update checks.", lines[:-1])
+        payload = json.loads(lines[-1])
         self.assertEqual(payload["status"], "error")
         self.assertIn("42424", payload["message"])
         self.assertIn("mcp_server.py", payload["message"])
@@ -253,7 +255,9 @@ class LeaseDiagnosticsF3Tests(unittest.TestCase):
             with redirect_stderr(stderr_buf):
                 rc = updater.main(["--db", "/tmp/dummy.db", "--wait", "0"])
         self.assertEqual(rc, 1)
-        payload = json.loads(stderr_buf.getvalue().strip())
+        lines = stderr_buf.getvalue().splitlines()
+        self.assertIn("BioRAG: starting update checks.", lines[:-1])
+        payload = json.loads(lines[-1])
         self.assertIn("Close or restart", payload["message"])
 
 
