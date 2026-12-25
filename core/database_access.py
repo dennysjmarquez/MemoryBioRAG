@@ -30,6 +30,10 @@ _DIAG_LEASES: dict[str, dict] = {}
 class MaintenanceError(RuntimeError):
     pass
 
+class MaintenanceStorageInterrupted(MaintenanceError):
+    """Release OS locks without another write to a stalled volume."""
+
+
 
 def _path(database):
     value = str(database)
@@ -445,6 +449,7 @@ def maintenance(database, timeout=30, progress_interval=5.0):
 
         token = secrets.token_hex(32)
         local_state = _LOCAL_TOKEN.set(token)
+        clear_token = True
         try:
             lease.file.seek(0)
             lease.file.truncate()
@@ -452,9 +457,13 @@ def maintenance(database, timeout=30, progress_interval=5.0):
             lease.file.flush()
             os.fsync(lease.file.fileno())
             yield token
+        except MaintenanceStorageInterrupted:
+            # Without the OS lock, the residual token cannot delegate access.
+            clear_token = False
+            raise
         finally:
             try:
-                if lease.file:
+                if clear_token and lease.file:
                     lease.file.seek(0)
                     lease.file.truncate()
                     lease.file.flush()

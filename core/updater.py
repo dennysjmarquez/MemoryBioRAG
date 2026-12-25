@@ -15,7 +15,7 @@ import re
 import subprocess
 import sys
 import tempfile
-from core.database_access import MaintenanceError
+from core.database_access import MaintenanceError, MaintenanceStorageInterrupted
 from core.process_inspection import (
     ProcessInspectionError,
     managed_daemon_status,
@@ -256,9 +256,49 @@ def restart_stopped_daemon(process_stop, root=None):
     return {'status':'ok','pid':status.get('pid'),'startup_verified':True}
 
 
-def backup_database(database):
-    from core.database_backup import create_backup
-    return create_backup(database, purpose='update')
+class BackupAborted(UpdateError, MaintenanceStorageInterrupted):
+    """Do not perform more volume I/O on this path, including rollback."""
+
+    def __init__(self, reason, pid, worker_pending, receipt):
+        self.reason = reason
+        self.pid = pid
+        self.worker_pending = worker_pending
+        self.receipt = receipt
+        super().__init__(reason)
+
+
+def backup_database(database, *, timeout=300, receipt=None, maintenance_token=None):
+    # The worker can ONLY create/verify a backup. In particular, it cannot enter
+    # the code/migration phase after the parent stopped waiting for its result.
+    print('BioRAG: creating and verifying the pre-update backup (Ctrl+C to cancel).',
+          file=sys.stderr, flush=True)
+    command = [sys.executable, '-m', 'core.update_backup_worker', str(database)]
+    from core.database_access import TOKEN_ENV
+    env = dict(os.environ, **({TOKEN_ENV: maintenance_token} if maintenance_token else {}))
+    # No pipe reader or Popen context manager: both can wait for a worker stuck
+    # in kernel I/O even after a kill has been requested.
+    with tempfile.TemporaryFile() as output:
+        worker = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=output,
+                                  stderr=subprocess.DEVNULL, start_new_session=True, env=env)
+        try:
+            code = worker.wait(timeout=timeout)
+        except (KeyboardInterrupt, subprocess.TimeoutExpired) as exc:
+            reason = 'cancelled' if isinstance(exc, KeyboardInterrupt) else 'backup_timeout'
+            try:
+                worker.kill()
+                worker.wait(timeout=0.5)
+            except (OSError, subprocess.TimeoutExpired, KeyboardInterrupt):
+                pass
+            raise BackupAborted(reason, worker.pid, worker.poll() is None, receipt) from None
+        output.seek(0)
+        try:
+            result = json.load(output)
+        except (ValueError, UnicodeError) as exc:
+            raise UpdateError('DATABASE_BACKUP_WORKER_INVALID_RESPONSE') from exc
+        if code or not isinstance(result, dict) or result.get('status') != 'ok':
+            detail = result.get('detail', '') if isinstance(result, dict) else ''
+            raise UpdateError('DATABASE_BACKUP_WORKER_FAILED: ' + detail)
+        return result['backup'], result['evidence']
 
 
 def dependency_inventory():
@@ -419,17 +459,17 @@ def apply(root, *, channel=None, database, runner=subprocess.run, wait=30.0, ver
         save()
         try:
             report['dependencies_before']=dependency_inventory()
-            report['backup']=backup_database(database)
+            report['backup'], evidence = backup_database(database, receipt=str(receipt_path),
+                                                        maintenance_token=maintenance_token)
             if report['database_existed_before'] and not report['backup']:
                 raise UpdateError('DATABASE_BACKUP_UNAVAILABLE: an existing database must have a verified backup before update.')
             if report['backup']:
-                from core.database_backup import backup_evidence
-                evidence=backup_evidence(report['backup'])
                 report['backup_sha256']=evidence.get('backup_sha256')
                 report['restore_tested']=evidence.get('restore_tested',False)
             else:
                 report['backup_sha256']=None;report['restore_tested']=False
             save()
+            print('BioRAG: backup verified; applying the update.', file=sys.stderr, flush=True)
             report['phase']='code';progress['phase']='code'
             from core.update_barrier import activate
             activate(database, update_id=proposal['target'], phase='code')
@@ -491,6 +531,11 @@ def apply(root, *, channel=None, database, runner=subprocess.run, wait=30.0, ver
                 try:save()
                 except OSError:pass  # El recibo de éxito ya es durable; la limpieza es solo housekeeping.
             return report
+        except BackupAborted:
+            # Leave the already durable backup-phase receipt and barrier alone.
+            # Clearing or rewriting either could block on the same volume.
+            progress['phase'] = 'backup_interrupted'
+            raise
         except BaseException as exc:
             from core.database_backup import finish_backup
             if report['phase']=='lifecycle' and isinstance(exc,subprocess.CalledProcessError):
@@ -590,6 +635,15 @@ def main(argv=None):
             result=apply(installed_root(),channel=args.channel,database=database,wait=args.wait,verbose=args.verbose)
         print(json.dumps(_public_result(result),ensure_ascii=False,indent=2))
         return 1 if result.get('status') in {'rolled_back','recovery_required'} else 0
+    except BackupAborted as exc:
+        message = ('Backup verification did not complete. The update did not apply code or migrations. '
+                   'Do not retry or restart BioRAG until the storage and backup-phase receipt are checked.')
+        if exc.worker_pending:
+            message += ' The backup process may still be waiting for the disk; cancellation cannot interrupt that kernel wait.'
+        print(json.dumps(dict(status=exc.reason, message=message, receipt=exc.receipt,
+                              backup_worker_pid=exc.pid, backup_worker_pending=exc.worker_pending),
+                         ensure_ascii=False), file=sys.stderr, flush=True)
+        return 130 if exc.reason == 'cancelled' else 1
     except (UpdateError,MaintenanceError,ProcessInspectionError,OSError,subprocess.SubprocessError) as exc:
         if isinstance(exc,ProcessInspectionError):
             message='BioRAG could not safely verify its own background service. Nothing was changed; try again later or contact support.'

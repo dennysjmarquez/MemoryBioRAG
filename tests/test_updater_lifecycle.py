@@ -351,6 +351,22 @@ class GitUpdaterTests(unittest.TestCase):
         from core.update_barrier import runtime_status
         self.assertTrue(runtime_status(self.db)['allowed'])
 
+    def test_blocked_backup_abort_leaves_receipt_and_never_applies_or_rolls_back(self):
+        from core.update_barrier import runtime_status
+        error = updater.BackupAborted('cancelled', 123, True, None)
+        runner = unittest.mock.Mock()
+        with patch.object(updater, 'backup_database', side_effect=error), \
+             patch.object(updater, 'rollback_update') as rollback:
+            with self.assertRaises(updater.BackupAborted):
+                updater.apply(self.root, database=self.db, runner=runner)
+        runner.assert_not_called()
+        rollback.assert_not_called()
+        self.assertEqual(self.git('rev-parse', 'HEAD'), self.before)
+        receipt = json.loads(next((self.db.parent/'update-receipts').glob('*.json')).read_text())
+        self.assertEqual(receipt['phase'], 'backup')
+        self.assertIsNone(receipt['backup'])
+        self.assertFalse(runtime_status(self.db)['allowed'])
+
     def test_existing_recovery_barrier_is_not_overwritten_or_services_stopped(self):
         from core.update_barrier import activate, barrier_path
         marker=activate(self.db,update_id='c'*40,phase='recovery')
