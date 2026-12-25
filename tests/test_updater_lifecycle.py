@@ -113,7 +113,7 @@ class GitUpdaterTests(unittest.TestCase):
                 output=io.StringIO()
                 with (
                     patch.object(updater,'installed_root',return_value=self.root),
-                    patch.object(updater,'plan',return_value=report),
+                    patch.object(updater, "supervised_plan",return_value=report),
                     redirect_stdout(output),
                 ):
                     self.assertEqual(updater.main(['--dry-run']),0)
@@ -128,7 +128,7 @@ class GitUpdaterTests(unittest.TestCase):
         output=io.StringIO()
         with (
             patch.object(updater,'installed_root',return_value=self.root),
-            patch.object(updater,'plan',return_value=report),
+            patch.object(updater, "supervised_plan",return_value=report),
             redirect_stdout(output),
         ):
             self.assertEqual(updater.main(['--dry-run','--db',str(self.db)]),0)
@@ -150,7 +150,7 @@ class GitUpdaterTests(unittest.TestCase):
         output=io.StringIO()
         with (
             patch.object(updater,'installed_root',return_value=self.root),
-            patch.object(updater,'plan',return_value={'status':'planned'}) as plan,
+            patch.object(updater, "supervised_plan",return_value={'status':'planned'}) as plan,
             patch.object(updater,'apply') as apply,
             redirect_stdout(output),
         ):
@@ -163,7 +163,7 @@ class GitUpdaterTests(unittest.TestCase):
         output=io.StringIO()
         with patch.object(updater,'installed_root',return_value=self.root), redirect_stderr(output):
             self.assertEqual(updater.main(['--dry-run']),1)
-        payload=json.loads(output.getvalue())
+        payload=json.loads(output.getvalue().splitlines()[-1])
         self.assertEqual(payload['status'],'error')
         self.assertIn('local changes',payload['message'])
         self.assertIn('left untouched',payload['message'])
@@ -519,7 +519,7 @@ class UpdateSurfaceTests(unittest.TestCase):
                 return decorate
         for stdio in (False,True):
             mcp=FakeMCP();register(mcp,stdio=stdio)
-            with patch.object(updater,'plan',return_value={'status':'planned'}) as plan:
+            with patch.object(updater, "plan",return_value={'status':'planned'}) as plan:
                 result=mcp.tools['planificar_actualizacion_sistema']('dev')
                 if not stdio:
                     self.assertEqual(result['code'],'LOCAL_STDIO_REQUIRED');plan.assert_not_called()
@@ -538,7 +538,7 @@ class UpdateSurfaceTests(unittest.TestCase):
                 def decorate(fn):self.tools[fn.__name__]=fn;return fn
                 return decorate
         mcp=FakeMCP();register(mcp,stdio=True)
-        with patch.object(updater,'detect_channel',return_value='stable'),patch.object(updater,'plan',return_value={'status':'planned'}) as plan:
+        with patch.object(updater,'detect_channel',return_value='stable'),patch.object(updater, "plan",return_value={'status':'planned'}) as plan:
             result=mcp.tools['planificar_actualizacion_sistema']()
             self.assertEqual(result['detected_channel'],'stable')
             self.assertEqual(plan.call_args.args[1],'stable')
