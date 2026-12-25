@@ -19,7 +19,10 @@ class BackupAbortTests(unittest.TestCase):
                         updater.backup_database('/not-opened.db', timeout=1)
                 self.assertEqual(caught.exception.reason, reason)
                 self.assertTrue(caught.exception.worker_pending)
-                self.assertEqual([call.kwargs['timeout'] for call in worker.wait.call_args_list], [1, 0.5])
+                first_wait, cleanup_wait = [call.kwargs['timeout'] for call in worker.wait.call_args_list]
+                self.assertGreater(first_wait, 0)
+                self.assertLessEqual(first_wait, 1)
+                self.assertEqual(cleanup_wait, 0.5)
                 worker.kill.assert_called_once()
 
     def test_cancelled_cli_reports_pending_worker_and_returns_130(self):
