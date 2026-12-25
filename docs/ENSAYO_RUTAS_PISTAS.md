@@ -1,0 +1,59 @@
+# Candidato experimental: rutas por pistas
+
+El parche `docs/patches/rutas-pistas-mcp.patch` se aplica sobre `d170ebd7` en un árbol limpio junto con los módulos nuevos `core/memory/route_cue_*.py`, `core/mcp_server/route_cue_probe.py`, `tests/test_route_cue_*.py` y `scripts/experimentos/ensayo_rutas_pistas.py`. No aplicarlo sobre el árbol local con cambios ajenos ni sobre una instalación habitual. El mecanismo permanece inactivo salvo `BIORAG_RUTA_PISTAS_EXPERIMENTAL=1`; las rutas estrictas conservan su configuración. `BIORAG_RUTA_PROVISIONAL=0` sigue siendo el apagado global.
+
+## Qué hace el candidato
+
+- El agente atribuye los intentos al mismo objetivo; el servidor comprueba las referencias, visibilidad, recuperación y vínculo de sesión, no la identidad semántica de las preguntas. La pregunta está declarada por el agente.
+- Hasta cuatro fragmentos; se conservan solo tras una omisión comprobada al buscar el fragmento en una SQLite desechable. Fallo o presupuesto agotado no equivale a omisión. El camino estricto conserva su comportamiento cuando no hay pistas.
+- Variante conservadora para medición: coincidencia de fragmento literal con al menos dos términos de contenido, cobertura de al menos dos tercios del conjunto de términos de contexto de la pregunta registrada, sin términos de contenido nuevos ni negación detectada. Sin diccionario de equivalencias: no promete paráfrasis léxicamente disjuntas. Se abstiene ante destinos competidores. No cambia ranking, cortical ni candidatas. La rareza del corpus no se usa como veto; la competencia entre destinos sí se mide por la evidencia almacenada. El IDF propuesto no forma parte de este candidato.
+- La entrega tiene tipo `introdujo_por_pistas`; su referencia se registra aparte para poder contar entregas y enlazar su evaluación, conservando la revocación existente. No hay pausa, decaimiento ni refuerzo automático adicional. Los textos de prompt y skills no cambian en este parche.
+
+## Ejecución local
+
+```sh
+python -m scripts.experimentos.ensayo_rutas_pistas /ruta/local/juego.jsonl
+python -m scripts.experimentos.ensayo_rutas_pistas /ruta/local/casos_privados.jsonl --snapshot /ruta/local/copia_offline.db
+```
+
+En sintético, cada línea trae `id`, `recuerdos`, `aprendizajes` y `pruebas`. Con `--snapshot` no se siembran recuerdos: se usa una copia SQLite nueva por episodio, extraída mediante conexión de solo lectura al snapshot explícito. No apuntar a la base habitual. Cada aprendizaje trae `pregunta_original`, `intento`, `recuperacion`, `destino_confirmado`; cada prueba trae `grupo`, `pregunta_nueva`, `argumentos_recordar`, `destino_esperado`. El operador revisa antes de ejecutar. No hay red ni modelos externos en el verificador. Ambos brazos se ejecutan sobre copias equivalentes, con sesiones independientes y exactamente los mismos argumentos. El brazo control conserva las rutas estrictas. La salida JSON versionada contiene únicamente conteos por brazo y grupo predefinidos; el texto, IDs y rutas de archivo no se incluyen.
+
+Filtro inicial: al menos 20 positivos elegibles y 20 controles, al menos 5 rescates adicionales y cero ofertas indebidas en el brazo por pistas. Los errores, aprendizajes inválidos, casos no elegibles y divergencias se reportan por separado; no se reetiquetan después del ensayo. El filtro no sustituye una validación. El juego excluido por Dennys no se utiliza. No hay un juego independiente disponible para ejecutar en esta entrega.
+
+## Evidencia funcional
+
+En una prueba propia abierta, el primer intento de aprendizaje no fue elegible porque el destino ya era visible. En otra ejecución el MCP guardó una ruta real mediante `feedback`, pero el selector inicial no emitió un aporte. Tras cambiar la priorización de candidatos para favorecer fragmentos compactos con menos palabras de encuadre, la repetición abierta dio un rescate adicional por pistas frente a ninguna oferta en el control, sin divergencias en resultados normales. La prueba de negación se abstuvo en ambos brazos. No es una medición ciega ni evidencia de utilidad sobre datos privados. Las suites focalizadas dieron 41 pruebas aprobadas antes de añadir la marca persistente de tipo de entrega y la opción de snapshot al cargador.
+
+Después de esos cambios, 12 pruebas focalizadas pasaron. Se ejecutó también el modo `--snapshot` contra un snapshot **sintético propio**, con un rescate adicional, cero ofertas indebidas, cero divergencias y sin errores en el caso positivo. No se ejecutó el modo privado sobre datos del dueño. Se inició el Gate de 921 sobre una copia del snapshot canónico del repositorio con los valores por defecto; no es el ensayo de pistas ni prueba su generalización.
+
+**Gate canónico:** exit 0, `[GATE] OK — métricas dentro de los umbrales de la baseline oficial`. El reporte mostró dos fallos de casos ambiguos; éxito del Gate no significa cero fallos. No se comparó una instalación real ni se ejecutó el ensayo ciego. El parche sigue preparado para revisión: no se subió ni fusionó.
+
+## Tercer brazo: mapa explícito de equivalencias
+
+`--equivalencias /ruta/local/mapa.json` añade un tercer brazo. El mapa privado y congelado es un objeto JSON de frase observada a frase registrada, con una sola sustitución local por propuesta, sin transitividad. El candidato no elige una fuente léxica global ni modifica el motor de sinónimos. La regla filtra negación, preserva los términos residuales para el selector conservador y se abstiene ante destinos competidores. La evidencia de entrega distingue `pistas_equivalencia` y explica la pareja aplicada. El diagnóstico de rareza cuenta destinos distintos y no se usa como score automático de oferta todavía.
+
+Prueba abierta por MCP stdio con una equivalencia configurada: una recuperación guardada, un rescate adicional sobre ambos controles, cero divergencias y abstención ante negación en los tres brazos. Se corrieron 17 pruebas focalizadas de módulos y ciclo de entrega. El Gate de 921 documentado arriba corresponde al candidato anterior; no se volvió a ejecutar después del tercer brazo. Un mapa escrito para una prueba funcional no mide generalización: para un ensayo independiente debe fijarse un mapa antes de acceder a los casos y reportarse cuántos términos quedan sin cobertura.
+
+## Siguiente hipótesis: rareza de un detalle que sobrevive a la reformulación
+
+La unidad experimental puede ser un hecho normalizado, no una palabra. Por ejemplo, «dos semanas» y «14 días» comparten una duración exacta aunque no compartan términos. `route_cue_quantities.py` genera esa correspondencia determinista como evidencia candidata, no como oferta. No equipara 14 con 15 días ni convierte meses en días. Las aproximaciones, relaciones temporales, negación, entidad y contexto no quedan verificadas por el normalizador. Si la misma duración apunta a destinos distintos, no desempata; incluso si es única hace falta corroboración independiente del contexto. No está conectado a ninguna búsqueda ni cambia la política del candidato actual. Referencia para la separación de especificidad y significado: K. Spärck Jones, *A statistical interpretation of term specificity and its application in retrieval* (1972).
+
+### Sellos de entrada del ensayo
+
+Para el ensayo ciego, registrar por separado el SHA-256 del mapa antes de abrir el juego y el SHA-256 del JSONL elegido. Pasar ambos con `--sello-equivalencias` y `--sello-juego`. Si se indica un sello, el operador recibe solo `errores_entrada` en caso de discrepancia; la ejecución consume copias privadas de los bytes verificados, no vuelve a abrir los originales. Las opciones se pueden omitir en desarrollo; un sello no convierte un juego conocido en ciego. Prueba funcional local: se rechazó sello incorrecto; con ambos sellos correctos, el MCP stdio guardó un aprendizaje, ofreció un rescate únicamente en equivalencias, y no produjo ofertas indebidas ni divergencias en los dos turnos abiertos. El mapa era preparado y no es una fuente léxica independiente.
+
+### Primer ensayo de un mapa generado por WordNet/OMW
+
+En una variante del caso abierto, el compilador recibió únicamente `base de datos` como ancla y produjo `banco de datos → base de datos`. El MCP stdio guardó el aprendizaje; en la reformulación se abstuvieron los tres brazos, incluido el léxico. También se abstuvieron ante la negación; cero divergencias, errores y ofertas indebidas. Resultado positivo omitido, no caso inválido ni rescate. El selector exige que el ancla reescrita coincida con un fragmento que pasó la validación de guardado; los conteos actuales no prueban que esa condición haya sido la que falló. Próxima instrumentación local: distinguir ancla no retenida, contexto insuficiente, conflicto y veto de visibilidad/sello sin publicar texto ni bajar los controles. El caso es abierto y no independiente.
+
+Diagnóstico posterior en copia sintética: la reescritura sí pasaba el selector de contexto, pero `base de datos` no estaba entre los cuatro fragmentos guardados. Corrección genérica: un mapa congelado antes del aprendizaje da prioridad de prueba a como máximo dos anclas literales de la pregunta, sin ampliar el presupuesto ni saltar la comprobación de omisión. Todos los brazos leen la misma copia postaprendizaje. Repetición del ejemplo abierto: un rescate solo en equivalencias; cero divergencias, errores y ofertas indebidas, y abstención ante negación. Corrección funcional, no validación independiente ni resultado sobre pista intermedia.
+
+### Control de procedencia por stdio
+
+Un aprendizaje sintético puede incluir `pista_intermedia: {busqueda, recuerdo, fragmento}`. El arnés ejecuta esa búsqueda entre intento y recuperación, y declara su referencia live al confirmar. Reporta solo `pistas_intermedias_guardadas` y `pistas_intermedias_no_guardadas` junto al conteo de aprendizajes. Control abierto: dos rutas guardadas, una pista visible guardada y una frase no mostrada rechazada como pista; cero errores de aprendizaje. No hay oferta basada en la pista intermedia en este control. La captura se activa solo en el hijo de aprendizaje si el episodio la solicita.
+
+### Dos episodios abiertos nuevos en inglés
+
+Procedimiento: dos destinos sintéticos distintos; mapa compilado desde dos anclas de aprendizaje, cinco pares y sello `94913e3d34b53cd1090ac866b34b1b2a10069f0489251e9b0ff8a685fc66689a`; preguntas preparadas después de fijar el mapa. Resultado stdio: 2 guardados elegibles; 2 reformulaciones y 6 controles (negación, cambio de entidad, pista débil); tres brazos, 0 rescates adicionales, 0 ofertas indebidas, 0 divergencias ordinarias y 0 errores. No es juego independiente. El selector de contexto actual descarta contenido residual nuevo y su conjunto de encuadre es español: en ambos positivos `it` no está en la pregunta aprendida ni en el conjunto de encuadre. Eso basta para impedir que pase el selector aunque la reescritura léxica acierte; todavía no verifica qué otros vetos se activaron. No considerar la abstención en `Not …` prueba de negación en inglés: el mismo veto de vocabulario la puede producir. No corregir agregando palabras del examen; probar evidencia tipada y capacidad lingüística por idioma con controles propios.
+
+Control de límite posterior en inglés: mantener el mapa, memorias, argumentos y negativos de los dos episodios abiertos, pero quitar `it` solo de los positivos (formulación diagnóstica, no pregunta natural). Stdio: 2 aprendizajes, 1 rescate exclusivo de equivalencias de 2 positivos; los seis negativos no produjeron ofertas indebidas; cero divergencias y errores. El segundo positivo sigue omitido. Los positivos naturales siguen siendo 0/2; no reemplazar esa medición por la diagnóstica. Todavía no se valida en chino/japonés ni el cruce de idiomas. Los tramos sin espacios requieren unidades y límites compatibles con la recuperación CJK existente, no reutilizar sin cambios el selector de frases de 2–5 palabras.

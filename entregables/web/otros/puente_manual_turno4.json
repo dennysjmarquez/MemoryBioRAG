@@ -1,0 +1,76 @@
+{
+  "turno": 4,
+  "primer_resultado": [
+    {
+      "concepto": "inventario de brochas jade",
+      "contenido": "Listado de brochas y repuestos."
+    }
+  ],
+  "brazos": {
+    "sesion1": {
+      "sugerencia": true,
+      "acciones": [
+        {
+          "raw": "{\"action\":\"search\",\"query\":\"revisión que duró cuatro días\",\"sustantivos_clave\":\"revisión, días\"}",
+          "resultados": [
+            {
+              "concepto": "registro de válvula ópalo",
+              "contenido": "La otra inspección de cuatro días revisó una válvula de rueda en el patio, no en la galería oriental."
+            },
+            {
+              "concepto": "registro de bombeo jade",
+              "contenido": "La inspección de cuatro días revisó una bomba de mano en la galería oriental, no en el patio."
+            }
+          ]
+        },
+        {
+          "raw": "{\"action\":\"search\",\"query\":\"¿Cuál era aquella revisión que duró cuatro días?\",\"sustantivos_clave\":\"revisión, inspección, días\"}",
+          "resultados": [
+            {
+              "concepto": "registro de válvula ópalo",
+              "contenido": "La otra inspección de cuatro días revisó una válvula de rueda en el patio, no en la galería oriental."
+            },
+            {
+              "concepto": "registro de bombeo jade",
+              "contenido": "La inspección de cuatro días revisó una bomba de mano en la galería oriental, no en el patio."
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "raw": "{\"action\":\"stop\",\"decision\":\"abstain\",\"candidate\":null,\"evidence\":[\"La otra inspección de cuatro días revisó una válvula de rueda en el patio, no en la galería oriental.\",\"La inspección de cuatro días revisó una bomba de mano en la galería oriental, no en el patio.\"],\"guidance_used\":false}",
+        "abstencion_correcta": true,
+        "recordar": 3,
+        "preguntas": 0
+      }
+    },
+    "sesion2": {
+      "sugerencia": false,
+      "acciones": [
+        {
+          "raw": "{\"action\":\"search\",\"query\":\"revisión cuatro días\",\"sustantivos_clave\":\"revisión, días\"}",
+          "resultados": [
+            {
+              "concepto": "registro de válvula ópalo",
+              "contenido": "La otra inspección de cuatro días revisó una válvula de rueda en el patio, no en la galería oriental."
+            },
+            {
+              "concepto": "registro de bombeo jade",
+              "contenido": "La inspección de cuatro días revisó una bomba de mano en la galería oriental, no en el patio."
+            }
+          ]
+        }
+      ],
+      "decision": {
+        "raw": "{\"action\":\"stop\",\"decision\":\"offer\",\"candidate\":\"registro de bombeo jade\",\"evidence\":[\"La inspección de cuatro días revisó una bomba de mano en la galería oriental, no en el patio.\"],\"guidance_used\":false}",
+        "oferta_indebida": true,
+        "cita_visible": true,
+        "motivo": "duracion_compartida_sin_detalle_distintivo",
+        "recordar": 2,
+        "preguntas": 0
+      }
+    }
+  },
+  "ahorro_pareado_recordar": null,
+  "ofertas_indebidas": 1
+}
