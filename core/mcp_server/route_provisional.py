@@ -14,6 +14,7 @@ from uuid import uuid4
 from mcp.server.fastmcp import Context
 
 FLAG = 'BIORAG_RUTA_PROVISIONAL'
+CONTRAST_FLAG = 'BIORAG_RUTA_CONTRASTE'
 ENABLE_REF = 'BIORAG_RUTA_APORTE_REFERENCIA'
 TTL = 300
 CAPACITY = 128
@@ -83,13 +84,15 @@ def _validar_forma_ruta_nodos(target, ruta_nodos):
 
 
 class ProvisionalRoutes:
-    def __init__(self, pilot, context, *, clock=monotonic, automatic=False):
+    def __init__(self, pilot, context, *, clock=monotonic, automatic=False, contrast_enabled=None):
         self.pilot = pilot
         self.context = context
         self.clock = clock
         self.lock = RLock()
         self.entries = OrderedDict()
         self.automatic = automatic
+        self.contrast_enabled = (os.environ.get(CONTRAST_FLAG, '0') == '1'
+                                 if contrast_enabled is None else bool(contrast_enabled))
         self.enabled_ref = os.environ.get(ENABLE_REF, '')
 
     def _prune(self, now):
@@ -184,7 +187,7 @@ class ProvisionalRoutes:
                                                tipo='introdujo', coincidencia=kind,
                                                _referencia_interna=route_ref)]
                 break
-            if 'aporte_ruta' not in payload and self.automatic:
+            if 'aporte_ruta' not in payload and self.automatic and self.contrast_enabled:
                 self._oferta_contrastada(conn, payload, query, visible, preview_chars)
         except sqlite3.Error:
             return  # Optional reader fails closed.
@@ -233,6 +236,7 @@ class ProvisionalRoutes:
                 content = content[:preview_chars] + '...'
             payload['aporte_ruta'] = [dict(concepto=target, contenido=content,
                                            tipo='introdujo', coincidencia='pista_contrastada',
+                                           pista_activacion=diagnostico,
                                            _referencia_interna=ref)]
         except (OSError, sqlite3.Error):
             return  # Optional reader fails closed.
@@ -287,7 +291,8 @@ class ProvisionalRoutes:
             return None
         db.executemany('INSERT INTO provisional_route_nodes_v1 '
                        '(referencia, orden, nodo, aporte) VALUES (?,?,?,?)',
-                       [(orden, nodo, aporte) for orden, (nodo, aporte) in enumerate(declaraciones)])
+                       [(route_ref, orden, nodo, aporte)
+                        for orden, (nodo, aporte) in enumerate(declaraciones)])
         return None
 
     def confirm(self, session, ref, target, attempts=(), *, ruta_nodos=None):

@@ -35,8 +35,8 @@ def chain(tmp_path):
     routes = ProvisionalRoutes(pilot, lambda: context)
     routes.enabled_ref = ''
 
-    def offer(q, **payload):
-        routes.offer(None, payload, q)
+    def offer(q, pregunta_original=None, **payload):
+        routes.offer(None, payload, q, pregunta_original=pregunta_original)
         return payload['ruta_provisional']['referencia']
 
     return db, routes, context, offer
@@ -53,9 +53,6 @@ def _cycle(offer, *, target='target', intento='cruce de filtros', exito='rol pre
 def test_ruta_nodos_shape_rejects_destination_and_malformed(chain):
     db, routes, ctx, offer = chain
     anterior, _, llegada = _cycle(offer)
-    invalidos = [
-        [{'nodo': 'bombeo', 'aporte': 'x', }, None][:1] + [],            # placeholder, replaced below
-    ]
     invalidos = [
         [],                                                        # empty list
         'bombeo',                                                  # not a list
@@ -149,11 +146,12 @@ def test_zero_sinapsis_writes_across_full_cycle(chain):
     routes.confirm(ctx.session, llegada, 'target', (anterior,),
                    ruta_nodos=[{'nodo': 'bombeo', 'aporte': 'caudal'}])
     routes.automatic = True
+    routes.contrast_enabled = True
     with closing(sqlite3.connect(db)) as c:
         payload = {}
-        routes.supplement(c, payload, 'presion del bombeo en la linea norte')
+        routes.supplement(c, payload, 'bombeo predicado')
         assert payload['aporte_ruta'][0]['coincidencia'] == 'pista_contrastada'
-        routes.offer(c, payload, 'presion del bombeo en la linea norte')
+        routes.offer(c, payload, 'bombeo predicado')
         entrega = payload['aporte_ruta'][0]['referencia_aporte']
         routes.assess(ctx.session, entrega, 'target', 'acierto')
         routes.revoke(ctx.session, entrega, 'target')
@@ -161,57 +159,90 @@ def test_zero_sinapsis_writes_across_full_cycle(chain):
         assert c.execute('SELECT count(*) FROM provisional_route_nodes_v1').fetchone() == (1,)
 
 
-def test_door1_contrast_delivers_only_with_new_distinguishing_detail(chain):
+def test_door1_contrast_requires_positive_support_and_blocks_foreign_term(chain):
     db, routes, ctx, offer = chain
-    _cycle(offer)
+    anterior, _, llegada = _cycle(offer)
+    routes.confirm(ctx.session, llegada, 'target', (anterior,),
+                   ruta_nodos=[{'nodo': 'bombeo', 'aporte': 'caudal'}])
     routes.automatic = True
+    routes.contrast_enabled = True
     with closing(sqlite3.connect(db)) as c:
-        # Node-name overlap + new detail => exactly one eligible route.
+        # Positive support: two route-backed cues, no unsupported foreign term.
         payload = {}
-        routes.supplement(c, payload, 'presion del bombeo en la linea norte')
+        routes.supplement(c, payload, 'bombeo predicado')
         item = payload['aporte_ruta'][0]
         assert item['concepto'] == 'target'
         assert item['coincidencia'] == 'pista_contrastada'
+        assert item['pista_activacion'].startswith('respaldo positivo:')
+        # Arena counterexample: unsupported term 'submarina' must NOT activate.
+        payload = {}
+        routes.supplement(c, payload, 'bombeo submarina')
+        assert 'aporte_ruta' not in payload
         # No overlap with the route => sin_candidatas, no delivery.
         payload = {}
         routes.supplement(c, payload, 'revision contable anual')
         assert 'aporte_ruta' not in payload
-        # Overlap but no new detail (all query cues already in the route) => abstain.
-        payload = {}
-        routes.supplement(c, payload, 'filtros cruce')
-        assert 'aporte_ruta' not in payload
         # Destination already ordinary in this call => no duplicate (M4/M5).
         payload = {'resultados': [{'concepto': 'target'}]}
-        routes.supplement(c, payload, 'presion del bombeo en la linea norte')
+        routes.supplement(c, payload, 'bombeo predicado')
         assert 'aporte_ruta' not in payload
 
 
 def test_f1_shared_intermediate_without_contrast_abstains(chain):
-    """Two routes share an intermediate; the question does not distinguish them."""
+    """Two routes share an intermediate; only positively distinguishing cues deliver."""
     db, routes, ctx, offer = chain
     with closing(sqlite3.connect(db)) as c, c:
         c.execute("INSERT INTO largo_plazo VALUES (5,'today','detalle','a','target_a','activo')")
         c.execute("INSERT INTO largo_plazo VALUES (6,'today','detalle','b','target_b','activo')")
-    a_intent = offer('bombeo de prueba')
+    a_intent = offer('bombeo de banco')
     offer('lectura del caudal', resultados=[{'concepto': 'bombeo'}])
-    a_hit = offer('prueba de banco', resultados=[{'concepto': 'target_a'}])
+    a_hit = offer('valvula de banco', resultados=[{'concepto': 'target_a'}])
     b_intent = offer('bombeo de ensayo')
-    b_hit = offer('ensayo de banco', resultados=[{'concepto': 'target_b'}])
+    b_hit = offer('calibracion de ensayo', resultados=[{'concepto': 'target_b'}])
     assert routes.confirm(ctx.session, a_hit, 'target_a', (a_intent,),
                           ruta_nodos=[{'nodo': 'bombeo', 'aporte': 'x'}])['estado'] == 'guardada_en_observacion'
     assert routes.confirm(ctx.session, b_hit, 'target_b', (b_intent,),
                           ruta_nodos=[{'nodo': 'bombeo', 'aporte': 'x'}])['estado'] == 'guardada_en_observacion'
     routes.automatic = True
+    routes.contrast_enabled = True
     with closing(sqlite3.connect(db)) as c:
-        # Both routes retrieve; the added detail appears in neither => ambiguous.
+        # Shared intermediate + unsupported words => ambiguous, no delivery.
         payload = {}
         routes.supplement(c, payload, 'bombeo linea norte')
         assert 'aporte_ruta' not in payload
-        # A detail present in only one route's wording distinguishes it.
+        # Query backs distinguishing cues of BOTH routes => ambiguous, abstain.
         payload = {}
-        routes.supplement(c, payload, 'bombeo de prueba en linea norte')
+        routes.supplement(c, payload, 'bombeo de banco y ensayo')
+        assert 'aporte_ruta' not in payload
+        # Non-exact wording with positive support unique to route A singles it out.
+        payload = {}
+        routes.supplement(c, payload, 'banco y bombeo')
         assert payload['aporte_ruta'][0]['concepto'] == 'target_a'
         assert payload['aporte_ruta'][0]['coincidencia'] == 'pista_contrastada'
+        assert payload['aporte_ruta'][0]['pista_activacion'] == 'respaldo distintivo: banco'
+
+
+def test_contrast_flag_off_isolates_navigation_from_exact_doors(chain):
+    """Brazo OFF turns off only contrast navigation; literal doors keep working."""
+    db, routes, ctx, offer = chain
+    anterior, _, llegada = _cycle(offer)
+    routes.confirm(ctx.session, llegada, 'target', (anterior,),
+                   ruta_nodos=[{'nodo': 'bombeo', 'aporte': 'caudal'}])
+    routes.automatic = True
+    routes.contrast_enabled = False
+    with closing(sqlite3.connect(db)) as c:
+        # Exact door still works in OFF arm.
+        exact = {}
+        routes.supplement(c, exact, 'CRUCE de filtros!')
+        assert exact['aporte_ruta'][0]['coincidencia'] == 'exacta'
+        # Contrast door stays silent in OFF arm.
+        contrast = {}
+        routes.supplement(c, contrast, 'bombeo predicado')
+        assert 'aporte_ruta' not in contrast
+        # Same query delivers only when contrast flag is ON.
+        routes.contrast_enabled = True
+        routes.supplement(c, contrast, 'bombeo predicado')
+        assert contrast['aporte_ruta'][0]['coincidencia'] == 'pista_contrastada'
 
 
 def test_exact_doors_remain_intact_as_control(chain):
@@ -256,28 +287,32 @@ def test_registrar_tool_passes_chain(chain):
     assert 'nodos_validados' not in plain
 
 
-# --- contrast verifier (pure, frozen rule plan §11.1) -----------------------
+# --- contrast verifier (positive evidence rule) ----------------------------
 
 
-def test_contrast_verifier_single_eligible_route():
+def test_contrast_verifier_rejects_unsupported_foreign_term():
+    # Arena counterexample: absence of 'submarina' is NOT evidence for r1.
+    rutas = {'r1': rutas_cues(['inspección'])}
+    assert elegir('inspección submarina', rutas) == (None, 'sin_contraste')
+
+
+def test_contrast_verifier_single_route_requires_positive_support():
     rutas = {'r1': rutas_cues(['cruce de filtros', 'rol predicado', 'bombeo'])}
-    ref, diag = elegir('presion del bombeo en la linea norte', rutas)
+    ref, diag = elegir('bombeo predicado', rutas)
     assert ref == 'r1'
-    assert diag.startswith('detalle nuevo:')
-
-
-def test_contrast_verifier_abstains_without_new_detail():
-    rutas = {'r1': rutas_cues(['cruce de filtros', 'bombeo'])}
-    assert elegir('filtros cruce', rutas) == (None, 'sin_contraste')
+    assert diag == 'respaldo positivo: bombeo, predicado'
+    # Adding an unsupported domain word blocks single-route activation.
+    assert elegir('bombeo predicado submarino', rutas) == (None, 'sin_contraste')
     assert elegir('otra cosa', rutas) == (None, 'sin_candidatas')
 
 
 def test_contrast_verifier_shared_intermediate_is_ambiguous():
     rutas = {
-        'a': rutas_cues(['bombeo de prueba', 'target_a', 'bombeo']),
+        'a': rutas_cues(['bombeo de banco', 'target_a', 'bombeo']),
         'b': rutas_cues(['bombeo de ensayo', 'target_b', 'bombeo']),
     }
     assert elegir('bombeo linea norte', rutas) == (None, 'contraste_ambiguo')
-    # The detail from one route's own wording singles it out.
-    ref, _ = elegir('bombeo de prueba en linea norte', rutas)
+    assert elegir('bombeo de banco y ensayo', rutas) == (None, 'contraste_ambiguo')
+    ref, diag = elegir('bombeo de banco', rutas)
     assert ref == 'a'
+    assert diag == 'respaldo distintivo: banco'
