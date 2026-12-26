@@ -342,6 +342,29 @@ ranking, cortical, defaults ni en `docs/PROTOCOLO_RUTAS_EPISODICAS_*`.
    (cómo se prueba que el detalle de la consulta distingue ESTA ruta de las
    alternativas plausibles) y congelarlo. Sin eso, no se implementa.
 
+   **Verificador de contraste — CONGELADO 2026-12-26 (cumple la tarea previa;
+   escrito ANTES de tocar código):**
+
+   - `cues(texto)` = `route_cues` existente (`core/memory/correction_routes.py`):
+     tokens ≥ 3 caracteres que no son stopword.
+   - `cues(R)` de una ruta R = unión de `cues` de: cada intento fallido
+     almacenado, su alias `pregunta_original` y los **nombres de los nodos
+     intermedios** de `ruta_nodos`.
+   - `candidatas(Q)` = { R : `cues(Q)` ∩ `cues(R)` ≠ ∅ } — la coincidencia
+     **solo recupera candidatas, nunca recomienda**.
+   - `detalle(Q, R)` = `cues(Q)` − `cues(R)` — el detalle que la pregunta
+     actual **añade** sobre lo que la ruta ya dice.
+   - **Elegible(R)** ⟺ R ∈ `candidatas(Q)` **y** `detalle(Q, R)` ≠ ∅ **y**
+     ∀ R′ ∈ `candidatas(Q)` ∖ {R}: `detalle(Q, R)` ∩ `cues(R′)` = ∅
+     (el detalle nuevo **no aparece** en ninguna otra candidata plausible).
+   - **Entrega solo si exactamente una ruta es elegible.** Cero elegibles →
+     sin aporte. Dos o más elegibles (p. ej. intermedio compartido y la
+     pregunta no distingue) → **abstinencia visible**, nunca elegir por orden
+     de fila. Cubre el caso obligatorio F1.
+   - La vía `coincidencia='pista_contrastada'` es la **nueva**; las dos vías
+     exactas (`match_attempt` y `pregunta_original`) se conservan intactas y
+     sus entregas se contabilizan como **control**, no como ahorro (§6, Fase 2).
+
 2. **Formato de `ruta_nodos` (congelado — §11.2):** `[{nodo, aporte}]`, ordenado,
    **destino aparte en `concepto`**. `aporte` describe qué tomó Athena para el
    siguiente salto; el servidor **verifica la fuente con evidencia de la misma

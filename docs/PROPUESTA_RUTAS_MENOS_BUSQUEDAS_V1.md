@@ -62,19 +62,27 @@ estrella = atajo de navegación en canal propio; confirmación = consolidación.
    hechos (intermedio existe, está activo y **fue mostrado en esta sesión**);
    el agente declara qué tomó de cada nodo (se **registra, no se valida**); el
    humano confirma **solo el destino**.
-3. **Dos puertas de entrega en `recordar`:**
-   - **Puerta 1 (nueva):** activación por *pista válida* — las pistas de la
-     ruta (intentos fallidos + intermedios) se cruzan con las pistas de la
-     consulta nueva vía `route_cues`. Regla fijada en plan §11.1 antes de Fase 1.
-   - **Puerta 2 (ya existe):** coincidencia con intento fallido almacenado
-     (`supplement` actual).
+3. **Dos vías exactas conservadas + navegación nueva aparte**
+   (precisión de Arena/Dennys, 2026-12-26):
+   - **Vías exactas (existentes, intactas):** intento normalizado
+     (`match_attempt`) y alias `pregunta_original`. Son el control.
+   - **Navegación nueva (aparte):** activación por *pista contrastada* — ver
+     el verificador congelado en plan §11.1. La coincidencia de palabras
+     encuentra **candidatas**; solo un **detalle nuevo y exclusivo** de la
+     pregunta actual recomienda. Intermedio compartido o palabras en común no
+     bastan: sin contraste → sin aporte (abstinencia visible).
+   - **Contabilidad (Fase 2):** si el aporte salió por cualquiera de las dos
+     vías exactas, se registra como **control, NO como ahorro de la función
+     nueva**. Solo la navegación contrastada cuenta como candidata a ahorro.
    - **Anti-oferta:** una sola entrega por `recordar`; nunca ofrecer el destino
      si ya aparece en los resultados ordinarios de esa misma llamada.
-4. **Empoderamiento de TODOS los nodos de la ruta** en el canal propio de la
-   v1 (nunca en `sinapsis`, nunca `peso_sinaptico`), con recibo visible:
-   `guardada_en_observacion` + `nodos_validados` + `declaraciones_registradas`
-   + aristas creadas/reforzadas del canal. Sin recibo → no se anuncia guardado
-   (fallo visible, nunca éxito silencioso).
+4. **«Empoderamiento» en v1 = reconocimiento en el recibo, nada más**
+   (precisión de Arena/Dennys, 2026-12-26): el recibo reconoce **qué nodos
+   aportaron** (`nodos_validados` + `declaraciones_registradas`). **No** sube
+   pesos, **no** aplica LTP, **no** crea sinapsis. El `feedback` normal del
+   destino queda exactamente como está; guardar la ruta tiene **su propio
+   resultado**. Sin recibo → no se anuncia guardado (fallo visible, nunca éxito
+   silencioso).
 5. **Secuencia conservada como registro:** el orden real de los saltos queda
    guardado para proveniencia y revocación; la revocación quita **solo** la
    recomendación, jamás el recuerdo ni sus enlaces existentes.
@@ -136,6 +144,15 @@ Las métricas y el banco **ya están fijados** en el plan, antes de tocar códig
 `test_route_phase_a.py`, `test_normal_mcp_route_detection.py`,
 `test_mcp_guia_correcciones.py`.
 
+**Dos fallos obligatorios desde el inicio** (precisión de Arena/Dennys):
+
+- **F1 — intermedio compartido sin contraste:** dos rutas comparten un
+  intermedio y la pregunta no las distingue → **ningún aporte** (abstinencia).
+- **F2 — nombre sin evidencia de sesión:** un nodo nombrado en `ruta_nodos`
+  sin evidencia de haber sido mostrado en esta sesión → **no se guarda la
+  ruta** (`nodo_no_mostrado`). **El nombre correcto no basta para validar un
+  salto.**
+
 **Regresión (M6):** QA 921 + suite completa + ensayos §8, antes vs después.
 
 **Harness pareado (Fase 2):** reproduce episodio → congela estado → corre OFF/ON
@@ -151,8 +168,8 @@ Las métricas y el banco **ya están fijados** en el plan, antes de tocar códig
 | QA baseline 921 | **verde** — R@5 100.0%, R@1 93.03%, MRR 0.9566, fallos 0, FP 0/40; gate recomputado manualmente contra umbrales → OK (exit 0) |
 | `ensayo_coste_primera_respuesta` | **verde** (exit 0, forma canónica de módulo) |
 | `humo_rutas_confirmatorio` | **verde** (exit 0) — requirió checkout limpio + `OPENBLAS_NUM_THREADS=1` (ventana limpia con stash; árbol restaurado después) |
-| Suite completa pytest | 1516 passed / **2 failed** en `tests/test_route_phase_a.py` → **flake clasificado**: corrida aislada 1 = 1 failed/1 passed, corrida aislada 2 = **2 passed** (no determinista, preexistente; probable contaminación entre tests de la suite completa) |
-| `ensayo_rutas_pistas` | **no ejecutable** — pide juego JSONL local que no existe (exit 2; limitación documentada preexistente en `docs/ENSAYO_RUTAS_PISTAS.md`) |
+| Suite completa pytest | **NO verde: 1516 pasaron y 2 fallaron** (`tests/test_route_phase_a.py`) → los dos **pasaron aislados** (corrida aislada 1: 1 failed/1 passed; corrida aislada 2: 2 passed). Compatible con flake, preexistente — pero **esto no convierte la suite completa en verde** |
+| `ensayo_rutas_pistas` | **NO EJECUTADO** — pide juego JSONL local que no existe (exit 2; limitación preexistente documentada en `docs/ENSAYO_RUTAS_PISTAS.md`). **No se sustituye por un caso expuesto para cerrar el número** |
 | `test_provisional_route_reader` | 30 passed (registrado en plan §6.5) |
 
 ---
@@ -163,8 +180,9 @@ Las métricas y el banco **ya están fijados** en el plan, antes de tocar códig
    de diseño; solo la decide Fase 2 con el banco congelado.
 2. **Que algún caso ahorre ≥ 1 salto** — el piso de §7 puede no alcanzarse; se
    reportará como fracaso o no concluyente según §7, sin mover el arco.
-3. **Flake de `test_route_phase_a`** — mientras no se clasifique, M6 tiene una
-   salvedad documentada (es preexistente, no introducido por este cambio).
+3. **La suite completa NO está verde en baseline** — 1516 pasaron / 2 fallaron
+   y esos dos pasan aislados (flake clasificado). M6 exige «antes = después»:
+   la comparación se hará contra este baseline real, sin maquillarlo.
 4. **Atribución causal** — mitigada con redacción idéntica entre brazos y estado
    byte a byte; no es prueba experimental ciega independiente (etiqueta
    «piloto, no evaluación ciega independiente» si no hay segunda persona).
