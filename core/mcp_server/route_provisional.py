@@ -56,6 +56,32 @@ def question_key(text):
     return ' '.join(text.lower().split()) if text and len(text) <= 1000 else ''
 
 
+def _validar_forma_ruta_nodos(target, ruta_nodos):
+    """Shape rules for the v1 navigation chain: ordered intermediates only.
+
+    The destination belongs in `concepto`, never inside the array. Returns an
+    error receipt naming what failed, or None when the shape is valid.
+    """
+    if not isinstance(ruta_nodos, list) or not ruta_nodos:
+        return {'estado': 'ruta_nodos_invalido',
+                'detalle': 'ruta_nodos debe ser una lista no vacía de {nodo, aporte}'}
+    for indice, item in enumerate(ruta_nodos):
+        if not isinstance(item, dict):
+            return {'estado': 'ruta_nodos_invalido',
+                    'detalle': f'elemento {indice} no es un objeto {{nodo, aporte}}'}
+        nodo, aporte = item.get('nodo'), item.get('aporte')
+        if not isinstance(nodo, str) or not nodo.strip():
+            return {'estado': 'ruta_nodos_invalido', 'detalle': f'elemento {indice} sin nodo'}
+        if not isinstance(aporte, str) or not aporte.strip():
+            return {'estado': 'ruta_nodos_invalido',
+                    'detalle': f'elemento {indice} ({nodo.strip()}) sin declaración de aporte'}
+        if nodo.strip() == target:
+            return {'estado': 'ruta_nodos_invalido',
+                    'detalle': 'el destino va en concepto, no dentro de ruta_nodos',
+                    'nodo': target}
+    return None
+
+
 class ProvisionalRoutes:
     def __init__(self, pilot, context, *, clock=monotonic, automatic=False):
         self.pilot = pilot
@@ -134,7 +160,10 @@ class ProvisionalRoutes:
                     refs = {row[4] for row in aliases}
                     rows = [row for row in rows if row[4] not in refs] + aliases
                 if len(rows) != 1:
-                    return  # Competing associations: abstain rather than choose by row order.
+                    # Exact doors abstain on competition (0 or 2+ matches).
+                    # The contrast door below is evaluated independently and
+                    # applies its own frozen eligibility rule (§11.1).
+                    rows = ()
             else:
                 if is_revoked(conn, self.enabled_ref):
                     return
@@ -155,10 +184,60 @@ class ProvisionalRoutes:
                                                tipo='introdujo', coincidencia=kind,
                                                _referencia_interna=route_ref)]
                 break
+            if 'aporte_ruta' not in payload and self.automatic:
+                self._oferta_contrastada(conn, payload, query, visible, preview_chars)
         except sqlite3.Error:
             return  # Optional reader fails closed.
 
-    def confirm_selected(self, session, target, intento, recuperacion, pista=None):
+    def _oferta_contrastada(self, conn, payload, query, visible, preview_chars=None):
+        """Door 1 (new): contrast-based activation (frozen rule: plan §11.1).
+
+        Word overlap only retrieves candidates; the destination is delivered
+        only when exactly ONE route passes the frozen contrast rule. Zero or
+        several eligible routes => abstain (no delivery, never row order).
+        """
+        from core.memory.route_contrast import elegir, rutas_cues
+        try:
+            textos = {}
+            destino = {}
+            sello = {}
+            for ref, consulta, sel in conn.execute(
+                    'SELECT referencia, consulta, sello FROM provisional_route_attempts_v1'):
+                textos.setdefault(ref, []).append(consulta)
+                sello.setdefault(ref, sel)
+            for ref, consulta, dest in conn.execute(
+                    'SELECT referencia, consulta, destino FROM provisional_routes_shadow_v1'):
+                textos.setdefault(ref, []).append(consulta)
+                destino[ref] = dest
+            # Optional tables: guarded individually, same as the alias door.
+            for tabla, columna in (('provisional_route_questions_v1', 'pregunta'),
+                                   ('provisional_route_nodes_v1', 'nodo')):
+                if not conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' "
+                                    f"AND name='{tabla}'").fetchone():
+                    continue
+                for ref, valor in conn.execute(f'SELECT referencia, {columna} FROM {tabla}'):
+                    textos.setdefault(ref, []).append(valor)
+            activas = {ref for ref in textos if not is_revoked(conn, ref)}
+            rutas = {ref: rutas_cues(textos[ref]) for ref in activas}
+            ref, diagnostico = elegir(query, rutas)
+            if ref is None:
+                return  # sin_candidatas / sin_contraste / contraste_ambiguo: abstain.
+            target = destino.get(ref)
+            if not target or target in visible:
+                return
+            original = read_active_original(conn, target)
+            if original is None or original[1] != sello.get(ref):
+                return
+            content = original[0]
+            if preview_chars and len(content) > preview_chars:
+                content = content[:preview_chars] + '...'
+            payload['aporte_ruta'] = [dict(concepto=target, contenido=content,
+                                           tipo='introdujo', coincidencia='pista_contrastada',
+                                           _referencia_interna=ref)]
+        except (OSError, sqlite3.Error):
+            return  # Optional reader fails closed.
+
+    def confirm_selected(self, session, target, intento, recuperacion, pista=None, ruta_nodos=None):
         """Validate the agent-selected evidence, not the last two searches."""
         with self.lock:
             prior = self.entries.get(intento)
@@ -172,9 +251,46 @@ class ProvisionalRoutes:
             if not prior[6] or not hit[6]:
                 return {'estado': 'intento_no_reutilizable'}
             # The agent selects the objective; the server verifies tool evidence.
-            return self.confirm(session, recuperacion, target, (intento,))
+            return self.confirm(session, recuperacion, target, (intento,), ruta_nodos=ruta_nodos)
 
-    def confirm(self, session, ref, target, attempts=()):
+    def _validar_evidencia_nodos(self, db, session, declaraciones):
+        """Server verifies facts: existence, active state, session evidence.
+
+        The correct name alone never validates a jump (plan §11.2): the node
+        must also have been shown in this session's own responses.
+        """
+        for nodo, _ in declaraciones:
+            fila = db.execute('SELECT estado FROM largo_plazo WHERE concepto=?', (nodo,)).fetchone()
+            if fila is None:
+                return {'estado': 'nodo_no_disponible', 'nodo': nodo,
+                        'detalle': 'no existe en largo_plazo'}
+            if fila[0] == 'dormido':
+                return {'estado': 'nodo_no_disponible', 'nodo': nodo, 'detalle': 'nodo dormido'}
+            if not any(nodo in entrada[4] for entrada in self.entries.values()
+                       if entrada[1] is session):
+                return {'estado': 'nodo_no_mostrado', 'nodo': nodo,
+                        'detalle': 'sin evidencia de haber sido mostrado en esta sesión'}
+        return None
+
+    @staticmethod
+    def _guardar_nodos(db, route_ref, declaraciones):
+        """Persist the ordered chain once; a repeat with different declarations
+        fails visibly instead of silently keeping the first version."""
+        almacenadas = db.execute('SELECT orden, nodo, aporte FROM provisional_route_nodes_v1 '
+                                 'WHERE referencia=? ORDER BY orden', (route_ref,)).fetchall()
+        if almacenadas:
+            if [tuple(fila) for fila in almacenadas] != [
+                    (orden, nodo, aporte) for orden, (nodo, aporte) in enumerate(declaraciones)]:
+                return {'estado': 'nodos_inconsistentes',
+                        'nodos': [fila[1] for fila in almacenadas],
+                        'detalle': 'la ruta ya tiene declaraciones de intermedios distintas'}
+            return None
+        db.executemany('INSERT INTO provisional_route_nodes_v1 '
+                       '(referencia, orden, nodo, aporte) VALUES (?,?,?,?)',
+                       [(orden, nodo, aporte) for orden, (nodo, aporte) in enumerate(declaraciones)])
+        return None
+
+    def confirm(self, session, ref, target, attempts=(), *, ruta_nodos=None):
         with self.lock:
             self._prune(self.clock())
             entry = self.entries.get(ref)
@@ -196,12 +312,25 @@ class ProvisionalRoutes:
                 prior.append(item[2])
                 if item[7]:
                     questions.add(item[7])
+            # Structural shape of the navigation chain: checked before any write.
+            declaraciones = None
+            if ruta_nodos is not None:
+                error = _validar_forma_ruta_nodos(target, ruta_nodos)
+                if error:
+                    return error
+                declaraciones = [(item['nodo'].strip(), item['aporte'].strip()) for item in ruta_nodos]
             with closing(self.pilot._open()) as db, db:
                 db.execute('BEGIN IMMEDIATE')
                 install(db)
                 original = read_active_original(db, target)
                 if original is None:
                     return {'estado': 'destino_no_disponible'}
+                if declaraciones is not None:
+                    # Server verifies facts (existence, state, session evidence);
+                    # the agent only declares what each intermediate contributed.
+                    error = self._validar_evidencia_nodos(db, session, declaraciones)
+                    if error:
+                        return error
                 row = db.execute('SELECT destino, origen FROM provisional_routes_shadow_v1 '
                                  'WHERE referencia=?', (ref,)).fetchone()
                 if row and row[0] != target:
@@ -233,8 +362,21 @@ class ProvisionalRoutes:
                                    [(key, route_ref, original[1]) for key in questions])
                 elif route_ref != ref:
                     return {'estado': 'ruta_ya_registrada', 'referencias': [route_ref]}
-            return {'estado': 'guardada_en_observacion', 'referencia': route_ref,
-                    'destino': target, 'origen': shown[target]}
+                if declaraciones is not None:
+                    error = self._guardar_nodos(db, route_ref, declaraciones)
+                    if error:
+                        return error
+            recibo = {'estado': 'guardada_en_observacion', 'referencia': route_ref,
+                      'destino': target, 'origen': shown[target]}
+            if declaraciones is not None:
+                # v1 "empowerment" = recognising in the receipt which nodes
+                # contributed. No weights, no LTP, no sinapsis (Arena, 2026-12-26).
+                recibo.update({'nodos_validados': [nodo for nodo, _ in declaraciones],
+                               'declaraciones_registradas': [
+                                   {'nodo': nodo, 'aporte': aporte}
+                                   for nodo, aporte in declaraciones],
+                               'aristas_creadas': 0, 'aristas_reforzadas': 0})
+            return recibo
 
     def assess(self, session, ref, target, verdict):
         if verdict not in ('acierto', 'rechazo'):
@@ -283,19 +425,23 @@ class ProvisionalRoutes:
 
 
 def register(mcp, routes):
-    def registrar_ruta_provisional(referencia: str, recuerdo: str, ctx: Context, intentos_previos: list[str] | None = None) -> dict:
+    def registrar_ruta_provisional(referencia: str, recuerdo: str, ctx: Context,
+                                   intentos_previos: list[str] | None = None,
+                                   ruta_nodos: list | None = None) -> dict:
         """Registra una ruta si el usuario confirmó inequívocamente el recuerdo tras un intento válido que lo omitió.
 
         Un recuerdo recuperado es contenido, no confirmación humana. No uses esta herramienta
         por un agradecimiento, un rechazo o una coincidencia aparente. Usa la referencia de la
         respuesta que realmente mostró el recuerdo. En intentos_previos pasa las referencias ruta_provisional.referencia
         de respuestas anteriores del mismo objetivo que no mostraron ese recuerdo, nunca el texto
-        de las consultas. Si el recuerdo vino por aporte_ruta, usa evaluar_aporte_ruta en vez de
+        de las consultas. En ruta_nodos pasa la cadena ordenada SOLO de nodos intermedios
+        [{nodo, aporte}]; el destino va en recuerdo, nunca dentro. Si el recuerdo vino por aporte_ruta, usa evaluar_aporte_ruta en vez de
         registrarlo de nuevo. Sin referencias válidas no escribas ni sustituyas el registro por feedback.
         Solo anuncia guardado si el recibo lo indica.
         """
         try:
-            return routes.confirm(ctx.session, referencia, recuerdo, intentos_previos or ())
+            return routes.confirm(ctx.session, referencia, recuerdo, intentos_previos or (),
+                                  ruta_nodos=ruta_nodos)
         except (OSError, ValueError, sqlite3.Error):
             return {'estado': 'error_registro'}
 

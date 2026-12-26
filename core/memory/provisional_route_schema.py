@@ -18,6 +18,11 @@ def install(conn):
     conn.execute('''CREATE TABLE IF NOT EXISTS provisional_route_questions_v1 (
         pregunta TEXT NOT NULL, referencia TEXT NOT NULL, sello TEXT NOT NULL,
         PRIMARY KEY (pregunta, referencia))''')
+    # v1 navigation chain: ordered intermediates only; the destination lives in
+    # provisional_routes_shadow_v1.destino, never inside this array.
+    conn.execute('''CREATE TABLE IF NOT EXISTS provisional_route_nodes_v1 (
+        referencia TEXT NOT NULL, orden INTEGER NOT NULL, nodo TEXT NOT NULL,
+        aporte TEXT NOT NULL, PRIMARY KEY (referencia, orden))''')
     conn.execute('CREATE INDEX IF NOT EXISTS provisional_attempt_pattern_v1 '
                  'ON provisional_route_attempts_v1(normalizada)')
 
