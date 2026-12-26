@@ -3,8 +3,10 @@
 > **Frase de decisión (Arena):** «No me demuestres que BioRAG guardó un camino;
 > demostrame que Athena ya no tuvo que caminarlo entero.»
 
-**Estado:** PLAN FIJADO — ni implementado ni medido. Las métricas, el banco y los
-criterios de este documento se fijan **antes** de tocar código.
+**Estado:** PLAN FIJADO + §11 RESUELTO POR ARENA (2026-12-26) — Fase 0 en curso.
+Ni implementado ni medido. Las métricas, el banco y los criterios de este documento
+se fijaron **antes** de tocar código; las 5 respuestas de Arena se congelaron en §11
+antes de Fase 1.
 **Fecha:** 2026-12-26 · **Origen:** Dennys + Arena + Athena-OEC.
 **Partida:** rama `arena/8563c03b-memorybiorag`, commit `dc380ad`, árbol limpio
 (estado registrado el 2026-12-26 antes de escribir este plan).
@@ -59,8 +61,10 @@ y que nunca se midió si entregarla en la primera llamada ahorra trabajo.
 2. **Declaración por nodo:** por cada intermedio, qué se tomó de él y qué salto
    permitió. La declaración es del agente y **se registra, no se valida**.
 3. **Verificación del servidor:** cada intermedio existe, está activo y **fue mostrado
-   en esta sesión** (`visible_concepts` de las entradas de la sesión); `destino ==
-   concepto`. El «sí, era ese» de Dennys confirma **solo el destino**, no los saltos.
+   en esta sesión con evidencia de la misma sesión** (`visible_concepts` de las
+   entradas de la sesión) — **no basta que el nombre exista** (§11.2);
+   `destino == concepto`. El «sí, era ese» de Dennys confirma **solo el destino**,
+   no los saltos.
 4. **Activación por pista válida en el primer `recordar`:** si una pista válida
    activa la ruta, el destino se entrega como `aporte_ruta` en esa primera llamada.
 
@@ -126,15 +130,23 @@ ruta y lo reporta aparte.
 - **Anti-oferta:** una sola entrega por `recordar`; **no** ofrecer el destino si ya
   aparece en los resultados ordinarios de esa misma llamada (evita la oferta indebida
   del control «destino ya aparece»).
-- ⚠️ **La regla exacta de «pista válida» debe fijarse en §11 antes de implementar**
-  y no puede cambiarse después de ver resultados.
+- ✅ **Regla congelada por Arena (§11.1):** la coincidencia de palabras **solo busca
+  rutas candidatas, nunca recomienda**. Para ofrecer el destino, la consulta debe
+  aportar un **detalle verificable que distinga ESTA ruta de las alternativas
+  plausibles**. Nodo intermedio compartido o 2 palabras en común = **no** es pista
+  válida. Si no se distingue → **no hay aporte** (abstención).
+- ⚠️ **Bloqueante de Fase 1:** escribir y congelar el **verificador de contraste**
+  (cómo se prueba que el detalle distingue la ruta de las alternativas) antes de
+  implementar. Sin eso, §3.3 no se codifica.
 
 ### 3.4 Recibo de la entrega
 
 `aporte_ruta` conserva su forma actual (`concepto`, `contenido`, `tipo`,
-`coincidencia`, `referencia_aporte`). Si Arena aprueba §11.3, se añade un campo
-informativo con los intermedios de la ruta como *explicación* de la recomendación —
-aditivo, no reemplaza nada.
+`coincidencia`, `referencia_aporte`). **Aprobado por Arena (§11.3):** se añade un
+campo informativo con la **pista que activó la ruta** (explicación breve de la
+recomendación) — aditivo, no reemplaza nada. La **secuencia completa de intermedios
+queda para auditoría** (registro), **no** se vuelca en cada respuesta. Si el destino
+ya salió en los resultados ordinarios de esa misma llamada, **no se duplica**.
 
 ---
 
@@ -149,6 +161,11 @@ Se crea un **banco propio e independiente** de `docs/PROTOCOLO_RUTAS_EPISODICAS_
 - **Selección ciega:** orden cronológico del episodio, desempate por ID estable,
   primeros ocho; exclusión de objetivos/formulaciones de bancos expuestos
   (`--exclude-exposed`); sin mirar resultados para elegir.
+- **Selección y sello por persona distinta de quien ajusta la regla** (§11.5),
+  antes de medir, **sin ver resultados de los brazos**. Si no hay segunda persona:
+  fijar **por adelantado** la regla de selección (la de arriba) y declarar el
+  resultado como **«piloto, no evaluación ciega independiente»** — etiquetado
+  obligatorio.
 - **Copia consistente:** SQLite Backup + `quick_check` + SHA-256 congelados; commit
   limpio; Python/NumPy/`OPENBLAS_NUM_THREADS=1`/instante UTC registrados. Solo
   derivados descartables. Nunca la DB viva ni el snapshot oficial como sustituto.
@@ -229,14 +246,22 @@ Para cada episodio del banco congelado:
 
 ## 7. Criterios — fijados antes de medir
 
-**Éxito (piso pedido por Arena):**
-≥ **1 caso** con `ΔM1 ≥ 1`, **cero** pérdida de aciertos (M3), **cero** ofertas
-indebidas (M4), página ordinaria idéntica (M5 = 100%) y M6 sin diferencias.
+**Éxito (piso APROBADO por Arena, 2026-12-26 — §11.4):**
+≥ **1 caso comparable** con un salto menos (`ΔM1 ≥ 1`), **con**:
+- aciertos sin pérdida (M3 intacto),
+- cero ofertas indebidas (M4 = 0),
+- página ordinaria idéntica (M5 = 100%),
+- M6 sin diferencias,
+- y el ahorro **no consumido en verificaciones o preguntas extra** (la cuenta de
+  M1 ya las incluye: si el total no bajó, no hay ahorro).
 
-**Umbral recomendado para decidir si la v2 (sinapsis) merece existir** — *proponer y
-fijar con Arena antes de correr; no puede cambiarse después*:
+Un solo caso con esas condiciones **sí** demuestra que la v1 aporta.
+
+**Umbral para decidir si la v2 (sinapsis) merece ser estudiada** — NO autoriza
+escribir en `sinapsis` ni subir pesos por sí solo:
 ≥ 50% de los casos elegibles con `ΔM1 ≥ 1` y `ΔM1` mediano ≥ 1, con M3/M4/M5/M6
-íntegros. Un solo caso afortunado **no** habilita escribir en el grafo.
+íntegros. Incluso alcanzado, la v2 requiere su **propio** gate de medición y
+aprobación aparte. Un solo caso afortunado **no** habilita escribir en el grafo.
 
 **Fracaso:** ninguna corrida válida alcanza el piso, o se rompe M3, M4, M5 o M6.
 
@@ -300,18 +325,50 @@ ranking, cortical, defaults ni en `docs/PROTOCOLO_RUTAS_EPISODICAS_*`.
 
 ---
 
-## 11. Preguntas abiertas — fijar ANTES de implementar
+## 11. Preguntas abiertas — RESUELTAS por Arena (2026-12-26)
 
-1. **Regla exacta de «pista válida»** para activar la ruta en el primer `recordar`
-   (candidato: intersección `route_cues` de ruta vs consulta+contexto, con
-   `route_cues(R.context) − route_cues(R.text)` no vacío, como en N1.5 del
-   prerregistro). Fijarla y congelarla antes de Fase 1.
-2. **Forma de `ruta_nodos`:** objeto `{nodo, aporte}` (propuesto) vs array de
-   strings + notas aparte.
-3. **¿Mostrar los intermedios dentro del payload de `aporte_ruta`** como explicación
-   de la recomendación? (aditivo).
-4. **Umbral recomendado de §7** — aprobar o corregir antes de correr.
-5. **Tamaño del banco** y quién lo selecciona a ciegas.
+> Las 5 respuestas llegaron antes de Fase 1 y quedan **congeladas** aquí. Se citan
+> sin reescribirlas; cualquier desvío posterior requiere nueva aprobación de Arena.
+
+1. **Regla de «pista válida» (congelada — §11.1):**
+   > «La coincidencia de palabras sirve para buscar rutas candidatas, **no para
+   > recomendar**. Para ofrecer el destino, exigí que la pregunta actual aporte un
+   > **detalle verificable que distinga esa ruta de las alternativas plausibles**.
+   > Un nodo intermedio compartido o dos palabras en común no bastan. Si no se puede
+   > distinguir, no hay aporte. Congelá cómo vas a verificar ese contraste **antes de
+   > implementar**.»
+
+   → **Tarea pendiente antes de Fase 1:** escribir el verificador de contraste
+   (cómo se prueba que el detalle de la consulta distingue ESTA ruta de las
+   alternativas plausibles) y congelarlo. Sin eso, no se implementa.
+
+2. **Formato de `ruta_nodos` (congelado — §11.2):** `[{nodo, aporte}]`, ordenado,
+   **destino aparte en `concepto`**. `aporte` describe qué tomó Athena para el
+   siguiente salto; el servidor **verifica la fuente con evidencia de la misma
+   sesión**, no solo que el nombre exista. `null` o ausente = no registra navegación.
+
+3. **Respuesta de `recordar` (congelado — §11.3):** mostrar el destino + una
+   explicación breve de **la pista que activó la ruta**. Conservar la secuencia
+   **para auditoría**, pero **no** volcar todos los intermedios en cada respuesta.
+   Si el destino ya salió como resultado ordinario, **no se duplica**.
+
+4. **Umbral (congelado — §11.4):** Arena acepta **un caso comparable con un salto
+   menos** como prueba de que la v1 aporta, siempre que:
+   - no pierda aciertos (M3 intacto),
+   - no haya ofertas indebidas (M4 = 0),
+   - no cambie la página ordinaria (M5 = 100%),
+   - el ahorro **no se vaya en verificaciones o preguntas extra**.
+
+   El **50% + mediana de un salto** del §7 queda redefinido: sirve **solo para
+   decidir si vale la pena estudiar el grafo (v2)**, **no** autoriza escribir en
+   `sinapsis` ni subir pesos. Autorizar la v2 exige además gate propio.
+
+5. **Banco (congelado — §11.5):** mínimo **8 del §7** para el piloto, incluidos
+   los 4 controles obligatorios. Selección y sello **por alguien distinto de quien
+   ajusta la regla**, antes de medir, sin ver resultados de los brazos. Si no hay
+   segunda persona: **fijar regla de selección por adelantado** y declarar el
+   resultado como **«piloto, no evaluación ciega independiente»** — el etiquetado
+   es obligatorio, no decorativo.
 
 ---
 
