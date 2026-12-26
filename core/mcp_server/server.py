@@ -74,6 +74,8 @@ _TOOL_PRIORITY = (
     "recordar", "aprender", "consolidar", "actualizar", "vincular",
     "registrar_correccion", "revisar_correccion", "confirmar_correccion",
     "feedback", "sustantivos", "agregar_sustantivos", "desvincular",
+    # Verdicts on provisional route suggestions (registered only while routes are enabled).
+    "evaluar_aporte_ruta", "revocar_ruta_provisional",
     # Inspect the vocabulary and memory before making broader changes.
     "introspeccion", "listar_categorias", "mapear", "listar_dimensiones_por_tipo",
     "listar_tipos_dimension", "listar_dimensiones",
