@@ -12,10 +12,12 @@ import json
 import os
 from pathlib import Path
 import re
+import signal
 import subprocess
 import sys
 import tempfile
-from core.database_access import MaintenanceError
+import time
+from core.database_access import MaintenanceError, MaintenanceStorageInterrupted
 from core.process_inspection import (
     ProcessInspectionError,
     managed_daemon_status,
@@ -117,12 +119,16 @@ def resolve_target(root, channel=None):
     return git(root,'rev-parse','FETCH_HEAD^{commit}'),tag
 
 
-def plan(root, channel=None, *, database=None):
+def plan(root, channel=None, *, database=None, phase=None):
+    phase = phase or (lambda _stage: None)
+    phase('checkout')
     root=Path(root).resolve();branch,_=preflight(root)
     if channel is None:
         channel = detect_channel(root)
     before=git(root,'rev-parse','HEAD')
+    phase('remote')
     target,source=resolve_target(root,channel)
+    phase('revision')
     try:git(root,'merge-base','--is-ancestor',before,target)
     except subprocess.CalledProcessError as exc:
         if channel == 'stable' and detect_channel(root) == 'dev':
@@ -132,6 +138,7 @@ def plan(root, channel=None, *, database=None):
         try:git(root,'cat-file','-e',target+':'+required)
         except subprocess.CalledProcessError as exc:
             raise UpdateError('TARGET_LACKS_LIFECYCLE: The update target is missing required file '+required) from exc
+    phase('database')
     if database is None:
         database_status=dict(status='not_checked',message='No database path was supplied to the planner.')
     else:
@@ -140,6 +147,7 @@ def plan(root, channel=None, *, database=None):
     changed=before!=target
     database_status['target_update_id']=target
     database_status['lifecycle_required']=changed or database_status.get('status')!='ready'
+    phase('service')
     try:
         process_status=managed_daemon_status(root)
     except ProcessInspectionError:
@@ -193,17 +201,17 @@ def update_lock(gitdir):
 
 
 @contextmanager
-def exclusive_update(root, gitdir, database, channel, wait=30.0):
+def exclusive_update(root, gitdir, database, channel, wait=30.0, *, planner=None):
     """Plan, stop verified DB users, and hold the exclusive OS lease through apply."""
     with update_lock(gitdir):
-        proposal = plan(root, channel, database=database)
+        proposal = (planner or plan)(root, channel, database=database)
         db_state = proposal.get('database', {}).get('status')
         if db_state in {'check_failed', 'unreadable', 'database_integrity_failed'}:
             raise UpdateError('DATABASE_PREFLIGHT_FAILED: no code or database changes were made; inspect the read-only database report before retrying.')
         from core.update_barrier import activate, runtime_status
         prior_barrier = runtime_status(database)
         if not prior_barrier['allowed']:
-            raise UpdateError('UPDATE_BARRIER_ACTIVE: a previous update needs recovery; no process or data was changed.')
+            raise UpdateError('UPDATE_BARRIER_ACTIVE: A previous update needs recovery. Keep the receipt and do not restart BioRAG or retry the update.')
         stopped = stop_managed_daemon(root)
         progress = {'phase':'backup', 'preexisting_barrier':False}
         try:
@@ -256,9 +264,130 @@ def restart_stopped_daemon(process_stop, root=None):
     return {'status':'ok','pid':status.get('pid'),'startup_verified':True}
 
 
-def backup_database(database):
-    from core.database_backup import create_backup
-    return create_backup(database, purpose='update')
+class BackupAborted(UpdateError, MaintenanceStorageInterrupted):
+    """Do not perform more volume I/O on this path, including rollback."""
+
+    def __init__(self, reason, pid, worker_pending, receipt):
+        self.reason = reason
+        self.pid = pid
+        self.worker_pending = worker_pending
+        self.receipt = receipt
+        super().__init__(reason)
+
+
+def _wait_with_progress(worker, *, timeout, stage, interval=10):
+    """Show liveness of the supervisor, not unverified worker progress."""
+    started = time.monotonic()
+    deadline = started + timeout
+    while True:
+        remaining = deadline - time.monotonic()
+        if remaining <= interval:
+            return worker.wait(timeout=max(0, remaining))
+        try:
+            return worker.wait(timeout=interval)
+        except subprocess.TimeoutExpired:
+            elapsed = int(time.monotonic() - started)
+            print(f'BioRAG: still waiting for {stage} ({elapsed}s elapsed; Ctrl+C to cancel).',
+                  file=sys.stderr, flush=True)
+
+
+def backup_database(database, *, timeout=300, receipt=None, maintenance_token=None):
+    # The worker can ONLY create/verify a backup. In particular, it cannot enter
+    # the code/migration phase after the parent stopped waiting for its result.
+    print('BioRAG: creating and verifying the pre-update backup (Ctrl+C to cancel).',
+          file=sys.stderr, flush=True)
+    command = [sys.executable, '-m', 'core.update_backup_worker', str(database)]
+    from core.database_access import TOKEN_ENV
+    env = dict(os.environ, **({TOKEN_ENV: maintenance_token} if maintenance_token else {}))
+    # No pipe reader or Popen context manager: both can wait for a worker stuck
+    # in kernel I/O even after a kill has been requested.
+    with tempfile.TemporaryFile() as output:
+        worker = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=output,
+                                  stderr=subprocess.DEVNULL, start_new_session=True, env=env)
+        try:
+            code = _wait_with_progress(worker, timeout=timeout, stage='backup verification')
+        except (KeyboardInterrupt, subprocess.TimeoutExpired) as exc:
+            reason = 'cancelled' if isinstance(exc, KeyboardInterrupt) else 'backup_timeout'
+            try:
+                worker.kill()
+                worker.wait(timeout=0.5)
+            except (OSError, subprocess.TimeoutExpired, KeyboardInterrupt):
+                pass
+            raise BackupAborted(reason, worker.pid, worker.poll() is None, receipt) from None
+        output.seek(0)
+        try:
+            result = json.load(output)
+        except (ValueError, UnicodeError) as exc:
+            raise UpdateError('DATABASE_BACKUP_WORKER_INVALID_RESPONSE') from exc
+        if code or not isinstance(result, dict) or result.get('status') != 'ok':
+            detail = result.get('detail', '') if isinstance(result, dict) else ''
+            raise UpdateError('DATABASE_BACKUP_WORKER_FAILED: ' + detail)
+        return result['backup'], result['evidence']
+
+
+_PLAN_STAGES = {
+    'checkout': ('checking the Git checkout', 'Check that the repository is accessible and that Git works in this folder.'),
+    'remote': ('checking the update source', 'Check network access and Git remote authentication before retrying.'),
+    'revision': ('validating the target revision', 'Check the configured branch and update channel before retrying.'),
+    'database': ('checking the memory database', 'Check the database location, permissions and storage. Do not retry on a stalled disk.'),
+    'service': ('checking the local BioRAG service', 'Check the local BioRAG service before retrying.'),
+    'worker': ('starting the update checker', 'Check that this installation can run its bundled Python modules.'),
+}
+
+
+class PlanCheckFailed(UpdateError):
+    def __init__(self, stage, cause):
+        self.stage = stage if stage in _PLAN_STAGES else 'worker'
+        self.cause = cause
+        super().__init__('UPDATE_PLAN_CHECK_FAILED')
+
+
+class PlanAborted(UpdateError):
+    def __init__(self, *, cancelled, worker_pending):
+        self.cancelled = cancelled
+        self.worker_pending = worker_pending
+        super().__init__('UPDATE_PLAN_CANCELLED' if cancelled else 'UPDATE_PLAN_TIMEOUT')
+
+
+def supervised_plan(root, channel=None, *, database=None, timeout=180):
+    print('BioRAG: checking the installation and database (Ctrl+C to cancel).',
+          file=sys.stderr, flush=True)
+    command = [sys.executable, '-m', 'core.update_plan_worker', str(root),
+               channel or '', str(database) if database is not None else '']
+    # Keep the output off pipes: a child stuck in disk I/O may never close one.
+    with tempfile.TemporaryFile() as output:
+        worker = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=output,
+                                  start_new_session=True)
+        try:
+            code = _wait_with_progress(worker, timeout=timeout, stage='update checks')
+        except (KeyboardInterrupt, subprocess.TimeoutExpired) as exc:
+            try:
+                if os.name == 'posix':
+                    # The planner may itself be waiting for a git subprocess.
+                    os.killpg(worker.pid, signal.SIGKILL)
+                else:
+                    worker.kill()
+                worker.wait(timeout=0.5)
+            except (OSError, subprocess.TimeoutExpired, KeyboardInterrupt):
+                pass
+            raise PlanAborted(cancelled=isinstance(exc, KeyboardInterrupt),
+                              worker_pending=worker.poll() is None) from None
+        output.seek(0)
+        try:
+            result = json.load(output)
+        except (ValueError, UnicodeError) as exc:
+            raise PlanCheckFailed('worker', 'invalid_response') from exc
+        if not isinstance(result, dict) or code or result.get('status') != 'planned':
+            if not isinstance(result, dict):
+                raise PlanCheckFailed('worker', 'invalid_response')
+            if result.get('actionable') and isinstance(result.get('detail'), str):
+                raise UpdateError(result['detail'])
+            cause = result.get('cause')
+            if cause not in {'timeout', 'permission_denied', 'git_failed', 'io_error', 'unexpected'}:
+                cause = 'unexpected'
+            stage = result.get('stage')
+            raise PlanCheckFailed(stage if isinstance(stage, str) else 'worker', cause)
+        return result
 
 
 def dependency_inventory():
@@ -385,7 +514,7 @@ def rollback_update(root, database, report, process_stop, runner, *, verbose=Fal
             'service_restart':restarted}
 
 
-def apply(root, *, channel=None, database, runner=subprocess.run, wait=30.0, verbose=False):
+def apply(root, *, channel=None, database, runner=subprocess.run, wait=30.0, verbose=False, planner=None):
     if channel is None:
         channel = detect_channel(root)
     root=Path(root).resolve();_,gitdir=preflight(root)
@@ -393,7 +522,7 @@ def apply(root, *, channel=None, database, runner=subprocess.run, wait=30.0, ver
     if database==root or root in database.parents:
         raise UpdateError('DATABASE_IN_CHECKOUT: Use a database outside the Git checkout for a safe update.')
     from core.database_access import TOKEN_ENV
-    with exclusive_update(root,gitdir,database,channel,wait=wait) as (maintenance_token, process_stop, proposal, progress):
+    with exclusive_update(root,gitdir,database,channel,wait=wait,planner=planner) as (maintenance_token, process_stop, proposal, progress):
         # Datos y recibos fuera del checkout; nunca se permite una DB versionada.
         database=Path(database).expanduser().resolve()
         if database==root or root in database.parents:
@@ -419,17 +548,17 @@ def apply(root, *, channel=None, database, runner=subprocess.run, wait=30.0, ver
         save()
         try:
             report['dependencies_before']=dependency_inventory()
-            report['backup']=backup_database(database)
+            report['backup'], evidence = backup_database(database, receipt=str(receipt_path),
+                                                        maintenance_token=maintenance_token)
             if report['database_existed_before'] and not report['backup']:
                 raise UpdateError('DATABASE_BACKUP_UNAVAILABLE: an existing database must have a verified backup before update.')
             if report['backup']:
-                from core.database_backup import backup_evidence
-                evidence=backup_evidence(report['backup'])
                 report['backup_sha256']=evidence.get('backup_sha256')
                 report['restore_tested']=evidence.get('restore_tested',False)
             else:
                 report['backup_sha256']=None;report['restore_tested']=False
             save()
+            print('BioRAG: backup verified; applying the update.', file=sys.stderr, flush=True)
             report['phase']='code';progress['phase']='code'
             from core.update_barrier import activate
             activate(database, update_id=proposal['target'], phase='code')
@@ -491,6 +620,11 @@ def apply(root, *, channel=None, database, runner=subprocess.run, wait=30.0, ver
                 try:save()
                 except OSError:pass  # El recibo de éxito ya es durable; la limpieza es solo housekeeping.
             return report
+        except BackupAborted:
+            # Leave the already durable backup-phase receipt and barrier alone.
+            # Clearing or rewriting either could block on the same volume.
+            progress['phase'] = 'backup_interrupted'
+            raise
         except BaseException as exc:
             from core.database_backup import finish_backup
             if report['phase']=='lifecycle' and isinstance(exc,subprocess.CalledProcessError):
@@ -550,7 +684,8 @@ def _public_result(result):
 
 _ACTIONABLE_CODES=('UPSTREAM_REQUIRED','DETACHED_HEAD','INSTALL_METHOD_UNSUPPORTED',
                    'INSTALL_ROOT_MISMATCH','SUBMODULES_UNSUPPORTED','GIT_OPERATION_IN_PROGRESS',
-                   'TARGET_LACKS_LIFECYCLE','STABLE_NOT_APPROVED','CHANNEL_INVALID','CHANNEL_MISMATCH')
+                   'TARGET_LACKS_LIFECYCLE','STABLE_NOT_APPROVED','CHANNEL_INVALID',
+                   'DATABASE_PREFLIGHT_FAILED','UPDATE_BARRIER_ACTIVE','CHANNEL_MISMATCH')
 
 
 def _actionable_reason(exc):
@@ -581,15 +716,39 @@ def main(argv=None):
     if args.dry_run and args.yes:
         parser.error('--dry-run and --yes cannot be combined.')
     try:
+        print('BioRAG: starting update checks.', file=sys.stderr, flush=True)
         from core.paths import resolve_db_path
         database=args.db or resolve_db_path()
         if args.dry_run:
-            result=plan(installed_root(),args.channel,database=database)
+            result=supervised_plan(installed_root(),args.channel,database=database)
             result['next']='Preview only: no changes were made. Run biorag update to apply safely.'
         else:
-            result=apply(installed_root(),channel=args.channel,database=database,wait=args.wait,verbose=args.verbose)
+            result=apply(installed_root(),channel=args.channel,database=database,wait=args.wait,verbose=args.verbose,planner=supervised_plan)
         print(json.dumps(_public_result(result),ensure_ascii=False,indent=2))
         return 1 if result.get('status') in {'rolled_back','recovery_required'} else 0
+    except PlanCheckFailed as exc:
+        stage, hint = _PLAN_STAGES[exc.stage]
+        print(json.dumps(dict(status='error', stage=exc.stage, cause=exc.cause,
+                              message=f'BioRAG failed while {stage}. No update was applied. {hint}'),
+                         ensure_ascii=False), file=sys.stderr, flush=True)
+        return 1
+    except PlanAborted as exc:
+        message = 'Update checks did not finish. No update was applied.'
+        if exc.worker_pending:
+            message += ' A check may still be waiting for the disk. Do not retry until storage responds.'
+        print(json.dumps(dict(status='cancelled' if exc.cancelled else 'plan_timeout',
+                              message=message, plan_worker_pending=exc.worker_pending)),
+              file=sys.stderr, flush=True)
+        return 130 if exc.cancelled else 1
+    except BackupAborted as exc:
+        message = ('Backup verification did not complete. The update did not apply code or migrations. '
+                   'Do not retry or restart BioRAG until the storage and backup-phase receipt are checked.')
+        if exc.worker_pending:
+            message += ' The backup process may still be waiting for the disk; cancellation cannot interrupt that kernel wait.'
+        print(json.dumps(dict(status=exc.reason, message=message, receipt=exc.receipt,
+                              backup_worker_pid=exc.pid, backup_worker_pending=exc.worker_pending),
+                         ensure_ascii=False), file=sys.stderr, flush=True)
+        return 130 if exc.reason == 'cancelled' else 1
     except (UpdateError,MaintenanceError,ProcessInspectionError,OSError,subprocess.SubprocessError) as exc:
         if isinstance(exc,ProcessInspectionError):
             message='BioRAG could not safely verify its own background service. Nothing was changed; try again later or contact support.'

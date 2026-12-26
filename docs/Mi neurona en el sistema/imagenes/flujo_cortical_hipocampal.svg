@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-labelledby="titulo"><title id="titulo">Arquitectura en sombra</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#5eead4"/></marker></defs><rect width="960" height="390" rx="20" fill="#102039"/><g font-family="system-ui,sans-serif"><text x="35" y="50" fill="#f8fafc" font-weight="700" font-size="29">Arquitectura en sombra</text>
+<path d="M275 201 L344 114" stroke="#5eead4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M275 201 L344 288" stroke="#5eead4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M590 288 L654 288" stroke="#5eead4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M780 256 L780 151" stroke="#5eead4" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="35" y="169" width="240" height="64" rx="10" fill="#213854" stroke="#57b9b2"/><text x="49" y="194" fill="#fff" font-size="19" font-weight="700">Consulta</text><text x="49" y="217" fill="#ccfbf1" font-size="15">Texto + contexto</text>
+<rect x="350" y="82" width="240" height="64" rx="10" fill="#213854" stroke="#57b9b2"/><text x="364" y="107" fill="#fff" font-size="19" font-weight="700">Motor base</text><text x="364" y="130" fill="#ccfbf1" font-size="15">Página sin cambios</text>
+<rect x="350" y="256" width="240" height="64" rx="10" fill="#213854" stroke="#57b9b2"/><text x="364" y="281" fill="#fff" font-size="19" font-weight="700">Ruta SQLite</text><text x="364" y="304" fill="#ccfbf1" font-size="15">Propuesta separada</text>
+<rect x="660" y="256" width="240" height="64" rx="10" fill="#213854" stroke="#57b9b2"/><text x="674" y="281" fill="#fff" font-size="19" font-weight="700">Política + referencia</text><text x="674" y="304" fill="#ccfbf1" font-size="15">Autoriza antes de leer</text>
+<rect x="660" y="82" width="240" height="64" rx="10" fill="#213854" stroke="#57b9b2"/><text x="674" y="107" fill="#fff" font-size="19" font-weight="700">Original SQLite</text><text x="674" y="130" fill="#ccfbf1" font-size="15">Pasaje o evidencia faltante</text>
+<text x="35" y="363" fill="#e2e8f0" font-size="16">Revocada la ruta, el flujo no abre el pasaje por esa vía.</text></g></svg>

@@ -554,3 +554,7 @@ env -u BIORAG_PATH BIORAG_QA_GATE=1 BIORAG_CANAL2_MODO=ancla_c3 \
   BIORAG_NEURONA_ASOCIATIVA=1 BIORAG_QA_METRICS=/tmp/biorag-cierre-921.json \
   ./scripts/run_qa_suite.sh --qa-only
 ```
+
+## Evidencia separada: banco provocado de rutas episódicas
+
+El [cierre de desarrollo y sello](CIERRE_BANCO_PROVOCADO_RUTAS.md) documenta el banco provocado de `vincular` seguido de `sueno`. No es una ejecución del diseño comparativo de este documento ni valida el uso diario. Los criterios congelados del banco no se modificaron.

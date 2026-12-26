@@ -568,6 +568,8 @@ def _crear_estructura_cerebral(self):
     self._crear_tabla_data()
     from core.contextual.schema import ensure_contextual_schema
     ensure_contextual_schema(self.conn)
+    from core.memory.route_confirmation_schema import ensure_route_confirmation_schema
+    ensure_route_confirmation_schema(self.conn)
     self.conn.commit()
 
 
@@ -617,6 +619,8 @@ def _crear_tablas_nuevas_si_faltan(self):
     """Crea tablas nuevas (Phase 2D) si no existen en esquemas existentes."""
     from core.contextual.schema import ensure_contextual_schema
     ensure_contextual_schema(self.conn)
+    from core.memory.route_confirmation_schema import ensure_route_confirmation_schema
+    ensure_route_confirmation_schema(self.conn)
     # --- Tabla de historial de accesos de nodos (ACT-R Power Law of Practice) ---
     self.cursor.execute("""
         CREATE TABLE IF NOT EXISTS nodo_accesos_historial (

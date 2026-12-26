@@ -65,6 +65,7 @@ def purgar_cuarentena_vencida(self) -> int:
     """Elimina definitivamente nodos en cuarentena con fecha_expiracion vencida.
     Corre automáticamente al inicio de cada recordar (path caliente).
     Retorna cantidad de nodos eliminados."""
+    own_transaction = not self.conn.in_transaction
     ahora = time.time()
     self.cursor.execute(
         "DELETE FROM largo_plazo WHERE estado = 'cuarentena' AND fecha_expiracion IS NOT NULL AND fecha_expiracion < ?",
@@ -73,6 +74,9 @@ def purgar_cuarentena_vencida(self) -> int:
     n = self.cursor.rowcount
     if n > 0:
         self.conn.commit()
+    elif own_transaction and self.conn.in_transaction:
+        # SQLite can open a write transaction even when DELETE matches nothing.
+        self.conn.rollback()
     return n
 
 

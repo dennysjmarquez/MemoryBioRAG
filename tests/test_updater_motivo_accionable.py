@@ -16,7 +16,7 @@ from core import updater
 
 def _correr(exc):
     err = io.StringIO()
-    with patch.object(updater, "plan", side_effect=exc), \
+    with patch.object(updater, "supervised_plan", side_effect=exc), \
             redirect_stdout(io.StringIO()), redirect_stderr(err):
         code = updater.main(["--dry-run", "--db", "/tmp/no_importa.db"])
     return code, json.loads(err.getvalue().strip().splitlines()[-1])

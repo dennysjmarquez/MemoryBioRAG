@@ -65,7 +65,7 @@ from core.mcp_server import update_checker as _mcp_updates
 from core.mcp_server import prompt as _mcp_prompt
 from core.mcp_server import write as _mcp_write
 from core.mcp_server import search as _mcp_search
-from core.mcp_server.prompt import MEMORY_BRIEF, ORACLE_PROMPT
+from core.mcp_server.prompt import MEMORY_BRIEF, instructions_for
 
 
 # Editorial order for an agent's daily work, not measured call frequency.
@@ -74,6 +74,8 @@ _TOOL_PRIORITY = (
     "recordar", "aprender", "consolidar", "actualizar", "vincular",
     "registrar_correccion", "revisar_correccion", "confirmar_correccion",
     "feedback", "sustantivos", "agregar_sustantivos", "desvincular",
+    # Verdicts on provisional route suggestions (registered only while routes are enabled).
+    "evaluar_aporte_ruta", "revocar_ruta_provisional",
     # Inspect the vocabulary and memory before making broader changes.
     "introspeccion", "listar_categorias", "mapear", "listar_dimensiones_por_tipo",
     "listar_tipos_dimension", "listar_dimensiones",
@@ -90,7 +92,10 @@ _TOOL_PRIORITY = (
 _LEGACY_ALIASES = ("buscar", "guardar", "asociar", "estado", "corteza")
 
 
-def _build_server(*, corrections_stdio=False):
+def _build_server(*, corrections_stdio=False, warm_cortical=False):
+    routes_mode = os.environ.get('BIORAG_RUTAS_MODO', 'off') if corrections_stdio else 'off'
+    if routes_mode not in ('off', 'deteccion', 'sombra', 'promocion'):
+        raise ValueError('BIORAG_RUTAS_MODO no disponible.')
     try:
         from mcp.server.fastmcp import FastMCP
     except ImportError as exc:
@@ -99,6 +104,8 @@ def _build_server(*, corrections_stdio=False):
             f"  pip install 'mcp>=1.0.0,<2'\n  ({exc})"
         ) from exc
 
+    normal_routes = (corrections_stdio and routes_mode == "off"
+                     and os.environ.get("BIORAG_RUTA_PROVISIONAL", "1") == "1")
     update_checker = _mcp_updates.UpdateChecker()
 
     VersionAwareFastMCP = _mcp_updates.version_aware_server_class(
@@ -117,7 +124,7 @@ def _build_server(*, corrections_stdio=False):
         "Notify the user, then handle their request as usual. "
         "The notice repeats on later tool calls while the database stays out of sync — "
         "do not treat it as already reported after the first time.\n\n"
-        + ORACLE_PROMPT
+        + instructions_for(routes_active=normal_routes)
         + "\n\nWhen you receive a BioRAG stable-update notice, tell the user and ask for "
         "explicit authorization before applying it. Use planificar_actualizacion_sistema "
         "to inspect the plan, then run its returned CLI command in a separate terminal "
@@ -139,20 +146,64 @@ def _build_server(*, corrections_stdio=False):
     # ── Submódulos extraídos (Fase 2) ────────────────────────────────────────
     _mcp_communication.register(mcp)
     _mcp_catalog.register(mcp)
-    _mcp_synapses.register(mcp)
     _mcp_concept_hub_tools.register(mcp)
     _mcp_introspection.register(mcp)
-    _mcp_consolidation.register(mcp)
+    cortical_cache = latent_routes = route_detection = route_pilot = None
+    if corrections_stdio:
+        from core.memory.cortical_cache import CorticalCache
+        from core.memory.latent_routes import LatentRoutes
+        cortical_cache = CorticalCache()
+        if routes_mode == 'deteccion':
+            from core.mcp_server.route_detection import RouteDetection
+            route_detection = RouteDetection(mcp.get_context)
+        elif routes_mode in ('sombra', 'promocion'):
+            from core.mcp_server.route_pilot import RoutePilot, register
+            route_pilot = route_detection = RoutePilot(mcp.get_context, routes_mode)
+            register(mcp, route_pilot)
+        else:
+            latent_routes = LatentRoutes()
+        if warm_cortical:
+            from contextlib import closing
+            from core.database_access import connect_readonly
+            from core.local_routes_cli import enabled
+            from core.paths import resolve_db_path
+            import sqlite3
+            if enabled():
+                try:
+                    with closing(connect_readonly(resolve_db_path())) as conn:
+                        cortical_cache.refresh(conn)
+                except (OSError, sqlite3.Error):
+                    pass
+    route_sleep = route_pilot.close if route_pilot else None
+    _mcp_consolidation.register(mcp, cortical_cache=cortical_cache, latent_routes=latent_routes, route_sleep=route_sleep)
     _mcp_daemon.register(mcp)
-    _mcp_session.register(mcp)
+    _mcp_session.register(mcp, route_sleep=route_sleep)
     _mcp_oracle.register(mcp)
-    _mcp_sync.register(mcp)
+    if route_pilot is None:
+        _mcp_sync.register(mcp)
     _mcp_calibrar.register(mcp)
     _mcp_resources.register(mcp)
-    _mcp_updates.register(mcp, update_checker)
-    _mcp_prompt.register(mcp)
+    if route_pilot is None:
+        _mcp_updates.register(mcp, update_checker)
+    _mcp_prompt.register(mcp, routes_active=normal_routes)
     _mcp_write.register(mcp)
-    _mcp_search.register(mcp)
+    provisional_routes = None
+    if route_pilot is not None and routes_mode == 'sombra':
+        from core.mcp_server import route_provisional
+        if os.environ.get(route_provisional.FLAG) == '1':
+            provisional_routes = route_provisional.ProvisionalRoutes(route_pilot, mcp.get_context)
+            route_provisional.register(mcp, provisional_routes)
+    elif corrections_stdio and routes_mode == 'off':
+        from core.mcp_server import route_provisional
+        if os.environ.get(route_provisional.FLAG, '1') == '1':
+            provisional_routes = route_provisional.ProvisionalRoutes(
+                route_provisional.LocalRoutesDatabase(), mcp.get_context, automatic=True)
+            route_provisional.register(mcp, provisional_routes)
+    _mcp_synapses.register(mcp, latent_routes=latent_routes, provisional_routes=provisional_routes)
+    _mcp_search.register(mcp, local_stdio=corrections_stdio, cortical_cache=cortical_cache,
+                         latent_routes=latent_routes, route_emission=route_detection,
+                         detection_only=route_detection is not None, route_shown=route_pilot.shown if route_pilot else None,
+                         provisional_routes=provisional_routes)
     # Keep existing clients working unless the operator opts into the smaller catalog.
     if os.environ.get("BIORAG_MCP_LEGACY_ALIASES", "1") == "0":
         for alias in ("buscar", "guardar"):
@@ -239,13 +290,14 @@ def main(argv: Optional[list[str]] = None) -> int:
         return 3
 
     try:
-        server = _build_server(corrections_stdio=not use_sse)
-    except ImportError as exc:
+        server = _build_server(corrections_stdio=not use_sse, warm_cortical=True)
+    except (ImportError, ValueError) as exc:
         sys.stderr.write(f"BioRAG MCP: {exc}\n")
         return 2
 
     update_checker = getattr(server, "update_checker", None)
-    if update_checker is not None:
+    copy_pilot = not use_sse and os.environ.get('BIORAG_RUTAS_MODO') in ('sombra', 'promocion')
+    if update_checker is not None and not copy_pilot:
         update_checker.start()  # petición remota en background; no retrasa initialize
 
     # El MCP es el guardián del daemon: al arrancar cualquier consola,
@@ -274,7 +326,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         # para que server.run(transport="stdio") arranque a responder de
         # inmediato; el daemon igual queda spawneado (proceso detachado,
         # no depende de que este hilo termine).
-        threading.Thread(target=_spawn_daemon_bg, daemon=True).start()
+        if not copy_pilot:
+            threading.Thread(target=_spawn_daemon_bg, daemon=True).start()
     except Exception as exc:
         logger.warning("No se pudo verificar/spawnear el daemon: %s", exc)
 

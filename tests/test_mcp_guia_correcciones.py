@@ -103,19 +103,25 @@ def test_lista_publica_prioriza_operaciones_y_relega_alias(monkeypatch):
         async with create_connected_server_and_client_session(server) as client:
             return [tool.name for tool in (await client.list_tools()).tools]
 
-    for flag in ('0', '1'):
-        monkeypatch.setenv('BIORAG_MCP_LEGACY_ALIASES', flag)
-        mcp = _build_server(corrections_stdio=True)
-        names = asyncio.run(listed_names(mcp))
-        assert names[:3] == ['recordar', 'aprender', 'consolidar']
-        assert names[5:8] == ['registrar_correccion', 'revisar_correccion', 'confirmar_correccion']
-        from core.mcp_server.server import _TOOL_PRIORITY, _LEGACY_ALIASES
+    route_tools = {'evaluar_aporte_ruta', 'revocar_ruta_provisional'}
+    for rutas in ('1', '0'):
+        monkeypatch.setenv('BIORAG_RUTA_PROVISIONAL', rutas)
+        for flag in ('0', '1'):
+            monkeypatch.setenv('BIORAG_MCP_LEGACY_ALIASES', flag)
+            mcp = _build_server(corrections_stdio=True)
+            names = asyncio.run(listed_names(mcp))
+            assert names[:3] == ['recordar', 'aprender', 'consolidar']
+            assert names[5:8] == ['registrar_correccion', 'revisar_correccion', 'confirmar_correccion']
+            from core.mcp_server.server import _TOOL_PRIORITY, _LEGACY_ALIASES
 
-        expected = _TOOL_PRIORITY + _LEGACY_ALIASES
-        assert len(expected) == len(set(expected))
-        if flag == '0':
-            expected = tuple(name for name in expected if name not in {'buscar', 'guardar'})
-        assert tuple(names) == expected
+            expected = _TOOL_PRIORITY + _LEGACY_ALIASES
+            assert len(expected) == len(set(expected))
+            if flag == '0':
+                expected = tuple(name for name in expected if name not in {'buscar', 'guardar'})
+            if rutas == '0':
+                expected = tuple(name for name in expected if name not in route_tools)
+            assert ('evaluar_aporte_ruta' in names) == (rutas == '1')
+            assert tuple(names) == expected
 
 
 def test_inicio_mcp_entrega_guia_breve_y_prompt_opcional():

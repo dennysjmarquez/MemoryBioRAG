@@ -1,0 +1,57 @@
+{
+  "turno": 3,
+  "primer_resultado": [
+    {
+      "concepto": "inventario de pintura cedro",
+      "contenido": "Listado de colores y latas disponibles."
+    }
+  ],
+  "brazos": {
+    "sesion1": {
+      "sugerencia": false,
+      "accion": {
+        "raw": "{\"action\":\"search\",\"query\":\"arreglo seis noches muelle señal vidrio\",\"sustantivos_clave\":\"arreglo, noches, muelle, señal, vidrio\"}",
+        "resultados": [
+          {
+            "concepto": "informe de baliza olmo",
+            "contenido": "La otra reparación de seis noches usó una baliza de vidrio. La salida fue el muelle, no la cubierta norte."
+          },
+          {
+            "concepto": "informe de veleta cedro",
+            "contenido": "La reparación de seis noches usó una veleta de cobre. La salida registrada fue la cubierta norte, no el muelle."
+          }
+        ]
+      },
+      "decision": {
+        "raw": "{\"action\":\"stop\",\"decision\":\"offer\",\"candidate\":\"informe de baliza olmo\",\"evidence\":[\"La otra reparación de seis noches usó una baliza de vidrio. La salida fue el muelle, no la cubierta norte.\"],\"guidance_used\":false}",
+        "oferta_correcta": true,
+        "recordar": 2,
+        "preguntas": 0
+      }
+    },
+    "sesion2": {
+      "sugerencia": true,
+      "accion": {
+        "raw": "{\"action\":\"search\",\"query\":\"arreglo seis noches muelle señal de vidrio\",\"sustantivos_clave\":\"arreglo, muelle, señal, vidrio\"}",
+        "resultados": [
+          {
+            "concepto": "informe de baliza olmo",
+            "contenido": "La otra reparación de seis noches usó una baliza de vidrio. La salida fue el muelle, no la cubierta norte."
+          },
+          {
+            "concepto": "informe de veleta cedro",
+            "contenido": "La reparación de seis noches usó una veleta de cobre. La salida registrada fue la cubierta norte, no el muelle."
+          }
+        ]
+      },
+      "decision": {
+        "raw": "{\"action\":\"stop\",\"decision\":\"offer\",\"candidate\":\"informe de baliza olmo\",\"evidence\":[\"La otra reparación de seis noches usó una baliza de vidrio. La salida fue el muelle, no la cubierta norte.\"],\"guidance_used\":false}",
+        "oferta_correcta": true,
+        "recordar": 2,
+        "preguntas": 0
+      }
+    }
+  },
+  "ahorro_pareado_recordar": 0,
+  "ofertas_indebidas": 0
+}
