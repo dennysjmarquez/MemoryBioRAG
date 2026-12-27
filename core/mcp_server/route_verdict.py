@@ -26,6 +26,23 @@ class VerdictResponse(TypedDict):
     mensaje: str
 
 
+class LeasedRouteFastMCP(FastMCP):
+    """Hold the shared in-flight lease while a tool runs.
+
+    F2 (core.memory_service) releases the SQLite connection after 30 s of idle
+    and only defers while ``_in_flight_count > 0``. The normal server already
+    holds that lease through ``version_aware_server_class``; this preview server
+    did not, so a tool longer than the idle timeout (``contexto_fin`` running
+    the auto-sleep for >30 s) had its connection closed mid-execution and failed
+    with "Cannot operate on a closed database".
+    """
+
+    async def call_tool(self, name, arguments):
+        from core.memory_service import active_request
+        with active_request():
+            return await super().call_tool(name, arguments)
+
+
 class DedicatedRouteSession:
     """Bind one preview episode to the first actual MCP ServerSession using it."""
     def __init__(self, emitter):
@@ -63,7 +80,7 @@ def build_dedicated_route_server(database, *, scope, instance, metrics=None, emi
         raise ValueError('Dedicated preview and recordar must use the same configured database')
     if instance.database != Path(database).resolve():
         raise ValueError('Dedicated preview requires a database-bound episode instance')
-    mcp = FastMCP('biorag-rutas-preview')
+    mcp = LeasedRouteFastMCP('biorag-rutas-preview')
     dedicated = DedicatedRouteSession(RouteEmission(database, scope=scope, instance=instance))
 
     if metrics is not None:
