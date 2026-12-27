@@ -196,9 +196,15 @@ def _build_server(*, corrections_stdio=False, warm_cortical=False):
     elif corrections_stdio and routes_mode == 'off':
         from core.mcp_server import route_provisional
         if os.environ.get(route_provisional.FLAG, '1') == '1':
-            provisional_routes = route_provisional.ProvisionalRoutes(
+            routes_cls = route_provisional.ProvisionalRoutes
+            if os.environ.get('BIORAG_RUTA_NAVEGACION', '0') == '1':
+                from core.mcp_server import route_navigation
+                routes_cls = route_navigation.NavigationRoutes
+            provisional_routes = routes_cls(
                 route_provisional.LocalRoutesDatabase(), mcp.get_context, automatic=True)
             route_provisional.register(mcp, provisional_routes)
+            if routes_cls is not route_provisional.ProvisionalRoutes:
+                route_navigation.register(mcp, provisional_routes)
     _mcp_synapses.register(mcp, latent_routes=latent_routes, provisional_routes=provisional_routes)
     _mcp_search.register(mcp, local_stdio=corrections_stdio, cortical_cache=cortical_cache,
                          latent_routes=latent_routes, route_emission=route_detection,

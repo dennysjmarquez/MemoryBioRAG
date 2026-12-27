@@ -1,0 +1,31 @@
+# Contrato propuesto: pase del nodo sináptico al MCP
+
+Estado: cierre de laboratorio; **no integrado ni habilitado en MCP**. No modifica el protocolo de omisión ni abre el banco reservado.
+
+## Vida de la ruta
+
+- Nace en observación cuando `feedback` recibe destino confirmado, salto útil y evidencia de la misma sesión. Puede aportar como pista en el piloto opt-in. Promoverla no implica escribir en `sinapsis`, subir pesos ni cambiar el ranking.
+- Promoción: dos reutilizaciones posteriores verificadas en sesiones nuevas y distintas, contando como máximo una por sesión y por recibo. Debe haber entrega por ruta, uso declarado y confirmación del destino; si ya llegó como resultado normal, no cuenta. La confirmación del episodio inicial no cuenta. Para el MCP, vincular el evento de uso a un recibo del servidor, no confiar en un ID declarado por el cliente.
+- Decaimiento experimental: 30 días desde el último uso válido (o creación) devuelven la ruta a observación; 60 días la retiran del lector. Una nueva reutilización válida antes del retiro refresca la vigencia. Los umbrales son parámetros iniciales de piloto, no valores calibrados. El retiro queda persistido, no revive por replay ni por reinicio; conservar traza. Revocación explícita surte efecto inmediato. La mera aparición no suma, ni una exposición sin uso se castiga.
+- Usar reloj de servidor inyectable en tests y almacenar transiciones/auditoría separadas del contenido. No borrar ni alterar campeones, nodos fuente o vínculos preexistentes. El modelo de laboratorio prueba la política con tiempo simulado; persistencia y recibos deben probarse en integración.
+
+## Competencia
+
+Filtrar por estado, vigencia del campeón y evidencia de consulta para contexto, intención y señal distintiva. Si queda un solo destino diferente, proponerlo como máximo una vez; varias rutas al mismo destino no son varios candidatos. Si quedan dos destinos distintos y ambos cumplen, abstenerse: no desempatarlos por peso, popularidad, antigüedad ni orden SQL. Una señal adicional de la pregunta puede resolver la competencia al excluir un candidato. Si el campeón ya es visible como resultado ordinario, no duplicarlo. Las entradas exactas y por `pregunta_original` y el comportamiento de omisión existentes se preservan; probar precedencias antes del pase.
+
+## Evidencia ejecutada
+
+`python -m scripts.experimentos.contrato_cierre_rutas` sobre el laboratorio existente. El caso sintético añade ocho fichas competidoras solo a una copia descartable; no toca el campeón ni la huella original. Consulta: «En Llanura, para detectar faltantes de repuestos, ¿qué usamos para separar las piezas por atracción?». Usa el lado alternativo y no contiene la formulación inicial. Top 5 ordinario idéntico y sin el campeón. Entregas por brazo (apagado, encendido, retirado, destino rival igualmente elegible, sin lado alternativo): `0, 1, 0, 0, 0`. Es un rescate exclusivo bajo presión sintética controlada, no paráfrasis semántica nueva ni delta de trabajo medido en ese fixture. Código congelado y base original intactos.
+
+## Candados antes de activar
+
+1. Adaptador aislado con flag nuevo apagado por defecto. Mismo agente y copias idénticas; solo varía el lector. No modificar búsqueda ordinaria, pesos, cortical, sinapsis ni reglas de omisión. Probar captura, sesión/orden, repetición idempotente de recibos, deduplicación, rival real, caducidad con reloj simulado, revocación y destino desactualizado en el MCP real.
+2. Demostrar migración aditiva e idempotente en copia, persistencia y reinicio; fallar cerrado en el suplemento si no se puede leer el estado. Comparar resultados ordinarios completos y ejecutar suite y Gate 921. Después, banco reservado sin ajustar la regla mirando los casos: medir búsquedas, verificaciones, preguntas, corrección y ofertas indebidas. Revisión explícita antes de habilitar.
+3. Rollback inmediato: apagar solo el flag de navegación nueva y verificar que desaparezcan sus aportes manteniendo rutas literales, resultados ordinarios y recibos históricos. Si hay que revertir binario/configuración, comprobar antes que la versión previa tolera las tablas aditivas y sus escrituras. Probar reinicio y rollback en copia con escrituras posteriores a la activación; no restaurar una base vieja sobre datos nuevos ni borrar la memoria. Sin compatibilidad verificada, mantener el flag apagado.
+
+## Invariantes de integridad del adaptador antes del piloto
+
+- **Recibo emitido y consumido por el servidor.** Vincular un ID opaco único con la sesión verificada por el servidor, identidad de ruta, generación y destino. Persistir su consumo con restricción de unicidad y aplicar el crédito en la misma transacción. Un reintento idéntico devuelve el resultado registrado sin sumar; cambiar la sesión o el destino no lo convierte en un recibo nuevo. Probar replay concurrente y tras reinicio, y el límite de un crédito por ruta y sesión verificada. Un recibo de oferta es trazabilidad, no una autorización permanente.
+- **Retiro y revocación ganan frente a feedback tardío.** Usar identidad estable de ruta, no el nombre visible, y conservar la marca persistente de revocación y la generación. Verificar estado y generación en la misma transacción que guarda o acredita. Un recibo previo no puede recrear, reactivar ni renombrar silenciosamente la ruta; no usar un upsert que sobrescriba la marca. Probar ambas intercalaciones entre revocación y feedback concurrente, incluido reinicio. El servidor deja de ofrecer tras la revocación; no puede retirar una respuesta que ya entregó al agente, pero tampoco aceptar esa respuesta como crédito nuevo.
+- **Correcciones con alcance explícito.** Una consulta sin match no es evidencia de que la ruta esté mal. Registrar por separado una oferta rechazada para esa pregunta y una revocación explícita de la ruta. No degradar por mera abstención ni modificar el campeón o los recuerdos fuente al corregir una oferta.
+- **Orden del pase.** Primero migración aditiva y rollback en copia, pruebas focales, suite completa y Gate 921; luego banco reservado intacto, con criterios fijados antes de abrirlo y sin usar sus resultados para ajustar la regla. Una oferta indebida o una regresión bloquea la habilitación. Pasar a integración en copia no autoriza piloto, despliegue ni cambios por defecto.

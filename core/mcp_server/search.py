@@ -852,9 +852,10 @@ def _recordar_impl(
                 provisional_routes.supplement(cerebro.conn, payload, query,
                                               preview_chars=None if completo else preview_chars,
                                               pregunta_original=pregunta_original)
+            extra = {"parafrasis": [p.strip() for p in (parafrasis or "").split(",") if p.strip()]} if getattr(provisional_routes, "capture", None) else {}
             provisional_routes.offer(cerebro.conn, payload, query, eligible=eligible,
                                      nouns=sustantivos_clave_exactos if sustantivos_clave_norm else "",
-                                     pregunta_original=pregunta_original)
+                                     pregunta_original=pregunta_original, **extra)
 
         if not resultados:
             if query and str(query).strip():
