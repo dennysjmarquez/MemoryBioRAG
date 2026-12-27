@@ -162,3 +162,82 @@ def test_single_word_door_and_audit_without_credit(lab):
     with closing(pilot._open()) as db:
         assert db.execute('SELECT usada,confirmada FROM navigation_door_audit_v3 WHERE id=?',(ref,)).fetchone()==(1,1)
         assert db.execute('SELECT count(*) FROM navigation_credit_v1').fetchone()==(0,)
+
+
+def test_own_reformulation_suggests_only_successful_query(lab):
+    nav, ctx, pilot, _ = lab
+    def run(q, *rows):
+        p = {'resultados': list(rows)}
+        nav.offer(None, p, q, pregunta_original=Q)
+        return p['ruta_provisional']['referencia']
+    a = run('consulta entrada')
+    b = run('intento perdido')
+    c = run('consulta exitosa', {'concepto': 'fin'})
+    v = run('fin', {'concepto': 'fin'})
+    d = dict(tipo='reformulacion_propia', senales=dict(
+        contexto='sector norte', intencion='controlar pérdidas', distintiva='por calor'),
+        saltos=[dict(siguiente=b), dict(siguiente=c)], verificacion=v)
+    with pytest.raises(ValueError):
+        nav.capture(ctx.session, 'fin', 'ruta propia', a,
+                    dict(d, saltos=d['saltos'] + [dict(siguiente=v)]))
+    with pytest.raises(ValueError):
+        nav.capture(ctx.session, 'fin', 'ruta propia', a,
+                    dict(d, saltos=[dict(siguiente=b, nodo='inventado'), dict(siguiente=c)]))
+    assert nav.capture(ctx.session, 'fin', 'ruta propia', a, d)['huella']['llegada'] == c
+    assert nav.capture(ctx.session, 'fin', 'ruta propia', a, d)['repetido']
+    with closing(pilot._open()) as db:
+        assert db.execute('SELECT tipo,texto FROM navigation_fts_v2').fetchall() == [('pregunta_original', Q)]
+    ctx.session = object()
+    with pytest.raises(ValueError):
+        nav.capture(ctx.session, 'fin', 'ruta propia', a, d)
+    ordinary = {'concepto': 'otro', 'contenido': 'sin cambios'}
+    payload = offer(nav, Q, ordinary)
+    assert payload['resultados'] == [ordinary]
+    assert 'aporte_ruta' not in payload
+    hint, = payload['pistas_navegacion']
+    assert hint['reformulacion_sugerida'] == 'consulta exitosa'
+    assert nav.assess_navigation(ctx.session, hint['referencia_pista'], 'fin', True, True)['credito'] is False
+    assert 'pistas_navegacion' not in offer(nav, 'intento perdido')
+
+
+def test_own_reformulation_controlled_call_count(lab, tmp_path):
+    """Deterministic retrieval fixture: measure hint consumption, not semantic recall."""
+    nav, ctx, pilot, _ = lab
+    def payload(q):
+        return {'resultados': [{'concepto': f'ruido{i}'} for i in range(5)] +
+                ([{'concepto': 'fin'}] if q == 'consulta exitosa' else [])}
+    def retrieve(adapter, q):
+        p = payload(q)
+        if adapter:
+            adapter.offer(None, p, q, pregunta_original=Q)
+        return p
+    refs = [retrieve(nav, q)['ruta_provisional']['referencia']
+            for q in (Q, 'intento perdido', 'consulta exitosa')]
+    nav.capture(ctx.session, 'fin', 'ruta prueba', refs[0], dict(
+        tipo='reformulacion_propia', senales=dict(contexto='sector norte',
+        intencion='controlar pérdidas', distintiva='por calor'),
+        saltos=[dict(siguiente=ref) for ref in refs[1:]]))
+    from shutil import copyfile
+    paths = [tmp_path / f'{mode}.db' for mode in ('off', 'on')]
+    for path in paths:
+        copyfile(pilot.database, path)
+    assert paths[0].read_bytes() == paths[1].read_bytes()
+    new_ctx = SimpleNamespace(session=object())
+    on = NavigationRoutes(SimpleNamespace(database=paths[1], _dbpath=lambda _: paths[1],
+                          _open=lambda: sqlite3.connect(paths[1])), lambda: new_ctx,
+                          automatic=True, contrast_enabled=False, wall=lambda: 0)
+    counts = []
+    for adapter in (None, on):
+        q, fallback = Q, iter(['intento perdido', 'consulta exitosa'])
+        calls = 0
+        while calls < 3:
+            p = retrieve(adapter, q)
+            calls += 1
+            assert p['resultados'][:5] == payload(Q)['resultados']
+            if any(r['concepto'] == 'fin' for r in p['resultados']):
+                break
+            hints = p.get('pistas_navegacion', [])
+            q = hints[0]['reformulacion_sugerida'] if hints else next(fallback)
+        assert q == 'consulta exitosa' and p['resultados'][-1]['concepto'] == 'fin'
+        counts.append(calls)
+    assert counts == [3, 2]

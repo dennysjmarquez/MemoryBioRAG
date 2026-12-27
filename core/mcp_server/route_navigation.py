@@ -45,6 +45,12 @@ def install(db):
 
 
 def index_route(db, rid, name, footprint):
+    if footprint.get('tipo') == 'reformulacion_propia':
+        first = footprint['consultas'][0]
+        db.execute('INSERT INTO navigation_fts_v2 VALUES (?,?,?,?)',
+                   (rid, 'pregunta_original', first['referencia'], first['pregunta_original']))
+        db.execute('INSERT INTO navigation_indexed_v2 VALUES (?)', (rid,))
+        return
     entries = [('nombre', '', name)]
     for turn in footprint.get('consultas', []):
         ref = turn.get('referencia', '')
@@ -165,9 +171,18 @@ class NavigationRoutes(ProvisionalRoutes):
                         original = read_active_original(db, target)
                         if original is None or original[1] != stamp:
                             continue
-                        roles = [role for role, values in json.loads(raw)['senales'].items()
+                        footprint = json.loads(raw)
+                        roles = [role for role, values in footprint['senales'].items()
                                  if any(contains(question, v) for v in values)]
                         precise = [(k, o, t) for k, o, t in evidence if contains(question, t)]
+                        if footprint.get('tipo') == 'reformulacion_propia':
+                            if precise or len(roles) == len(ROLES):
+                                candidates.setdefault(target, dict(
+                                    concepto=target, ruta=name, tipo='pista_no_confirmada',
+                                    roles=roles, _rid=rid,
+                                    coincidencias=[dict(tipo=k, origen=o, texto=t) for k,o,t in precise],
+                                    reformulacion_sugerida=footprint['consultas'][-1]['query']))
+                            continue  # A successful query is not a verified equivalence or a winner.
                         if len(roles) == len(ROLES):
                             exact.setdefault(target, (rid, original[0]))
                         if len(roles) >= 2 or any(k in {'nombre', 'pista'} or len(tokens(t)) >= 2 for k, _, t in precise):
@@ -204,6 +219,10 @@ class NavigationRoutes(ProvisionalRoutes):
             db.execute('BEGIN IMMEDIATE')
             install(db)
             sid = self._session(session)
+            kind = declaration.get('tipo', 'puente_nodo')
+            if kind not in ('puente_nodo', 'reformulacion_propia'):
+                raise ValueError('Tipo de recorrido inválido')
+            own = kind == 'reformulacion_propia'
             steps, signals = declaration['saltos'], declaration['senales']
             if not isinstance(steps, list) or not 1 <= len(steps) <= 25 or set(signals) != set(ROLES):
                 raise ValueError('Declaración inválida')
@@ -214,10 +233,25 @@ class NavigationRoutes(ProvisionalRoutes):
             if (positions != sorted(set(positions)) or any(t[0] != sid or t[4] for t in turns)
                     or target in turns[0][3] or target not in turns[-1][3]):
                 raise ValueError('Recorrido no verificable')
+            verification = None
+            if own:
+                if (any(set(p) != {'siguiente'} for p in steps)
+                        or not turns[0][2] or any(t[2] != turns[0][2] for t in turns)
+                        or any(target in t[3] for t in turns[:-1])
+                        or len({tuple(tokens(t[1])) for t in turns}) != len(turns)):
+                    raise ValueError('Reformulaciones no verificables')
+                verification = declaration.get('verificacion')
+                if verification is not None:
+                    reviewed = self.turns[verification]
+                    if (order.index(verification) <= positions[-1] or reviewed[0] != sid
+                            or reviewed[4] or target not in reviewed[3]
+                            or reviewed[2] != turns[0][2]):
+                        raise ValueError('Verificación no trazable')
             old_capture = db.execute('SELECT ruta FROM navigation_capture_v1 WHERE recuperacion=?', (refs[-1],)).fetchone()
             if old_capture:
                 existing = db.execute('SELECT * FROM navigation_route_v1 WHERE id=?', old_capture).fetchone()
-                if existing[2] != target:
+                if (existing[2] != target
+                        or (json.loads(existing[4]).get('tipo') == 'reformulacion_propia') != own):
                     raise ValueError('La recuperación ya se usó para otro destino')
                 return {'estado': lifecycle(db, existing, self.wall()), 'ruta': existing[0], 'repetido': True}
             first = turns[0][2] or turns[0][1]
@@ -226,6 +260,8 @@ class NavigationRoutes(ProvisionalRoutes):
             groups = {r: [signals[r]] for r in ROLES}
             bridges, evidence_steps = [], []
             for step, before, after in zip(steps, turns, turns[1:]):
+                if own:
+                    continue
                 node = step['nodo']
                 if node == target or not any(contains(v, step['pista']) for v in before[3].get(node, ())):
                     raise ValueError('Pista no mostrada')
@@ -244,7 +280,7 @@ class NavigationRoutes(ProvisionalRoutes):
                     groups[role].append(b)
                     bridges.append(pair)
             original = read_active_original(db, target)
-            if original is None or not bridges:
+            if original is None or (not own and not bridges):
                 raise ValueError('Sin campeón activo o puente verificable')
             key = '_'.join(tokens(name))
             if not key or db.execute('SELECT 1 FROM navigation_route_v1 WHERE nombre=?', (key,)).fetchone():
@@ -253,6 +289,8 @@ class NavigationRoutes(ProvisionalRoutes):
             footprint = dict(senales=groups, equivalencias_observadas=bridges, saltos=evidence_steps,
                              consultas=[dict(query=t[1], pregunta_original=t[2], parafrasis=t[5], referencia=r)
                                         for t,r in zip(turns,refs)])
+            if own:
+                footprint.update(tipo=kind, llegada=refs[-1], verificacion=verification)
             db.execute('INSERT INTO navigation_route_v1 VALUES (?,?,?,?,?,?,0)',
                        (rid, key, target, original[1], json.dumps(footprint), self.wall()))
             index_route(db, rid, key, footprint)
@@ -316,7 +354,13 @@ def register(mcp, routes):
                             declaracion: dict | None = None, recibido: str = '',
                             usado: bool = False, destino_confirmado: bool = False,
                             retirar: bool = False) -> dict:
-        """Capture or assess an explicitly confirmed navigation route without ordinary LTP."""
+        """Captura o evalúa rutas confirmadas sin reforzar sinapsis ordinarias.
+
+        Para reformulaciones propias: declaracion.tipo='reformulacion_propia',
+        senales literales (contexto, intencion, distintiva), saltos con solo
+        siguiente (referencia) hasta la primera llegada, y verificacion opcional
+        con la referencia de una lectura posterior. No declares nodo ni puente.
+        """
         try:
             if recibido:
                 return routes.assess_navigation(ctx.session, recibido, concepto, usado, destino_confirmado, revoke=retirar)
