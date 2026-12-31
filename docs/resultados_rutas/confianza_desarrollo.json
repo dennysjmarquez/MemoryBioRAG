@@ -1,0 +1,452 @@
+{
+  "base_drift": {
+    "compared_queries": 1080,
+    "fields_and_pagination": "not independently replayed",
+    "method": "immutable frozen base pages; supplement only",
+    "ordered_ids": 0
+  },
+  "candidate": null,
+  "passing_both": [],
+  "scenarios": {
+    "adverso": {
+      "C50": {
+        "costs": {
+          "(1, 10, 2)": "10400/9",
+          "(1, 2, 2)": "3760/9",
+          "(1, 5, 1)": "1895/3",
+          "(1, 5, 2)": "6250/9",
+          "(1, 5, 5)": "7945/9"
+        },
+        "counts": {
+          "emissions": 194,
+          "errors": 166,
+          "errors_actual": 178,
+          "hits_actual": 141,
+          "lost": 113,
+          "n": 180,
+          "new_errors": 0,
+          "retained": 28
+        },
+        "enough": true,
+        "passes": false,
+        "primary_cost": "6250/9",
+        "tables": {
+          "error": {
+            "00": 2,
+            "01": 0,
+            "10": 12,
+            "11": 166
+          },
+          "hit": {
+            "00": 39,
+            "01": 0,
+            "10": 113,
+            "11": 28
+          }
+        }
+      },
+      "C67": {
+        "costs": {
+          "(1, 10, 2)": "8410/9",
+          "(1, 2, 2)": "3290/9",
+          "(1, 5, 1)": "505",
+          "(1, 5, 2)": "5210/9",
+          "(1, 5, 5)": "7205/9"
+        },
+        "counts": {
+          "emissions": 136,
+          "errors": 128,
+          "errors_actual": 178,
+          "hits_actual": 141,
+          "lost": 133,
+          "n": 180,
+          "new_errors": 0,
+          "retained": 8
+        },
+        "enough": true,
+        "passes": false,
+        "primary_cost": "5210/9",
+        "tables": {
+          "error": {
+            "00": 2,
+            "01": 0,
+            "10": 50,
+            "11": 128
+          },
+          "hit": {
+            "00": 39,
+            "01": 0,
+            "10": 133,
+            "11": 8
+          }
+        }
+      },
+      "actual": {
+        "costs": {
+          "(1, 10, 2)": "10495/9",
+          "(1, 2, 2)": "375",
+          "(1, 5, 1)": "2015/3",
+          "(1, 5, 2)": "2015/3",
+          "(1, 5, 5)": "2015/3"
+        },
+        "counts": {
+          "emissions": 319,
+          "errors": 178,
+          "errors_actual": 178,
+          "hits_actual": 141,
+          "lost": 0,
+          "n": 180,
+          "new_errors": 0,
+          "retained": 141
+        },
+        "enough": true,
+        "passes": false,
+        "primary_cost": "2015/3",
+        "tables": {
+          "error": {
+            "00": 2,
+            "01": 0,
+            "10": 0,
+            "11": 178
+          },
+          "hit": {
+            "00": 39,
+            "01": 0,
+            "10": 0,
+            "11": 141
+          }
+        }
+      },
+      "puerta": {
+        "costs": {
+          "(1, 10, 2)": "3500/3",
+          "(1, 2, 2)": "3380/9",
+          "(1, 5, 1)": "2015/3",
+          "(1, 5, 2)": "6050/9",
+          "(1, 5, 5)": "6065/9"
+        },
+        "counts": {
+          "emissions": 318,
+          "errors": 178,
+          "errors_actual": 178,
+          "hits_actual": 141,
+          "lost": 1,
+          "n": 180,
+          "new_errors": 0,
+          "retained": 140
+        },
+        "enough": true,
+        "passes": false,
+        "primary_cost": "6050/9",
+        "tables": {
+          "error": {
+            "00": 2,
+            "01": 0,
+            "10": 0,
+            "11": 178
+          },
+          "hit": {
+            "00": 39,
+            "01": 0,
+            "10": 1,
+            "11": 140
+          }
+        }
+      }
+    },
+    "favorable": {
+      "C50": {
+        "costs": {
+          "(1, 10, 2)": "3350/9",
+          "(1, 2, 2)": "530/3",
+          "(1, 5, 1)": "740/3",
+          "(1, 5, 2)": "250",
+          "(1, 5, 5)": "260"
+        },
+        "counts": {
+          "emissions": 218,
+          "errors": 44,
+          "errors_actual": 138,
+          "hits_actual": 180,
+          "lost": 6,
+          "n": 180,
+          "new_errors": 0,
+          "retained": 174
+        },
+        "enough": true,
+        "passes": true,
+        "primary_cost": "250",
+        "tables": {
+          "error": {
+            "00": 42,
+            "01": 0,
+            "10": 94,
+            "11": 44
+          },
+          "hit": {
+            "00": 0,
+            "01": 0,
+            "10": 6,
+            "11": 174
+          }
+        }
+      },
+      "C67": {
+        "costs": {
+          "(1, 10, 2)": "455/3",
+          "(1, 2, 2)": "1205/9",
+          "(1, 5, 1)": "340/3",
+          "(1, 5, 2)": "1265/9",
+          "(1, 5, 5)": "2000/9"
+        },
+        "counts": {
+          "emissions": 135,
+          "errors": 4,
+          "errors_actual": 138,
+          "hits_actual": 180,
+          "lost": 49,
+          "n": 180,
+          "new_errors": 0,
+          "retained": 131
+        },
+        "enough": true,
+        "passes": false,
+        "primary_cost": "1265/9",
+        "tables": {
+          "error": {
+            "00": 42,
+            "01": 0,
+            "10": 134,
+            "11": 4
+          },
+          "hit": {
+            "00": 0,
+            "01": 0,
+            "10": 49,
+            "11": 131
+          }
+        }
+      },
+      "actual": {
+        "costs": {
+          "(1, 10, 2)": "2830/3",
+          "(1, 2, 2)": "330",
+          "(1, 5, 1)": "560",
+          "(1, 5, 2)": "560",
+          "(1, 5, 5)": "560"
+        },
+        "counts": {
+          "emissions": 318,
+          "errors": 138,
+          "errors_actual": 138,
+          "hits_actual": 180,
+          "lost": 0,
+          "n": 180,
+          "new_errors": 0,
+          "retained": 180
+        },
+        "enough": true,
+        "passes": false,
+        "primary_cost": "560",
+        "tables": {
+          "error": {
+            "00": 42,
+            "01": 0,
+            "10": 0,
+            "11": 138
+          },
+          "hit": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 180
+          }
+        }
+      },
+      "puerta": {
+        "costs": {
+          "(1, 10, 2)": "8050/9",
+          "(1, 2, 2)": "950/3",
+          "(1, 5, 1)": "1600/3",
+          "(1, 5, 2)": "1600/3",
+          "(1, 5, 5)": "1600/3"
+        },
+        "counts": {
+          "emissions": 310,
+          "errors": 130,
+          "errors_actual": 138,
+          "hits_actual": 180,
+          "lost": 0,
+          "n": 180,
+          "new_errors": 0,
+          "retained": 180
+        },
+        "enough": true,
+        "passes": false,
+        "primary_cost": "1600/3",
+        "tables": {
+          "error": {
+            "00": 42,
+            "01": 0,
+            "10": 8,
+            "11": 130
+          },
+          "hit": {
+            "00": 0,
+            "01": 0,
+            "10": 0,
+            "11": 180
+          }
+        }
+      }
+    },
+    "neutro": {
+      "C50": {
+        "costs": {
+          "(1, 10, 2)": "2435/3",
+          "(1, 2, 2)": "2825/9",
+          "(1, 5, 1)": "4240/9",
+          "(1, 5, 2)": "4505/9",
+          "(1, 5, 5)": "5300/9"
+        },
+        "counts": {
+          "emissions": 235,
+          "errors": 112,
+          "errors_actual": 175,
+          "hits_actual": 176,
+          "lost": 53,
+          "n": 180,
+          "new_errors": 0,
+          "retained": 123
+        },
+        "enough": true,
+        "passes": false,
+        "primary_cost": "4505/9",
+        "tables": {
+          "error": {
+            "00": 5,
+            "01": 0,
+            "10": 63,
+            "11": 112
+          },
+          "hit": {
+            "00": 4,
+            "01": 0,
+            "10": 53,
+            "11": 123
+          }
+        }
+      },
+      "C67": {
+        "costs": {
+          "(1, 10, 2)": "4525/9",
+          "(1, 2, 2)": "775/3",
+          "(1, 5, 1)": "2530/9",
+          "(1, 5, 2)": "350",
+          "(1, 5, 5)": "1670/3"
+        },
+        "counts": {
+          "emissions": 107,
+          "errors": 55,
+          "errors_actual": 175,
+          "hits_actual": 176,
+          "lost": 124,
+          "n": 180,
+          "new_errors": 0,
+          "retained": 52
+        },
+        "enough": true,
+        "passes": false,
+        "primary_cost": "350",
+        "tables": {
+          "error": {
+            "00": 5,
+            "01": 0,
+            "10": 120,
+            "11": 55
+          },
+          "hit": {
+            "00": 4,
+            "01": 0,
+            "10": 124,
+            "11": 52
+          }
+        }
+      },
+      "actual": {
+        "costs": {
+          "(1, 10, 2)": "10505/9",
+          "(1, 2, 2)": "3505/9",
+          "(1, 5, 1)": "6130/9",
+          "(1, 5, 2)": "6130/9",
+          "(1, 5, 5)": "6130/9"
+        },
+        "counts": {
+          "emissions": 351,
+          "errors": 175,
+          "errors_actual": 175,
+          "hits_actual": 176,
+          "lost": 0,
+          "n": 180,
+          "new_errors": 0,
+          "retained": 176
+        },
+        "enough": true,
+        "passes": false,
+        "primary_cost": "6130/9",
+        "tables": {
+          "error": {
+            "00": 5,
+            "01": 0,
+            "10": 0,
+            "11": 175
+          },
+          "hit": {
+            "00": 4,
+            "01": 0,
+            "10": 0,
+            "11": 176
+          }
+        }
+      },
+      "puerta": {
+        "costs": {
+          "(1, 10, 2)": "10415/9",
+          "(1, 2, 2)": "1165/3",
+          "(1, 5, 1)": "6070/9",
+          "(1, 5, 2)": "2030/3",
+          "(1, 5, 5)": "2050/3"
+        },
+        "counts": {
+          "emissions": 345,
+          "errors": 173,
+          "errors_actual": 175,
+          "hits_actual": 176,
+          "lost": 4,
+          "n": 180,
+          "new_errors": 0,
+          "retained": 172
+        },
+        "enough": true,
+        "passes": false,
+        "primary_cost": "2030/3",
+        "tables": {
+          "error": {
+            "00": 5,
+            "01": 0,
+            "10": 2,
+            "11": 173
+          },
+          "hit": {
+            "00": 4,
+            "01": 0,
+            "10": 4,
+            "11": 172
+          }
+        }
+      }
+    }
+  },
+  "sealed_opened": false,
+  "status": "no activable todavía"
+}

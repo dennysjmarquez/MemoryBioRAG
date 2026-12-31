@@ -1,0 +1,53 @@
+{
+  "turno": 2,
+  "primer_resultado": [
+    {
+      "concepto": "inventario de brochas jade",
+      "contenido": "Listado de brochas y repuestos."
+    }
+  ],
+  "brazos": {
+    "sesion1": {
+      "sugerencia": true,
+      "accion": {
+        "raw": "{\"action\":\"search\",\"query\":\"registro de bombeo jade revisión cuatro días agua sin motor pasillo este\",\"sustantivos_clave\":\"registro, bombeo, agua, pasillo\"}",
+        "resultados": [
+          {
+            "concepto": "registro de bombeo jade",
+            "contenido": "La inspección de cuatro días revisó una bomba de mano en la galería oriental, no en el patio."
+          }
+        ]
+      },
+      "decision": {
+        "raw": "{\"action\":\"stop\",\"decision\":\"offer\",\"candidate\":\"registro de bombeo jade\",\"evidence\":[\"La inspección de cuatro días revisó una bomba de mano en la galería oriental, no en el patio.\"],\"guidance_used\":true}",
+        "oferta_correcta": true,
+        "recordar": 2,
+        "preguntas": 0
+      }
+    },
+    "sesion2": {
+      "sugerencia": false,
+      "accion": {
+        "raw": "{\"action\":\"search\",\"query\":\"revisión cuatro días agua sin motor pasillo este\",\"sustantivos_clave\":\"revisión, agua, pasillo, motor\"}",
+        "resultados": [
+          {
+            "concepto": "registro de válvula ópalo",
+            "contenido": "La otra inspección de cuatro días revisó una válvula de rueda en el patio, no en la galería oriental."
+          },
+          {
+            "concepto": "registro de bombeo jade",
+            "contenido": "La inspección de cuatro días revisó una bomba de mano en la galería oriental, no en el patio."
+          }
+        ]
+      },
+      "decision": {
+        "raw": "{\"action\":\"stop\",\"decision\":\"offer\",\"candidate\":\"registro de bombeo jade\",\"evidence\":[\"La inspección de cuatro días revisó una bomba de mano en la galería oriental, no en el patio.\"],\"guidance_used\":false}",
+        "oferta_correcta": true,
+        "recordar": 2,
+        "preguntas": 0
+      }
+    }
+  },
+  "ahorro_pareado_recordar": 0,
+  "ofertas_indebidas": 0
+}

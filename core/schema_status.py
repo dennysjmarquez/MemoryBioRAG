@@ -137,6 +137,7 @@ def inspect_database(
         "missing_objects": [],
         "missing_columns": {},
         "schema_check": "not_run",
+        "correction_routes_schema": "not_run",
         "integrity_check": "not_run",
         "foreign_key_check": "not_run",
     }
@@ -159,6 +160,14 @@ def inspect_database(
                     error=f"SCHEMA_NEWER_THAN_CODE: database schema version {schema_version} > code version {CURRENT_SCHEMA_VERSION}"
                 )
                 return result
+
+            from core.memory.correction_routes import verify_route_schema
+            try:
+                verify_route_schema(db)
+            except ValueError:
+                result['correction_routes_schema'] = 'not_prepared'
+            else:
+                result['correction_routes_schema'] = 'ok'
 
             objects = expected_objects if expected_objects is not None else expected_core_schema()
             actual_rows = db.execute(

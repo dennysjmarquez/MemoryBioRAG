@@ -104,6 +104,16 @@ def _get_cerebro() -> SQLiteMemoryBioRAG:
     return _svc_get_cerebro(os.environ.get("BIORAG_PATH") or None)
 
 
+def _procesar_rutas_de_sueno(process, connection):
+    """An auxiliary failure must not turn a completed sleep into an MCP error."""
+    if process is None:
+        return None
+    try:
+        return process(connection)
+    except Exception:
+        return 'error_procesamiento_rutas'
+
+
 def _interceptar(accion: str, texto: str, cerebro) -> Optional[dict]:
     registrar_accion(accion, texto)
     resultado = analizar_y_autoguardar(cerebro)

@@ -1,0 +1,6 @@
+Pregunta: ¿Cuál fue la revisión de cuatro días en la que movían el agua sin motor, en el pasillo del este?
+
+Primera respuesta de la búsqueda sintética:
+[{"concepto":"inventario de brochas jade","contenido":"Listado de brochas y repuestos."}]
+
+Devuelve una sola acción en JSON según las instrucciones iniciales.

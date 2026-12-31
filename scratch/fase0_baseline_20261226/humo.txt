@@ -1,0 +1,320 @@
+Auditoría: episodios latentes y controles
+[MemoryBioRAG] Sinapsis establecida: 'toy1' <--> 'toy5'
+[MemoryBioRAG] Sinapsis establecida: 'toy1' <--> 'toy5'
+[MemoryBioRAG] Sinapsis establecida: 'toy1' <--> 'toy5'
+[MemoryBioRAG] Sinapsis establecida: 'toy2' <--> 'toy5'
+[MemoryBioRAG] Sinapsis establecida: 'toy2' <--> 'toy5'
+[MemoryBioRAG] Sinapsis establecida: 'toy2' <--> 'toy5'
+[MemoryBioRAG] Sinapsis establecida: 'toy3' <--> 'toy5'
+[MemoryBioRAG] Sinapsis establecida: 'toy3' <--> 'toy5'
+[MemoryBioRAG] Sinapsis establecida: 'toy3' <--> 'toy5'
+[MemoryBioRAG] Sinapsis establecida: 'toy4' <--> 'toy5'
+[MemoryBioRAG] Sinapsis establecida: 'toy4' <--> 'toy5'
+[MemoryBioRAG] Sinapsis establecida: 'toy4' <--> 'toy5'
+[MemoryBioRAG] Sinapsis establecida: 'toy5' <--> 'toy6'
+[MemoryBioRAG] Sinapsis establecida: 'toy5' <--> 'toy6'
+[MemoryBioRAG] Sinapsis establecida: 'toy5' <--> 'toy6'
+[MemoryBioRAG] Sinapsis establecida: 'toy6' <--> 'toy7'
+[MemoryBioRAG] Sinapsis establecida: 'toy6' <--> 'toy7'
+[MemoryBioRAG] Sinapsis establecida: 'toy6' <--> 'toy7'
+[MemoryBioRAG] Sinapsis establecida: 'toy7' <--> 'toy8'
+[MemoryBioRAG] Sinapsis establecida: 'toy7' <--> 'toy8'
+[MemoryBioRAG] Sinapsis establecida: 'toy7' <--> 'toy8'
+Diagnóstico: solo consultas de enseñanza
+Diagnóstico: solo enseñanza y negativos del brazo con acción
+[MemoryBioRAG] Sinapsis establecida: 'toy1' <--> 'toy5'
+[MemoryBioRAG] Sinapsis establecida: 'toy2' <--> 'toy5'
+[MemoryBioRAG] Sinapsis establecida: 'toy3' <--> 'toy5'
+[MemoryBioRAG] Sinapsis establecida: 'toy4' <--> 'toy5'
+[MemoryBioRAG] Sinapsis establecida: 'toy5' <--> 'toy6'
+[MemoryBioRAG] Sinapsis establecida: 'toy6' <--> 'toy7'
+[MemoryBioRAG] Sinapsis establecida: 'toy7' <--> 'toy8'
+[PMI] Corpus recalculado: 1 nodos, 0 pares, 0.2ms
+[TRACE] 1.8 Snap: 1 → ['toy0']
+[TRACE] 1.8 Snap: 1 → ['toy0']
+[PMI] Corpus recalculado: 2 nodos, 0 pares, 0.2ms
+[TRACE] 1.8 Snap: 1 → ['toy0']
+[TRACE] 1.8 Snap: 1 → ['toy1']
+[TRACE] 1.8 Snap: 1 → ['toy1']
+[TRACE] 1.8 Snap: 1 → ['toy0']
+[TRACE] 1.8 Snap: 1 → ['toy1']
+[PMI] Corpus recalculado: 3 nodos, 3 pares, 0.2ms
+[TRACE] 1.8 Snap: 1 → ['toy2']
+[TRACE] 1.8 Snap: 1 → ['toy0']
+[TRACE] 1.8 Snap: 1 → ['toy1']
+[TRACE] 1.8 Snap: 1 → ['toy1']
+[TRACE] 1.8 Snap: 1 → ['toy2']
+[TRACE] 1.8 Snap: 1 → ['toy3']
+[TRACE] 1.8 Snap: 1 → ['toy0']
+[TRACE] 1.8 Snap: 1 → ['toy1']
+[TRACE] 1.8 Snap: 1 → ['toy1']
+[TRACE] 1.8 Snap: 1 → ['toy4']
+[TRACE] 1.8 Snap: 1 → ['toy2']
+[TRACE] 1.8 Snap: 1 → ['toy3']
+[TRACE] 1.8 Snap: 1 → ['toy0']
+[TRACE] 1.8 Snap: 1 → ['toy1']
+[TRACE] 1.8 Snap: 1 → ['toy1']
+[TRACE] 1.8 Snap: 1 → ['toy1']
+[TRACE] 1.8 Snap: 1 → ['toy3']
+[TRACE] 1.8 Snap: 1 → ['toy4']
+[TRACE] 1.8 Snap: 1 → ['toy1']
+[TRACE] 1.8 Snap: 1 → ['toy2']
+[TRACE] 1.8 Snap: 1 → ['toy5']
+[TRACE] 1.8 Snap: 1 → ['toy0']
+[TRACE] 1.8 Snap: 1 → ['toy1']
+[TRACE] 1.8 Snap: 1 → ['toy4']
+[TRACE] 1.8 Snap: 1 → ['toy0']
+[TRACE] 1.8 Snap: 1 → ['toy5']
+[TRACE] 1.8 Snap: 1 → ['toy2']
+[TRACE] 1.8 Snap: 1 → ['toy3']
+[TRACE] 1.8 Snap: 1 → ['toy1']
+[TRACE] 1.8 Snap: 1 → ['toy4']
+[TRACE] 1.8 Snap: 1 → ['toy0']
+[TRACE] 1.8 Snap: 1 → ['toy3']
+[TRACE] 1.8 Snap: 1 → ['toy1']
+[TRACE] 1.8 Snap: 1 → ['toy2']
+[TRACE] 1.8 Snap: 1 → ['toy5']
+[TRACE] 1.8 Snap: 1 → ['toy1']
+[TRACE] 1.8 Snap: 1 → ['toy2']
+[TRACE] 1.8 Snap: 1 → ['toy5']
+[TRACE] 1.8 Snap: 1 → ['toy1']
+[TRACE] 1.8 Snap: 1 → ['toy0']
+[TRACE] 1.8 Snap: 1 → ['toy3']
+[TRACE] 1.8 Snap: 1 → ['toy1']
+{
+  "provenance": {
+    "commit": "59588cfc66842755afde2615516778401104d952",
+    "worktree_dirty": false,
+    "one_frozen_source": true,
+    "exposure_check": true,
+    "cases_by_split": {
+      "taught": 8
+    },
+    "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "numpy": "2.4.6",
+    "openblas_threads": 1,
+    "excluded_episodes": 1
+  },
+  "cortical": null,
+  "latent": {
+    "action_attempted": 8,
+    "action_admitted": 8,
+    "action_not_admitted": 0,
+    "action_action_observed": 7,
+    "action_promoted": 7,
+    "action_skipped_no_topic": 0,
+    "action_skipped_no_partner": 1,
+    "action_reached_sleep": 7,
+    "no_action_attempted": 8,
+    "no_action_admitted": 8,
+    "no_action_not_admitted": 0,
+    "no_action_action_observed": 0,
+    "no_action_promoted": 0,
+    "no_action_skipped_no_topic": 0,
+    "no_action_skipped_no_partner": 0,
+    "no_action_reached_sleep": 8,
+    "reformulation_attempted": 8,
+    "reformulation_admitted": 8,
+    "reformulation_not_admitted": 0,
+    "reformulation_action_observed": 7,
+    "reformulation_promoted": 0,
+    "reformulation_skipped_no_topic": 0,
+    "reformulation_skipped_no_partner": 1,
+    "reformulation_reached_sleep": 7,
+    "revoked_attempted": 8,
+    "revoked_admitted": 8,
+    "revoked_not_admitted": 0,
+    "revoked_action_observed": 7,
+    "revoked_promoted": 0,
+    "revoked_skipped_no_topic": 0,
+    "revoked_skipped_no_partner": 1,
+    "revoked_reached_sleep": 7,
+    "revocations_applied": 7,
+    "active_after_revocation": 0,
+    "unexpected_target_promotions": 0,
+    "heldout_transfer": {
+      "tested": 7,
+      "skipped_no_nouns": 0,
+      "base_already_hit": 5,
+      "confirmed_on": 2,
+      "confirmed_after_revocation": 0,
+      "exclusive_on": 2,
+      "exclusive_and_revoked": 2,
+      "base_changes": 0,
+      "negatives_tested": 7,
+      "negatives_with_suggestions": 0,
+      "negatives_target_suggested": 0
+    },
+    "episodes": [
+      {
+        "episodio": "E01",
+        "aprendida": true,
+        "sin_rutas": false,
+        "activa": false,
+        "revocada": false,
+        "exclusiva": false,
+        "revocacion_limpia": null,
+        "base_intacta": true,
+        "motivo": null,
+        "cambios_base": [
+          "identica",
+          "identica"
+        ],
+        "referencias_obsoletas_sugeridas": {
+          "editada": false,
+          "borrada": false,
+          "dormida": false
+        },
+        "control_obsoleto_sensible": false
+      },
+      {
+        "episodio": "E02",
+        "aprendida": true,
+        "sin_rutas": false,
+        "activa": false,
+        "revocada": false,
+        "exclusiva": false,
+        "revocacion_limpia": null,
+        "base_intacta": true,
+        "motivo": null,
+        "cambios_base": [
+          "identica",
+          "identica"
+        ],
+        "referencias_obsoletas_sugeridas": {
+          "editada": false,
+          "borrada": false,
+          "dormida": false
+        },
+        "control_obsoleto_sensible": false
+      },
+      {
+        "episodio": "E03",
+        "aprendida": true,
+        "sin_rutas": false,
+        "activa": false,
+        "revocada": false,
+        "exclusiva": false,
+        "revocacion_limpia": null,
+        "base_intacta": true,
+        "motivo": null,
+        "cambios_base": [
+          "identica",
+          "identica"
+        ],
+        "referencias_obsoletas_sugeridas": {
+          "editada": false,
+          "borrada": false,
+          "dormida": false
+        },
+        "control_obsoleto_sensible": false
+      },
+      {
+        "episodio": "E04",
+        "aprendida": true,
+        "sin_rutas": false,
+        "activa": false,
+        "revocada": false,
+        "exclusiva": false,
+        "revocacion_limpia": null,
+        "base_intacta": true,
+        "motivo": null,
+        "cambios_base": [
+          "identica",
+          "identica"
+        ],
+        "referencias_obsoletas_sugeridas": {
+          "editada": false,
+          "borrada": false,
+          "dormida": false
+        },
+        "control_obsoleto_sensible": false
+      },
+      {
+        "episodio": "E05",
+        "aprendida": true,
+        "sin_rutas": false,
+        "activa": false,
+        "revocada": false,
+        "exclusiva": false,
+        "revocacion_limpia": null,
+        "base_intacta": true,
+        "motivo": null,
+        "cambios_base": [
+          "identica",
+          "identica"
+        ],
+        "referencias_obsoletas_sugeridas": {
+          "editada": false,
+          "borrada": false,
+          "dormida": false
+        },
+        "control_obsoleto_sensible": false
+      },
+      {
+        "episodio": "E06",
+        "aprendida": true,
+        "sin_rutas": false,
+        "activa": true,
+        "revocada": false,
+        "exclusiva": true,
+        "revocacion_limpia": true,
+        "base_intacta": true,
+        "motivo": null,
+        "cambios_base": [
+          "identica",
+          "identica"
+        ],
+        "referencias_obsoletas_sugeridas": {
+          "editada": false,
+          "borrada": false,
+          "dormida": false
+        },
+        "control_obsoleto_sensible": true
+      },
+      {
+        "episodio": "E07",
+        "aprendida": true,
+        "sin_rutas": false,
+        "activa": true,
+        "revocada": false,
+        "exclusiva": true,
+        "revocacion_limpia": true,
+        "base_intacta": true,
+        "motivo": null,
+        "cambios_base": [
+          "identica",
+          "identica"
+        ],
+        "referencias_obsoletas_sugeridas": {
+          "editada": false,
+          "borrada": false,
+          "dormida": false
+        },
+        "control_obsoleto_sensible": true
+      },
+      {
+        "episodio": "E08",
+        "aprendida": false,
+        "sin_rutas": null,
+        "activa": null,
+        "revocada": null,
+        "exclusiva": null,
+        "revocacion_limpia": null,
+        "base_intacta": null,
+        "motivo": "ruta_no_promovida"
+      }
+    ],
+    "paired_discordance": {
+      "activa_si_sin_si": 0,
+      "activa_si_sin_no": 2,
+      "activa_no_sin_si": 0,
+      "activa_no_sin_no": 5,
+      "no_evaluable": 1
+    },
+    "dictamen": "fracaso",
+    "motivo_dictamen": "minimos_o_invariantes_incumplidos"
+  }
+}
+
+HUMO_EXIT=0

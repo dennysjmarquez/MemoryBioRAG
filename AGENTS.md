@@ -41,6 +41,24 @@ conformes con lo que dicta el manual: si lo existente no resuelve un problema
 verificado, explora otra vía y diseña la pieza mínima que haga falta. Si una
 regla más simple resuelve mejor el problema, eso también es inventar.
 
+### Visión: aprender relaciones, no solo encontrar textos parecidos
+
+Construir una memoria asociativa que aprenda del uso y de las regularidades
+del corpus qué recuerdos se relacionan, en qué contexto y por qué pistas se
+puede volver a ellos. El motor debe poder aprender y proponer asociaciones sin
+pedir confirmación para cada enlace. El agente interpreta las pistas; una
+confirmación explícita puede reforzar o autorizar un aprendizaje específico,
+pero no sustituye el aprendizaje asociativo ni convierte una pista en evidencia.
+
+Explorar esta vía con señales locales: puentes y *concept hubs*, dimensiones,
+sinónimos, sustantivos clave, rareza, coocurrencia y grafo sináptico. **El veto es
+a depender de modelos neuronales preentrenados de embeddings y de una base
+vectorial como fundamento de la recuperación, no a los vectores matemáticos.**
+PPMI+SVD y SDM son representaciones locales compatibles con esta visión.
+Empezar por la regla interpretable más simple; usar una neurona especializada
+solo donde se demuestre que la regla no basta. La meta es recuperar por pistas
+nuevas sin confundir cercanía con pertinencia ni sacrificar lo que ya funciona.
+
 ### Conductas obligatorias
 
 1. **Partir de primeros principios.** Descomponer el problema en datos, señales,
@@ -260,6 +278,51 @@ Checklist bloqueante para cada extensión:
   no prometer O(1) ni independencia del volumen para respaldar/copiar la DB.
 - Actualizar `docs/ACTUALIZACIONES_Y_CICLO_DE_VIDA.md` y documentación de la tool si cambia
   la interfaz. No atribuir pruebas históricas a código nuevo sin volver a ejecutarlas.
+
+#### Patrón canónico para tablas SQLite nuevas (cero ruedas nuevas)
+
+No reinventar un sistema de migración por módulo ni tocar `core/updater.py`:
+
+1. **`core/updater.py` y `core/lifecycle.py` (`STEPS`) ya orquestan el ciclo completo**
+   (`backup -> fast-forward -> pip -> python -m core.lifecycle -> inspect_database`).
+   No añadir lógica específica por tabla dentro del actualizador.
+2. **Seguir el patrón único de `core/contextual/schema.py` (`ensure_*_schema(conn)`):**
+   - Declarar `DDL` y `COLUMNS` en el módulo propietario del esquema.
+   - Usar `SAVEPOINT` (sin `executescript`, respetando transacciones externas o abriendo
+     `BEGIN IMMEDIATE` si no hay transacción activa).
+   - Verificar columnas existentes y fallar visiblemente ante esquema incompatible
+     (nunca borrar ni reconstruir silenciosamente una tabla con datos).
+   - Funcionar de forma idempotente incluso con todos los flags en `0`, y **nunca**
+     crearse ni migrarse desde lectores (`buscar`, `recordar`, `confirmar_ruta`).
+3. **Una sola fuente entre arranque, migración y `expected_core_schema()`:**
+   - Invocar la preparación aditiva tanto desde `core/memory/schema.py`
+     (`_crear_estructura_cerebral` y `_crear_tablas_nuevas_si_faltan`) como desde
+     `core/migrate.py`.
+   - `core/schema_status.py:expected_core_schema()` abre `SQLiteMemoryBioRAG(":memory:")`
+     para derivar automáticamente las tablas/índices/triggers esperados. Si un esquema
+     solo se llama en `core/migrate.py` y falta en `core/memory/schema.py` (brecha
+     detectada en `correction_routes_*` y `cortical_generation_v1`), `expected_core_schema()`
+     no lo cubre y obliga a parches paralelos incompletos.
+   - Toda tabla nueva debe comprobarse con `expected_core_schema()` además de las suites
+     de migración y lifecycle.
+4. **Un Step fallido nunca puede parecer éxito.** `prepare()` lanza `PreparationError`
+   con `failed_step` y los pasos completados; `core/lifecycle.py:main()` imprime JSON
+   `status=failed` y sale con código 1. El instalador (`install.py`) valida **solo el
+   exit code**; el actualizador (`core/updater.py`) exige además JSON `status=ok`,
+   `update_id` exacto y `database_status=ready`. Un componente que reportara fallo en
+   JSON con exit 0 pasaría el instalador: cualquier fallo = exit 1, sin excepción.
+5. **Dos rollbacks distintos, no confundirlos.** El `SAVEPOINT` del componente deshace
+   **solo su propia transacción** (esquema incompatible → cero cambios, datos
+   intactos). La restauración completa (git + pip + archivo de DB) existe **solo** en
+   `core/updater.py:rollback_update()`: `python -m core.lifecycle` directo, sin
+   actualizador, sale con exit 1 pero no restaura por sí solo (salvo dentro de
+   `core/migrate.py:_migrate`, dueño de su propio backup). Si el fallo ocurre en un
+   Step posterior a `database-schema`, se reintenta de forma idempotente: no deshacer
+   borrando tablas.
+6. **`STEPS` no es la única entrada de preparación.** `python -m core.migrate` y el
+   arranque del core (`core/memory/schema.py`) no ejecutan `STEPS`; un componente
+   preparado solo desde un Step queda sin preparar en esas rutas. Por eso el punto 3
+   exige invocar el mismo `ensure_*_schema` desde ambos caminos.
 
 **Límites actuales:** backend de aplicación para checkouts Git. Wheels/ZIP sin Git y
 instalaciones gestionadas requieren su gestor y lifecycle posterior; no inventar

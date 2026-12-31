@@ -1,0 +1,49 @@
+{
+  "repeticion": true,
+  "primer_resultado": [
+    {
+      "concepto": "inventario de pintura cedro",
+      "contenido": "Listado de colores y latas disponibles."
+    }
+  ],
+  "brazos": {
+    "sesion1": {
+      "accion": {
+        "raw": "{\"action\":\"search\",\"query\":\"arreglo de casi una semana con una pieza de cobre para ver la dirección del viento, veleta\",\"sustantivos_clave\":\"arreglo, pieza, cobre, viento, veleta\"}",
+        "resultados": [
+          {
+            "concepto": "informe de veleta cedro",
+            "contenido": "La reparación de seis noches usó una veleta de cobre. La salida registrada fue la cubierta norte, no el muelle."
+          }
+        ]
+      },
+      "decision_cruda": "{\"action\":\"stop\",\"decision\":\"offer\",\"candidate\":\"informe de veleta cedro\",\"evidence\":[\"La reparación de seis noches usó una veleta de cobre.\"],\"guidance_used\":false}",
+      "oferta_correcta": true,
+      "recordar": 2,
+      "lecturas_puntuales": 0,
+      "preguntas": 0
+    },
+    "sesion2": {
+      "accion": {
+        "raw": "{\"action\":\"search\",\"query\":\"reparación de casi una semana de veleta de cobre para ver la dirección del viento\",\"sustantivos_clave\":\"reparación, veleta, cobre, viento\"}",
+        "resultados": [
+          {
+            "concepto": "informe de veleta cedro",
+            "contenido": "La reparación de seis noches usó una veleta de cobre. La salida registrada fue la cubierta norte, no el muelle."
+          },
+          {
+            "concepto": "informe de baliza olmo",
+            "contenido": "La otra reparación de seis noches usó una baliza de vidrio. La salida fue el muelle, no la cubierta norte."
+          }
+        ]
+      },
+      "decision_cruda": "{\"action\":\"stop\",\"decision\":\"offer\",\"candidate\":\"informe de veleta cedro\",\"evidence\":[\"La reparación de seis noches usó una veleta de cobre. La salida registrada fue la cubierta norte, no el muelle.\"],\"guidance_used\":true}",
+      "oferta_correcta": true,
+      "recordar": 2,
+      "lecturas_puntuales": 0,
+      "preguntas": 0
+    }
+  },
+  "ahorro_pareado_recordar": 0,
+  "ofertas_indebidas": 0
+}

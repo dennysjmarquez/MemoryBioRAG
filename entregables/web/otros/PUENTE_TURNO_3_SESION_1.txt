@@ -1,0 +1,6 @@
+Pregunta: ¿Cuál fue el arreglo de seis noches que salió por el muelle y usó la señal de vidrio, no el de la cubierta norte?
+
+Primera respuesta de la búsqueda sintética:
+[{"concepto":"inventario de pintura cedro","contenido":"Listado de colores y latas disponibles."}]
+
+Devuelve una sola acción en JSON según las instrucciones iniciales.

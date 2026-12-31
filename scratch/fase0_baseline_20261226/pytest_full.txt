@@ -1,0 +1,154 @@
+...................................................................... [  4%]
+........................................................................ [  9%]
+..................................................................... [ 13%]
+.................................................................... [ 18%]
+........................................................................ [ 23%]
+........................................................................ [ 27%]
+........................................................................ [ 32%]
+........................................................................ [ 37%]
+........................................................................ [ 42%]
+........................................................................ [ 46%]
+........................................................................ [ 51%]
+........................................................................ [ 56%]
+........................................................................ [ 61%]
+........................................................................ [ 65%]
+....................................................... [ 69%]
+..................................................FF.................... [ 74%]
+........................................................................ [ 78%]
+..................................................................... [ 83%]
+........................................................................ [ 88%]
+....................Timeout (0:05:00)!
+Thread 0x000073c9fb6ff080 (most recent call first):
+  File "/usr/lib/python3.12/selectors.py", line 415 in select
+  File "/usr/lib/python3.12/subprocess.py", line 2115 in _communicate
+  File "/usr/lib/python3.12/subprocess.py", line 1209 in communicate
+  File "/usr/lib/python3.12/subprocess.py", line 550 in run
+  File "/mnt/recursos_compartidos_y_otros/MemoryBioRAG/tests/test_update_e2e_hardening.py", line 75 in isolated_runner
+  File "/mnt/recursos_compartidos_y_otros/MemoryBioRAG/core/updater.py", line 583 in apply
+  File "/mnt/recursos_compartidos_y_otros/MemoryBioRAG/tests/test_update_e2e_hardening.py", line 86 in test_two_consecutive_updates_leave_git_status_clean
+  File "/usr/lib/python3.12/unittest/case.py", line 589 in _callTestMethod
+  File "/usr/lib/python3.12/unittest/case.py", line 634 in run
+  File "/usr/lib/python3.12/unittest/case.py", line 690 in __call__
+  File "/home/dennys/.local/lib/python3.12/site-packages/_pytest/unittest.py", line 410 in runtest
+  File "/home/dennys/.local/lib/python3.12/site-packages/_pytest/runner.py", line 184 in pytest_runtest_call
+  File "/home/dennys/.local/lib/python3.12/site-packages/pluggy/_callers.py", line 121 in _multicall
+  File "/home/dennys/.local/lib/python3.12/site-packages/pluggy/_manager.py", line 120 in _hookexec
+  File "/home/dennys/.local/lib/python3.12/site-packages/pluggy/_hooks.py", line 512 in __call__
+  File "/home/dennys/.local/lib/python3.12/site-packages/_pytest/runner.py", line 250 in <lambda>
+  File "/home/dennys/.local/lib/python3.12/site-packages/_pytest/runner.py", line 361 in from_call
+  File "/home/dennys/.local/lib/python3.12/site-packages/_pytest/runner.py", line 249 in call_and_report
+  File "/home/dennys/.local/lib/python3.12/site-packages/_pytest/runner.py", line 139 in runtestprotocol
+  File "/home/dennys/.local/lib/python3.12/site-packages/_pytest/runner.py", line 118 in pytest_runtest_protocol
+  File "/home/dennys/.local/lib/python3.12/site-packages/pluggy/_callers.py", line 121 in _multicall
+  File "/home/dennys/.local/lib/python3.12/site-packages/pluggy/_manager.py", line 120 in _hookexec
+  File "/home/dennys/.local/lib/python3.12/site-packages/pluggy/_hooks.py", line 512 in __call__
+  File "/home/dennys/.local/lib/python3.12/site-packages/_pytest/main.py", line 408 in pytest_runtestloop
+  File "/home/dennys/.local/lib/python3.12/site-packages/pluggy/_callers.py", line 121 in _multicall
+  File "/home/dennys/.local/lib/python3.12/site-packages/pluggy/_manager.py", line 120 in _hookexec
+  File "/home/dennys/.local/lib/python3.12/site-packages/pluggy/_hooks.py", line 512 in __call__
+  File "/home/dennys/.local/lib/python3.12/site-packages/_pytest/main.py", line 384 in _main
+  File "/home/dennys/.local/lib/python3.12/site-packages/_pytest/main.py", line 330 in wrap_session
+  File "/home/dennys/.local/lib/python3.12/site-packages/_pytest/main.py", line 377 in pytest_cmdline_main
+  File "/home/dennys/.local/lib/python3.12/site-packages/pluggy/_callers.py", line 121 in _multicall
+  File "/home/dennys/.local/lib/python3.12/site-packages/pluggy/_manager.py", line 120 in _hookexec
+  File "/home/dennys/.local/lib/python3.12/site-packages/pluggy/_hooks.py", line 512 in __call__
+  File "/home/dennys/.local/lib/python3.12/site-packages/_pytest/config/__init__.py", line 229 in _main
+  File "/home/dennys/.local/lib/python3.12/site-packages/_pytest/config/__init__.py", line 253 in _console_main
+  File "/home/dennys/.local/lib/python3.12/site-packages/pytest/__main__.py", line 9 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main
+.............................................. [ 92%]
+...................................................................... [ 97%]
+...........................................                              [100%]
+=================================== FAILURES ===================================
+_____________ test_route_cycle_from_real_search_through_revocation _____________
+  + Exception Group Traceback (most recent call last):
+  |   File "/mnt/recursos_compartidos_y_otros/MemoryBioRAG/tests/test_route_phase_a.py", line 106, in test_route_cycle_from_real_search_through_revocation
+  |     _run_route_cycle(tmp_path, monkeypatch, capsys, expanded=False)
+  |   File "/mnt/recursos_compartidos_y_otros/MemoryBioRAG/tests/test_route_phase_a.py", line 100, in _run_route_cycle
+  |     return before, asyncio.run(scenario())
+  |                    ^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+  |     return runner.run(main)
+  |            ^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+  |     return self._loop.run_until_complete(task)
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+  |     return future.result()
+  |            ^^^^^^^^^^^^^^^
+  |   File "/mnt/recursos_compartidos_y_otros/MemoryBioRAG/tests/test_route_phase_a.py", line 55, in scenario
+  |     async with create_connected_server_and_client_session(server) as client:
+  |   File "/usr/lib/python3.12/contextlib.py", line 231, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/home/dennys/.local/lib/python3.12/site-packages/mcp/shared/memory.py", line 73, in create_connected_server_and_client_session
+  |     async with anyio.create_task_group() as tg:
+  |   File "/home/dennys/.local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 799, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "/home/dennys/.local/lib/python3.12/site-packages/mcp/shared/memory.py", line 84, in create_connected_server_and_client_session
+    |     async with ClientSession(
+    |   File "/home/dennys/.local/lib/python3.12/site-packages/mcp/shared/session.py", line 238, in __aexit__
+    |     return await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/dennys/.local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 799, in __aexit__
+    |     raise BaseExceptionGroup(
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "/home/dennys/.local/lib/python3.12/site-packages/mcp/shared/memory.py", line 96, in create_connected_server_and_client_session
+      |     yield client_session
+      |   File "/mnt/recursos_compartidos_y_otros/MemoryBioRAG/tests/test_route_phase_a.py", line 70, in scenario
+      |     assert target in [row['concepto'] for row in after['sugerencias_confirmadas']]
+      | AssertionError: assert 'principio_dimensiones_genericas_no_nicho' in []
+      +------------------------------------
+______________ test_prepared_reference_survives_irrelevant_growth ______________
+  + Exception Group Traceback (most recent call last):
+  |   File "/mnt/recursos_compartidos_y_otros/MemoryBioRAG/tests/test_route_phase_a.py", line 119, in test_prepared_reference_survives_irrelevant_growth
+  |     n_base, baseline = _run_route_cycle(tmp_path, monkeypatch, capsys, expanded=False, source=prepared)
+  |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/mnt/recursos_compartidos_y_otros/MemoryBioRAG/tests/test_route_phase_a.py", line 100, in _run_route_cycle
+  |     return before, asyncio.run(scenario())
+  |                    ^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+  |     return runner.run(main)
+  |            ^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+  |     return self._loop.run_until_complete(task)
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+  |     return future.result()
+  |            ^^^^^^^^^^^^^^^
+  |   File "/mnt/recursos_compartidos_y_otros/MemoryBioRAG/tests/test_route_phase_a.py", line 55, in scenario
+  |     async with create_connected_server_and_client_session(server) as client:
+  |   File "/usr/lib/python3.12/contextlib.py", line 231, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "/home/dennys/.local/lib/python3.12/site-packages/mcp/shared/memory.py", line 73, in create_connected_server_and_client_session
+  |     async with anyio.create_task_group() as tg:
+  |   File "/home/dennys/.local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 799, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "/home/dennys/.local/lib/python3.12/site-packages/mcp/shared/memory.py", line 84, in create_connected_server_and_client_session
+    |     async with ClientSession(
+    |   File "/home/dennys/.local/lib/python3.12/site-packages/mcp/shared/session.py", line 238, in __aexit__
+    |     return await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/dennys/.local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 799, in __aexit__
+    |     raise BaseExceptionGroup(
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Traceback (most recent call last):
+      |   File "/home/dennys/.local/lib/python3.12/site-packages/mcp/shared/memory.py", line 96, in create_connected_server_and_client_session
+      |     yield client_session
+      |   File "/mnt/recursos_compartidos_y_otros/MemoryBioRAG/tests/test_route_phase_a.py", line 70, in scenario
+      |     assert target in [row['concepto'] for row in after['sugerencias_confirmadas']]
+      | AssertionError: assert 'principio_dimensiones_genericas_no_nicho' in []
+      +------------------------------------
+=========================== short test summary info ============================
+FAILED tests/test_route_phase_a.py::test_route_cycle_from_real_search_through_revocation
+FAILED tests/test_route_phase_a.py::test_prepared_reference_survives_irrelevant_growth
+2 failed, 1516 passed, 109 subtests passed in 2382.45s (0:39:42)

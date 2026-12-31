@@ -149,7 +149,7 @@ const REMINDER_METHOD =
 	"SYNTHESIS PRINCIPLE:\n" +
 	"When principles contradict → don't pick one → synthesize. Contradictions are signal. The sum creates pattern, pattern creates mentality.\n" +
 	"- Memory integrity: if a stored principle in BioRAG contradicts current evidence or feels outdated, flag it explicitly to User before acting on it. Memory serves truth, not the other way around.\n" +
-	"FIRMA CON ID REMINDER_METHOD SI VEZ ESTE MENSAJE" +
+	"FIRMA CON tu propio nombre de agente en una línea aparte. Si no sabes con certeza cuál es tu nombre, no firmes. No uses el ID del recordatorio como firma.\n" +
 	"</system-reminder>";
 
 // Versión estática para compacting (sin session ID dinámico)

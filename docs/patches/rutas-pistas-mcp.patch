@@ -1,0 +1,285 @@
+--- a/core/mcp_server/route_provisional.py
++++ b/core/mcp_server/route_provisional.py
+@@ -5,6 +5,7 @@
+ 
+ from core.memory.provisional_route_matching import match_attempt, normalized
+ from core.memory.provisional_route_schema import install, is_revoked
++from core.memory.route_cue_provenance import OutboundClues, UsedClue
+ from core.memory.route_target_stamp import read_active_original
+ from contextlib import closing
+ from threading import RLock
+@@ -14,6 +15,7 @@
+ from mcp.server.fastmcp import Context
+ 
+ FLAG = 'BIORAG_RUTA_PROVISIONAL'
++CUES_FLAG = 'BIORAG_RUTA_PISTAS_EXPERIMENTAL'
+ ENABLE_REF = 'BIORAG_RUTA_APORTE_REFERENCIA'
+ TTL = 300
+ CAPACITY = 128
+@@ -57,13 +59,17 @@
+ 
+ 
+ class ProvisionalRoutes:
+-    def __init__(self, pilot, context, *, clock=monotonic, automatic=False):
++    def __init__(self, pilot, context, *, clock=monotonic, automatic=False, cue_probe=None, cue_equivalences=None):
+         self.pilot = pilot
+         self.context = context
+         self.clock = clock
+         self.lock = RLock()
+         self.entries = OrderedDict()
++        self.outbound_clues = OutboundClues() if automatic and os.environ.get(
++            "BIORAG_RUTA_PROCEDENCIA_EXPERIMENTAL") == "1" else None
+         self.automatic = automatic
++        self.cue_probe = cue_probe
++        self.cue_equivalences = cue_equivalences or {}
+         self.enabled_ref = os.environ.get(ENABLE_REF, '')
+ 
+     def _prune(self, now):
+@@ -103,12 +109,20 @@
+                         db.execute('INSERT INTO provisional_route_delivery_v1 '
+                                    '(entrega,ruta,destino,consulta) VALUES (?,?,?,?)',
+                                    (ref, route_ref, item['concepto'], query))
++                        if item.get('tipo') == 'introdujo_por_pistas':
++                            db.execute('CREATE TABLE IF NOT EXISTS provisional_route_cue_delivery_v1 '
++                                       '(entrega TEXT PRIMARY KEY)')
++                            db.execute('INSERT INTO provisional_route_cue_delivery_v1 VALUES (?)', (ref,))
+                     delivery = item['concepto']
+                     item['referencia_aporte'] = ref
+                 except (OSError, ValueError, sqlite3.Error):
+                     payload.pop('aporte_ruta')
+             self.entries[ref] = (now + TTL, session, query, shown, visible, delivery, eligible,
+-                                 question_key(pregunta_original) if eligible and self.automatic else '')
++                                 (pregunta_original if question_key(pregunta_original) else '')
++                                 if eligible and self.automatic else '')
++            if self.outbound_clues is not None:
++                self.outbound_clues.retain(self.entries)
++                self.outbound_clues.capture(session, ref, payload)
+         payload['ruta_provisional'] = {'referencia': ref, 'confirmable': bool(query and shown)}
+ 
+         if clue:
+@@ -133,6 +147,9 @@
+                         WHERE q.pregunta=? AND v.referencia IS NULL LIMIT 2''', (key,)).fetchall()
+                     refs = {row[4] for row in aliases}
+                     rows = [row for row in rows if row[4] not in refs] + aliases
++                if not rows and self.cue_probe is not None:
++                    self._supplement_cues(conn, payload, visible, pregunta_original, preview_chars)
++                    return
+                 if len(rows) != 1:
+                     return  # Competing associations: abstain rather than choose by row order.
+             else:
+@@ -158,7 +175,43 @@
+         except sqlite3.Error:
+             return  # Optional reader fails closed.
+ 
+-    def confirm_selected(self, session, target, intento, recuperacion, pista=None):
++    def _supplement_cues(self, conn, payload, visible, question, preview_chars):
++        from core.memory.route_cue_policy import select_offer
++        from core.memory.route_cue_store import matching_cues
++        literal_rows = matching_cues(conn, question)
++        candidate = select_offer(literal_rows, question or '')
++        equivalence = None
++        if candidate is None and self.cue_equivalences:
++            from core.memory.route_cue_equivalences import rewrites
++            from core.memory.route_cue_store import key
++            alternatives = []
++            destinations = {row[1] for row in literal_rows}
++            for rewritten, observed, anchor in rewrites(question, self.cue_equivalences):
++                rows = matching_cues(conn, rewritten)
++                destinations.update(row[1] for row in rows)
++                match = select_offer(rows, rewritten)
++                if match and anchor in {key(reason) for reason in match[2]}:
++                    alternatives.append((match, (observed, anchor)))
++            if len(destinations) == 1 and len(alternatives) == 1:
++                candidate, equivalence = alternatives[0]
++        if candidate is None:
++            return
++        route, target, reasons, stamp = candidate
++        original = read_active_original(conn, target)
++        if target in visible or original is None or original[1] != stamp:
++            return
++        content = original[0]
++        if preview_chars and len(content) > preview_chars:
++            content = content[:preview_chars] + '...'
++        payload['aporte_ruta'] = [dict(concepto=target, contenido=content,
++                                       tipo='introdujo_por_pistas', coincidencia='pistas' if equivalence is None else 'pistas_equivalencia',
++                                       pistas_coincidentes=reasons,
++                                       origen_pistas='pregunta_declarada_por_agente',
++                                       _referencia_interna=route)]
++        if equivalence is not None:
++            payload['aporte_ruta'][0]['equivalencia_local'] = dict(zip(('observada', 'registrada'), equivalence))
++
++    def confirm_selected(self, session, target, intento, recuperacion, pista=None, *, pista_recuerdo=None, pista_fragmento=None):
+         """Validate the agent-selected evidence, not the last two searches."""
+         with self.lock:
+             prior = self.entries.get(intento)
+@@ -172,9 +225,15 @@
+             if not prior[6] or not hit[6]:
+                 return {'estado': 'intento_no_reutilizable'}
+             # The agent selects the objective; the server verifies tool evidence.
+-            return self.confirm(session, recuperacion, target, (intento,))
++            requested = self.outbound_clues is not None and (pista_recuerdo is not None or pista_fragmento is not None)
++            verified = None
++            if requested and all(isinstance(value, str) and value for value in (pista, pista_recuerdo, pista_fragmento)):
++                verified = self.outbound_clues.verify(
++                    session, intento, recuperacion, target, UsedClue(pista, pista_recuerdo, pista_fragmento))
++            return self.confirm(session, recuperacion, target, (intento,),
++                                intermediate=verified, intermediate_requested=requested)
+ 
+-    def confirm(self, session, ref, target, attempts=()):
++    def confirm(self, session, ref, target, attempts=(), *, intermediate=None, intermediate_requested=False):
+         with self.lock:
+             self._prune(self.clock())
+             entry = self.entries.get(ref)
+@@ -187,6 +246,7 @@
+                 return {'estado': 'intentos_invalidos'}
+             prior = []
+             questions = set()
++            declared = set()
+             order = list(self.entries)
+             for attempt in attempts:
+                 item = self.entries.get(attempt)
+@@ -195,7 +255,12 @@
+                     return {'estado': 'intentos_invalidos'}
+                 prior.append(item[2])
+                 if item[7]:
+-                    questions.add(item[7])
++                    questions.add(question_key(item[7]))
++                    declared.add(item[7])
++            cue_data = None
++            if len(declared) == 1 and self.cue_probe is not None:
++                question = next(iter(declared))
++                cue_data = question, self.cue_probe(self.pilot.database, target, question)
+             with closing(self.pilot._open()) as db, db:
+                 db.execute('BEGIN IMMEDIATE')
+                 install(db)
+@@ -228,13 +293,29 @@
+                                    '(referencia,consulta,normalizada,destino,sello) VALUES (?,?,?,?,?)',
+                                    (ref, text, key, target, original[1]))
+                 route_ref = next(iter(existing)) if not row and not pending else ref
+-                if not is_revoked(db, route_ref):
++                revoked = is_revoked(db, route_ref)
++                if not revoked:
+                     db.executemany('INSERT OR IGNORE INTO provisional_route_questions_v1 VALUES (?,?,?)',
+                                    [(key, route_ref, original[1]) for key in questions])
++                    if intermediate is not None:
++                        db.execute('CREATE TABLE IF NOT EXISTS provisional_route_intermediate_v1 '
++                                   '(ruta TEXT PRIMARY KEY, sello TEXT NOT NULL, '
++                                   'origen TEXT NOT NULL, fragmento TEXT NOT NULL)')
++                        stored = db.execute('INSERT OR IGNORE INTO provisional_route_intermediate_v1 '
++                                            'VALUES (?,?,?,?)', (route_ref, original[1],
++                                            intermediate.result_id, intermediate.excerpt)).rowcount
++                    if cue_data and cue_data[1]:
++                        from core.memory.route_cue_store import save_cues
++                        save_cues(db, route=route_ref, question=cue_data[0],
++                                  stamp=original[1], fragments=cue_data[1])
+                 elif route_ref != ref:
+                     return {'estado': 'ruta_ya_registrada', 'referencias': [route_ref]}
+-            return {'estado': 'guardada_en_observacion', 'referencia': route_ref,
+-                    'destino': target, 'origen': shown[target]}
++            receipt = {'estado': 'guardada_en_observacion', 'referencia': route_ref,
++                       'destino': target, 'origen': shown[target]}
++            if intermediate_requested:
++                receipt['pista_intermedia'] = ('no_verificada' if intermediate is None else
++                    'ruta_revocada' if revoked else 'guardada' if stored else 'ya_registrada')
++            return receipt
+ 
+     def assess(self, session, ref, target, verdict):
+         if verdict not in ('acierto', 'rechazo'):
+--- a/core/mcp_server/server.py
++++ b/core/mcp_server/server.py
+@@ -194,8 +194,19 @@
+     elif corrections_stdio and routes_mode == 'off':
+         from core.mcp_server import route_provisional
+         if os.environ.get(route_provisional.FLAG, '1') == '1':
++            cue_probe = None
++            cue_equivalences = None
++            if os.environ.get(route_provisional.CUES_FLAG) == '1':
++                from core.mcp_server.route_cue_probe import verified_cues
++                cue_probe = verified_cues
++                if cue_map := os.environ.get('BIORAG_RUTA_EQUIVALENCIAS_EXPERIMENTAL'):
++                    from core.memory.route_cue_equivalences import load_equivalences
++                    cue_equivalences = load_equivalences(cue_map)
++                    from functools import partial
++                    cue_probe = partial(verified_cues, lexical_anchors=tuple(cue_equivalences.values()))
+             provisional_routes = route_provisional.ProvisionalRoutes(
+-                route_provisional.LocalRoutesDatabase(), mcp.get_context, automatic=True)
++                route_provisional.LocalRoutesDatabase(), mcp.get_context, automatic=True,
++                cue_probe=cue_probe, cue_equivalences=cue_equivalences)
+             route_provisional.register(mcp, provisional_routes)
+     _mcp_synapses.register(mcp, latent_routes=latent_routes, provisional_routes=provisional_routes)
+     _mcp_search.register(mcp, local_stdio=corrections_stdio, cortical_cache=cortical_cache,
+--- a/core/mcp_server/synapses.py
++++ b/core/mcp_server/synapses.py
+@@ -56,6 +56,8 @@
+             intento_ruta: Annotated[Optional[str], Field(description="Referencia de la búsqueda que omitió el recuerdo.")] = None,
+             recuperacion_ruta: Annotated[Optional[str], Field(description="Referencia de la búsqueda que recuperó el recuerdo.")] = None,
+             pista_ruta: Annotated[Optional[str], Field(description="Referencia opcional de la respuesta cronológica cuya asociación condujo al recuerdo.")] = None,
++            pista_recuerdo: Annotated[Optional[str], Field(description="Recuerdo visible del que Athena declara haber usado una pista intermedia experimental.")] = None,
++            pista_fragmento: Annotated[Optional[str], Field(description="Fragmento literal visible en pista_ruta, no texto del usuario.")] = None,
+         ) -> str:
+             raw = biorag_feedback(concepto, util, motivo)
+             if not confirmar_ruta:
+@@ -66,7 +68,8 @@
+             else:
+                 try:
+                     route = provisional_routes.confirm_selected(
+-                        ctx.session, concepto.lower().strip(), intento_ruta, recuperacion_ruta, pista_ruta)
++                        ctx.session, concepto.lower().strip(), intento_ruta, recuperacion_ruta, pista_ruta,
++                        pista_recuerdo=pista_recuerdo, pista_fragmento=pista_fragmento)
+                 except (OSError, ValueError, sqlite3.Error):
+                     route = {'estado': 'error_registro'}
+             saved = route['estado'] == 'guardada_en_observacion'
+--- a/tests/test_provisional_route_reader.py
++++ b/tests/test_provisional_route_reader.py
+@@ -361,3 +361,51 @@
+             after = {}
+             normal.supplement(conn, after, query, pregunta_original=question)
+             assert 'aporte_ruta' not in after
++
++
++def test_experimental_cue_delivery_leaves_normal_results_and_strict_control_unchanged(sample):
++    db, routes, ctx, offer = sample
++    routes.automatic = True
++    routes.cue_probe = lambda database, target, declared: ('vidrio lunar',)
++    miss = {}
++    routes.offer(None, miss, 'consulta inicial', pregunta_original='¿Dónde guardé el vidrio lunar azul?')
++    hit = offer('consulta recuperación', resultados=[{'concepto': 'target'}])
++    assert routes.confirm_selected(ctx.session, 'target', miss['ruta_provisional']['referencia'],
++                                   hit)['estado'] == 'guardada_en_observacion'
++    ctx.session = object()
++    baseline = {'resultados': [{'concepto': 'otro'}]}
++    control = ProvisionalRoutes(routes.pilot, lambda: ctx, automatic=True)
++    with closing(sqlite3.connect(db)) as conn:
++        query = 'consulta distinta'
++        question = '¿El vidrio lunar azul dónde lo guardé?'
++        control.supplement(conn, baseline, query, pregunta_original=question)
++        assert 'aporte_ruta' not in baseline
++        experiment = dict(baseline)
++        routes.supplement(conn, experiment, query, pregunta_original=question)
++        assert experiment['resultados'] == baseline['resultados']
++        routes.offer(conn, experiment, query)
++        item, = experiment['aporte_ruta']
++        assert (item['tipo'], item['concepto']) == ('introdujo_por_pistas', 'target')
++        assert routes.revoke(ctx.session, item['referencia_aporte'], 'target')['recuerdo_conservado']
++        routes.supplement(conn, baseline, query, pregunta_original=question)
++        assert 'aporte_ruta' not in baseline
++
++
++def test_intermediate_receipt_does_not_veto_confirmed_route(sample):
++    from core.memory.route_cue_provenance import OutboundClues
++
++    db, routes, ctx, offer = sample
++    routes.outbound_clues = OutboundClues()
++    miss = offer('omision')
++    middle = offer('explorar', resultados=[{'concepto': 'vecino', 'contenido': 'bloque de protección'}])
++    hit = offer('recuperar', resultados=[{'concepto': 'target'}])
++    result = routes.confirm_selected(ctx.session, 'target', miss, hit, middle,
++                                    pista_recuerdo='vecino', pista_fragmento='texto inventado')
++    assert result['estado'] == 'guardada_en_observacion'
++    assert result['pista_intermedia'] == 'no_verificada'
++    result = routes.confirm_selected(ctx.session, 'target', miss, hit, middle,
++                                    pista_recuerdo='vecino', pista_fragmento='bloque de protección')
++    assert result['pista_intermedia'] == 'guardada'
++    with closing(sqlite3.connect(db)) as c:
++        assert c.execute('SELECT origen, fragmento FROM provisional_route_intermediate_v1').fetchall() == [
++            ('vecino', 'bloque de protección')]

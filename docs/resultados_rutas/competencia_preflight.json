@@ -1,0 +1,1076 @@
+{
+  "bad_lengths": 0,
+  "corpus_lengths": {
+    "('adverso', 0, 'original')": {
+      "complete": {
+        "max": 557,
+        "median": 545.0,
+        "min": 529,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 17.967741935483872,
+        "median": 13.974358974358974,
+        "min": 11.319148936170214,
+        "n": 60
+      },
+      "truncated": {
+        "max": 557,
+        "median": 545.0,
+        "min": 529,
+        "n": 60
+      }
+    },
+    "('adverso', 0, 'vecino')": {
+      "complete": {
+        "max": 578,
+        "median": 507.0,
+        "min": 480,
+        "n": 240
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 240
+      },
+      "ratio": {
+        "max": 18.612903225806452,
+        "median": 12.961538461538462,
+        "min": 10.212765957446809,
+        "n": 240
+      },
+      "truncated": {
+        "max": 578,
+        "median": 507.0,
+        "min": 480,
+        "n": 240
+      }
+    },
+    "('adverso', 1, 'original')": {
+      "complete": {
+        "max": 738,
+        "median": 647.5,
+        "min": 640,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 23.806451612903224,
+        "median": 16.53846153846154,
+        "min": 13.617021276595745,
+        "n": 60
+      },
+      "truncated": {
+        "max": 738,
+        "median": 647.5,
+        "min": 640,
+        "n": 60
+      }
+    },
+    "('adverso', 1, 'vecino')": {
+      "complete": {
+        "max": 734,
+        "median": 697.0,
+        "min": 641,
+        "n": 240
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 240
+      },
+      "ratio": {
+        "max": 23.64516129032258,
+        "median": 17.884615384615387,
+        "min": 13.659574468085106,
+        "n": 240
+      },
+      "truncated": {
+        "max": 734,
+        "median": 697.0,
+        "min": 641,
+        "n": 240
+      }
+    },
+    "('adverso', 2, 'original')": {
+      "complete": {
+        "max": 842,
+        "median": 830.0,
+        "min": 819,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 26.967741935483872,
+        "median": 21.28205128205128,
+        "min": 17.51063829787234,
+        "n": 60
+      },
+      "truncated": {
+        "max": 842,
+        "median": 830.0,
+        "min": 819,
+        "n": 60
+      }
+    },
+    "('adverso', 2, 'vecino')": {
+      "complete": {
+        "max": 898,
+        "median": 875.0,
+        "min": 800,
+        "n": 240
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 240
+      },
+      "ratio": {
+        "max": 28.967741935483872,
+        "median": 22.46153846153846,
+        "min": 17.148936170212767,
+        "n": 240
+      },
+      "truncated": {
+        "max": 898,
+        "median": 875.0,
+        "min": 800,
+        "n": 240
+      }
+    },
+    "('favorable', 0, 'original')": {
+      "complete": {
+        "max": 558,
+        "median": 543.0,
+        "min": 532,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 18.0,
+        "median": 13.91025641025641,
+        "min": 11.404255319148936,
+        "n": 60
+      },
+      "truncated": {
+        "max": 558,
+        "median": 543.0,
+        "min": 532,
+        "n": 60
+      }
+    },
+    "('favorable', 0, 'vecino')": {
+      "complete": {
+        "max": 578,
+        "median": 508.0,
+        "min": 481,
+        "n": 240
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 240
+      },
+      "ratio": {
+        "max": 17.612903225806452,
+        "median": 13.012820512820513,
+        "min": 10.23404255319149,
+        "n": 240
+      },
+      "truncated": {
+        "max": 578,
+        "median": 508.0,
+        "min": 481,
+        "n": 240
+      }
+    },
+    "('favorable', 1, 'original')": {
+      "complete": {
+        "max": 737,
+        "median": 724.5,
+        "min": 640,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 23.774193548387096,
+        "median": 18.57692307692308,
+        "min": 13.617021276595745,
+        "n": 60
+      },
+      "truncated": {
+        "max": 737,
+        "median": 724.5,
+        "min": 640,
+        "n": 60
+      }
+    },
+    "('favorable', 1, 'vecino')": {
+      "complete": {
+        "max": 733,
+        "median": 697.0,
+        "min": 668,
+        "n": 240
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 240
+      },
+      "ratio": {
+        "max": 23.64516129032258,
+        "median": 17.91025641025641,
+        "min": 14.23404255319149,
+        "n": 240
+      },
+      "truncated": {
+        "max": 733,
+        "median": 697.0,
+        "min": 668,
+        "n": 240
+      }
+    },
+    "('favorable', 2, 'original')": {
+      "complete": {
+        "max": 842,
+        "median": 830.0,
+        "min": 818,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 27.161290322580644,
+        "median": 21.28205128205128,
+        "min": 17.425531914893618,
+        "n": 60
+      },
+      "truncated": {
+        "max": 842,
+        "median": 830.0,
+        "min": 818,
+        "n": 60
+      }
+    },
+    "('favorable', 2, 'vecino')": {
+      "complete": {
+        "max": 898,
+        "median": 874.0,
+        "min": 800,
+        "n": 240
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 240
+      },
+      "ratio": {
+        "max": 28.967741935483872,
+        "median": 22.41025641025641,
+        "min": 17.02127659574468,
+        "n": 240
+      },
+      "truncated": {
+        "max": 898,
+        "median": 874.0,
+        "min": 800,
+        "n": 240
+      }
+    },
+    "('neutro', 0, 'original')": {
+      "complete": {
+        "max": 556,
+        "median": 544.0,
+        "min": 535,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 17.93548387096774,
+        "median": 13.91025641025641,
+        "min": 11.404255319148936,
+        "n": 60
+      },
+      "truncated": {
+        "max": 556,
+        "median": 544.0,
+        "min": 535,
+        "n": 60
+      }
+    },
+    "('neutro', 0, 'vecino')": {
+      "complete": {
+        "max": 578,
+        "median": 507.0,
+        "min": 481,
+        "n": 240
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 240
+      },
+      "ratio": {
+        "max": 18.548387096774192,
+        "median": 12.987179487179487,
+        "min": 10.23404255319149,
+        "n": 240
+      },
+      "truncated": {
+        "max": 578,
+        "median": 507.0,
+        "min": 481,
+        "n": 240
+      }
+    },
+    "('neutro', 1, 'original')": {
+      "complete": {
+        "max": 738,
+        "median": 647.5,
+        "min": 640,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 23.806451612903224,
+        "median": 16.55128205128205,
+        "min": 13.638297872340425,
+        "n": 60
+      },
+      "truncated": {
+        "max": 738,
+        "median": 647.5,
+        "min": 640,
+        "n": 60
+      }
+    },
+    "('neutro', 1, 'vecino')": {
+      "complete": {
+        "max": 736,
+        "median": 696.0,
+        "min": 643,
+        "n": 240
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 240
+      },
+      "ratio": {
+        "max": 23.741935483870968,
+        "median": 17.858974358974358,
+        "min": 14.191489361702128,
+        "n": 240
+      },
+      "truncated": {
+        "max": 736,
+        "median": 696.0,
+        "min": 643,
+        "n": 240
+      }
+    },
+    "('neutro', 2, 'original')": {
+      "complete": {
+        "max": 842,
+        "median": 829.0,
+        "min": 819,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 27.161290322580644,
+        "median": 21.294871794871796,
+        "min": 17.53191489361702,
+        "n": 60
+      },
+      "truncated": {
+        "max": 842,
+        "median": 829.0,
+        "min": 819,
+        "n": 60
+      }
+    },
+    "('neutro', 2, 'vecino')": {
+      "complete": {
+        "max": 896,
+        "median": 874.0,
+        "min": 800,
+        "n": 240
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 240
+      },
+      "ratio": {
+        "max": 28.903225806451612,
+        "median": 22.42307692307692,
+        "min": 17.02127659574468,
+        "n": 240
+      },
+      "truncated": {
+        "max": 896,
+        "median": 874.0,
+        "min": 800,
+        "n": 240
+      }
+    }
+  },
+  "eligible": 540,
+  "excluded": 0,
+  "first_result_lengths": {
+    "('adverso', 0, 'negative')": {
+      "complete": {
+        "max": 519,
+        "median": 508.0,
+        "min": 492,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 16.677419354838708,
+        "median": 13.0,
+        "min": 10.680851063829786,
+        "n": 60
+      },
+      "truncated": {
+        "max": 519,
+        "median": 508.0,
+        "min": 492,
+        "n": 60
+      }
+    },
+    "('adverso', 0, 'positive')": {
+      "complete": {
+        "max": 544,
+        "median": 533.0,
+        "min": 485,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 17.548387096774192,
+        "median": 13.58974358974359,
+        "min": 10.48936170212766,
+        "n": 60
+      },
+      "truncated": {
+        "max": 544,
+        "median": 533.0,
+        "min": 485,
+        "n": 60
+      }
+    },
+    "('adverso', 1, 'negative')": {
+      "complete": {
+        "max": 712,
+        "median": 699.0,
+        "min": 688,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 22.93548387096774,
+        "median": 17.923076923076923,
+        "min": 14.680851063829786,
+        "n": 60
+      },
+      "truncated": {
+        "max": 712,
+        "median": 699.0,
+        "min": 688,
+        "n": 60
+      }
+    },
+    "('adverso', 1, 'positive')": {
+      "complete": {
+        "max": 733,
+        "median": 722.5,
+        "min": 641,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 23.64516129032258,
+        "median": 18.55128205128205,
+        "min": 13.659574468085106,
+        "n": 60
+      },
+      "truncated": {
+        "max": 733,
+        "median": 722.5,
+        "min": 641,
+        "n": 60
+      }
+    },
+    "('adverso', 2, 'negative')": {
+      "complete": {
+        "max": 898,
+        "median": 889.0,
+        "min": 803,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 28.967741935483872,
+        "median": 22.807692307692307,
+        "min": 17.148936170212767,
+        "n": 60
+      },
+      "truncated": {
+        "max": 898,
+        "median": 889.0,
+        "min": 803,
+        "n": 60
+      }
+    },
+    "('adverso', 2, 'positive')": {
+      "complete": {
+        "max": 881,
+        "median": 823.0,
+        "min": 811,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 28.225806451612904,
+        "median": 21.064102564102562,
+        "min": 17.340425531914892,
+        "n": 60
+      },
+      "truncated": {
+        "max": 881,
+        "median": 823.0,
+        "min": 811,
+        "n": 60
+      }
+    },
+    "('favorable', 0, 'negative')": {
+      "complete": {
+        "max": 517,
+        "median": 508.0,
+        "min": 498,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 16.677419354838708,
+        "median": 13.025641025641026,
+        "min": 10.659574468085106,
+        "n": 60
+      },
+      "truncated": {
+        "max": 517,
+        "median": 508.0,
+        "min": 498,
+        "n": 60
+      }
+    },
+    "('favorable', 0, 'positive')": {
+      "complete": {
+        "max": 574,
+        "median": 535.0,
+        "min": 489,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 17.612903225806452,
+        "median": 13.615384615384615,
+        "min": 10.48936170212766,
+        "n": 60
+      },
+      "truncated": {
+        "max": 574,
+        "median": 535.0,
+        "min": 489,
+        "n": 60
+      }
+    },
+    "('favorable', 1, 'negative')": {
+      "complete": {
+        "max": 710,
+        "median": 698.5,
+        "min": 685,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 22.903225806451612,
+        "median": 17.974358974358974,
+        "min": 14.574468085106384,
+        "n": 60
+      },
+      "truncated": {
+        "max": 710,
+        "median": 698.5,
+        "min": 685,
+        "n": 60
+      }
+    },
+    "('favorable', 1, 'positive')": {
+      "complete": {
+        "max": 733,
+        "median": 723.5,
+        "min": 680,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 23.64516129032258,
+        "median": 18.52564102564103,
+        "min": 15.085106382978724,
+        "n": 60
+      },
+      "truncated": {
+        "max": 733,
+        "median": 723.5,
+        "min": 680,
+        "n": 60
+      }
+    },
+    "('favorable', 2, 'negative')": {
+      "complete": {
+        "max": 898,
+        "median": 887.0,
+        "min": 800,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 28.967741935483872,
+        "median": 22.743589743589745,
+        "min": 17.02127659574468,
+        "n": 60
+      },
+      "truncated": {
+        "max": 898,
+        "median": 887.0,
+        "min": 800,
+        "n": 60
+      }
+    },
+    "('favorable', 2, 'positive')": {
+      "complete": {
+        "max": 878,
+        "median": 829.0,
+        "min": 811,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 28.322580645161292,
+        "median": 21.115384615384613,
+        "min": 17.25531914893617,
+        "n": 60
+      },
+      "truncated": {
+        "max": 878,
+        "median": 829.0,
+        "min": 811,
+        "n": 60
+      }
+    },
+    "('neutro', 0, 'negative')": {
+      "complete": {
+        "max": 519,
+        "median": 508.0,
+        "min": 494,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 16.64516129032258,
+        "median": 13.038461538461538,
+        "min": 10.595744680851064,
+        "n": 60
+      },
+      "truncated": {
+        "max": 519,
+        "median": 508.0,
+        "min": 494,
+        "n": 60
+      }
+    },
+    "('neutro', 0, 'positive')": {
+      "complete": {
+        "max": 567,
+        "median": 534.5,
+        "min": 484,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 17.580645161290324,
+        "median": 13.64102564102564,
+        "min": 11.085106382978724,
+        "n": 60
+      },
+      "truncated": {
+        "max": 567,
+        "median": 534.5,
+        "min": 484,
+        "n": 60
+      }
+    },
+    "('neutro', 1, 'negative')": {
+      "complete": {
+        "max": 710,
+        "median": 698.0,
+        "min": 685,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 22.903225806451612,
+        "median": 17.897435897435898,
+        "min": 14.659574468085106,
+        "n": 60
+      },
+      "truncated": {
+        "max": 710,
+        "median": 698.0,
+        "min": 685,
+        "n": 60
+      }
+    },
+    "('neutro', 1, 'positive')": {
+      "complete": {
+        "max": 736,
+        "median": 725.0,
+        "min": 674,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 23.741935483870968,
+        "median": 18.5,
+        "min": 14.46808510638298,
+        "n": 60
+      },
+      "truncated": {
+        "max": 736,
+        "median": 725.0,
+        "min": 674,
+        "n": 60
+      }
+    },
+    "('neutro', 2, 'negative')": {
+      "complete": {
+        "max": 896,
+        "median": 886.5,
+        "min": 802,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 28.903225806451612,
+        "median": 22.705128205128204,
+        "min": 17.148936170212767,
+        "n": 60
+      },
+      "truncated": {
+        "max": 896,
+        "median": 886.5,
+        "min": 802,
+        "n": 60
+      }
+    },
+    "('neutro', 2, 'positive')": {
+      "complete": {
+        "max": 878,
+        "median": 862.0,
+        "min": 808,
+        "n": 60
+      },
+      "failed_form": {
+        "max": 47,
+        "median": 39.0,
+        "min": 31,
+        "n": 60
+      },
+      "ratio": {
+        "max": 28.322580645161292,
+        "median": 22.166666666666664,
+        "min": 17.27659574468085,
+        "n": 60
+      },
+      "truncated": {
+        "max": 878,
+        "median": 862.0,
+        "min": 808,
+        "n": 60
+      }
+    }
+  },
+  "generated": 540,
+  "margins": {
+    "adverso": {
+      "negative": {
+        "bins": {
+          "-0.1:0": 3,
+          "-0.2:-0.1": 4,
+          "-0.5:-0.2": 55,
+          "-1:-0.5": 38
+        },
+        "max": -0.07012592270950935,
+        "median": -0.4225967586951569,
+        "min": -0.6845827439886846,
+        "n": 100,
+        "negative": 100,
+        "positive": 0,
+        "unavailable": 0,
+        "zero": 0
+      },
+      "positive": {
+        "bins": {
+          "-0.1:0": 72,
+          "-0.2:-0.1": 19,
+          "-0.5:-0.2": 44
+        },
+        "max": -0.04284750337381916,
+        "median": -0.08826182838813151,
+        "min": -0.4492016806722689,
+        "n": 135,
+        "negative": 135,
+        "positive": 0,
+        "unavailable": 0,
+        "zero": 0
+      }
+    },
+    "favorable": {
+      "negative": {
+        "bins": {
+          "-0.1:0": 64,
+          "-0.2:-0.1": 18,
+          "-0.5:-0.2": 30
+        },
+        "max": -0.044413919413919416,
+        "median": -0.08514851899778467,
+        "min": -0.4123809523809524,
+        "n": 112,
+        "negative": 112,
+        "positive": 0,
+        "unavailable": 0,
+        "zero": 0
+      },
+      "positive": {
+        "bins": {
+          "-0.1:0": 5,
+          "-0.2:-0.1": 9,
+          "-0.5:-0.2": 102,
+          "-1:-0.5": 64
+        },
+        "max": -0.0659367396593674,
+        "median": -0.4121961193434932,
+        "min": -0.682175622542595,
+        "n": 180,
+        "negative": 180,
+        "positive": 0,
+        "unavailable": 0,
+        "zero": 0
+      }
+    },
+    "neutro": {
+      "negative": {
+        "bins": {
+          "-0.1:0": 25,
+          "-0.2:-0.1": 11,
+          "-0.5:-0.2": 57,
+          "-1:-0.5": 4
+        },
+        "max": -0.04724367224367224,
+        "median": -0.2606733596998276,
+        "min": -0.5812569213732005,
+        "n": 97,
+        "negative": 97,
+        "positive": 0,
+        "unavailable": 0,
+        "zero": 0
+      },
+      "positive": {
+        "bins": {
+          "-0.1:0": 26,
+          "-0.2:-0.1": 24,
+          "-0.5:-0.2": 106,
+          "-1:-0.5": 14
+        },
+        "max": -0.046472258628221935,
+        "median": -0.2766487418082633,
+        "min": -0.670849308702219,
+        "n": 170,
+        "negative": 170,
+        "positive": 0,
+        "unavailable": 0,
+        "zero": 0
+      }
+    }
+  },
+  "opportunities": {
+    "adverso": 0,
+    "neutro": 0
+  },
+  "reasons": {},
+  "sealed_opened": false,
+  "separation": {
+    "adverso": {
+      "histogram_overlap": 0.3959259259259259,
+      "perfect_at_gate": false,
+      "range_overlap": true
+    },
+    "favorable": {
+      "histogram_overlap": 0.34563492063492063,
+      "perfect_at_gate": false,
+      "range_overlap": true
+    },
+    "neutro": {
+      "histogram_overlap": 0.8952092177077017,
+      "perfect_at_gate": false,
+      "range_overlap": true
+    }
+  },
+  "status": "no concluyente",
+  "stops": [
+    "neutro",
+    "adverso"
+  ]
+}

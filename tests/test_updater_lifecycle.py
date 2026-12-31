@@ -113,7 +113,7 @@ class GitUpdaterTests(unittest.TestCase):
                 output=io.StringIO()
                 with (
                     patch.object(updater,'installed_root',return_value=self.root),
-                    patch.object(updater,'plan',return_value=report),
+                    patch.object(updater, "supervised_plan",return_value=report),
                     redirect_stdout(output),
                 ):
                     self.assertEqual(updater.main(['--dry-run']),0)
@@ -128,7 +128,7 @@ class GitUpdaterTests(unittest.TestCase):
         output=io.StringIO()
         with (
             patch.object(updater,'installed_root',return_value=self.root),
-            patch.object(updater,'plan',return_value=report),
+            patch.object(updater, "supervised_plan",return_value=report),
             redirect_stdout(output),
         ):
             self.assertEqual(updater.main(['--dry-run','--db',str(self.db)]),0)
@@ -150,7 +150,7 @@ class GitUpdaterTests(unittest.TestCase):
         output=io.StringIO()
         with (
             patch.object(updater,'installed_root',return_value=self.root),
-            patch.object(updater,'plan',return_value={'status':'planned'}) as plan,
+            patch.object(updater, "supervised_plan",return_value={'status':'planned'}) as plan,
             patch.object(updater,'apply') as apply,
             redirect_stdout(output),
         ):
@@ -163,7 +163,7 @@ class GitUpdaterTests(unittest.TestCase):
         output=io.StringIO()
         with patch.object(updater,'installed_root',return_value=self.root), redirect_stderr(output):
             self.assertEqual(updater.main(['--dry-run']),1)
-        payload=json.loads(output.getvalue())
+        payload=json.loads(output.getvalue().splitlines()[-1])
         self.assertEqual(payload['status'],'error')
         self.assertIn('local changes',payload['message'])
         self.assertIn('left untouched',payload['message'])
@@ -351,6 +351,22 @@ class GitUpdaterTests(unittest.TestCase):
         from core.update_barrier import runtime_status
         self.assertTrue(runtime_status(self.db)['allowed'])
 
+    def test_blocked_backup_abort_leaves_receipt_and_never_applies_or_rolls_back(self):
+        from core.update_barrier import runtime_status
+        error = updater.BackupAborted('cancelled', 123, True, None)
+        runner = unittest.mock.Mock()
+        with patch.object(updater, 'backup_database', side_effect=error), \
+             patch.object(updater, 'rollback_update') as rollback:
+            with self.assertRaises(updater.BackupAborted):
+                updater.apply(self.root, database=self.db, runner=runner)
+        runner.assert_not_called()
+        rollback.assert_not_called()
+        self.assertEqual(self.git('rev-parse', 'HEAD'), self.before)
+        receipt = json.loads(next((self.db.parent/'update-receipts').glob('*.json')).read_text())
+        self.assertEqual(receipt['phase'], 'backup')
+        self.assertIsNone(receipt['backup'])
+        self.assertFalse(runtime_status(self.db)['allowed'])
+
     def test_existing_recovery_barrier_is_not_overwritten_or_services_stopped(self):
         from core.update_barrier import activate, barrier_path
         marker=activate(self.db,update_id='c'*40,phase='recovery')
@@ -503,7 +519,7 @@ class UpdateSurfaceTests(unittest.TestCase):
                 return decorate
         for stdio in (False,True):
             mcp=FakeMCP();register(mcp,stdio=stdio)
-            with patch.object(updater,'plan',return_value={'status':'planned'}) as plan:
+            with patch.object(updater, "plan",return_value={'status':'planned'}) as plan:
                 result=mcp.tools['planificar_actualizacion_sistema']('dev')
                 if not stdio:
                     self.assertEqual(result['code'],'LOCAL_STDIO_REQUIRED');plan.assert_not_called()
@@ -522,7 +538,7 @@ class UpdateSurfaceTests(unittest.TestCase):
                 def decorate(fn):self.tools[fn.__name__]=fn;return fn
                 return decorate
         mcp=FakeMCP();register(mcp,stdio=True)
-        with patch.object(updater,'detect_channel',return_value='stable'),patch.object(updater,'plan',return_value={'status':'planned'}) as plan:
+        with patch.object(updater,'detect_channel',return_value='stable'),patch.object(updater, "plan",return_value={'status':'planned'}) as plan:
             result=mcp.tools['planificar_actualizacion_sistema']()
             self.assertEqual(result['detected_channel'],'stable')
             self.assertEqual(plan.call_args.args[1],'stable')

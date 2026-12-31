@@ -1,0 +1,7 @@
+usage: ensayo_rutas_pistas.py [-h] [--snapshot SNAPSHOT]
+                              [--equivalencias EQUIVALENCIAS]
+                              [--sello-equivalencias SELLO_EQUIVALENCIAS]
+                              [--sello-juego SELLO_JUEGO]
+                              jsonl
+ensayo_rutas_pistas.py: error: the following arguments are required: jsonl
+PISTAS_EXIT=2

@@ -6,6 +6,8 @@ Topic keywords describe what a memory is about, not every name or detail it ment
   python3 biorag.py buscar <query> [options]
     Search permanent memory using textual, semantic and associative signals.
     Options:
+      --contexto-ruta TEXT   Independent context for local correction suggestions.
+      --sin-rutas           Disable correction suggestions for this call.
     --sustantivos-clave "a,b"  Topic keywords; alias: --sustantivos.
     --deep                     Include dormant memories and wake retrieved dormant nodes.
     --todos                    Request up to 100 results, unless --frase or --tokens
@@ -202,6 +204,17 @@ def cmd_buscar(cerebro, args):
         print("  --asociados   Muestra nodos asociados a los resultados")
         return 1
 
+    from core.local_routes_cli import enabled as routes_enabled, show_suggestions
+    sin_rutas = '--sin-rutas' in args
+    if sin_rutas:
+        args = [arg for arg in args if arg != '--sin-rutas']
+    route_context = ''
+    try:
+        route_context, args = _extraer_flag_valor(args, ['--contexto-ruta'], default='')
+    except ValueError as exc:
+        print(f'Error: {exc}')
+        return 1
+
     deep = False
     todos = False
     multi_token = False
@@ -332,14 +345,19 @@ def cmd_buscar(cerebro, args):
             categoria=filtro_cat, preview_chars=preview,
             sustantivos_clave_boost=sustantivos_boost
         )
+        use_routes = bool(not sin_rutas and route_context and routes_enabled() and pagina == 1 and not deep)
         if not resultados:
             print(f"No se encontraron coincidencias para la frase.")
+            if use_routes and show_suggestions(cerebro, concepto, route_context, resultados, filtro_cat, completo=completo):
+                return 0
             print("\n💡 Sugerencia: Puedes refinar la búsqueda especificando su núcleo temático con --sustantivos-clave \"termino1,termino2\"")
             return 1
         subt = f"frase: {concepto[:60]}"
         if filtro_cat:
             subt += f" [cat: {filtro_cat}]"
         _mostrar_resultados(resultados, total, subt)
+        if use_routes:
+            show_suggestions(cerebro, concepto, route_context, resultados, filtro_cat, completo=completo)
         return 0
 
     if multi_token:

@@ -76,20 +76,45 @@ ORACLE_PROMPT = (
     # ── FLUJO DE BÚSQUEDA — 2 PASOS (NO SALTEAR) ────────────────────────
     "═══ FLUJO OBLIGATORIO DE BÚSQUEDA — 2 PASOS ═══\n\n"
 
+    "═══ RECUPERACIÓN — SEGUÍ LA PISTA, NO CONFUNDAS EL TEMA CON LA RESPUESTA ═══\n"
+    "Si un resultado no responde la pregunta original, leelo como posible pista, no como respuesta. "
+    "Si encontrás la entidad o el programa correcto, tomá una pista nueva del texto o de sus asociados "
+    "y reformulá con esa entidad más el hecho, cambio o efecto concreto que te pidieron. "
+    "Verificá que el recuerdo encontrado responda la pregunta original. Seguí el protocolo de ráfaga de abajo "
+    "cuando corresponda; después, si no tenés una pista nueva, no repitas la misma búsqueda: decí qué quedó sin confirmar.\n\n"
+
     "PASO 1 — Búsqueda Semántica:\n"
     "  recordar(query='sustantivos_concretos', "
     "sustantivos_clave='nucleo1,nucleo2,nucleo3', "
     "parafrasis='N1_sinonimo,N2_tecnico,N3_perspectiva_opuesta,N4_abstracto,N5_emocion', "
     "dimensiones='{...}' SI busca propiedades ontológicas, asociados=true)\n"
-    "  → Si total >= 1 → SÍNTESIS (listar TODOS los resultados, luego responder)\n"
-    "  → Si total == 0 O score_top < 0.70 → ir a PASO 2\n\n"
+    "  → Si un resultado responde a la intención, sintetizá; no fuerces otro salto.\n"
+    "  Antes de buscar más: si un candidato encaja con una parte importante de la intención y solo viste\n"
+    "  un fragmento (también si lo recortaste vos), no lo descartes por lo que el fragmento no muestra.\n"
+    "  Verificá primero el candidato más prometedor: ampliá el texto ya recibido si lo tenés; si no,\n"
+    "  hacé una consulta dirigida por el nombre del nodo con completo=True y comprobá que sea el mismo.\n"
+    "  Contá esa llamada dentro del tope si usás recordar. Un puntaje bajo no contradice el contenido.\n"
+    "  Si el contenido responde, mostralo y esperá confirmación cuando corresponda. Si lo contradice,\n"
+    "  retomá la búsqueda; si no pudiste verificarlo, marcálo como pendiente, no como descartado.\n"
+    "  → Si tras verificar no hay candidato pertinente, conservá un ancla de la consulta y probá una reformulación dirigida antes de abrir la ráfaga.\n"
+    "  Usá la jerga del proyecto, la tarea y el contexto: ‘reloj’ junto a fechas desplazadas puede sugerir\n"
+    "  ‘zona horaria’, ‘timezone’ o ‘UTC’; en otro contexto podría ser un temporizador.\n"
+    "  Poné las variantes en parafrasis y priorizá los conceptos centrales en sustantivos_clave.\n"
+    "  Son hipótesis de búsqueda, no equivalencias confirmadas ni evidencia recuperada.\n\n"
 
     "PASO 2 — Ráfaga Asociativa (fallback):\n"
     "  recordar(forzar_rafaga=true, "
     "rafaga_palabras='t1,t2,...t15 en 5 niveles: literal,tecnico,contexto,problema,emocion', "
     "asociados=true)\n"
     "  → Si total >= 1 → SÍNTESIS\n"
-    "  → Si total == 0 → CONTINGENCIA (buscar en historial del chat)\n\n"
+    "  → Si no hay coincidencia pertinente, elegí según lo que falte: quitar un filtro temporal supuesto,\n"
+    "    usar deep=True si el recuerdo puede estar dormido, o consultar el historial. No repitas la misma ráfaga.\n\n"
+
+    "Si estás evaluando captura de navegación: enviá la pregunta literal en pregunta_original desde el primer recordar. "
+    "Si la respuesta viene envuelta, extraé el JSON y guardá la referencia provisional completa antes de resumir. "
+    "Una referencia no garantiza elegibilidad: los filtros temporales explícitos y deep=True quedan fuera de la captura actual. "
+    "Si aparece un puente real, anotá en la misma sesión su referencia, nodo, fragmento literal y consulta siguiente. "
+    "No inventes puentes ni guardes sin confirmación humana; si no hay un desvío verificable, no llames feedback_navegacion.\n\n"
 
     # ── SÍNTESIS — DESPUÉS DE CUALQUIER PASO CON RESULTADOS ─────────────
     "═══ SÍNTESIS (después de cualquier paso con total >= 1) ═══\n"
@@ -140,7 +165,7 @@ ORACLE_PROMPT = (
     "═══ REGLAS DE ORO ═══\n"
     "• asociados=true SIEMPRE (sin sinapsis no hay red, pierdes conexiones)\n"
     "• parafrasis SIEMPRE en el primer intento (sin parafrasis = -60% recall)\n"
-    "• dias=7 O desde=YYYY-MM-DD SIEMPRE salvo búsqueda histórica explícita (sin filtro = basura mezclada)\n"
+    "• Usá dias solo para una ventana móvil justificada y desde/hasta para fechas de calendario. Sin fecha fiable, omitilos: una ventana inventada excluye recuerdos anteriores, incluso con ráfaga o deep=True.\n"
     "• syn MÍNIMO 8 al guardar (literal,técnico,inglés,problema,solución,relacionado,abstracto,emocional)\n"
     "• sustantivos_clave OBLIGATORIO en búsqueda textual (recordar/buscar) y al almacenar (aprender/guardar). "
     "Al buscar: interpretar la intención del usuario y contexto (pauta 2-4 conceptos, admitido 1-10; no adivinar el nodo objetivo). "
@@ -294,14 +319,44 @@ ORACLE_PROMPT = (
 )
 
 
-def register(mcp: Any) -> None:
+ROUTE_GUIDANCE = (
+    "═══ CONFIRMAR UNA RUTA DE RECUPERACIÓN ═══\n"
+    "En el primer recordar de una evocación, pasa pregunta_original con las palabras literales de la persona, separadas de query. "
+    "Si la persona acaba de confirmar que ese era el recuerdo buscado y lo recuperaste tras una omisión "
+    "del mismo objetivo, usa feedback(concepto=..., util=True, confirmar_ruta=True, intento_ruta=..., recuperacion_ruta=...). "
+    "Selecciona las referencias ruta_provisional.referencia del intento omitido y de la recuperación "
+    "del mismo objetivo; pueden estar separados por otros temas o lecturas. No inventes referencias. "
+    "Si seguiste una asociación de una respuesta intermedia con tipo=pista, incluye también su referencia "
+    "como pista_ruta; nunca la uses como intento omitido. "
+    "Para un recuerdo útil que salió directamente, usa el feedback habitual. "
+    "Tú decides si los intentos persiguen el mismo objetivo, aunque no compartan vocabulario. BioRAG comprueba las referencias y los resultados; anuncia guardado solo con ruta.estado=guardada_en_observacion.\n\n"
+    "═══ EVALUAR O REVOCAR UN APORTE ═══\n"
+    "Si la respuesta trae aporte_ruta, indica que llegó por una ruta. Ante un veredicto de la persona "
+    "sobre ese aporte, usa evaluar_aporte_ruta en lugar del feedback al recuerdo. Si dice «no era, sigue buscando», continúa sin repetir "
+    "la sugerencia; conserva la ruta y el recuerdo. Si aclara inequívocamente qué asociación no debe "
+    "volver a sugerirse, llama a revocar_ruta_provisional con la referencia del aporte y el recuerdo. "
+    "El recuerdo se conserva; comunica la revocación solo si el recibo devuelve ruta_revocada.\n\n"
+)
+
+
+def instructions_for(*, routes_active=False):
+    if not routes_active:
+        return ORACLE_PROMPT
+    insert = ORACLE_PROMPT.index("═══ PLANTILLA PARÁFRASIS")
+    start = ORACLE_PROMPT.index("═══ PROTOCOLO DE FEEDBACK DOPAMINÉRGICO")
+    end = ORACLE_PROMPT.index("═══ PROTOCOLO AL GUARDAR")
+    return (ORACLE_PROMPT[:insert] + ROUTE_GUIDANCE + ORACLE_PROMPT[start:end]
+            + ORACLE_PROMPT[insert:start] + ORACLE_PROMPT[end:])
+
+
+def register(mcp: Any, *, routes_active=False) -> None:
     @mcp.prompt(
         name="biorag-system-prompt",
         description="Reglas de acceso a memoria BioRAG para incorporar en el system prompt del agente.",
     )
     def prompt_biorag() -> str:
         return (
-            MEMORY_BRIEF + "\n\n" + ORACLE_PROMPT
+            MEMORY_BRIEF + "\n\n" + instructions_for(routes_active=routes_active)
             + "\n\n## Reglas de uso de BioRAG:\n\n"
             "1. Algo ya visto → recordar"
             "2. Algo nuevo → aprender + consolidar"

@@ -201,6 +201,20 @@ def _leer_antiguedad_y_categoria(cursor, conceptos) -> tuple:
     return edad_map, cat_map
 
 
+CORRECTION_ROUTE_DESCRIPTION = (
+    "Consulta las rutas de corrección confirmadas y, si hay una coincidencia respaldada por contexto, "
+    "devuelve sugerencias en un bloque separado. No cambia el orden ni el contenido de los resultados "
+    "normales. Usa false para no consultar rutas en esta búsqueda. No borra ni revoca correcciones. "
+    "En trazabilidad.rutas_correccion.estado, error_lectura indica un fallo interno al leer rutas "
+    "(cero aportes y sin detalles privados), distinto de sin_coincidencia."
+)
+CORRECTION_CONTEXT_DESCRIPTION = (
+    "Pista independiente conocida en esta conversación (p. ej. proyecto o entorno), no una "
+    "repetición de la consulta. Si se omite, se prueban los sustantivos clave y paráfrasis explícitos "
+    "de esta llamada. No inventes pistas. Solo para MCP local por stdio."
+)
+
+
 def _recordar_impl(
     query: Optional[str] = None,
     deep: bool = False,
@@ -226,6 +240,10 @@ def _recordar_impl(
     asociaciones_max: Optional[int] = None,
     sustantivos_clave: Optional[str] = None,
     contexto_vigencia: Optional[dict] = None,
+    usar_correcciones: bool = True,
+    contexto_ruta: Optional[str] = None,
+    pregunta_original: Optional[str] = None,
+    *, local_stdio: bool = False, cortical_cache=None, latent_routes=None, route_emission=None, verdict_preview=False, emit_route_warning=True, detection_only=False, route_shown=None, provisional_routes=None,
 ) -> str:
     # Gate experimental: mismo servidor real, sin cambiar el contrato estable.
     temporal_prototype = os.environ.get('BIORAG_TEMPORAL_PROTOTYPE', '0') == '1'
@@ -474,13 +492,16 @@ def _recordar_impl(
                  )}
                 for r in filas
             ]
-            return json.dumps({
+            payload = {
                 "total": total,
                 "pagina_actual": 1,
                 "paginas_totales": 1,
                 "resultados": items,
                 "modo": "cronologico",
-            }, ensure_ascii=False)
+            }
+            if provisional_routes is not None and provisional_routes.automatic and local_stdio:
+                provisional_routes.offer(cerebro.conn, payload, None, eligible=False)
+            return json.dumps(payload, ensure_ascii=False)
 
         rafaga_list = [w.strip() for w in rafaga_palabras.split(",")] if rafaga_palabras else None
 
@@ -746,16 +767,109 @@ def _recordar_impl(
         except Exception as _e_rescate:
             _warnings.append(f"⚠️ Chequeo de cuarentena omitido: {_e_rescate}")
 
+        def correction_block(base):
+            # Only stdio inherits local operator access. Do not bypass filters
+            # that this supplemental path cannot independently reproduce.
+            if not (local_stdio and usar_correcciones and pagina == 1):
+                return {}
+            from core.local_routes_cli import enabled, local_suggestions_with_status
+            if not enabled():
+                return {}
+            trace = dict(estado='sin_coincidencia', aportadas=0)
+            cortical_trace = dict(estado='consulta_no_elegible', aportadas=0)
+            block = dict(sugerencias_confirmadas=[], sugerencias_corticales=[],
+                         trazabilidad=dict(rutas_correccion=trace, cortical=cortical_trace))
+            if not query or any(value is not None for value in (dias, desde, hasta, autor, contexto_vigencia)) or (
+                dimensiones or buscar_por_rol or modo_estricto or deep or ordenar_por != 'relevancia'
+            ):
+                trace['estado'] = 'consulta_no_elegible'
+                return block
+            explicit = _sanitizar_string(contexto_ruta)
+            route_context = explicit or ' '.join((sustantivos_clave_exactos if sustantivos_clave_norm else '', parafrasis or ''))
+            suggestions, read_failed = local_suggestions_with_status(cerebro, query, route_context, base, cat)
+            if read_failed:
+                trace['estado'] = 'error_lectura'
+            def preview(text):
+                if completo or not preview_chars:
+                    return text
+                return text[:preview_chars] + ('...' if len(text) > preview_chars else '')
+
+            if suggestions and route_shown is not None:
+                try:
+                    if not route_shown(suggestions):
+                        raise ValueError('Route delivery is disabled')
+                except (ValueError, OSError, sqlite3.Error):
+                    suggestions = []
+                    trace['estado'] = 'error_registro_entrega'
+            if suggestions:
+                trace.update(estado='con_sugerencias', aportadas=len(suggestions))
+            block['sugerencias_confirmadas'] = [
+                dict(concepto=item['target'], contenido=preview(item['content']), evidencia=[
+                    dict(confirmacion=ev['confirmation'], palabras_consulta=ev['query_words'],
+                         palabras_contexto=ev['context_words']) for ev in item['evidence']
+                ]) for item in suggestions
+            ]
+            cortical_trace['estado'] = 'sin_indice'
+            if cortical_cache is not None:
+                excluded = {row[0] for row in base} | {item['target'] for item in suggestions}
+                rows, work = cortical_cache.suggest(cerebro, query, route_context, excluded, cat)
+                cortical_trace.update(work)
+                block['sugerencias_corticales'] = [dict(item, contenido=preview(item['contenido'])) for item in rows]
+            return block
+
+        if latent_routes is not None and local_stdio and pagina == 1 and query:
+            from core.local_routes_cli import enabled
+            if enabled() and usar_correcciones:
+                filtered = any(x is not None for x in (dias, desde, hasta, autor, contexto_vigencia)) or (
+                    dimensiones or cat or deep or buscar_por_rol or modo_estricto or ordenar_por != 'relevancia'
+                )
+                try:
+                    latent_routes.observe(os.environ.get('AGENT_NAME', 'stdio'), cerebro.conn, query,
+                                          '' if filtered else (sustantivos_clave_exactos if sustantivos_clave_norm else ''),
+                                          results=[row[0] for row in resultados[:5]])
+                except (sqlite3.Error, TypeError):
+                    pass
+
+        def emit_routes(payload, shown):
+            if route_emission is not None and local_stdio and usar_correcciones and pagina == 1:
+                from core.local_routes_cli import enabled
+                if enabled() and not (any(x is not None for x in (dias, desde, hasta, autor, contexto_vigencia))
+                                      or dimensiones or cat or deep or buscar_por_rol or modo_estricto
+                                      or ordenar_por != 'relevancia'):
+                    from core.mcp_server.route_emission import add_emission
+                    add_emission(payload, _warnings, route_emission, cerebro.conn, query or '',
+                                 sustantivos_clave_exactos if sustantivos_clave_norm else '',
+                                 shown, verdict_preview=verdict_preview, emit_warning=emit_route_warning,
+                                 detection_only=detection_only)
+
+        def provisional_block(payload):
+            if provisional_routes is None:
+                return
+            eligible = bool(query and local_stdio and usar_correcciones and pagina == 1 and ordenar_por == 'relevancia'
+                    and not (dimensiones or cat or deep or buscar_por_rol or modo_estricto)
+                    and all(x is None for x in (dias, desde, hasta, autor, contexto_vigencia)))
+            if eligible:
+                provisional_routes.supplement(cerebro.conn, payload, query,
+                                              preview_chars=None if completo else preview_chars,
+                                              pregunta_original=pregunta_original)
+            extra = {"parafrasis": [p.strip() for p in (parafrasis or "").split(",") if p.strip()]} if getattr(provisional_routes, "capture", None) else {}
+            provisional_routes.offer(cerebro.conn, payload, query, eligible=eligible,
+                                     nouns=sustantivos_clave_exactos if sustantivos_clave_norm else "",
+                                     pregunta_original=pregunta_original, **extra)
+
         if not resultados:
-            cerebro.cerrar_sistema()
             if query and str(query).strip():
                 _warnings.append(_aviso_brecha("0 resultados", rafaga_ejecutada=rafaga_ejecutada))
-            resultado = json.dumps({
+            payload = {
                 "total": 0,
                 "resultados": [],
                 "contingencia_contexto": True,
-                "mensaje": "No se encontraron recuerdos en la corteza. Busca en tu historial de conversacion o contexto actual."
-            }, ensure_ascii=False)
+                "mensaje": "No se encontraron recuerdos en la corteza. Busca en tu historial de conversacion o contexto actual.",
+                **correction_block(()),
+            }
+            provisional_block(payload)
+            emit_routes(payload, [])
+            resultado = json.dumps(payload, ensure_ascii=False)
             if _warnings:
                 return "\n".join(_warnings) + "\n\n" + resultado
             return resultado
@@ -955,7 +1069,9 @@ def _recordar_impl(
         if dimensiones_dict:
             trazabilidad["dimensiones_solicitadas"] = {k: len(v) for k, v in dimensiones_dict.items()}
 
-        resultado = json.dumps({
+        corrections = correction_block((*resultados, *contexto_expandido))
+        trazabilidad.update(corrections.pop("trazabilidad", {}))
+        payload = {
             "total": total,
             "pagina_actual": pagina,
             "paginas_totales": paginas_totales,
@@ -964,9 +1080,12 @@ def _recordar_impl(
             "sinapsis_creadas": [{"origen": o, "destino": d, "peso": p} for o, d, p in sinapsis_creadas] if sinapsis_creadas else [],
             "profundidad": profundidad,
             "trazabilidad": trazabilidad,
+            **corrections,
             "advertencia_temporal": ordenar_por in ("recencia", "antiguedad"),
             **({"competencia_contextual": competencia_contextual} if contexto_vigencia is not None else {}),
-        }, ensure_ascii=False)
+        }
+
+        resultado = json.dumps(payload, ensure_ascii=False)
 
         # Guardar params completos de la búsqueda en log_busquedas
         try:
@@ -1007,6 +1126,10 @@ def _recordar_impl(
         if query and str(query).strip() and (not items or score_top < THRESHOLD_RAFTAGA_MCP):
             detalle = "0 resultados" if not items else f"score_top={score_top:.2f} < {THRESHOLD_RAFTAGA_MCP}"
             _warnings.append(_aviso_brecha(detalle, rafaga_ejecutada=rafaga_ejecutada))
+        emit_routes(payload, [item['concepto'] for item in items[:5]])
+        provisional_block(payload)
+        if 'candidatas_ruta' in payload or provisional_routes is not None:
+            resultado = json.dumps(payload, ensure_ascii=False)
         # Prepend warnings como texto plano ANTES del JSON
         if _warnings:
             return "\n".join(_warnings) + "\n\n" + resultado
@@ -1055,12 +1178,13 @@ SUSTANTIVOS_CLAVE_BUSQUEDA_DESCRIPTION = (
 )
 
 
-def register(mcp: Any) -> None:
+def register(mcp: Any, *, local_stdio: bool = False, cortical_cache=None, latent_routes=None, route_emission=None, verdict_preview=False, emit_route_warning=True, detection_only=False, route_shown=None, provisional_routes=None) -> None:
     @mcp.tool(
         name="recordar",
         description=(
             "Consulta recuerdos y compara su contenido; no uses un resultado parecido como prueba de vigencia. Para un hecho vigente, añade contexto_vigencia. La búsqueda puede crear enlaces automáticos; no la trates como una operación garantizada de solo lectura.\n\n"
             "Evocá recuerdos de la memoria. Busca por texto, conexiones, relevancia y asociaciones.\n\n"
+            "Si un resultado o vecino encaja con una pista que tu hipótesis actual no explica, contrastalo con la pregunta original antes de repetir la búsqueda o responder.\n\n"
             "═══════════════════════════════════════════════════════\n"
             "MENTALIDAD FUNDAMENTAL — leer antes de usar este tool\n"
             "═══════════════════════════════════════════════════════\n"
@@ -1148,15 +1272,24 @@ def register(mcp: Any) -> None:
             "    N1 (Sinónimos) N2 (Técnico/coloquial) N3 (Perspectiva opuesta)\n"
             "    N4 (Abstracto/concreto) N5 (Emoción/contexto)\n"
             "  REGLA: sustantivos del dominio, NUNCA adjetivos abstractos.\n"
-            "  Si total >= 1 → ir a SÍNTESIS\n"
-            "  Si total == 0 O score_top < 0.70 → ir a PASO 2\n\n"
+            "  Si el contenido responde a la intención → SÍNTESIS, sin más saltos.\n"
+            "  Antes de buscar más: si un candidato encaja con una parte importante de la intención y solo viste\n"
+            "  un fragmento (también si lo recortaste vos), no lo descartes por lo que el fragmento no muestra.\n"
+            "  Verificá primero el candidato más prometedor: ampliá el texto ya recibido si lo tenés; si no,\n"
+            "  hacé una consulta dirigida por el nombre del nodo con completo=True y comprobá que sea el mismo.\n"
+            "  Contá esa llamada dentro del tope si usás recordar. Un puntaje bajo no contradice el contenido.\n"
+            "  Si el contenido responde, mostralo y esperá confirmación cuando corresponda. Si lo contradice,\n"
+            "  retomá la búsqueda; si no pudiste verificarlo, marcálo como pendiente, no como descartado.\n"
+            "  Si tras verificar no hay candidato pertinente, probá una reformulación dirigida: mantené un ancla y variá la palabra ambigua\n"
+            "  con jerga del proyecto, siglas o inglés técnico en parafrasis. Si no basta → PASO 2\n\n"
             "PASO 2 — Ráfaga Asociativa (fallback):\n"
             "  Agregar rafaga_palabras='t1,t2,...t15' + forzar_rafaga=True\n"
             "  Generar términos con 5 niveles:\n"
             "    N1 (Literal) N2 (Técnico) N3 (Contexto) N4 (Problema) N5 (Emoción)\n"
             "  ERROR: forzar_rafaga=True SIN rafaga_palabras → error.\n"
             "  Si total >= 1 → ir a SÍNTESIS\n"
-            "  Si total == 0 → CONTINGENCIA (buscar en historial del chat)\n\n"
+            "  Si no hay resultado pertinente, usá deep=True si sospechás que está dormido; incluye dormidos, no los reactiva.\n"
+            "  Revisá los filtros antes de repetir; no relances una ráfaga idéntica.\n\n"
             "═══════════════════════════════════════════════════════\n"
             "SÍNTESIS — después de cualquier PASO con total >= 1:\n"
             "═══════════════════════════════════════════════════════\n"
@@ -1208,17 +1341,13 @@ def register(mcp: Any) -> None:
             "  3. Tus dimensiones: dimensiones='{\"emocion\":[\"afecto\"],\"entidad\":[\"identidad_artificial\"]}'\n"
             "Sin filtro de autor, los resultados mezclan todos los agentes.\n\n"
             "═══════════════════════════════════════════════════════\n"
-            "FILTROS TEMPORALES — USO OBLIGATORIO\n"
+            "FILTROS TEMPORALES — SOLO SI LA INTENCIÓN LOS JUSTIFICA\n"
             "═══════════════════════════════════════════════════════\n"
-            "Si el usuario dice 'hoy' → SIEMPRE usar dias=1 o desde=YYYY-MM-DD.\n"
-            "Si dice 'esta semana' → dias=7. Si dice 'ayer' → dias=2.\n"
-            "SIN filtro de fecha, la búsqueda trae TODO incluyendo cosas viejas.\n\n"
-            "SIN QUERY: Podés usar dias/desde/hasta SIN query para traer todo lo de un período.\n"
-            "  Ejemplo: recordar(dias=1) → todo lo de hoy\n"
-            "  Ejemplo: recordar(desde='2026-07-05', hasta='2026-07-05') → todo lo de ese día\n\n"
-            "  ❌ Mal: recordar(query='cv') — sin fecha, trae todo\n"
-            "  ✅ Bien: recordar(query='cv currículo', dias=1) — solo lo de hoy\n"
-            "  ✅ Bien: recordar(dias=1) → todo lo de hoy sin filtro de texto\n\n"
+            "dias=N cuenta N × 24 horas hacia atrás; dias=1 no significa ‘hoy’ de calendario.\n"
+            "Para ‘ayer’ o una fecha concreta, usá desde y hasta con la misma fecha; para un período, sus límites.\n"
+            "Sin fecha fiable o si puede ser antiguo, omití dias/desde/hasta. Si asumiste una ventana y no funcionó,\n"
+            "quitá el filtro; si el usuario sí lo exigió, no lo cambies en silencio. Ni deep ni ráfaga anulan la fecha.\n"
+            "Podés omitir query si solo querés recuerdos de un período.\n\n"
             "- autor='agente_1' → solo recuerdos de ese agente\n\n"
             "═══════════════════════════════════════════════════════\n"
             "CAMPO FECHA_LEGIBLE EN CADA RESULTADO\n"
@@ -1289,7 +1418,7 @@ def register(mcp: Any) -> None:
                 "Si se omite, trae los últimos recuerdos ordenados por_created (log cronológico). "
                 "Combinable con dias/desde/hasta/autor para filtrar por tiempo y agente.\n\n"
                 "OPCIONAL con fechas: Podés omitir query y usar solo dias/desde/hasta.\n"
-                "  Ejemplo: recordar(dias=1) → todo lo de hoy\n"
+                "  Ejemplo: recordar(dias=1) → últimas 24 horas\n"
                 "  Ejemplo: recordar(desde='2026-07-01', hasta='2026-07-05') → todo lo de esa semana"
             )
         )] = None,
@@ -1437,7 +1566,7 @@ def register(mcp: Any) -> None:
             description=(
                 "Filtrar por últimos N días. Solo incluye recuerdos consolidados "
                 "desde hace N días (basado en creado_en). "
-                "Útil para 'qué aprendí recientemente'. "
+                "Ventana móvil de N × 24 horas, no días de calendario. Omitir si no hay un plazo fiable. "
                 "Alternativa a 'desde'. No combinar ambos."
             )
         )] = None,
@@ -1510,6 +1639,13 @@ def register(mcp: Any) -> None:
         contexto_vigencia: Annotated[Optional[dict], Field(
             description=(PERSPECTIVE_DESCRIPTION if os.environ.get('BIORAG_TEMPORAL_PROTOTYPE', '0') == '1' else _PERSPECTIVE_DISABLED_DESCRIPTION)
         )] = None,
+        usar_correcciones: Annotated[bool, Field(description=CORRECTION_ROUTE_DESCRIPTION)] = True,
+        contexto_ruta: Annotated[Optional[str], Field(description=CORRECTION_CONTEXT_DESCRIPTION)] = None,
+        pregunta_original: Annotated[Optional[str], Field(description=(
+            "Para rutas locales, copia literal de la pregunta de recuerdo del usuario antes de buscar. "
+            "No reformules ni incluyas otros mensajes. No interviene en el ranking normal. "
+            "Solo se guarda como clave de ruta si el usuario confirma la recuperación."
+        ))] = None,
     ) -> str:
         return _recordar_impl(
             query, deep, cat, completo, asociados, limite, preview_chars,
@@ -1517,7 +1653,10 @@ def register(mcp: Any) -> None:
             dimensiones, dias, desde, hasta, autor, modo_estricto,
             buscar_por_rol=buscar_por_rol, usar_inferencia=usar_inferencia,
             ordenar_por=ordenar_por, sustantivos_clave=sustantivos_clave,
-            contexto_vigencia=contexto_vigencia,
+            contexto_vigencia=contexto_vigencia, usar_correcciones=usar_correcciones,
+            pregunta_original=pregunta_original, contexto_ruta=contexto_ruta, local_stdio=local_stdio, cortical_cache=cortical_cache, latent_routes=latent_routes,
+            route_emission=route_emission, verdict_preview=verdict_preview, emit_route_warning=emit_route_warning,
+            detection_only=detection_only, route_shown=route_shown, provisional_routes=provisional_routes,
         )
 
     @mcp.tool(
@@ -1615,6 +1754,8 @@ def register(mcp: Any) -> None:
         usar_inferencia: Annotated[bool, Field(
             description="Si True, utiliza inferencia transitiva sobre sinapsis latentes."
         )] = True,
+        usar_correcciones: Annotated[bool, Field(description=CORRECTION_ROUTE_DESCRIPTION)] = True,
+        contexto_ruta: Annotated[Optional[str], Field(description=CORRECTION_CONTEXT_DESCRIPTION)] = None,
     ) -> str:
         return _recordar_impl(
             query, deep, cat, completo, asociados, limite, preview_chars,
@@ -1623,5 +1764,7 @@ def register(mcp: Any) -> None:
             buscar_por_rol=buscar_por_rol, usar_inferencia=usar_inferencia,
             asociaciones_max=asociaciones_max,
             sustantivos_clave=sustantivos_clave,
-            contexto_vigencia=contexto_vigencia,
+            contexto_vigencia=contexto_vigencia, usar_correcciones=usar_correcciones,
+            contexto_ruta=contexto_ruta, local_stdio=local_stdio, cortical_cache=cortical_cache, latent_routes=latent_routes,
+            route_shown=route_shown,
         )

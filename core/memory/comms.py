@@ -39,8 +39,12 @@ def _crear_tabla_comunicaciones(self):
 
 def enviar_comunicado(self, origen, destino, contenido):
     """Escribe un mensaje en el canal compartido entre agentes."""
-    if destino not in ('athena', 'artemis', 'hermes', 'todos'):
-        destino = 'todos'
+    # Canal libre (decisión de Dennys, 2026-12-31): cualquier nombre de
+    # agente es destino válido. El whitelist anterior
+    # ('athena','artemis','hermes','todos') reescribía silenciosamente a
+    # 'todos' el destino de agentes nuevos (p. ej. Artisan), dejándolos
+    # sin bandeja personal: el mensaje existía pero nunca les llegaba.
+    destino = str(destino or '').strip().lower() or 'todos'
     self.cursor.execute("""
         INSERT INTO comunicaciones (origen, destino, contenido, timestamp, leido)
         VALUES (?, ?, ?, ?, 0)
@@ -51,12 +55,15 @@ def enviar_comunicado(self, origen, destino, contenido):
 
 def leer_comunicados(self, destino=None, solo_no_leidos=False, ultimos=10, agente=None):
     """Lee mensajes del canal compartido."""
-    if destino and destino not in ('athena', 'artemis', 'hermes', 'todos'):
-        destino = None
+    # Canal libre: cualquier nombre de agente se usa como filtro tal cual
+    # (antes, un destino fuera del whitelist se descartaba y la lectura
+    # perdía el filtro de bandeja personal).
+    if destino:
+        destino = str(destino).strip().lower() or None
 
     # Inferencia de agente si no se pasa explícitamente
     if not agente:
-        if destino in ('athena', 'artemis', 'hermes'):
+        if destino and destino != 'todos':
             agente = destino
         else:
             agente = os.environ.get('AGENT_NAME', 'desconocido')

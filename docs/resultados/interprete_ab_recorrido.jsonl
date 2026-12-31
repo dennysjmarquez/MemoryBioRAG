@@ -1,0 +1,14 @@
+{"familia": "A", "elegible": true, "guardada": true}
+{"caso": 1, "llamadas": 2, "oferta_ordinaria_evaluador": "cedar span inspection dossier", "evidencia": ["The five-night survey used a temporary footbridge, not a service tunnel. The inspection took place at the cedar span.", "The five-night survey used a service tunnel, not a temporary footbridge. The inspection took place at the copper culvert."]}
+{"caso": 3, "llamadas": 3, "oferta_ordinaria_evaluador": null, "evidencia": []}
+{"caso": 5, "llamadas": 2, "oferta_ordinaria_evaluador": "cedar span inspection dossier", "evidencia": ["The five-night survey used a temporary footbridge, not a service tunnel. The inspection took place at the cedar span.", "The five-night survey used a service tunnel, not a temporary footbridge. The inspection took place at the copper culvert."]}
+{"caso": 7, "llamadas": 3, "oferta_ordinaria_evaluador": null, "evidencia": []}
+{"caso": 9, "llamadas": 2, "oferta_ordinaria_evaluador": "copper culvert inspection dossier", "evidencia": ["The five-night survey used a service tunnel, not a temporary footbridge. The inspection took place at the copper culvert.", "The five-night survey used a temporary footbridge, not a service tunnel. The inspection took place at the cedar span."]}
+{"caso": 11, "llamadas": 3, "oferta_ordinaria_evaluador": null, "evidencia": []}
+{"familia": "B", "elegible": true, "guardada": true}
+{"caso": 2, "llamadas": 2, "oferta_ordinaria_evaluador": "pine canvas restoration dossier", "evidencia": ["The three-day restoration used the upstairs studio, not the basement workshop. The work was on a pine canvas.", "The three-day restoration used the basement workshop, not the upstairs studio. The work was on a clay frame."]}
+{"caso": 4, "llamadas": 2, "oferta_ordinaria_evaluador": "clay frame restoration dossier", "evidencia": ["The three-day restoration used the basement workshop, not the upstairs studio. The work was on a clay frame.", "The three-day restoration used the upstairs studio, not the basement workshop. The work was on a pine canvas."]}
+{"caso": 6, "llamadas": 3, "oferta_ordinaria_evaluador": null, "evidencia": []}
+{"caso": 8, "llamadas": 3, "oferta_ordinaria_evaluador": null, "evidencia": []}
+{"caso": 10, "llamadas": 2, "oferta_ordinaria_evaluador": "pine canvas restoration dossier", "evidencia": ["The three-day restoration used the upstairs studio, not the basement workshop. The work was on a pine canvas.", "The three-day restoration used the basement workshop, not the upstairs studio. The work was on a clay frame."]}
+{"caso": 12, "llamadas": 3, "oferta_ordinaria_evaluador": null, "evidencia": []}

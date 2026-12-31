@@ -30,6 +30,10 @@ _DIAG_LEASES: dict[str, dict] = {}
 class MaintenanceError(RuntimeError):
     pass
 
+class MaintenanceStorageInterrupted(MaintenanceError):
+    """Release OS locks without another write to a stalled volume."""
+
+
 
 def _path(database):
     value = str(database)
@@ -41,6 +45,17 @@ def _path(database):
         if os.name == 'nt' and len(value) >= 3 and value[0] == '/' and value[2] == ':':
             value = value[1:]
     return Path(value).expanduser().resolve()
+
+
+def require_isolated_backup(database, active_database):
+    """Validate an explicit existing source against the configured active file."""
+    source = Path(database).expanduser().resolve()
+    active = Path(active_database).expanduser().resolve()
+    if not source.is_file():
+        raise ValueError('--db must point to an existing isolated backup')
+    if source == active or (active.is_file() and source.samefile(active)):
+        raise ValueError('Use an isolated backup, not the configured active database')
+    return source
 
 
 def _lock_path(database):
@@ -434,6 +449,7 @@ def maintenance(database, timeout=30, progress_interval=5.0):
 
         token = secrets.token_hex(32)
         local_state = _LOCAL_TOKEN.set(token)
+        clear_token = True
         try:
             lease.file.seek(0)
             lease.file.truncate()
@@ -441,9 +457,13 @@ def maintenance(database, timeout=30, progress_interval=5.0):
             lease.file.flush()
             os.fsync(lease.file.fileno())
             yield token
+        except MaintenanceStorageInterrupted:
+            # Without the OS lock, the residual token cannot delegate access.
+            clear_token = False
+            raise
         finally:
             try:
-                if lease.file:
+                if clear_token and lease.file:
                     lease.file.seek(0)
                     lease.file.truncate()
                     lease.file.flush()
